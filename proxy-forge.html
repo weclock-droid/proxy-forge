@@ -3202,6 +3202,19 @@ const PRESETS = {
     { src: 'pt', x: 596, y: 930, w: 100, size: 30, font: 'cinzel', color: '#2a1d12', align: 'center', effect: 'none' },
     { src: 'credit', x: 40, y: 1008, w: 670, size: 12, font: 'plex', color: '#5a4426', align: 'center', effect: 'none' },
   ],
+  edict: () => [ // Gilded Edict: Art Deco tribunal. Mostly pale stone, so it prints cleanly on home inkjets.
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, bg: 'box', bgColor: '#f5f1e8', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 44, y: 44, w: 662, h: 962, bg: 'box', bgColor: '#000000', bgOp: 0, pad: 0, rad: 14, bdW: 5, bdColor: '#b8913f', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 56, y: 56, w: 638, h: 938, bg: 'box', bgColor: '#000000', bgOp: 0, pad: 0, rad: 8, bdW: 2, bdColor: '#c9a54e', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 70, y: 124, w: 610, h: 530, bg: 'rays', bgColor: '#f5f1e8', bgOp: 1, bdColor: '#e6d3a0', pad: 0, rad: 0, effect: 'none' },
+    { src: 'art', x: 100, y: 136, w: 550, h: 510, bg: 'arch', bdW: 6, bdColor: '#b8913f', effect: 'none' },
+    { src: 'name', x: 66, y: 60, w: 446, size: 38, font: 'cinzeldeco', color: '#d9b44a', fit: true, bg: 'plaque', bgColor: '#1f3f66', bgOp: 1, pad: 22, bdW: 4, bdColor: '#c9a54e', effect: 'chrome', effColor: '#3a2a0c', effSize: .8 },
+    { src: 'cost', x: 500, y: 70, w: 180, size: 34, align: 'right', pip: 'classic', effect: 'none' },
+    { src: 'type', x: 70, y: 656, w: 610, size: 26, font: 'cinzel', color: '#f3ead6', align: 'center', fit: true, bg: 'plaque', bgColor: '#1f3f66', bgOp: 1, pad: 12, bdW: 4, bdColor: '#c9a54e', effect: 'none' },
+    { src: 'rulesflavor', x: 82, y: 720, w: 586, h: 210, size: 33, font: 'crimson', color: '#1d2230', vmid: true, bg: 'box', bgColor: '#fffdf7', bgOp: 1, pad: 18, rad: 4, bdW: 2, bdColor: '#b8913f', pip: 'classic', effect: 'none' },
+    { src: 'pt', x: 580, y: 934, w: 108, size: 32, font: 'cinzel', color: '#f3ead6', align: 'center', bg: 'plaque', bgColor: '#1f3f66', bgOp: 1, pad: 8, bdW: 3, bdColor: '#c9a54e', effect: 'none' },
+    { src: 'credit', x: 72, y: 950, w: 490, size: 14, font: 'plex', color: '#6e5828', effect: 'none' },
+  ],
   manuscript: () => [
     { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, bg: 'parchment', bgColor: '#efe3c4', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
     { src: 'custom', text: '\u00a0', x: 22, y: 22, w: 706, h: 1006, bg: 'box', bgColor: '#000000', bgOp: 0, pad: 0, rad: 6, bdW: 9, bdColor: '#b8903a', effect: 'none' },
@@ -6183,6 +6196,7 @@ const STYLES = [
   { id: 'glass', name: 'Stained glass', preset: 'glass', f: { layout: 'custom', border: '#0b0b0c', pipStyle: 'classic', pipColor: '#ffffff', artFx: 'glass', fxAmt: '0.45' } },
   { id: 'tarot', name: 'Tarot card', preset: 'tarot', f: { layout: 'custom', border: '#efeadc', pipStyle: 'outline', pipColor: '#2a1d12', wear: 'light' } },
   { id: 'manuscript', name: 'Illuminated', preset: 'manuscript', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
+  { id: 'edict', name: 'Gilded Edict', preset: 'edict', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
   { id: 'woodblock', name: 'Woodblock print', preset: 'woodblock', f: { layout: 'custom', border: '#efeadc', pipStyle: 'outline', pipColor: '#1a1410', artFx: 'woodcut', fxAmt: '0.5' } },
   { id: 'blueprint', name: 'Blueprint', preset: 'blueprint', f: { layout: 'custom', border: 'none', pipStyle: 'outline', pipColor: '#ffffff', artFx: 'blueprint', fxAmt: '0.5' } },
   { id: 'synth', name: 'Neon synthwave', preset: 'synth', f: { layout: 'custom', border: 'none', pipStyle: 'outline', pipColor: '#29e3ff', artFx: 'duotone', fxDark: '#2b0a4a', fxLight: '#ff7ad9', fxAmt: '0.45' } },
@@ -6212,7 +6226,7 @@ const STYLES = [
 ];
 const STYLE_CAT = {
   classic: 'classic', retro: 'classic', gilded: 'classic', fullart: 'classic', borderless: 'classic', showcase: 'classic', noir: 'classic', oil: 'classic', minimal: 'classic',
-  kanji: 'fantasy', storybook: 'fantasy', scales: 'fantasy', fantasypb: 'fantasy', glass: 'fantasy', tarot: 'fantasy', manuscript: 'fantasy', atlas: 'fantasy', token: 'classic',
+  kanji: 'fantasy', storybook: 'fantasy', scales: 'fantasy', fantasypb: 'fantasy', glass: 'fantasy', tarot: 'fantasy', manuscript: 'fantasy', edict: 'fantasy', atlas: 'fantasy', token: 'classic',
   retrogame: 'games', pixglow: 'games', collector: 'games', desktop: 'games', rpgitem: 'games', boardgame: 'games', sports: 'games', monster: 'games', monsterbw: 'games', modern: 'games', vhs: 'games', pixel: 'games', pack: 'games',
   popart: 'comics', bronze: 'comics', pulp: 'comics', comic: 'comics', poster: 'comics', strips: 'comics', manga: 'comics', zine: 'comics',
   console: 'scifi', wrist: 'scifi', neon: 'scifi', macro: 'memes', demotiv: 'memes', fried: 'memes', blueprint: 'scifi', synth: 'scifi',
