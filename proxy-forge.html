@@ -411,6 +411,9 @@ h3.sub { margin: 4px 0 0; font-family: var(--f-display); font-size: 14px; font-w
           <label for="name">Name <input type="text" id="name"></label>
           <label for="cost">Mana cost <input type="text" id="cost" placeholder="{2}{B}{B}"></label>
         </div>
+        <label for="realName">Real name <input type="text" id="realName" placeholder="The card's real name, if you renamed it">
+          <span class="hint">Styles with a real-name box print it small under the new name, so everyone at the table knows which card it is.</span>
+        </label>
         <label for="type">Type line <input type="text" id="type"></label>
         <label for="rules">Rules text
           <textarea id="rules" rows="5"></textarea>
@@ -856,8 +859,8 @@ const W = 750, H = 1050, BLEED = 37.5, RES = 2;
 const SAFE = BLEED;
 const $ = id => document.getElementById(id);
 const canvas = $('card'), ctx = canvas.getContext('2d');
-const FIELDS = ['name','cost','type','rules','flavor','pt','artist','info','note','battleLand','layout','border','color','titleFont','shade','size','bleed','round','pipStyle','pipColor','rarity','setTint','artFx','fxDark','fxLight','fxAmt','wear','wearSeed','gloss','misprint','label','aiArt','aiModel','setCode'];
-const TEXT_KEYS = ['name','cost','type','rules','flavor','pt','artist','info','note'];
+const FIELDS = ['name','realName','cost','type','rules','flavor','pt','artist','info','note','battleLand','layout','border','color','titleFont','shade','size','bleed','round','pipStyle','pipColor','rarity','setTint','artFx','fxDark','fxLight','fxAmt','wear','wearSeed','gloss','misprint','label','aiArt','aiModel','setCode'];
+const TEXT_KEYS = ['name','realName','cost','type','rules','flavor','pt','artist','info','note'];
 
 const SAMPLE = {
   name: 'Nocturne Host', cost: '{2}{B}{B}', type: 'Creature — Vampire Noble',
@@ -1051,15 +1054,16 @@ function glyph(g, c) { // draws glyph c in a 100x100 box, fill already set
       g.fillText('½', 50, 82); g.textAlign = 'left'; return;
     }
     default: {
-      // Anything else — a generic like 2, 10 or 100, or a code with no drawing of its own — is set in the
-      // serif face and shrunk until it fits the 100-unit box, so a long number stays inside its pip instead
-      // of being clipped by it.
-      const face = `700 66px Spectral, Georgia, serif`;
-      g.font = face; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-      const w = g.measureText(c).width, room = 82;
-      const s = w > room ? Math.max(20, 66 * room / w) : 66;
-      if (s !== 66) g.font = `700 ${s}px Spectral, Georgia, serif`;
-      g.fillText(c, 50, 50 + s * 0.35); g.textAlign = 'left'; return;
+      // Anything else — a generic like 2, 10 or 100, or a code with no drawing of its own — is set in a heavy
+      // serif, big enough that a single digit stands about two-thirds of the pip tall as on a printed card,
+      // and shrunk until it fits the 100-unit box, so a long number stays inside its pip instead of being
+      // clipped by it. It is centred on its own ink, not on the font's baseline.
+      const big = 98, room = 80, font = s => `800 ${s}px Spectral, Georgia, serif`;
+      g.font = font(big); g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+      const w = g.measureText(c).width, s = w > room ? Math.max(20, big * room / w) : big;
+      if (s !== big) g.font = font(s);
+      const m = g.measureText(c), up = m.actualBoundingBoxAscent || s * .66, down = m.actualBoundingBoxDescent || 0;
+      g.fillText(c, 50, 50 + (up - down) / 2); g.textAlign = 'left'; return;
     }
   }
 }
@@ -3034,7 +3038,7 @@ const TEXT_FLOOR = { rules: 24, rulesflavor: 24, rulesx: 24, dialog: 22, flavor:
 // consults this table, so the 26s were a promise the code did not make. Kept as the record of the intended
 // floor.
 const SRC_LABEL = {
-  name: 'Name', cost: 'Mana cost', type: 'Type line', rules: 'Rules text', flavor: 'Flavor text',
+  name: 'Name', realname: 'Real name (when renamed)', cost: 'Mana cost', type: 'Type line', rules: 'Rules text', flavor: 'Flavor text',
   rulesflavor: 'Rules + flavor', art: 'Art window', artist: 'Artist name', monogram: 'First letter of the name', kanji: 'Name in Japanese (basic lands)', stars: 'Level stars (mana value)', mv: 'Mana value (number)', subtype: 'Subtypes (after the dash)', typeleft: 'Card type (before the dash)', rulesx: 'Rules + flavor (blank for basics)', paymv: '“PAY” and the mana value', maintype: 'Main card type (BASIC LAND, CREATURE…)', illus: '“Illustrated by” the artist', dialog: 'Rules, or “Tap for 1 mana?” for basics', atkdef: 'Power / toughness as ATK / DEF', landmana: 'Card color as one mana symbol', pt: 'The number (power/toughness, loyalty or defense)', loyalty: 'Loyalty or defense, and nothing for a creature', ptline: 'The number, whichever it is', credit: 'Artist & collector line', note: 'Bottom-right note', rarity: 'Set symbol (rarity)', custom: 'Your own text'
 };
 const LDEF = {
@@ -3201,6 +3205,20 @@ const PRESETS = {
     { src: 'rulesflavor', x: 66, y: 894, w: 520, h: 108, size: 22, font: 'crimson', italic: false, color: '#2a1d12', align: 'center', vmid: true, pip: 'outline', pipColor: '#2a1d12', effect: 'none' },
     { src: 'pt', x: 596, y: 930, w: 100, size: 30, font: 'cinzel', color: '#2a1d12', align: 'center', effect: 'none' },
     { src: 'credit', x: 40, y: 1008, w: 670, size: 12, font: 'plex', color: '#5a4426', align: 'center', effect: 'none' },
+  ],
+  edict: () => [ // Gilded Edict: Art Deco tribunal. Mostly pale stone, so it prints cleanly on home inkjets.
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, bg: 'box', bgColor: '#f5f1e8', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 44, y: 44, w: 662, h: 962, bg: 'box', bgColor: '#000000', bgOp: 0, pad: 0, rad: 14, bdW: 5, bdColor: '#b8913f', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 56, y: 56, w: 638, h: 938, bg: 'box', bgColor: '#000000', bgOp: 0, pad: 0, rad: 8, bdW: 2, bdColor: '#c9a54e', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 70, y: 124, w: 610, h: 500, bg: 'rays', bgColor: '#f5f1e8', bgOp: 1, bdColor: '#e6d3a0', pad: 0, rad: 0, effect: 'none' },
+    { src: 'art', x: 100, y: 136, w: 550, h: 480, bg: 'arch', bdW: 6, bdColor: '#b8913f', effect: 'none' },
+    { src: 'name', x: 66, y: 60, w: 446, size: 38, font: 'cinzeldeco', color: '#d9b44a', align: 'center', fit: true, bg: 'plaque', bgColor: '#1f3f66', bgOp: 1, pad: 22, bdW: 4, bdColor: '#c9a54e', effect: 'chrome', effColor: '#3a2a0c', effSize: .8 },
+    { src: 'cost', x: 500, y: 70, w: 180, size: 34, align: 'right', pip: 'classic', effect: 'none' },
+    { src: 'realname', x: 96, y: 138, w: 380, size: 21, font: 'cinzel', color: '#e6c66a', fit: true, bg: 'box', bgColor: '#1f3f66', bgOp: .85, pad: 7, rad: 3, bdW: 2, bdColor: '#c9a54e', effect: 'none' },
+    { src: 'type', x: 70, y: 626, w: 610, size: 26, font: 'cinzel', color: '#f3ead6', align: 'center', fit: true, bg: 'plaque', bgColor: '#1f3f66', bgOp: 1, pad: 12, bdW: 4, bdColor: '#c9a54e', effect: 'none' },
+    { src: 'rulesflavor', x: 82, y: 690, w: 586, h: 240, size: 40, font: 'crimson', color: '#1d2230', vmid: true, bg: 'box', bgColor: '#fffdf7', bgOp: 1, pad: 18, rad: 4, bdW: 2, bdColor: '#b8913f', pip: 'classic', effect: 'none' },
+    { src: 'pt', x: 580, y: 934, w: 108, size: 32, font: 'cinzel', color: '#f3ead6', align: 'center', bg: 'plaque', bgColor: '#1f3f66', bgOp: 1, pad: 8, bdW: 3, bdColor: '#c9a54e', effect: 'none' },
+    { src: 'credit', x: 72, y: 950, w: 490, size: 14, font: 'plex', color: '#6e5828', effect: 'none' },
   ],
   manuscript: () => [
     { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, bg: 'parchment', bgColor: '#efe3c4', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
@@ -3606,6 +3624,7 @@ function layerText(L, o) {
     case 'rulesflavor': return [o.rules, o.flavor].filter(Boolean).join('\n');
     case 'credit': return [o.info, o.artist && '✎ ' + o.artist].filter(Boolean).join('   ');
     case 'custom': return swapLabel(L.text || '', o.label);
+    case 'realname': return (o.realName || '').trim();
     case 'monogram': return (o.name || '').trim().charAt(0).toUpperCase();
     case 'mv': return String(manaValue(o));
     case 'subtype': return ((o.type || '').split(/[—-]/)[1] || '').trim();
@@ -6183,6 +6202,7 @@ const STYLES = [
   { id: 'glass', name: 'Stained glass', preset: 'glass', f: { layout: 'custom', border: '#0b0b0c', pipStyle: 'classic', pipColor: '#ffffff', artFx: 'glass', fxAmt: '0.45' } },
   { id: 'tarot', name: 'Tarot card', preset: 'tarot', f: { layout: 'custom', border: '#efeadc', pipStyle: 'outline', pipColor: '#2a1d12', wear: 'light' } },
   { id: 'manuscript', name: 'Illuminated', preset: 'manuscript', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
+  { id: 'edict', name: 'Gilded Edict', preset: 'edict', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
   { id: 'woodblock', name: 'Woodblock print', preset: 'woodblock', f: { layout: 'custom', border: '#efeadc', pipStyle: 'outline', pipColor: '#1a1410', artFx: 'woodcut', fxAmt: '0.5' } },
   { id: 'blueprint', name: 'Blueprint', preset: 'blueprint', f: { layout: 'custom', border: 'none', pipStyle: 'outline', pipColor: '#ffffff', artFx: 'blueprint', fxAmt: '0.5' } },
   { id: 'synth', name: 'Neon synthwave', preset: 'synth', f: { layout: 'custom', border: 'none', pipStyle: 'outline', pipColor: '#29e3ff', artFx: 'duotone', fxDark: '#2b0a4a', fxLight: '#ff7ad9', fxAmt: '0.45' } },
@@ -6212,7 +6232,7 @@ const STYLES = [
 ];
 const STYLE_CAT = {
   classic: 'classic', retro: 'classic', gilded: 'classic', fullart: 'classic', borderless: 'classic', showcase: 'classic', noir: 'classic', oil: 'classic', minimal: 'classic',
-  kanji: 'fantasy', storybook: 'fantasy', scales: 'fantasy', fantasypb: 'fantasy', glass: 'fantasy', tarot: 'fantasy', manuscript: 'fantasy', atlas: 'fantasy', token: 'classic',
+  kanji: 'fantasy', storybook: 'fantasy', scales: 'fantasy', fantasypb: 'fantasy', glass: 'fantasy', tarot: 'fantasy', manuscript: 'fantasy', edict: 'fantasy', atlas: 'fantasy', token: 'classic',
   retrogame: 'games', pixglow: 'games', collector: 'games', desktop: 'games', rpgitem: 'games', boardgame: 'games', sports: 'games', monster: 'games', monsterbw: 'games', modern: 'games', vhs: 'games', pixel: 'games', pack: 'games',
   popart: 'comics', bronze: 'comics', pulp: 'comics', comic: 'comics', poster: 'comics', strips: 'comics', manga: 'comics', zine: 'comics',
   console: 'scifi', wrist: 'scifi', neon: 'scifi', macro: 'memes', demotiv: 'memes', fried: 'memes', blueprint: 'scifi', synth: 'scifi',
