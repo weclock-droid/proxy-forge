@@ -3536,9 +3536,11 @@ const PRESETS = {
   ],
   album: () => [
     { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, bg: 'box', tintBg: 'pastel', bgColor: '#bdeeee', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
-    { src: 'art', x: 100, y: 250, w: 570, h: 470, bdW: 3, bdColor: '#333338', effect: 'none' },
-    { src: 'pt', x: 580, y: 658, w: 86, h: 52, size: 28, font: 'plex', color: '#333338', align: 'center', bg: 'box', bgColor: '#bdeeee', bgOp: 1, pad: 6, rad: 10, bdW: 2, bdColor: '#333338', effect: 'none' },
-    { src: 'maintype', x: 100, y: 22, w: 510, size: 160, font: 'antonio', upper: true, color: '#3c3c40', fit: true, lh: .88, effect: 'extrude', effColor: '#a8a8ac', effSize: 1.2 },
+    // The art ends above the P/T, so the numbers never cover the picture. When long rules push up, the
+    // P/T moves up with them and the art shrinks to stay above it.
+    { src: 'art', x: 100, y: 250, w: 570, h: 410, bdW: 3, bdColor: '#333338', effect: 'none' },
+    { src: 'pt', x: 584, y: 672, w: 86, h: 52, size: 28, font: 'plex', color: '#333338', align: 'center', bg: 'box', bgColor: '#bdeeee', bgOp: 1, pad: 6, rad: 10, bdW: 2, bdColor: '#333338', effect: 'none' },
+    { src: 'maintype', x: 100, y: 22, w: 510, size: 128, font: 'antonio', upper: true, color: '#3c3c40', fit: true, lh: .88, effect: 'extrude', effColor: '#a8a8ac', effSize: 1.2 },
     { src: 'illus', x: 100, y: 206, w: 340, size: 22, font: 'plex', upper: true, color: '#333338', align: 'left', fit: true, effect: 'none' },
     { src: 'landmana', x: 540, y: 50, w: 210, h: 210, size: 200, align: 'center', vmid: true, pip: 'glyph', tintPip: 'main', pipColor: '#3a7bd5', effect: 'none' },
     // The big symbol above says what colour the card is; this says what it costs. Without it a gold card
@@ -3548,7 +3550,9 @@ const PRESETS = {
     { src: 'custom', text: '\u00a0', x: 100, y: 890, w: 570, h: 8, bg: 'box', tintBg: 'main', bgColor: '#3a7bd5', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
     { src: 'name', x: 100, y: 902, w: 570, size: 76, font: 'plex', upper: true, tintInk: 'deep', color: '#2a3a6a', align: 'center', fit: true, ls: 18, effect: 'none' },
     { src: 'custom', text: '\u00a0', x: 100, y: 982, w: 570, h: 8, bg: 'box', tintBg: 'main', bgColor: '#3a7bd5', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
-    { src: 'custom', text: '& OTHER FANTASY STORIES', x: 100, y: 998, w: 570, size: 20, font: 'plex', upper: true, color: '#333338', align: 'center', effect: 'none' },
+    // Left, not centred: the playtest note takes the right end of this line. Centred, it left the note no
+    // room and it landed on the divider above.
+    { src: 'custom', text: '& OTHER FANTASY STORIES', x: 100, y: 998, w: 330, size: 20, font: 'plex', upper: true, color: '#333338', align: 'left', effect: 'none' },
     { src: 'credit', x: -190, y: 330, w: 480, size: 20, font: 'plex', upper: true, color: '#333338', rot: 90, fit: true, effect: 'none' },
   ],
   sports: () => [
@@ -5246,7 +5250,8 @@ function reflowLayers(g, o) {
     let limit = top - grow - 12; // the art and frames must end above this
     const frames = [];
     for (const A of layers) {
-      if (A === R || !overlapsX(A)) continue;
+      // (rotated side text runs along an edge; its unrotated box says nothing about where it sits)
+      if (A === R || +A.rot || !overlapsX(A)) continue;
       const aTop = +A.y, aBot = aTop + hOf(A);
       // a panel the text box sits inside (a window, a plaque): it grows with the text
       if (A.src !== 'art' && +A.h > 0 && +A.h < H * .85 && aTop <= top + 2 && aBot >= top + +R.h - 2 && +A.x <= l + 2 && +A.x + +A.w >= r - 2) { A.y = aTop - grow; A.h = +A.h + grow; continue; }
