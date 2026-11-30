@@ -3172,7 +3172,7 @@ const PRESETS = {
     { src: 'custom', text: ' ', x: -40, y: 540, w: 830, h: 550, bg: 'mist', bgColor: '#ece2c8', bgOp: 1, pad: 0, vig: 1, effect: 'none' },
     { src: 'custom', text: ' ', x: 35, y: 620, w: 680, h: 440, bg: 'textvig', pad: 0, effect: 'none' },
     { src: 'custom', text: ' ', x: -40, y: -40, w: 830, h: 1130, bg: 'dragonframe', tintBg: 'pale', bgColor: '#d6d0c0', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
-    { src: 'custom', text: ' ', x: -40, y: 880, w: 830, h: 210, bg: 'shade', bgColor: '#120c06', bgOp: .94, pad: 0, effect: 'none' },
+    { src: 'custom', text: ' ', x: -40, y: 935, w: 830, h: 155, bg: 'shade', bgColor: '#120c06', bgOp: .94, pad: 0, effect: 'none' },
     { src: 'custom', text: ' ', x: 1, y: 1, w: 748, h: 160, bg: 'dragonfire', tintBg: 'pale', bgColor: '#ebe6da', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
     { src: 'name', x: 82, y: 30, w: 430, size: 46, font: 'spectral', color: '#2a2118', fit: true, effect: 'none' },
     { src: 'cost', x: 480, y: 32, w: 214, size: 34, align: 'right', pip: 'classic', effect: 'none' },
@@ -4704,6 +4704,9 @@ function drawDragonFrame(g, col) {
       gr.addColorStop(0, 'rgba(0,0,0,.42)'); gr.addColorStop(.28, 'rgba(0,0,0,0)'); gr.addColorStop(.72, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,.42)');
       g.fillStyle = gr; g.beginPath(); g.moveTo(...sideA[i]); g.lineTo(...sideA[i + 1]); g.lineTo(...sideB[i + 1]); g.lineTo(...sideB[i]); g.closePath(); g.fill();
     }
+    const dk = g.createLinearGradient(0, 590, 0, 1070); // from the type line down, the body sinks into shadow
+    dk.addColorStop(0, 'rgba(12,8,3,0)'); dk.addColorStop(.45, 'rgba(12,8,3,.55)'); dk.addColorStop(1, 'rgba(8,5,2,.94)');
+    g.fillStyle = dk; g.fillRect(-100, 590, 1000, 600);
     g.restore();
     outline(); g.lineWidth = 3; g.strokeStyle = hexA(ink, .85); g.stroke();
   }
