@@ -3172,10 +3172,10 @@ const PRESETS = {
     { src: 'custom', text: ' ', x: -40, y: 540, w: 830, h: 550, bg: 'mist', bgColor: '#ece2c8', bgOp: 1, pad: 0, vig: 1, effect: 'none' },
     { src: 'custom', text: ' ', x: 35, y: 620, w: 680, h: 440, bg: 'textvig', pad: 0, effect: 'none' },
     { src: 'custom', text: ' ', x: -40, y: -40, w: 830, h: 1130, bg: 'dragonframe', tintBg: 'pale', bgColor: '#d6d0c0', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
-    { src: 'custom', text: ' ', x: -40, y: 935, w: 830, h: 155, bg: 'shade', bgColor: '#120c06', bgOp: .94, pad: 0, effect: 'none' },
-    { src: 'custom', text: ' ', x: 1, y: 1, w: 748, h: 160, bg: 'dragonfire', tintBg: 'pale', bgColor: '#ebe6da', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
-    { src: 'name', x: 82, y: 30, w: 430, size: 46, font: 'spectral', color: '#2a2118', fit: true, effect: 'none' },
-    { src: 'cost', x: 480, y: 32, w: 214, size: 34, align: 'right', pip: 'classic', effect: 'none' },
+    { src: 'custom', text: ' ', x: -40, y: 930, w: 830, h: 160, bg: 'shade', bgColor: '#0e0904', bgOp: 1, pad: 0, effect: 'none' },
+    { src: 'custom', text: ' ', x: 1, y: 1, w: 748, h: 190, bg: 'dragonfire', tintBg: 'pale', bgColor: '#ebe6da', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
+    { src: 'name', x: 84, y: 34, w: 420, size: 44, font: 'spectral', color: '#2a2118', fit: true, effect: 'none' },
+    { src: 'cost', x: 480, y: 36, w: 214, size: 34, align: 'right', pip: 'classic', effect: 'none' },
     { src: 'rulesflavor', x: 104, y: 662, w: 542, h: 266, size: 31, font: 'crimson', color: '#2a2118', vmid: true, pad: 14, effect: 'none', pip: 'classic' },
     { src: 'type', x: 50, y: 588, w: 650, size: 30, font: 'spectral', color: '#f3ead6', align: 'center', fit: true, bg: 'regalplaque', bgColor: '#3a2f25', bgOp: 1, pad: 12, bdColor: '#d8c9a2', effect: 'none' },
     { src: 'pt', x: 608, y: 962, w: 104, size: 32, font: 'spectral', color: '#f3ead6', align: 'center', bg: 'regalplaque', bgColor: '#3a2f25', bgOp: 1, pad: 8, bdColor: '#d8c9a2', effect: 'none' },
@@ -4745,20 +4745,11 @@ function drawDragonFire(g, bx, by, bw, bh, col) {
     rg.addColorStop(0, light ? 'rgba(255,255,252,.35)' : 'rgba(90,82,70,.1)'); rg.addColorStop(1, light ? 'rgba(255,255,252,0)' : 'rgba(90,82,70,0)');
     g.fillStyle = rg; g.fillRect(x - rad, y - rad, rad * 2, rad * 2);
   }
-  g.lineCap = 'round';
-  for (const [a1, b1, a2, b2, a3, b3, w0] of [[.97, .3, .7, .1, .4, .14, 2], [.95, .5, .75, .3, .5, .32, 1.6], [.9, .7, .8, .42, .62, .5, 1.4], [.5, .44, .3, .3, .14, .34, 1.6], [.4, .2, .25, .1, .09, .14, 1.4]]) {
-    g.beginPath(); g.moveTo(...P(a1, b1)); g.quadraticCurveTo(...P(a2, b2), ...P(a3, b3)); g.lineWidth = w0; g.strokeStyle = 'rgba(80,72,60,.28)'; g.stroke();
-  }
   // a fine double rule inside the edge: a dark band, then the fire again over most of it, leaving one thin line
   shape(); g.lineWidth = 24; g.strokeStyle = hexA(ink, .8); g.stroke();
   shape(); g.lineWidth = 20; g.strokeStyle = mixHex(col, '#ffffff', .25); g.stroke();
   for (const [w0, a] of [[16, .1], [9, .14]]) { shape(); g.lineWidth = w0; g.strokeStyle = hexA(mixHex(col, '#3a3428', .7), a); g.stroke(); }
   g.restore();
-  // the curl at the left end, wound in on itself
-  const [cx, cy] = P(.05, .3), r0 = bh * .17;
-  g.beginPath();
-  for (let a = 0; a <= Math.PI * 3.2; a += .08) { const k = r0 * (1 - a / (Math.PI * 3.6)), x = cx + Math.cos(a + 1.2) * k, y = cy + Math.sin(a + 1.2) * k; a ? g.lineTo(x, y) : g.moveTo(x, y); }
-  g.lineWidth = 2; g.strokeStyle = hexA(ink, .75); g.stroke();
   shape(); g.lineWidth = 2; g.strokeStyle = hexA(ink, .9); g.stroke();
   g.restore();
 }
