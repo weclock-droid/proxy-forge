@@ -3164,10 +3164,10 @@ const PRESETS = {
   ],
   scales: () => [
     { src: 'custom', text: ' ', x: -40, y: -40, w: 830, h: 1130, bg: 'dragonframe', tintBg: 'pale', bgColor: '#d6d0c0', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
-    { src: 'custom', text: ' ', x: -40, y: 640, w: 830, h: 450, bg: 'mist', bgColor: '#ece2c8', bgOp: 1, pad: 0, effect: 'none' },
-    { src: 'custom', text: ' ', x: 6, y: 4, w: 744, h: 152, bg: 'breath', bgColor: '#e6e2d8', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
-    { src: 'name', x: 64, y: 26, w: 440, size: 44, font: 'spectral', color: '#2a2118', fit: true, effect: 'none' },
-    { src: 'cost', x: 480, y: 22, w: 216, size: 32, align: 'right', pip: 'classic', effect: 'none' },
+    { src: 'custom', text: ' ', x: -40, y: 540, w: 830, h: 550, bg: 'mist', bgColor: '#ece2c8', bgOp: 1, pad: 0, effect: 'none' },
+    { src: 'custom', text: ' ', x: 1, y: 1, w: 748, h: 190, bg: 'regalbanner', bgColor: '#e9e2cf', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
+    { src: 'name', x: 108, y: 42, w: 470, size: 46, font: 'spectral', color: '#2a2118', fit: true, effect: 'none' },
+    { src: 'cost', x: 480, y: 44, w: 220, size: 34, align: 'right', pip: 'classic', effect: 'none' },
     { src: 'rulesflavor', x: 40, y: 660, w: 670, h: 300, size: 32, font: 'crimson', color: '#2a2118', vmid: true, pad: 20, effect: 'none', pip: 'classic' },
     { src: 'type', x: 40, y: 586, w: 670, size: 30, font: 'spectral', color: '#f3ead6', align: 'center', fit: true, bg: 'plaque', bgColor: '#3a2f25', bgOp: 1, pad: 12, bdW: 4, bdColor: '#d8c9a2', effect: 'none' },
     { src: 'pt', x: 610, y: 968, w: 108, size: 30, font: 'spectral', color: '#f3ead6', align: 'center', bg: 'plaque', bgColor: '#3a2f25', bgOp: 1, pad: 8, bdW: 3, bdColor: '#d8c9a2', effect: 'none' },
@@ -4452,6 +4452,7 @@ function drawLayer(g, L, o, measure) { // measure: only report how much taller a
   }
   else if (L.bg === 'glove') drawGlove(g, bx, by, bw, bh);
   else if (L.bg === 'dragonframe') drawDragonFrame(g, L.bgColor);
+  else if (L.bg === 'regalbanner') drawRegalBanner(g, bx, by, L.bgColor);
   else if (L.bg === 'kintsugi') drawKintsugi(g, L, bx, by, bw, bh, GLAZE[cardColor(o)] || GLAZE.C, [...String(o.name || 'card')].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7));
   else if (L.bg === 'kintsugicross') drawKintsugiCross(g, bx, by, bw, bh, [...String(o.name || 'card')].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7));
   else if (L.bg === 'charwood') drawCharWood(g, L, bx, by, bw, bh);
@@ -4610,8 +4611,8 @@ function sakura(g, cx, cy, r, rot, tip = PETAL.R) {
 // one rising up the left side and curving back out, one coming down from the name scroll's neck on the right
 // and sweeping out at the bottom. Each is listed tail first, in card units, with its half-width at each point.
 const DRAGON_BODIES = [
-  { pts: [[-150, 880], [-20, 740], [70, 600], [95, 460], [50, 330], [-40, 240], [-140, 190]], w: [92, 88, 80, 72, 62, 52, 46] },
-  { pts: [[870, 900], [770, 760], [690, 620], [645, 470], [652, 330], [705, 215], [698, 110]], w: [96, 88, 78, 66, 52, 40, 34] },
+  { pts: [[-220, 660], [-60, 570], [55, 470], [85, 360], [40, 270], [-50, 200], [-150, 165]], w: [92, 88, 80, 72, 62, 52, 46] },
+  { pts: [[920, 640], [790, 560], [690, 460], [650, 340], [680, 225], [712, 100]], w: [96, 88, 76, 62, 46, 34] },
 ];
 // Samples along a Catmull-Rom curve through pts: position, unit tangent (tail to head), half-width, arc length.
 function bodySamples(pts, ws, n) {
@@ -4634,6 +4635,7 @@ function bodySamples(pts, ws, n) {
   return S;
 }
 function drawDragonFrame(g, col) {
+  g.save(); g.beginPath(); g.rect(-100, -100, 1000, 700); g.clip(); // nothing below the type bar
   const hi = mixHex(col, '#ffffff', .65), lo = mixHex(col, '#000000', .45), mid = mixHex(col, '#000000', .12), ink = mixHex(col, '#000000', .7);
   for (const B of DRAGON_BODIES) {
     const S = bodySamples(B.pts, B.w, 30);
@@ -4674,6 +4676,53 @@ function drawDragonFrame(g, col) {
     g.restore();
     outline(); g.lineWidth = 3; g.strokeStyle = hexA(ink, .85); g.stroke();
   }
+  g.restore();
+}
+// The name banner of the dragon frame: an ivory parchment band across the top with a rolled end on the left, a
+// tab on the right that the dragon's neck tucks under, and a fine double rule inside its edge. In card units.
+function drawRegalBanner(g, bx, by, col) {
+  const P = (x, y) => [bx - 1 + x, by - 1 + y], ink = '#3a2c1e';
+  const band = () => {
+    g.beginPath(); g.moveTo(...P(60, 24));
+    g.bezierCurveTo(...P(250, 14), ...P(520, 14), ...P(700, 22));
+    g.bezierCurveTo(...P(746, 26), ...P(754, 70), ...P(740, 112));
+    g.bezierCurveTo(...P(733, 140), ...P(726, 162), ...P(716, 180));
+    g.bezierCurveTo(...P(694, 164), ...P(678, 134), ...P(648, 124));
+    g.bezierCurveTo(...P(520, 112), ...P(300, 128), ...P(150, 120));
+    g.bezierCurveTo(...P(112, 118), ...P(84, 126), ...P(62, 138));
+    g.closePath();
+  };
+  g.save();
+  g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 18; g.shadowOffsetY = 6; band(); g.fillStyle = col; g.fill(); g.shadowColor = 'transparent';
+  g.save(); band(); g.clip();
+  const gr = g.createLinearGradient(0, by + 14, 0, by + 180);
+  gr.addColorStop(0, mixHex(col, '#ffffff', .45)); gr.addColorStop(.55, col); gr.addColorStop(1, mixHex(col, '#6b5a40', .35));
+  g.fillStyle = gr; g.fillRect(bx, by, 760, 200);
+  const R = rng(7331);
+  for (let i = 0; i < 26; i++) { // faint mottling of old vellum
+    const x = bx + 60 + R() * 680, y = by + 20 + R() * 150, rad = 18 + R() * 50, rg = g.createRadialGradient(x, y, 0, x, y, rad);
+    rg.addColorStop(0, 'rgba(120,96,60,' + (.03 + R() * .05).toFixed(3) + ')'); rg.addColorStop(1, 'rgba(120,96,60,0)'); g.fillStyle = rg; g.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+  }
+  // double rule just inside the edge: a dark band, then the parchment again, leaving a fine line
+  band(); g.lineWidth = 26; g.strokeStyle = hexA(ink, .9); g.stroke();
+  band(); g.lineWidth = 22; g.strokeStyle = mixHex(col, '#ffffff', .2); g.stroke();
+  band(); g.lineWidth = 8; g.strokeStyle = hexA(ink, .85); g.stroke();
+  band(); g.lineWidth = 5; g.strokeStyle = mixHex(col, '#ffffff', .1); g.stroke();
+  g.restore();
+  band(); g.lineWidth = 2.5; g.strokeStyle = ink; g.stroke();
+  // the rolled end: a short cylinder of parchment, shaded round, with a spiral showing at its top
+  const rx = 36, ry = 12, cx = 62, top = 22, bot = 140;
+  const roll = () => { g.beginPath(); g.moveTo(...P(cx - rx * .62, top)); g.lineTo(...P(cx - rx * .62, bot)); g.ellipse(...P(cx, bot), rx * .62, ry, 0, Math.PI, 0, true); g.lineTo(...P(cx + rx * .62, top)); g.closePath(); };
+  g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 10; g.shadowOffsetX = 3; roll();
+  const rg = g.createLinearGradient(...P(cx - rx * .62, 0), ...P(cx + rx * .62, 0));
+  rg.addColorStop(0, mixHex(col, '#000000', .35)); rg.addColorStop(.35, mixHex(col, '#ffffff', .5)); rg.addColorStop(.7, col); rg.addColorStop(1, mixHex(col, '#000000', .4));
+  g.fillStyle = rg; g.fill(); g.shadowColor = 'transparent'; g.shadowOffsetX = 0;
+  g.lineWidth = 2.5; g.strokeStyle = ink; g.stroke();
+  g.beginPath(); g.ellipse(...P(cx, top), rx * .62, ry, 0, 0, Math.PI * 2); g.fillStyle = mixHex(col, '#ffffff', .25); g.fill(); g.stroke();
+  g.beginPath(); // the spiral of the rolled sheet seen end-on
+  for (let a = 0; a < Math.PI * 5; a += .1) { const k = 1 - a / (Math.PI * 5.4), x = bx - 1 + cx + Math.cos(a) * rx * .58 * k, y = by - 1 + top + Math.sin(a) * ry * .9 * k; a ? g.lineTo(x, y) : g.moveTo(x, y); }
+  g.lineWidth = 1.4; g.strokeStyle = hexA(ink, .8); g.stroke();
+  g.restore();
 }
 // ---------- Kintsugi (gold-mended ceramic) ----------
 // Glaze colours by card colour: white porcelain, turquoise, tenmoku brown-black, raku red, celadon green, grey stoneware.
