@@ -301,6 +301,12 @@ h3.sub { margin: 4px 0 0; font-family: var(--f-display); font-size: 14px; font-w
           </label>
           <button type="button" id="ornClear">Clear</button>
         </div>
+        <div class="row">
+          <label for="scaleFile" title="A seamless scale texture. Scales &amp; scroll lays it along its dragon bodies, tinted to the card's colour, instead of its drawn scales.">Scale texture
+            <input type="file" id="scaleFile" accept="image/png,image/webp,image/jpeg">
+          </label>
+          <button type="button" id="scaleClear">Clear</button>
+        </div>
         <div class="row randsrc">
           <label for="randSrc">Random art comes from
             <select id="randSrc">
@@ -3162,16 +3168,19 @@ const PRESETS = {
     { src: 'pt', x: 600, y: 908, w: 110, size: 42, font: 'spectral', color: '#ffe44d', align: 'right', effect: 'outline', effColor: '#0a0806', effSize: 1 },
     { src: 'credit', x: 40, y: 1004, w: 670, size: 13, font: 'plex', color: '#f2efe6', effect: 'shadow' },
   ],
-  scales: () => [
-    { src: 'custom', text: ' ', x: 28, y: 140, w: 170, h: 790, rot: 180, bg: 'scales', tintBg: 'pale', bgColor: '#c8c2b0', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
-    { src: 'custom', text: ' ', x: 6, y: 4, w: 744, h: 152, bg: 'breath', bgColor: '#e6e2d8', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
-    { src: 'custom', text: ' ', x: 600, y: 140, w: 170, h: 790, bg: 'scales', tintBg: 'pale', bgColor: '#c8c2b0', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
-    { src: 'name', x: 64, y: 26, w: 440, size: 44, font: 'spectral', color: '#2a2118', fit: true, effect: 'none' },
-    { src: 'cost', x: 480, y: 22, w: 216, size: 32, align: 'right', pip: 'classic', effect: 'none' },
-    { src: 'rulesflavor', x: 0, y: 790, w: 750, h: 260, size: 28, font: 'crimson', color: '#2a2118', align: 'center', vmid: true, bg: 'mist', bgColor: '#ece2c8', bgOp: 1, pad: 44, effect: 'none', pip: 'classic' },
-    { src: 'type', x: 40, y: 730, w: 670, size: 28, font: 'spectral', color: '#f3ead6', align: 'center', fit: true, bg: 'plaque', bgColor: '#3a2f25', bgOp: 1, pad: 12, bdW: 4, bdColor: '#d8c9a2', effect: 'none' },
-    { src: 'pt', x: 610, y: 968, w: 108, size: 30, font: 'spectral', color: '#f3ead6', align: 'center', bg: 'plaque', bgColor: '#3a2f25', bgOp: 1, pad: 8, bdW: 3, bdColor: '#d8c9a2', effect: 'none' },
-    { src: 'credit', x: 40, y: 1012, w: 540, size: 13, font: 'plex', color: '#3a2f25', effect: 'none' },
+  scales: () => [ // a dragon-scale showcase frame: pale fire for the name, scaled bodies down both sides, parchment for the rules
+    { src: 'art', x: 20, y: 96, w: 710, h: 530, bg: 'box', effect: 'none' }, // the art sits in the opening between the fire banner, the two bodies and the type line
+    { src: 'custom', text: ' ', x: -40, y: 540, w: 830, h: 550, bg: 'mist', bgColor: '#ece2c8', bgOp: 1, pad: 0, vig: 1, effect: 'none' },
+    { src: 'custom', text: ' ', x: 35, y: 620, w: 680, h: 440, bg: 'textvig', pad: 0, effect: 'none' },
+    { src: 'custom', text: ' ', x: -40, y: -40, w: 830, h: 1130, bg: 'dragonframe', tintBg: 'pale', bgColor: '#d6d0c0', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
+    { src: 'custom', text: ' ', x: -40, y: 930, w: 830, h: 160, bg: 'shade', bgColor: '#0e0904', bgOp: 1, pad: 0, effect: 'none' },
+    { src: 'custom', text: ' ', x: 1, y: 1, w: 748, h: 190, bg: 'dragonfire', tintBg: 'pale', bgColor: '#ebe6da', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
+    { src: 'name', x: 84, y: 34, w: 420, size: 44, font: 'spectral', color: '#2a2118', fit: true, effect: 'none' },
+    { src: 'cost', x: 480, y: 36, w: 214, size: 34, align: 'right', pip: 'classic', effect: 'none' },
+    { src: 'rulesflavor', x: 104, y: 662, w: 542, h: 266, size: 31, font: 'crimson', color: '#2a2118', vmid: true, pad: 14, effect: 'none', pip: 'classic' },
+    { src: 'type', x: 50, y: 588, w: 650, size: 30, font: 'spectral', color: '#f3ead6', align: 'center', fit: true, bg: 'regalplaque', bgColor: '#3a2f25', bgOp: 1, pad: 12, bdColor: '#d8c9a2', effect: 'none' },
+    { src: 'pt', x: 608, y: 962, w: 104, size: 32, font: 'spectral', color: '#f3ead6', align: 'center', bg: 'regalplaque', bgColor: '#3a2f25', bgOp: 1, pad: 8, bdColor: '#d8c9a2', effect: 'none' },
+    { src: 'credit', x: 86, y: 1012, w: 500, size: 13, font: 'plex', color: '#f1e9d8', effect: 'shadow', effColor: '#000000', effSize: 1 },
   ],
   pixel: () => [
     { src: 'custom', text: ' ', x: 26, y: 26, w: 698, h: 92, bg: 'pixel', bgColor: '#000000', bgOp: .92, pad: 0, bdW: 4, bdColor: '#2e9bd6', effect: 'none' },
@@ -4325,6 +4334,15 @@ function drawLayer(g, L, o, measure) { // measure: only report how much taller a
     }
     g.restore();
   }
+  else if (L.bg === 'textvig') { // a dark oval vignette framing a text panel: clear in the middle, near-black at the edges and corners
+    const cx = bx + bw / 2, cy = by + bh * .35, rx = bw / 2, ry = bh * .75;
+    g.save(); g.beginPath(); g.rect(bx - 100, by, bw + 200, bh + 100); g.clip();
+    g.translate(cx, cy); g.scale(1, ry / rx);
+    const gr = g.createRadialGradient(0, 0, 0, 0, 0, rx * 1.08);
+    gr.addColorStop(0, 'rgba(34,20,8,0)'); gr.addColorStop(.74, 'rgba(34,20,8,0)'); gr.addColorStop(.86, 'rgba(28,16,6,.5)'); gr.addColorStop(.95, 'rgba(18,10,4,.86)'); gr.addColorStop(1, 'rgba(10,6,2,.96)');
+    g.fillStyle = gr; g.fillRect(-rx * 2, -rx * 2, rx * 4, rx * 4);
+    g.restore();
+  }
   else if (L.bg === 'shade') { // a dark fade that rises from the bottom of the box
     const [r0, g0, b0] = hex(L.bgColor), op = +L.bgOp || .9, gr = g.createLinearGradient(0, by, 0, by + bh);
     gr.addColorStop(0, `rgba(${r0},${g0},${b0},0)`); gr.addColorStop(.35, `rgba(${r0},${g0},${b0},${op * .7})`); gr.addColorStop(1, `rgba(${r0},${g0},${b0},${op})`);
@@ -4451,6 +4469,9 @@ function drawLayer(g, L, o, measure) { // measure: only report how much taller a
     g.lineWidth = 1.2; g.strokeStyle = 'rgba(0,0,0,.28)'; g.beginPath(); g.roundRect(bx + rw, fy, bw - 2 * rw, fh, ri); g.stroke(); g.restore();
   }
   else if (L.bg === 'glove') drawGlove(g, bx, by, bw, bh);
+  else if (L.bg === 'dragonframe') drawDragonFrame(g, L.bgColor);
+  else if (L.bg === 'dragonfire') drawDragonFire(g, bx, by, bw, bh, L.bgColor);
+  else if (L.bg === 'regalplaque') drawRegalPlaque(g, L, bx, by, bw, bh);
   else if (L.bg === 'kintsugi') drawKintsugi(g, L, bx, by, bw, bh, GLAZE[cardColor(o)] || GLAZE.C, [...String(o.name || 'card')].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7));
   else if (L.bg === 'kintsugicross') drawKintsugiCross(g, bx, by, bw, bh, [...String(o.name || 'card')].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7));
   else if (L.bg === 'charwood') drawCharWood(g, L, bx, by, bw, bh);
@@ -4496,6 +4517,11 @@ function drawLayer(g, L, o, measure) { // measure: only report how much taller a
     for (let i = 0; i < 30; i++) { // mottling
       const x = bx + R() * bw, y = by + fade * .5 + R() * bh, rad = 20 + R() * 70, rg = g.createRadialGradient(x, y, 0, x, y, rad);
       rg.addColorStop(0, `rgba(140,110,60,${.04 + R() * .05})`); rg.addColorStop(1, 'rgba(140,110,60,0)'); g.fillStyle = rg; g.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+    }
+    if (L.vig) { // darker toward the corners and sides, like an old page under a lamp
+      const vx = bx + bw / 2, vy = by + bh * .4, rv = g.createRadialGradient(vx, vy, bw * .28, vx, vy, Math.hypot(bw / 2, bh * .62));
+      rv.addColorStop(0, 'rgba(60,40,20,0)'); rv.addColorStop(.65, 'rgba(60,40,20,.1)'); rv.addColorStop(1, 'rgba(36,22,10,.62)');
+      g.fillStyle = rv; g.fillRect(bx - 40, by + fade * .6 - 1, bw + 80, bh + 40);
     }
     g.restore();
   }
@@ -4602,6 +4628,153 @@ function sakura(g, cx, cy, r, rot, tip = PETAL.R) {
   g.lineWidth = Math.max(1, r * .03); g.lineCap = 'round';
   for (let k = 0; k < 10; k++) { const a = k * Math.PI / 5; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(a) * r * .34, Math.sin(a) * r * .34); g.stroke(); g.beginPath(); g.arc(Math.cos(a) * r * .36, Math.sin(a) * r * .36, r * .035, 0, 7); g.fillStyle = '#141414'; g.fill(); }
   g.beginPath(); g.arc(0, 0, r * .16, 0, 7); g.fillStyle = '#f2b233'; g.fill(); g.lineWidth = Math.max(1.5, r * .045); g.stroke();
+  g.restore();
+}
+// ---------- Dragon frame (Scales & scroll) ----------
+// Two scaled bodies that hug the card's sides and run off its edges, as on the dragon-scale showcase frames:
+// one rising up the left side and curving back out, one coming down from the name scroll's neck on the right
+// and sweeping out at the bottom. Each is listed tail first, in card units, with its half-width at each point.
+const DRAGON_BODIES = [
+  { pts: [[-70, 1100], [10, 950], [35, 800], [30, 650], [5, 500], [-30, 380], [-100, 290]], w: [72, 66, 58, 52, 44, 36, 28] },
+  { pts: [[830, 1100], [745, 950], [715, 800], [720, 640], [700, 480], [680, 330], [690, 220], [694, 140]], w: [80, 70, 62, 58, 54, 48, 40, 32] },
+];
+// Samples along a Catmull-Rom curve through pts: position, unit tangent (tail to head), half-width, arc length.
+function bodySamples(pts, ws, n) {
+  const S = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+    for (let k = 0; k < n; k++) {
+      const t = k / n, t2 = t * t, t3 = t2 * t;
+      const f = j => .5 * (2 * p1[j] + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2 + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t3);
+      S.push({ x: f(0), y: f(1), hw: ws[i] + (ws[i + 1] - ws[i]) * t });
+    }
+  }
+  const e = pts[pts.length - 1]; S.push({ x: e[0], y: e[1], hw: ws[ws.length - 1] });
+  let len = 0;
+  S.forEach((p, i) => {
+    const a = S[Math.max(0, i - 1)], b = S[Math.min(S.length - 1, i + 1)], d = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+    p.tx = (b.x - a.x) / d; p.ty = (b.y - a.y) / d;
+    if (i) len += Math.hypot(p.x - S[i - 1].x, p.y - S[i - 1].y); p.s = len;
+  });
+  return S;
+}
+function drawDragonFrame(g, col) {
+  const hi = mixHex(col, '#ffffff', .65), lo = mixHex(col, '#000000', .45), mid = mixHex(col, '#000000', .12), ink = mixHex(col, '#000000', .7);
+  for (const B of DRAGON_BODIES) {
+    const S = bodySamples(B.pts, B.w, 30);
+    const sideA = S.map(p => [p.x - p.ty * p.hw, p.y + p.tx * p.hw]), sideB = S.map(p => [p.x + p.ty * p.hw, p.y - p.tx * p.hw]);
+    const outline = () => { g.beginPath(); g.moveTo(...sideA[0]); for (const q of sideA) g.lineTo(...q); for (let i = sideB.length - 1; i >= 0; i--) g.lineTo(...sideB[i]); g.closePath(); };
+    g.save(); g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 26; g.shadowOffsetY = 8; outline(); g.fillStyle = lo; g.fill(); g.restore();
+    g.save(); outline(); g.clip();
+    let next = 0, row = 0;
+    if (st.scaleTex) { // the picture follows the body's curve: each slice gets the texture turned to its own direction
+      const T = st.scaleTex, k = 280 / T.width, pat = g.createPattern(T, 'repeat');
+      for (let i = 0; i < S.length - 1; i++) {
+        const p = S[i], j = Math.min(S.length - 1, i + 2);
+        g.save(); g.beginPath(); g.moveTo(...sideA[i]); g.lineTo(...sideA[j]); g.lineTo(...sideB[j]); g.lineTo(...sideB[i]); g.closePath(); g.clip();
+        pat.setTransform(new DOMMatrix().translate(p.x, p.y).rotate(Math.atan2(p.tx, -p.ty) * 180 / Math.PI).translate(0, -p.s).scale(k));
+        g.fillStyle = pat; g.fillRect(-200, -200, 1200, 1500); g.restore();
+      }
+      g.globalCompositeOperation = 'multiply'; outline(); g.fillStyle = col; g.fill(); g.globalCompositeOperation = 'source-over';
+    } else // rows of scales across the body, laid tail first so each row's rounded edges overlap the row behind it
+    for (const p of S) {
+      if (p.s < next) continue;
+      const r = 12 + p.hw * .07; next = p.s + r * 1.1; row++;
+      g.save(); g.translate(p.x, p.y); g.rotate(Math.atan2(p.tx, -p.ty)); // local +y points back toward the tail
+      for (let u = -p.hw - r * 2 + (row % 2 ? r : 0); u < p.hw + r * 2; u += r * 2) {
+        g.beginPath(); g.moveTo(u - r, -r * 1.4); g.lineTo(u - r, 0); g.arc(u, 0, r, Math.PI, 0, true); g.lineTo(u + r, -r * 1.4); g.closePath();
+        const gr = g.createRadialGradient(u, -r * .6, r * .1, u, -r * .1, r * 1.2);
+        gr.addColorStop(0, lo); gr.addColorStop(.5, mid); gr.addColorStop(.85, col); gr.addColorStop(1, hi);
+        g.fillStyle = gr; g.fill();
+        g.beginPath(); g.arc(u, 0, r, Math.PI * .98, Math.PI * .02, true); g.lineWidth = 1.6; g.strokeStyle = hexA(ink, .8); g.stroke();
+        g.beginPath(); g.arc(u, -r * .1, r * .78, Math.PI * .85, Math.PI * .15, true); g.lineWidth = 1.1; g.strokeStyle = 'rgba(255,255,250,.5)'; g.stroke();
+      }
+      g.restore();
+    }
+    // the belly: broad plates along the side that faces the middle of the card
+    const inner = S.map(p => { const a = [p.x - p.ty * p.hw, p.y + p.tx * p.hw], b = [p.x + p.ty * p.hw, p.y - p.tx * p.hw]; return Math.abs(a[0] - 375) < Math.abs(b[0] - 375) ? 1 : -1; });
+    const bel = S.map((p, i) => { const k = inner[i]; return [[p.x - k * p.ty * p.hw, p.y + k * p.tx * p.hw], [p.x - k * p.ty * p.hw * .55, p.y + k * p.tx * p.hw * .55]]; });
+    g.beginPath(); g.moveTo(...bel[0][0]); for (const q of bel) g.lineTo(...q[0]); for (let i = bel.length - 1; i >= 0; i--) g.lineTo(...bel[i][1]); g.closePath();
+    const bg2 = g.createLinearGradient(0, 0, 750, 0); bg2.addColorStop(0, mixHex(col, '#ffffff', .3)); bg2.addColorStop(1, mixHex(col, '#ffffff', .3));
+    g.fillStyle = bg2; g.fill(); g.lineWidth = 1.6; g.strokeStyle = hexA(ink, .7); g.stroke();
+    next = 0;
+    for (let i = 0; i < S.length; i++) { if (S[i].s < next) continue; next = S[i].s + 15; g.beginPath(); g.moveTo(...bel[i][0]); g.lineTo(...bel[i][1]); g.lineWidth = 1.3; g.strokeStyle = hexA(ink, .55); g.stroke(); }
+    // round the body: darker toward both flanks
+    for (let i = 0; i < S.length - 1; i++) {
+      const gr = g.createLinearGradient(...sideA[i], ...sideB[i]);
+      gr.addColorStop(0, 'rgba(0,0,0,.42)'); gr.addColorStop(.28, 'rgba(0,0,0,0)'); gr.addColorStop(.72, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,.42)');
+      g.fillStyle = gr; g.beginPath(); g.moveTo(...sideA[i]); g.lineTo(...sideA[i + 1]); g.lineTo(...sideB[i + 1]); g.lineTo(...sideB[i]); g.closePath(); g.fill();
+    }
+    const dk = g.createLinearGradient(0, 590, 0, 1070); // from the type line down, the body sinks into shadow
+    dk.addColorStop(0, 'rgba(12,8,3,0)'); dk.addColorStop(.45, 'rgba(12,8,3,.55)'); dk.addColorStop(1, 'rgba(8,5,2,.94)');
+    g.fillStyle = dk; g.fillRect(-100, 590, 1000, 600);
+    g.restore();
+    outline(); g.lineWidth = 3; g.strokeStyle = hexA(ink, .85); g.stroke();
+  }
+}
+// The name banner of the dragon frame: a band of pale dragon fire pouring from the right-hand dragon's neck across
+// the top, ending in a curl on the left and licking back along its lower edge in tongues of flame. It has a fine
+// double rule just inside its edge, smoke-soft shading and wisps that follow the flow.
+function drawDragonFire(g, bx, by, bw, bh, col) {
+  const P = (u, v) => [bx + u * bw, by + v * bh], ink = mixHex(col, '#2a2218', .85);
+  const shape = () => {
+    g.beginPath(); g.moveTo(...P(.07, .52));
+    g.bezierCurveTo(...P(.0, .48), ...P(-.01, .2), ...P(.03, .06));          // the flicked curl at the left
+    g.bezierCurveTo(...P(.04, .2), ...P(.07, .24), ...P(.11, .2));
+    g.bezierCurveTo(...P(.3, .02), ...P(.55, .12), ...P(.78, .03));          // top edge
+    g.bezierCurveTo(...P(.92, -.02), ...P(.995, .12), ...P(.99, .42));       // over the shoulder
+    g.bezierCurveTo(...P(.985, .7), ...P(.975, .88), ...P(.97, 1));          // the neck going down
+    g.lineTo(...P(.885, 1));
+    g.bezierCurveTo(...P(.89, .8), ...P(.9, .62), ...P(.84, .54));
+    g.bezierCurveTo(...P(.76, .5), ...P(.72, .58), ...P(.66, .8));           // tongues of flame licking down and back
+    g.bezierCurveTo(...P(.65, .62), ...P(.6, .56), ...P(.54, .6));
+    g.bezierCurveTo(...P(.46, .64), ...P(.42, .74), ...P(.35, .92));
+    g.bezierCurveTo(...P(.36, .72), ...P(.32, .64), ...P(.26, .66));
+    g.bezierCurveTo(...P(.2, .68), ...P(.16, .74), ...P(.12, .86));
+    g.bezierCurveTo(...P(.13, .7), ...P(.11, .58), ...P(.07, .52));
+    g.closePath();
+  };
+  g.save();
+  g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 18; g.shadowOffsetY = 6; shape(); g.fillStyle = col; g.fill(); g.shadowColor = 'transparent';
+  g.save(); shape(); g.clip();
+  const gr = g.createLinearGradient(0, by, 0, by + bh);
+  gr.addColorStop(0, mixHex(col, '#ffffff', .6)); gr.addColorStop(.45, col); gr.addColorStop(1, mixHex(col, '#5a5040', .4));
+  g.fillStyle = gr; g.fillRect(bx - 20, by - 20, bw + 40, bh + 40);
+  const R = rng(4242);
+  for (let i = 0; i < 46; i++) { // billowing smoke: soft light and grey puffs
+    const [x, y] = P(R(), R() * .7), rad = 16 + R() * 46, light = R() < .55, rg = g.createRadialGradient(x, y, 0, x, y, rad);
+    rg.addColorStop(0, light ? 'rgba(255,255,252,.35)' : 'rgba(90,82,70,.1)'); rg.addColorStop(1, light ? 'rgba(255,255,252,0)' : 'rgba(90,82,70,0)');
+    g.fillStyle = rg; g.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+  }
+  // a fine double rule inside the edge: a dark band, then the fire again over most of it, leaving one thin line
+  shape(); g.lineWidth = 24; g.strokeStyle = hexA(ink, .8); g.stroke();
+  shape(); g.lineWidth = 20; g.strokeStyle = mixHex(col, '#ffffff', .25); g.stroke();
+  for (const [w0, a] of [[16, .1], [9, .14]]) { shape(); g.lineWidth = w0; g.strokeStyle = hexA(mixHex(col, '#3a3428', .7), a); g.stroke(); }
+  g.restore();
+  shape(); g.lineWidth = 2; g.strokeStyle = hexA(ink, .9); g.stroke();
+  g.restore();
+}
+// A regal title bar: a dark bar with pointed ends set in a wider pale-gold chevron frame, a fine inner rule and a
+// small diamond at each point.
+function drawRegalPlaque(g, L, bx, by, bw, bh) {
+  const rim = L.bdColor || '#d8c9a2', dark = L.bgColor, ink = '#1e160e', k = Math.min(bh / 2 + 6, 34), my = by + bh / 2;
+  const hexP = (i, ext) => {
+    const x0 = bx - ext + i, x1 = bx + bw + ext - i, y0 = by + i, y1 = by + bh - i, kk = k - i * .5;
+    g.beginPath(); g.moveTo(x0, my); g.lineTo(x0 + kk, y0); g.lineTo(x1 - kk, y0); g.lineTo(x1, my); g.lineTo(x1 - kk, y1); g.lineTo(x0 + kk, y1); g.closePath();
+  };
+  g.save(); g.lineJoin = 'miter';
+  g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 12; g.shadowOffsetY = 4;
+  hexP(-7, 18); const rg = g.createLinearGradient(0, by - 7, 0, by + bh + 7);
+  rg.addColorStop(0, mixHex(rim, '#ffffff', .4)); rg.addColorStop(.5, rim); rg.addColorStop(1, mixHex(rim, '#000000', .35));
+  g.fillStyle = rg; g.fill(); g.shadowColor = 'transparent'; g.lineWidth = 1.5; g.strokeStyle = ink; g.stroke();
+  hexP(-2, 8); g.lineWidth = 1; g.strokeStyle = hexA(ink, .5); g.stroke();
+  hexP(0, 4); const dg = g.createLinearGradient(0, by, 0, by + bh);
+  dg.addColorStop(0, mixHex(dark, '#ffffff', .16)); dg.addColorStop(.5, dark); dg.addColorStop(1, mixHex(dark, '#000000', .35));
+  g.fillStyle = dg; g.fill(); g.lineWidth = 1.4; g.strokeStyle = ink; g.stroke();
+  hexP(6, 4); g.lineWidth = 1.4; g.strokeStyle = hexA(rim, .85); g.stroke();
+  g.beginPath(); g.moveTo(bx + k, by + 3); g.lineTo(bx + bw - k, by + 3); g.lineWidth = 1; g.strokeStyle = 'rgba(255,245,220,.22)'; g.stroke(); // a little sheen
+  const d = Math.min(7, bh * .14);
+  for (const x of [bx - 4 + k * .55, bx + bw + 4 - k * .55]) { g.beginPath(); g.moveTo(x, my - d); g.lineTo(x + d * .8, my); g.lineTo(x, my + d); g.lineTo(x - d * .8, my); g.closePath(); g.fillStyle = rim; g.fill(); g.lineWidth = 1; g.strokeStyle = ink; g.stroke(); }
   g.restore();
 }
 // ---------- Kintsugi (gold-mended ceramic) ----------
@@ -5369,6 +5542,17 @@ function drawOrnament(g, cx, cy, r, rot) {
   for (const [dx, dy] of [[-t, 0], [t, 0], [0, -t], [0, t], [-t * .7, -t * .7], [t * .7, -t * .7], [-t * .7, t * .7], [t * .7, t * .7]]) g.drawImage(st.ornHalo, -w / 2 + dx, -h / 2 + dy, w, h);
   g.drawImage(o, -w / 2, -h / 2, w, h);
   g.restore();
+}
+// A seamless scale texture for the dragon frame, kept in this browser (shrunk to 1024 px) like the ornament.
+function setScaleTex(img) {
+  st.scaleTex = null;
+  if (img) {
+    const k = Math.min(1, 1024 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+    c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    st.scaleTex = c;
+    try { localStorage.setItem('pf-scaletex', c.toDataURL('image/jpeg', .9)); } catch (e) { /* too big for storage: it still works until reload */ }
+  } else { try { localStorage.removeItem('pf-scaletex'); } catch (e) {} }
+  draw();
 }
 // ---------- image input ----------
 function loadFile(file) {
@@ -7452,6 +7636,9 @@ if (draft) writeForm(draft);
 st.img = st.sampleImg = makeSampleArt();
 $('ornFile').addEventListener('change', e => loadOrnament(e.target.files[0]));
 $('ornClear').addEventListener('click', () => { $('ornFile').value = ''; setOrnament(null); });
+$('scaleFile').addEventListener('change', e => { const f = e.target.files[0]; if (!f || !f.type.startsWith('image/')) return; const im = new Image(); im.onload = () => setScaleTex(im); im.src = URL.createObjectURL(f); });
+$('scaleClear').addEventListener('click', () => { $('scaleFile').value = ''; setScaleTex(null); });
+try { const kept = localStorage.getItem('pf-scaletex'); if (kept) { const im = new Image(); im.onload = () => setScaleTex(im); im.src = kept; } } catch (e) {}
 try { const kept = localStorage.getItem('pf-ornament'); if (kept) { const im = new Image(); im.onload = () => setOrnament(im); im.src = kept; } } catch (e) {}
 st.img.onload = draw;
 if (!draft) randomStart();
