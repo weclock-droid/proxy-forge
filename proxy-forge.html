@@ -3170,6 +3170,7 @@ const PRESETS = {
   ],
   scales: () => [ // a dragon-scale showcase frame: pale fire for the name, scaled bodies down both sides, parchment for the rules
     { src: 'custom', text: ' ', x: -40, y: 540, w: 830, h: 550, bg: 'mist', bgColor: '#ece2c8', bgOp: 1, pad: 0, vig: 1, effect: 'none' },
+    { src: 'custom', text: ' ', x: 35, y: 620, w: 680, h: 440, bg: 'textvig', pad: 0, effect: 'none' },
     { src: 'custom', text: ' ', x: -40, y: -40, w: 830, h: 1130, bg: 'dragonframe', tintBg: 'pale', bgColor: '#d6d0c0', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
     { src: 'custom', text: ' ', x: -40, y: 880, w: 830, h: 210, bg: 'shade', bgColor: '#120c06', bgOp: .94, pad: 0, effect: 'none' },
     { src: 'custom', text: ' ', x: 1, y: 1, w: 748, h: 160, bg: 'dragonfire', tintBg: 'pale', bgColor: '#ebe6da', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
@@ -4330,6 +4331,15 @@ function drawLayer(g, L, o, measure) { // measure: only report how much taller a
       g.lineJoin = 'miter'; g.lineWidth = +L.bdW; g.strokeStyle = L.bdColor; g.shadowColor = L.bdColor; g.shadowBlur = 12; g.stroke();
       g.shadowBlur = 0; g.lineWidth = Math.max(1, +L.bdW * .35); g.strokeStyle = 'rgba(255,255,255,.55)'; g.stroke();
     }
+    g.restore();
+  }
+  else if (L.bg === 'textvig') { // a dark oval vignette framing a text panel: clear in the middle, near-black at the edges and corners
+    const cx = bx + bw / 2, cy = by + bh * .35, rx = bw / 2, ry = bh * .75;
+    g.save(); g.beginPath(); g.rect(bx - 100, by, bw + 200, bh + 100); g.clip();
+    g.translate(cx, cy); g.scale(1, ry / rx);
+    const gr = g.createRadialGradient(0, 0, 0, 0, 0, rx * 1.08);
+    gr.addColorStop(0, 'rgba(34,20,8,0)'); gr.addColorStop(.74, 'rgba(34,20,8,0)'); gr.addColorStop(.86, 'rgba(28,16,6,.5)'); gr.addColorStop(.95, 'rgba(18,10,4,.86)'); gr.addColorStop(1, 'rgba(10,6,2,.96)');
+    g.fillStyle = gr; g.fillRect(-rx * 2, -rx * 2, rx * 4, rx * 4);
     g.restore();
   }
   else if (L.bg === 'shade') { // a dark fade that rises from the bottom of the box
