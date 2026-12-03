@@ -4,7 +4,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Bebas+Neue&family=Bungee&family=Caveat:wght@700&family=Cinzel:wght@700&family=Comic+Neue:ital,wght@0,700;1,700&family=Cormorant+SC:wght@700&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IM+Fell+English+SC&family=Noto+Sans+JP:wght@700&family=Oswald:wght@600&family=Pacifico&family=Permanent+Marker&family=Pirata+One&family=Rubik:wght@800&family=Special+Elite&family=Spectral:wght@600;700;800&family=Yellowtail&family=Uncial+Antiqua&family=MedievalSharp&family=Almendra:wght@700&family=Cinzel+Decorative:wght@700&family=Eagle+Lake&family=UnifrakturMaguntia&family=Grenze+Gotisch:wght@700&family=New+Rocker&family=Creepster&family=Nosifer&family=Orbitron:wght@800&family=Audiowide&family=Russo+One&family=Monoton&family=Press+Start+2P&family=VT323&family=Playfair+Display:ital,wght@0,800;1,800&family=Abril+Fatface&family=Righteous&family=Dela+Gothic+One&family=Rock+Salt&family=Shadows+Into+Light&family=Antonio:wght@400;600;700&family=Nunito:ital,wght@0,700;1,700&family=Barlow+Semi+Condensed:ital,wght@0,500;1,500&family=M+PLUS+Rounded+1c:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Bebas+Neue&family=Bungee&family=Caveat:wght@700&family=Cinzel:wght@700&family=Comic+Neue:ital,wght@0,700;1,700&family=Cormorant+SC:wght@700&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IM+Fell+English+SC&family=Noto+Sans+JP:wght@700&family=Oswald:wght@600&family=Pacifico&family=Permanent+Marker&family=Pirata+One&family=Rubik:wght@800&family=Special+Elite&family=Spectral:wght@600;700;800&family=Yellowtail&family=Uncial+Antiqua&family=Metal+Mania&family=MedievalSharp&family=Almendra:wght@700&family=Cinzel+Decorative:wght@700&family=Eagle+Lake&family=UnifrakturMaguntia&family=Grenze+Gotisch:wght@700&family=New+Rocker&family=Creepster&family=Nosifer&family=Orbitron:wght@800&family=Audiowide&family=Russo+One&family=Monoton&family=Press+Start+2P&family=VT323&family=Playfair+Display:ital,wght@0,800;1,800&family=Abril+Fatface&family=Righteous&family=Dela+Gothic+One&family=Rock+Salt&family=Shadows+Into+Light&family=Antonio:wght@400;600;700&family=Nunito:ital,wght@0,700;1,700&family=Barlow+Semi+Condensed:ital,wght@0,500;1,500&family=M+PLUS+Rounded+1c:wght@500;700&display=swap">
 <style>
 /* Layout: workbench — scrolling control column on the left, sticky card proof on the right; stacks on phones */
 :root {
@@ -600,7 +600,7 @@ h3.sub { margin: 4px 0 0; font-family: var(--f-display); font-size: 14px; font-w
           </div>
           <h3>Text effect</h3>
           <div class="row">
-            <label>Effect <select id="L-effect"><option value="none">None</option><option value="shadow">Shadow</option><option value="outline">Outline</option><option value="extrude">3D block</option><option value="chrome">Chrome / metal</option></select></label>
+            <label>Effect <select id="L-effect"><option value="none">None</option><option value="shadow">Shadow</option><option value="outline">Outline</option><option value="extrude">3D block</option><option value="punch">Comic punch</option><option value="rim">Metal logo</option><option value="chrome">Chrome / metal</option></select></label>
             <label>Effect color <input type="color" id="L-effColor"></label>
             <label>Strength <input type="range" id="L-effSize" min="0.3" max="3" step="0.1"></label>
           </div>
@@ -1500,11 +1500,13 @@ const costBadgeFont = size => Math.max(size * .82, TEXT_FLOOR.rules * .82, 20);
 const costBadgeH = size => costBadgeFont(size) * 1.5;
 const costBadgeW = (cost, size) => Math.max(costBadgeH(size) * .84, costBadgeFont(size) * (.5 + .58 * String(cost).length));
 const costIndent = (cost, size) => costBadgeW(cost, size) + size * .34;
-function drawCostBadge(g, cost, x, y, size, color) {
+// edge: { color, w } outlines the badge as heavily as the text around it is outlined, so it holds up on busy art
+function drawCostBadge(g, cost, x, y, size, color, edge) {
   const h = costBadgeH(size), w = costBadgeW(cost, size);
   const darkText = lum(/^#[0-9a-f]{6}$/i.test(color) ? color : '#ffffff') < .5;
   g.save();
   shieldPath(g, x, y, w, h);
+  if (edge) { g.save(); g.lineJoin = 'round'; g.lineWidth = edge.w * 2; g.strokeStyle = edge.color; g.stroke(); g.restore(); }
   g.fillStyle = darkText ? '#2b2620' : '#ece5d4'; g.fill();
   g.lineWidth = Math.max(1, h * .07); g.strokeStyle = darkText ? '#8b7d64' : '#2b2620'; g.stroke();
   g.fillStyle = darkText ? '#f3ecdc' : '#1d1a15'; g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -1542,7 +1544,7 @@ function drawRich(g, lay, size, x, y, color, opt = {}) { // y = top
     const top = cy;
     const ind = lines.chapter ? chapterIndent(size) : lines.cost ? costIndent(lines.cost, size) : 0;
     const room = (w || lay.maxW || 0) - ind;
-    if (lines.cost && !dry) drawCostBadge(g, lines.cost, x, cy + (lay.lh * Math.max(1, lines.length) - costBadgeH(size)) / 2, size, color);
+    if (lines.cost && !dry) drawCostBadge(g, lines.cost, x, cy + (lay.lh * Math.max(1, lines.length) - costBadgeH(size)) / 2, size, color, opt.edge);
     if (lines.chapter && !dry) {
       if (pi && lay.paras[pi - 1].chapter) { // a rule between chapters
         g.save(); g.globalAlpha = .35; g.fillStyle = color; g.fillRect(x, cy - lay.pg - 1, w || lay.maxW || 0, Math.max(1, size * .05)); g.restore();
@@ -3013,6 +3015,7 @@ const FONTS = {
   fraktur: { label: 'UnifrakturMaguntia (Gothic)', f: '"UnifrakturMaguntia", Georgia, serif', wt: 400, g: 'Fantasy' },
   grenze: { label: 'Grenze Gotisch', f: '"Grenze Gotisch", Georgia, serif', wt: 700, g: 'Fantasy' },
   rocker: { label: 'New Rocker (metal)', f: '"New Rocker", Georgia, serif', wt: 400, g: 'Fantasy' },
+  metal: { label: 'Metal Mania (spiky metal)', f: '"Metal Mania", Impact, serif', wt: 400, g: 'Fantasy' },
   creepster: { label: 'Creepster (horror)', f: '"Creepster", Georgia, serif', wt: 400, g: 'Horror' },
   nosifer: { label: 'Nosifer (dripping)', f: '"Nosifer", Georgia, serif', wt: 400, g: 'Horror' },
   orbitron: { label: 'Orbitron (sci-fi)', f: '"Orbitron", Georgia, serif', wt: 800, g: 'Sci-fi & retro' },
@@ -3702,6 +3705,22 @@ const PRESETS = {
     { src: 'pt', x: 560, y: 880, w: 150, size: 64, font: 'anton', color: '#ffffff', align: 'center', bg: 'box', bgOp: 0, pad: 8, rad: 4, bdW: 3, bdColor: '#ffffff', effect: 'outline', effColor: '#b04acb' },
     { src: 'credit', x: 50, y: 980, w: 500, size: 15, font: 'plex', color: '#ffffff', upper: true, effect: 'none' },
   ],
+  // Showdown: full art in a white frame, a two-tier outlined name (the part before the comma huge, the rest
+  // under it), the type on two lines in a black plate, rules over a dark fade, and the P/T large and centred,
+  // set into the dip of a black band along the bottom.
+  showdown: () => [
+    { src: 'custom', text: '\u00a0', x: 0, y: 600, w: 750, h: 450, bg: 'shade', bgColor: '#000000', bgOp: .4, pad: 0, rad: 0, effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 16, y: 16, w: 718, h: 1000, bg: 'box', bgColor: '#000000', bgOp: 0, pad: 0, rad: 30, bdW: 10, bdColor: '#f4f4f4', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 890, w: 750, h: 160, bg: 'smile', bgColor: '#0a0a0a', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
+    { src: 'name', part: 'head', arc: 34, x: 70, y: 70, w: 610, size: 150, font: 'metal', upper: true, color: '#ffffff', align: 'center', fit: true, lh: .9, ls: 3, effect: 'rim', effColor: '#111111', effSize: 1 },
+    { src: 'name', part: 'tail', arc: 22, x: 100, y: 196, w: 550, size: 62, font: 'metal', upper: true, color: '#ffffff', align: 'center', fit: true, ls: 2, effect: 'rim', effColor: '#111111', effSize: 1 },
+    { src: 'cost', x: 225, y: 40, w: 300, size: 40, align: 'center', pip: 'classic', effect: 'none' },
+    { src: 'type', part: 'stack', arc: 26, x: 60, y: 580, w: 630, size: 42, font: 'metal', upper: true, color: '#ffffff', align: 'center', lh: 1.12, ls: 2, effect: 'rim', effColor: '#111111', effSize: 1.1 },
+    { src: 'rulesflavor', x: 60, y: 716, w: 630, h: 132, size: 29, font: 'oswald', color: '#ffffff', align: 'center', vmid: true, pip: 'classic', effect: 'outline', effColor: '#000000', effSize: 2.2 },
+    // The credit stays left of the P/T's numbers, so the footer pass never lifts the P/T into the rules.
+    { src: 'pt', x: 265, y: 884, w: 220, size: 112, font: 'metal', color: '#ffffff', align: 'center', ls: 2, effect: 'rim', effColor: '#111111', effSize: 1 },
+    { src: 'credit', x: 40, y: 986, w: 210, size: 16, font: 'plex', color: '#f2f2f2', effect: 'none' },
+  ],
   vertical: () => [
     { src: 'name', x: 56, y: 60, w: 110, size: 46, font: 'notojp', color: '#ffffff', vert: true, lh: 1.05, bg: 'box', bgColor: '#1d2a1d', bgOp: .95, pad: 22, rad: 28, bdW: 6, bdColor: '#2e6b3a', effect: 'none' },
     { src: 'cost', x: 450, y: 62, w: 250, size: 38, align: 'right' },
@@ -3774,6 +3793,16 @@ function layerText(L, o) {
       const c = cardColor(o);
       return /^[WUBRG]$/.test(c) ? `{${c}}` : c === 'L' || c === 'C' || c === 'A' ? '{C}' : '';
     }
+    // A name or type line can be split for a two-tier title: `part: 'head'` prints what comes before the
+    // comma (name) or the dash (type), `part: 'tail'` what comes after. With nothing to split, the head
+    // gets it all and the tail prints nothing.
+    case 'name': case 'type': {
+      const s = o[L.src] || '';
+      if (!L.part) return s;
+      if (L.part === 'stack') return s.replace(L.src === 'name' ? /,\s+/ : /\s*[—-]\s*/, '\n'); // both, on two lines
+      const m = L.src === 'name' ? s.match(/^(.+?),\s+(.+)$/) : s.match(/^(.+?)\s*[—-]\s*(.+)$/);
+      return L.part === 'head' ? (m ? m[1] : s) : (m ? m[2] : '');
+    }
     default: return o[L.src] || '';
   }
 }
@@ -3819,12 +3848,44 @@ async function fontsReadyFor(o) {
     return Promise.all([document.fonts.load(spec, t), document.fonts.load('italic ' + spec, t)]).catch(() => {});
   }));
 }
+// Text bent along a circular arc: `arc` is how far the middle of a line spanning `span` rises above its
+// ends (negative bends it the other way). Each letter keeps its place along the line and is turned to the
+// curve. `mid` is the x the arc is centred on.
+function arcPaint(g, fx, mid, arc, span) {
+  const s = Math.abs(arc), sg = Math.sign(arc), R = (span * span / 4 + s * s) / (2 * s);
+  const passes = fx.passes || [fx];
+  return (t, x, y) => {
+    g.save(); g.textAlign = 'left';
+    let pre = '';
+    const glyphs = [...t].map(ch => { const x0 = x + g.measureText(pre).width; pre += ch; return { ch, x0, w: g.measureText(ch).width }; });
+    for (const p of passes) for (const c of glyphs) {
+      const th = (c.x0 + c.w / 2 - mid) / R;
+      g.save(); g.translate(mid + R * Math.sin(th), y + sg * R * (1 - Math.cos(th))); g.rotate(sg * th);
+      p(c.ch, -c.w / 2, 0); g.restore();
+    }
+    g.restore();
+  };
+}
 function makePaint(g, L, size) {
   const k = +L.effSize || 1, ec = L.effColor, col = L.color;
   if (L.effect === 'outline') return (t, x, y) => {
     g.save(); g.lineJoin = 'round'; g.miterLimit = 2; g.strokeStyle = ec; g.lineWidth = size * .14 * k;
     g.strokeText(t, x, y); g.restore(); g.fillStyle = col; g.fillText(t, x, y);
   };
+  if (L.effect === 'punch') return (t, x, y) => { // comic-title lettering: a thick outline sitting on a solid 3D drop
+    const lw = size * .14 * k, n = Math.max(2, Math.round(size * .08 * k));
+    g.save(); g.lineJoin = 'round'; g.miterLimit = 2; g.strokeStyle = ec; g.fillStyle = ec; g.lineWidth = lw;
+    for (let i = n; i >= 1; i--) { g.strokeText(t, x + i * .6, y + i); g.fillText(t, x + i * .6, y + i); }
+    g.strokeText(t, x, y); g.restore(); g.fillStyle = col; g.fillText(t, x, y);
+  };
+  if (L.effect === 'rim') { // metal-logo lettering: a heavy outline that merges the letters, edged in a thin rim
+    const lw = size * .22 * k, rim = Math.max(3, size * .05);
+    const stroke = (c, w) => (t, x, y) => { g.save(); g.lineJoin = 'miter'; g.miterLimit = 3; g.strokeStyle = c; g.lineWidth = w; g.strokeText(t, x, y); g.restore(); };
+    // Drawn in passes (every letter's rim, then every outline, then the faces) so that letters set one by
+    // one, as on a curve, still merge into one shape.
+    const passes = [stroke(L.rimColor || '#ffffff', lw + 2 * rim), stroke(ec, lw), (t, x, y) => { g.fillStyle = col; g.fillText(t, x, y); }];
+    return Object.assign((t, x, y) => passes.forEach(p => p(t, x, y)), { passes });
+  }
   if (L.effect === 'extrude') return (t, x, y) => {
     const n = Math.max(2, Math.round(size * .07 * k));
     g.fillStyle = ec; for (let i = n; i >= 1; i--) g.fillText(t, x + i * .7, y + i);
@@ -4116,15 +4177,17 @@ function drawLayer(g, L, o, measure) { // measure: only report how much taller a
         }
       }
     }
-    const fx = makePaint(g, L, size);
+    const fx0 = makePaint(g, L, size);
+    const fx = (mid, span) => +L.arc ? arcPaint(g, fx0, mid, +L.arc, span) : fx0;
+    const edge = L.effect === 'outline' ? { color: L.effColor, w: size * .07 * (+L.effSize || 1) } : null; // loyalty badges match the text's outline
     const vOff = L.vmid && fixedH ? Math.max(0, (fixedH - lay.h) / 2) : 0;
     paintAll = (bx, by) => {
-      if (squeeze === 1) return drawRich(g, lay, size, bx + pad, by + pad + vOff, L.color, { align: L.align, w: avail, paint: fx });
+      if (squeeze === 1) return drawRich(g, lay, size, bx + pad, by + pad + vOff, L.color, { align: L.align, w: avail, paint: fx(bx + pad + avail / 2, avail), edge });
       // Narrow the letters about the line's anchor (its left edge, centre or right edge), and lay the line
       // out in a box that, once narrowed, lands exactly on the layer's own box.
       const k = L.align === 'center' ? .5 : L.align === 'right' ? 1 : 0, ax = bx + pad + avail * k, wide = avail / squeeze;
       g.save(); g.translate(ax, 0); g.scale(squeeze, 1); g.translate(-ax, 0);
-      drawRich(g, lay, size, ax - wide * k, by + pad + vOff, L.color, { align: L.align, w: wide, paint: fx });
+      drawRich(g, lay, size, ax - wide * k, by + pad + vOff, L.color, { align: L.align, w: wide, paint: fx(ax - wide * k + wide / 2, wide), edge });
       g.restore();
     };
   }
@@ -4351,6 +4414,12 @@ function drawLayer(g, L, o, measure) { // measure: only report how much taller a
     const [r0, g0, b0] = hex(L.bgColor), op = +L.bgOp || .9, gr = g.createLinearGradient(0, by, 0, by + bh);
     gr.addColorStop(0, `rgba(${r0},${g0},${b0},0)`); gr.addColorStop(.35, `rgba(${r0},${g0},${b0},${op * .7})`); gr.addColorStop(1, `rgba(${r0},${g0},${b0},${op})`);
     g.fillStyle = gr; g.fillRect(bx, by, bw, bh);
+  }
+  else if (L.bg === 'smile') { // a solid band whose top edge dips in the middle, for a P/T set into the dip
+    const d = Math.min(bh * .6, 70);
+    g.beginPath(); g.moveTo(bx, by); g.quadraticCurveTo(bx + bw / 2, by + 2 * d, bx + bw, by);
+    g.lineTo(bx + bw, by + bh); g.lineTo(bx, by + bh); g.closePath();
+    g.fillStyle = hexA(L.bgColor || '#000000', +L.bgOp || 1); g.fill();
   }
   else if (L.bg === 'compass') { // an eight-point compass rose in the box
     const cx0 = bx + bw / 2, cy0 = by + bh / 2, R0 = Math.min(bw, bh) / 2, ink = L.bdColor || '#3a2a14', fill = hexA(L.bgColor, Math.max(.3, +L.bgOp));
@@ -6932,6 +7001,7 @@ const STYLES = [
   { id: 'minimal', name: 'Minimal', preset: 'clean', f: { layout: 'custom', border: 'none', pipStyle: 'glyph', pipColor: '#ffffff' } },
   { id: 'comic', name: 'Comic', preset: 'comic', f: { layout: 'custom', border: 'none', pipStyle: 'outline', pipColor: '#ffffff' } },
   { id: 'poster', name: 'Poster', preset: 'poster', f: { layout: 'custom', border: '#0b0b0c', pipStyle: 'solid', pipColor: '#f2c14e' } },
+  { id: 'showdown', name: 'Showdown', preset: 'showdown', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
   { id: 'strips', name: 'Torn strips', preset: 'strips', f: { layout: 'custom', border: 'none', pipStyle: 'outline', pipColor: '#111111' } },
   { id: 'manga', name: 'Vertical', preset: 'vertical', f: { layout: 'custom', border: 'none', pipStyle: 'glyph', pipColor: '#ffffff' } },
   { id: 'zine', name: 'Handwritten', preset: 'scrawl', f: { layout: 'custom', border: '#f3f1ec', pipStyle: 'outline', pipColor: '#111111' } },
@@ -6940,7 +7010,7 @@ const STYLE_CAT = {
   classic: 'classic', retro: 'classic', gilded: 'classic', fullart: 'classic', borderless: 'classic', showcase: 'classic', noir: 'classic', oil: 'classic', minimal: 'classic',
   kanji: 'fantasy', storybook: 'fantasy', scales: 'fantasy', fantasypb: 'fantasy', glass: 'fantasy', tarot: 'fantasy', manuscript: 'fantasy', edict: 'fantasy', atlas: 'fantasy', token: 'classic',
   retrogame: 'games', pixglow: 'games', collector: 'games', desktop: 'games', menublue: 'games', menuslate: 'games', menuround: 'games', menubluefull: 'games', menuslatefull: 'games', menuroundfull: 'games', rpgitem: 'games', boardgame: 'games', sports: 'games', monster: 'games', monsterbw: 'games', modern: 'games', vhs: 'games', pixel: 'games', pack: 'games',
-  popart: 'comics', bronze: 'comics', pulp: 'comics', comic: 'comics', poster: 'comics', strips: 'comics', manga: 'comics', zine: 'comics',
+  showdown: 'comics', popart: 'comics', bronze: 'comics', pulp: 'comics', comic: 'comics', poster: 'comics', strips: 'comics', manga: 'comics', zine: 'comics',
   console: 'scifi', wrist: 'scifi', neon: 'scifi', macro: 'memes', demotiv: 'memes', fried: 'memes', blueprint: 'scifi', synth: 'scifi',
   riso: 'print', splatter: 'print', glowline: 'print', retroposter: 'print', xray: 'print', album: 'print', altered: 'print', linocut: 'print', handdrawn: 'print', paperback: 'print', playtest: 'print', misprint: 'print', irezumi: 'print', yakisugi: 'print', kintsugi: 'print', woodblock: 'print', vignette: 'print', sketch: 'print', polaroid: 'print',
 };
