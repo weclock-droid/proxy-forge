@@ -4,7 +4,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Bebas+Neue&family=Bungee&family=Caveat:wght@700&family=Cinzel:wght@700&family=Comic+Neue:ital,wght@0,700;1,700&family=Cormorant+SC:wght@700&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IM+Fell+English+SC&family=Noto+Sans+JP:wght@700&family=Oswald:wght@600&family=Pacifico&family=Permanent+Marker&family=Pirata+One&family=Rubik:wght@800&family=Special+Elite&family=Spectral:wght@600;700;800&family=Yellowtail&family=Uncial+Antiqua&family=MedievalSharp&family=Almendra:wght@700&family=Cinzel+Decorative:wght@700&family=Eagle+Lake&family=UnifrakturMaguntia&family=Grenze+Gotisch:wght@700&family=New+Rocker&family=Creepster&family=Nosifer&family=Orbitron:wght@800&family=Audiowide&family=Russo+One&family=Monoton&family=Press+Start+2P&family=VT323&family=Playfair+Display:ital,wght@0,800;1,800&family=Abril+Fatface&family=Righteous&family=Dela+Gothic+One&family=Rock+Salt&family=Shadows+Into+Light&family=Antonio:wght@400;600;700&family=Nunito:ital,wght@0,700;1,700&family=Barlow+Semi+Condensed:ital,wght@0,500;1,500&family=M+PLUS+Rounded+1c:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Bebas+Neue&family=Bungee&family=Caveat:wght@700&family=Cinzel:wght@700&family=Comic+Neue:ital,wght@0,700;1,700&family=Cormorant+SC:wght@700&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IM+Fell+English+SC&family=Noto+Sans+JP:wght@700&family=Oswald:wght@600&family=Pacifico&family=Permanent+Marker&family=Pirata+One&family=Rubik:wght@800&family=Special+Elite&family=Spectral:wght@600;700;800&family=Yellowtail&family=Uncial+Antiqua&family=Metal+Mania&family=MedievalSharp&family=Almendra:wght@700&family=Cinzel+Decorative:wght@700&family=Eagle+Lake&family=UnifrakturMaguntia&family=Grenze+Gotisch:wght@700&family=New+Rocker&family=Creepster&family=Nosifer&family=Orbitron:wght@800&family=Audiowide&family=Russo+One&family=Monoton&family=Press+Start+2P&family=VT323&family=Playfair+Display:ital,wght@0,800;1,800&family=Abril+Fatface&family=Righteous&family=Dela+Gothic+One&family=Rock+Salt&family=Shadows+Into+Light&family=Antonio:wght@400;600;700&family=Nunito:ital,wght@0,700;1,700&family=Barlow+Semi+Condensed:ital,wght@0,500;1,500&family=M+PLUS+Rounded+1c:wght@500;700&display=swap">
 <style>
 /* Layout: workbench — scrolling control column on the left, sticky card proof on the right; stacks on phones */
 :root {
@@ -600,7 +600,7 @@ h3.sub { margin: 4px 0 0; font-family: var(--f-display); font-size: 14px; font-w
           </div>
           <h3>Text effect</h3>
           <div class="row">
-            <label>Effect <select id="L-effect"><option value="none">None</option><option value="shadow">Shadow</option><option value="outline">Outline</option><option value="extrude">3D block</option><option value="punch">Comic punch</option><option value="chrome">Chrome / metal</option></select></label>
+            <label>Effect <select id="L-effect"><option value="none">None</option><option value="shadow">Shadow</option><option value="outline">Outline</option><option value="extrude">3D block</option><option value="punch">Comic punch</option><option value="rim">Metal logo</option><option value="chrome">Chrome / metal</option></select></label>
             <label>Effect color <input type="color" id="L-effColor"></label>
             <label>Strength <input type="range" id="L-effSize" min="0.3" max="3" step="0.1"></label>
           </div>
@@ -3013,6 +3013,7 @@ const FONTS = {
   fraktur: { label: 'UnifrakturMaguntia (Gothic)', f: '"UnifrakturMaguntia", Georgia, serif', wt: 400, g: 'Fantasy' },
   grenze: { label: 'Grenze Gotisch', f: '"Grenze Gotisch", Georgia, serif', wt: 700, g: 'Fantasy' },
   rocker: { label: 'New Rocker (metal)', f: '"New Rocker", Georgia, serif', wt: 400, g: 'Fantasy' },
+  metal: { label: 'Metal Mania (spiky metal)', f: '"Metal Mania", Impact, serif', wt: 400, g: 'Fantasy' },
   creepster: { label: 'Creepster (horror)', f: '"Creepster", Georgia, serif', wt: 400, g: 'Horror' },
   nosifer: { label: 'Nosifer (dripping)', f: '"Nosifer", Georgia, serif', wt: 400, g: 'Horror' },
   orbitron: { label: 'Orbitron (sci-fi)', f: '"Orbitron", Georgia, serif', wt: 800, g: 'Sci-fi & retro' },
@@ -3705,13 +3706,13 @@ const PRESETS = {
     { src: 'custom', text: '\u00a0', x: 0, y: 600, w: 750, h: 450, bg: 'shade', bgColor: '#000000', bgOp: .75, pad: 0, rad: 0, effect: 'none' },
     { src: 'custom', text: '\u00a0', x: 16, y: 16, w: 718, h: 1000, bg: 'box', bgColor: '#000000', bgOp: 0, pad: 0, rad: 30, bdW: 10, bdColor: '#f4f4f4', effect: 'none' },
     { src: 'custom', text: '\u00a0', x: 0, y: 890, w: 750, h: 160, bg: 'smile', bgColor: '#0a0a0a', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
-    { src: 'name', part: 'head', x: 46, y: 70, w: 658, size: 150, font: 'bangers', upper: true, color: '#ffffff', align: 'center', fit: true, lh: .9, ls: 3, effect: 'punch', effColor: '#111111', effSize: 1.1 },
-    { src: 'name', part: 'tail', x: 100, y: 208, w: 550, size: 62, font: 'bangers', upper: true, color: '#ffffff', align: 'center', fit: true, ls: 2, effect: 'punch', effColor: '#111111', effSize: 1.2 },
+    { src: 'name', part: 'head', x: 46, y: 70, w: 658, size: 150, font: 'metal', upper: true, color: '#ffffff', align: 'center', fit: true, lh: .9, ls: 3, effect: 'rim', effColor: '#111111', effSize: 1 },
+    { src: 'name', part: 'tail', x: 100, y: 208, w: 550, size: 62, font: 'metal', upper: true, color: '#ffffff', align: 'center', fit: true, ls: 2, effect: 'rim', effColor: '#111111', effSize: 1 },
     { src: 'cost', x: 225, y: 40, w: 300, size: 40, align: 'center', pip: 'classic', effect: 'none' },
-    { src: 'type', part: 'stack', x: 110, y: 594, w: 530, size: 46, font: 'bangers', upper: true, color: '#ffffff', align: 'center', lh: 1.02, ls: 3, bg: 'box', bgColor: '#0d0d0d', bgOp: 1, pad: 8, rad: 6, bdW: 4, bdColor: '#f4f4f4', effect: 'outline', effColor: '#000000', effSize: 1 },
+    { src: 'type', part: 'stack', x: 60, y: 580, w: 630, size: 42, font: 'metal', upper: true, color: '#ffffff', align: 'center', lh: 1.12, ls: 2, effect: 'rim', effColor: '#111111', effSize: 1.1 },
     { src: 'rulesflavor', x: 60, y: 716, w: 630, h: 132, size: 29, font: 'oswald', color: '#ffffff', align: 'center', vmid: true, pip: 'classic', effect: 'shadow', effColor: '#000000', effSize: 1.4 },
     // The credit stays left of the P/T's numbers, so the footer pass never lifts the P/T into the rules.
-    { src: 'pt', x: 265, y: 884, w: 220, size: 112, font: 'bangers', color: '#ffffff', align: 'center', ls: 2, effect: 'punch', effColor: '#111111', effSize: 1.1 },
+    { src: 'pt', x: 265, y: 884, w: 220, size: 112, font: 'metal', color: '#ffffff', align: 'center', ls: 2, effect: 'rim', effColor: '#111111', effSize: 1 },
     { src: 'credit', x: 40, y: 986, w: 210, size: 16, font: 'plex', color: '#f2f2f2', effect: 'none' },
   ],
   vertical: () => [
@@ -3852,6 +3853,13 @@ function makePaint(g, L, size) {
     g.save(); g.lineJoin = 'round'; g.miterLimit = 2; g.strokeStyle = ec; g.fillStyle = ec; g.lineWidth = lw;
     for (let i = n; i >= 1; i--) { g.strokeText(t, x + i * .6, y + i); g.fillText(t, x + i * .6, y + i); }
     g.strokeText(t, x, y); g.restore(); g.fillStyle = col; g.fillText(t, x, y);
+  };
+  if (L.effect === 'rim') return (t, x, y) => { // metal-logo lettering: a heavy outline that merges the letters, edged in a thin rim
+    const lw = size * .22 * k, rim = Math.max(3, size * .05);
+    g.save(); g.lineJoin = 'miter'; g.miterLimit = 3;
+    g.strokeStyle = L.rimColor || '#ffffff'; g.lineWidth = lw + 2 * rim; g.strokeText(t, x, y);
+    g.strokeStyle = ec; g.lineWidth = lw; g.strokeText(t, x, y);
+    g.restore(); g.fillStyle = col; g.fillText(t, x, y);
   };
   if (L.effect === 'extrude') return (t, x, y) => {
     const n = Math.max(2, Math.round(size * .07 * k));
