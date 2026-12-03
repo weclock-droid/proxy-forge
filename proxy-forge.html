@@ -3698,6 +3698,19 @@ const PRESETS = {
     { src: 'pt', x: 560, y: 880, w: 150, size: 64, font: 'anton', color: '#ffffff', align: 'center', bg: 'box', bgOp: 0, pad: 8, rad: 4, bdW: 3, bdColor: '#ffffff', effect: 'outline', effColor: '#b04acb' },
     { src: 'credit', x: 50, y: 980, w: 500, size: 15, font: 'plex', color: '#ffffff', upper: true, effect: 'none' },
   ],
+  // Showdown: full art, a big outlined name, rules over a dark fade, and the P/T large and centred, set into
+  // the dip of a black band along the bottom.
+  showdown: () => [
+    { src: 'custom', text: ' ', x: 0, y: 560, w: 750, h: 490, bg: 'shade', bgColor: '#000000', bgOp: .8, pad: 0, rad: 0, effect: 'none' },
+    { src: 'custom', text: ' ', x: 0, y: 900, w: 750, h: 150, bg: 'smile', bgColor: '#0a0a0a', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
+    { src: 'cost', x: 225, y: 48, w: 300, size: 36, align: 'center', pip: 'classic', effect: 'none' },
+    { src: 'name', x: 50, y: 92, w: 650, size: 100, font: 'bangers', upper: true, color: '#ffffff', align: 'center', fit: true, ls: 2, effect: 'outline', effColor: '#111111', effSize: 1.5 },
+    { src: 'type', x: 60, y: 606, w: 630, size: 50, font: 'bangers', upper: true, color: '#ffffff', align: 'center', fit: true, ls: 2, effect: 'outline', effColor: '#111111', effSize: 1.6 },
+    { src: 'rulesflavor', x: 60, y: 676, w: 630, h: 186, size: 29, font: 'oswald', color: '#ffffff', align: 'center', vmid: true, pip: 'classic', effect: 'shadow', effColor: '#000000', effSize: 1.4 },
+    // The credit stays left of the P/T's numbers, so the footer pass never lifts the P/T into the rules.
+    { src: 'pt', x: 275, y: 896, w: 200, size: 96, font: 'bangers', color: '#ffffff', align: 'center', ls: 2, effect: 'outline', effColor: '#111111', effSize: 1.4 },
+    { src: 'credit', x: 40, y: 986, w: 210, size: 16, font: 'plex', color: '#f2f2f2', effect: 'none' },
+  ],
   vertical: () => [
     { src: 'name', x: 56, y: 60, w: 110, size: 46, font: 'notojp', color: '#ffffff', vert: true, lh: 1.05, bg: 'box', bgColor: '#1d2a1d', bgOp: .95, pad: 22, rad: 28, bdW: 6, bdColor: '#2e6b3a', effect: 'none' },
     { src: 'cost', x: 450, y: 62, w: 250, size: 38, align: 'right' },
@@ -4347,6 +4360,12 @@ function drawLayer(g, L, o, measure) { // measure: only report how much taller a
     const [r0, g0, b0] = hex(L.bgColor), op = +L.bgOp || .9, gr = g.createLinearGradient(0, by, 0, by + bh);
     gr.addColorStop(0, `rgba(${r0},${g0},${b0},0)`); gr.addColorStop(.35, `rgba(${r0},${g0},${b0},${op * .7})`); gr.addColorStop(1, `rgba(${r0},${g0},${b0},${op})`);
     g.fillStyle = gr; g.fillRect(bx, by, bw, bh);
+  }
+  else if (L.bg === 'smile') { // a solid band whose top edge dips in the middle, for a P/T set into the dip
+    const d = Math.min(bh * .6, 70);
+    g.beginPath(); g.moveTo(bx, by); g.quadraticCurveTo(bx + bw / 2, by + 2 * d, bx + bw, by);
+    g.lineTo(bx + bw, by + bh); g.lineTo(bx, by + bh); g.closePath();
+    g.fillStyle = hexA(L.bgColor || '#000000', +L.bgOp || 1); g.fill();
   }
   else if (L.bg === 'compass') { // an eight-point compass rose in the box
     const cx0 = bx + bw / 2, cy0 = by + bh / 2, R0 = Math.min(bw, bh) / 2, ink = L.bdColor || '#3a2a14', fill = hexA(L.bgColor, Math.max(.3, +L.bgOp));
@@ -6927,6 +6946,7 @@ const STYLES = [
   { id: 'minimal', name: 'Minimal', preset: 'clean', f: { layout: 'custom', border: 'none', pipStyle: 'glyph', pipColor: '#ffffff' } },
   { id: 'comic', name: 'Comic', preset: 'comic', f: { layout: 'custom', border: 'none', pipStyle: 'outline', pipColor: '#ffffff' } },
   { id: 'poster', name: 'Poster', preset: 'poster', f: { layout: 'custom', border: '#0b0b0c', pipStyle: 'solid', pipColor: '#f2c14e' } },
+  { id: 'showdown', name: 'Showdown', preset: 'showdown', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
   { id: 'strips', name: 'Torn strips', preset: 'strips', f: { layout: 'custom', border: 'none', pipStyle: 'outline', pipColor: '#111111' } },
   { id: 'manga', name: 'Vertical', preset: 'vertical', f: { layout: 'custom', border: 'none', pipStyle: 'glyph', pipColor: '#ffffff' } },
   { id: 'zine', name: 'Handwritten', preset: 'scrawl', f: { layout: 'custom', border: '#f3f1ec', pipStyle: 'outline', pipColor: '#111111' } },
@@ -6935,7 +6955,7 @@ const STYLE_CAT = {
   classic: 'classic', retro: 'classic', gilded: 'classic', fullart: 'classic', borderless: 'classic', showcase: 'classic', noir: 'classic', oil: 'classic', minimal: 'classic',
   kanji: 'fantasy', storybook: 'fantasy', scales: 'fantasy', fantasypb: 'fantasy', glass: 'fantasy', tarot: 'fantasy', manuscript: 'fantasy', edict: 'fantasy', atlas: 'fantasy', token: 'classic',
   retrogame: 'games', pixglow: 'games', collector: 'games', desktop: 'games', menublue: 'games', menuslate: 'games', menuround: 'games', menubluefull: 'games', menuslatefull: 'games', menuroundfull: 'games', rpgitem: 'games', boardgame: 'games', sports: 'games', monster: 'games', monsterbw: 'games', modern: 'games', vhs: 'games', pixel: 'games', pack: 'games',
-  popart: 'comics', bronze: 'comics', pulp: 'comics', comic: 'comics', poster: 'comics', strips: 'comics', manga: 'comics', zine: 'comics',
+  showdown: 'comics', popart: 'comics', bronze: 'comics', pulp: 'comics', comic: 'comics', poster: 'comics', strips: 'comics', manga: 'comics', zine: 'comics',
   console: 'scifi', wrist: 'scifi', neon: 'scifi', macro: 'memes', demotiv: 'memes', fried: 'memes', blueprint: 'scifi', synth: 'scifi',
   riso: 'print', splatter: 'print', glowline: 'print', retroposter: 'print', xray: 'print', album: 'print', altered: 'print', linocut: 'print', handdrawn: 'print', paperback: 'print', playtest: 'print', misprint: 'print', irezumi: 'print', yakisugi: 'print', kintsugi: 'print', woodblock: 'print', vignette: 'print', sketch: 'print', polaroid: 'print',
 };
