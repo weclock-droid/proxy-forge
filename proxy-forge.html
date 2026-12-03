@@ -1500,11 +1500,13 @@ const costBadgeFont = size => Math.max(size * .82, TEXT_FLOOR.rules * .82, 20);
 const costBadgeH = size => costBadgeFont(size) * 1.5;
 const costBadgeW = (cost, size) => Math.max(costBadgeH(size) * .84, costBadgeFont(size) * (.5 + .58 * String(cost).length));
 const costIndent = (cost, size) => costBadgeW(cost, size) + size * .34;
-function drawCostBadge(g, cost, x, y, size, color) {
+// edge: { color, w } outlines the badge as heavily as the text around it is outlined, so it holds up on busy art
+function drawCostBadge(g, cost, x, y, size, color, edge) {
   const h = costBadgeH(size), w = costBadgeW(cost, size);
   const darkText = lum(/^#[0-9a-f]{6}$/i.test(color) ? color : '#ffffff') < .5;
   g.save();
   shieldPath(g, x, y, w, h);
+  if (edge) { g.save(); g.lineJoin = 'round'; g.lineWidth = edge.w * 2; g.strokeStyle = edge.color; g.stroke(); g.restore(); }
   g.fillStyle = darkText ? '#2b2620' : '#ece5d4'; g.fill();
   g.lineWidth = Math.max(1, h * .07); g.strokeStyle = darkText ? '#8b7d64' : '#2b2620'; g.stroke();
   g.fillStyle = darkText ? '#f3ecdc' : '#1d1a15'; g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -1542,7 +1544,7 @@ function drawRich(g, lay, size, x, y, color, opt = {}) { // y = top
     const top = cy;
     const ind = lines.chapter ? chapterIndent(size) : lines.cost ? costIndent(lines.cost, size) : 0;
     const room = (w || lay.maxW || 0) - ind;
-    if (lines.cost && !dry) drawCostBadge(g, lines.cost, x, cy + (lay.lh * Math.max(1, lines.length) - costBadgeH(size)) / 2, size, color);
+    if (lines.cost && !dry) drawCostBadge(g, lines.cost, x, cy + (lay.lh * Math.max(1, lines.length) - costBadgeH(size)) / 2, size, color, opt.edge);
     if (lines.chapter && !dry) {
       if (pi && lay.paras[pi - 1].chapter) { // a rule between chapters
         g.save(); g.globalAlpha = .35; g.fillStyle = color; g.fillRect(x, cy - lay.pg - 1, w || lay.maxW || 0, Math.max(1, size * .05)); g.restore();
@@ -4173,14 +4175,15 @@ function drawLayer(g, L, o, measure) { // measure: only report how much taller a
     }
     const fx0 = makePaint(g, L, size);
     const fx = (mid, span) => +L.arc ? arcPaint(g, fx0, mid, +L.arc, span) : fx0;
+    const edge = L.effect === 'outline' ? { color: L.effColor, w: size * .07 * (+L.effSize || 1) } : null; // loyalty badges match the text's outline
     const vOff = L.vmid && fixedH ? Math.max(0, (fixedH - lay.h) / 2) : 0;
     paintAll = (bx, by) => {
-      if (squeeze === 1) return drawRich(g, lay, size, bx + pad, by + pad + vOff, L.color, { align: L.align, w: avail, paint: fx(bx + pad + avail / 2, avail) });
+      if (squeeze === 1) return drawRich(g, lay, size, bx + pad, by + pad + vOff, L.color, { align: L.align, w: avail, paint: fx(bx + pad + avail / 2, avail), edge });
       // Narrow the letters about the line's anchor (its left edge, centre or right edge), and lay the line
       // out in a box that, once narrowed, lands exactly on the layer's own box.
       const k = L.align === 'center' ? .5 : L.align === 'right' ? 1 : 0, ax = bx + pad + avail * k, wide = avail / squeeze;
       g.save(); g.translate(ax, 0); g.scale(squeeze, 1); g.translate(-ax, 0);
-      drawRich(g, lay, size, ax - wide * k, by + pad + vOff, L.color, { align: L.align, w: wide, paint: fx(ax - wide * k + wide / 2, wide) });
+      drawRich(g, lay, size, ax - wide * k, by + pad + vOff, L.color, { align: L.align, w: wide, paint: fx(ax - wide * k + wide / 2, wide), edge });
       g.restore();
     };
   }
