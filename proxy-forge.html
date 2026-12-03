@@ -3698,17 +3698,20 @@ const PRESETS = {
     { src: 'pt', x: 560, y: 880, w: 150, size: 64, font: 'anton', color: '#ffffff', align: 'center', bg: 'box', bgOp: 0, pad: 8, rad: 4, bdW: 3, bdColor: '#ffffff', effect: 'outline', effColor: '#b04acb' },
     { src: 'credit', x: 50, y: 980, w: 500, size: 15, font: 'plex', color: '#ffffff', upper: true, effect: 'none' },
   ],
-  // Showdown: full art, a big outlined name, rules over a dark fade, and the P/T large and centred, set into
-  // the dip of a black band along the bottom.
+  // Showdown: full art in a white frame, a two-tier outlined name (the part before the comma huge, the rest
+  // under it), the type on two lines in a black plate, rules over a dark fade, and the P/T large and centred,
+  // set into the dip of a black band along the bottom.
   showdown: () => [
-    { src: 'custom', text: ' ', x: 0, y: 560, w: 750, h: 490, bg: 'shade', bgColor: '#000000', bgOp: .8, pad: 0, rad: 0, effect: 'none' },
-    { src: 'custom', text: ' ', x: 0, y: 900, w: 750, h: 150, bg: 'smile', bgColor: '#0a0a0a', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
-    { src: 'cost', x: 225, y: 48, w: 300, size: 36, align: 'center', pip: 'classic', effect: 'none' },
-    { src: 'name', x: 50, y: 84, w: 650, size: 112, font: 'bangers', upper: true, color: '#ffffff', align: 'center', lh: .86, ls: 2, rot: -4, effect: 'punch', effColor: '#111111', effSize: 1.3 },
-    { src: 'type', x: 60, y: 600, w: 630, size: 52, font: 'bangers', upper: true, color: '#ffffff', align: 'center', fit: true, ls: 2, rot: -3, effect: 'punch', effColor: '#111111', effSize: 1.3 },
-    { src: 'rulesflavor', x: 60, y: 676, w: 630, h: 186, size: 29, font: 'oswald', color: '#ffffff', align: 'center', vmid: true, pip: 'classic', effect: 'shadow', effColor: '#000000', effSize: 1.4 },
+    { src: 'custom', text: '\u00a0', x: 0, y: 600, w: 750, h: 450, bg: 'shade', bgColor: '#000000', bgOp: .75, pad: 0, rad: 0, effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 16, y: 16, w: 718, h: 1000, bg: 'box', bgColor: '#000000', bgOp: 0, pad: 0, rad: 30, bdW: 10, bdColor: '#f4f4f4', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 890, w: 750, h: 160, bg: 'smile', bgColor: '#0a0a0a', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
+    { src: 'name', part: 'head', x: 46, y: 70, w: 658, size: 150, font: 'bangers', upper: true, color: '#ffffff', align: 'center', fit: true, lh: .9, ls: 3, effect: 'punch', effColor: '#111111', effSize: 1.1 },
+    { src: 'name', part: 'tail', x: 100, y: 208, w: 550, size: 62, font: 'bangers', upper: true, color: '#ffffff', align: 'center', fit: true, ls: 2, effect: 'punch', effColor: '#111111', effSize: 1.2 },
+    { src: 'cost', x: 225, y: 40, w: 300, size: 40, align: 'center', pip: 'classic', effect: 'none' },
+    { src: 'type', part: 'stack', x: 110, y: 594, w: 530, size: 46, font: 'bangers', upper: true, color: '#ffffff', align: 'center', lh: 1.02, ls: 3, bg: 'box', bgColor: '#0d0d0d', bgOp: 1, pad: 8, rad: 6, bdW: 4, bdColor: '#f4f4f4', effect: 'outline', effColor: '#000000', effSize: 1 },
+    { src: 'rulesflavor', x: 60, y: 716, w: 630, h: 132, size: 29, font: 'oswald', color: '#ffffff', align: 'center', vmid: true, pip: 'classic', effect: 'shadow', effColor: '#000000', effSize: 1.4 },
     // The credit stays left of the P/T's numbers, so the footer pass never lifts the P/T into the rules.
-    { src: 'pt', x: 275, y: 896, w: 200, size: 96, font: 'bangers', color: '#ffffff', align: 'center', ls: 2, rot: -4, effect: 'punch', effColor: '#111111', effSize: 1.2 },
+    { src: 'pt', x: 265, y: 884, w: 220, size: 112, font: 'bangers', color: '#ffffff', align: 'center', ls: 2, effect: 'punch', effColor: '#111111', effSize: 1.1 },
     { src: 'credit', x: 40, y: 986, w: 210, size: 16, font: 'plex', color: '#f2f2f2', effect: 'none' },
   ],
   vertical: () => [
@@ -3782,6 +3785,16 @@ function layerText(L, o) {
     case 'landmana': { // the mana the card makes (lands) or its color, as one big symbol
       const c = cardColor(o);
       return /^[WUBRG]$/.test(c) ? `{${c}}` : c === 'L' || c === 'C' || c === 'A' ? '{C}' : '';
+    }
+    // A name or type line can be split for a two-tier title: `part: 'head'` prints what comes before the
+    // comma (name) or the dash (type), `part: 'tail'` what comes after. With nothing to split, the head
+    // gets it all and the tail prints nothing.
+    case 'name': case 'type': {
+      const s = o[L.src] || '';
+      if (!L.part) return s;
+      if (L.part === 'stack') return s.replace(L.src === 'name' ? /,\s+/ : /\s*[—-]\s*/, '\n'); // both, on two lines
+      const m = L.src === 'name' ? s.match(/^(.+?),\s+(.+)$/) : s.match(/^(.+?)\s*[—-]\s*(.+)$/);
+      return L.part === 'head' ? (m ? m[1] : s) : (m ? m[2] : '');
     }
     default: return o[L.src] || '';
   }
