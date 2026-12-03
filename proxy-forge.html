@@ -600,7 +600,7 @@ h3.sub { margin: 4px 0 0; font-family: var(--f-display); font-size: 14px; font-w
           </div>
           <h3>Text effect</h3>
           <div class="row">
-            <label>Effect <select id="L-effect"><option value="none">None</option><option value="shadow">Shadow</option><option value="outline">Outline</option><option value="extrude">3D block</option><option value="chrome">Chrome / metal</option></select></label>
+            <label>Effect <select id="L-effect"><option value="none">None</option><option value="shadow">Shadow</option><option value="outline">Outline</option><option value="extrude">3D block</option><option value="punch">Comic punch</option><option value="chrome">Chrome / metal</option></select></label>
             <label>Effect color <input type="color" id="L-effColor"></label>
             <label>Strength <input type="range" id="L-effSize" min="0.3" max="3" step="0.1"></label>
           </div>
@@ -3704,11 +3704,11 @@ const PRESETS = {
     { src: 'custom', text: ' ', x: 0, y: 560, w: 750, h: 490, bg: 'shade', bgColor: '#000000', bgOp: .8, pad: 0, rad: 0, effect: 'none' },
     { src: 'custom', text: ' ', x: 0, y: 900, w: 750, h: 150, bg: 'smile', bgColor: '#0a0a0a', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
     { src: 'cost', x: 225, y: 48, w: 300, size: 36, align: 'center', pip: 'classic', effect: 'none' },
-    { src: 'name', x: 50, y: 92, w: 650, size: 100, font: 'bangers', upper: true, color: '#ffffff', align: 'center', fit: true, ls: 2, effect: 'outline', effColor: '#111111', effSize: 1.5 },
-    { src: 'type', x: 60, y: 606, w: 630, size: 50, font: 'bangers', upper: true, color: '#ffffff', align: 'center', fit: true, ls: 2, effect: 'outline', effColor: '#111111', effSize: 1.6 },
+    { src: 'name', x: 50, y: 84, w: 650, size: 112, font: 'bangers', upper: true, color: '#ffffff', align: 'center', lh: .86, ls: 2, rot: -4, effect: 'punch', effColor: '#111111', effSize: 1.3 },
+    { src: 'type', x: 60, y: 600, w: 630, size: 52, font: 'bangers', upper: true, color: '#ffffff', align: 'center', fit: true, ls: 2, rot: -3, effect: 'punch', effColor: '#111111', effSize: 1.3 },
     { src: 'rulesflavor', x: 60, y: 676, w: 630, h: 186, size: 29, font: 'oswald', color: '#ffffff', align: 'center', vmid: true, pip: 'classic', effect: 'shadow', effColor: '#000000', effSize: 1.4 },
     // The credit stays left of the P/T's numbers, so the footer pass never lifts the P/T into the rules.
-    { src: 'pt', x: 275, y: 896, w: 200, size: 96, font: 'bangers', color: '#ffffff', align: 'center', ls: 2, effect: 'outline', effColor: '#111111', effSize: 1.4 },
+    { src: 'pt', x: 275, y: 896, w: 200, size: 96, font: 'bangers', color: '#ffffff', align: 'center', ls: 2, rot: -4, effect: 'punch', effColor: '#111111', effSize: 1.2 },
     { src: 'credit', x: 40, y: 986, w: 210, size: 16, font: 'plex', color: '#f2f2f2', effect: 'none' },
   ],
   vertical: () => [
@@ -3832,6 +3832,12 @@ function makePaint(g, L, size) {
   const k = +L.effSize || 1, ec = L.effColor, col = L.color;
   if (L.effect === 'outline') return (t, x, y) => {
     g.save(); g.lineJoin = 'round'; g.miterLimit = 2; g.strokeStyle = ec; g.lineWidth = size * .14 * k;
+    g.strokeText(t, x, y); g.restore(); g.fillStyle = col; g.fillText(t, x, y);
+  };
+  if (L.effect === 'punch') return (t, x, y) => { // comic-title lettering: a thick outline sitting on a solid 3D drop
+    const lw = size * .14 * k, n = Math.max(2, Math.round(size * .08 * k));
+    g.save(); g.lineJoin = 'round'; g.miterLimit = 2; g.strokeStyle = ec; g.fillStyle = ec; g.lineWidth = lw;
+    for (let i = n; i >= 1; i--) { g.strokeText(t, x + i * .6, y + i); g.fillText(t, x + i * .6, y + i); }
     g.strokeText(t, x, y); g.restore(); g.fillStyle = col; g.fillText(t, x, y);
   };
   if (L.effect === 'extrude') return (t, x, y) => {
