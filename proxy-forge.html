@@ -3706,10 +3706,10 @@ const PRESETS = {
     { src: 'custom', text: '\u00a0', x: 0, y: 600, w: 750, h: 450, bg: 'shade', bgColor: '#000000', bgOp: .75, pad: 0, rad: 0, effect: 'none' },
     { src: 'custom', text: '\u00a0', x: 16, y: 16, w: 718, h: 1000, bg: 'box', bgColor: '#000000', bgOp: 0, pad: 0, rad: 30, bdW: 10, bdColor: '#f4f4f4', effect: 'none' },
     { src: 'custom', text: '\u00a0', x: 0, y: 890, w: 750, h: 160, bg: 'smile', bgColor: '#0a0a0a', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
-    { src: 'name', part: 'head', x: 46, y: 70, w: 658, size: 150, font: 'metal', upper: true, color: '#ffffff', align: 'center', fit: true, lh: .9, ls: 3, effect: 'rim', effColor: '#111111', effSize: 1 },
-    { src: 'name', part: 'tail', x: 100, y: 208, w: 550, size: 62, font: 'metal', upper: true, color: '#ffffff', align: 'center', fit: true, ls: 2, effect: 'rim', effColor: '#111111', effSize: 1 },
+    { src: 'name', part: 'head', arc: 34, x: 70, y: 70, w: 610, size: 150, font: 'metal', upper: true, color: '#ffffff', align: 'center', fit: true, lh: .9, ls: 3, effect: 'rim', effColor: '#111111', effSize: 1 },
+    { src: 'name', part: 'tail', arc: 22, x: 100, y: 196, w: 550, size: 62, font: 'metal', upper: true, color: '#ffffff', align: 'center', fit: true, ls: 2, effect: 'rim', effColor: '#111111', effSize: 1 },
     { src: 'cost', x: 225, y: 40, w: 300, size: 40, align: 'center', pip: 'classic', effect: 'none' },
-    { src: 'type', part: 'stack', x: 60, y: 580, w: 630, size: 42, font: 'metal', upper: true, color: '#ffffff', align: 'center', lh: 1.12, ls: 2, effect: 'rim', effColor: '#111111', effSize: 1.1 },
+    { src: 'type', part: 'stack', arc: 26, x: 60, y: 580, w: 630, size: 42, font: 'metal', upper: true, color: '#ffffff', align: 'center', lh: 1.12, ls: 2, effect: 'rim', effColor: '#111111', effSize: 1.1 },
     { src: 'rulesflavor', x: 60, y: 716, w: 630, h: 132, size: 29, font: 'oswald', color: '#ffffff', align: 'center', vmid: true, pip: 'classic', effect: 'shadow', effColor: '#000000', effSize: 1.4 },
     // The credit stays left of the P/T's numbers, so the footer pass never lifts the P/T into the rules.
     { src: 'pt', x: 265, y: 884, w: 220, size: 112, font: 'metal', color: '#ffffff', align: 'center', ls: 2, effect: 'rim', effColor: '#111111', effSize: 1 },
@@ -3842,6 +3842,24 @@ async function fontsReadyFor(o) {
     return Promise.all([document.fonts.load(spec, t), document.fonts.load('italic ' + spec, t)]).catch(() => {});
   }));
 }
+// Text bent along a circular arc: `arc` is how far the middle of a line spanning `span` rises above its
+// ends (negative bends it the other way). Each letter keeps its place along the line and is turned to the
+// curve. `mid` is the x the arc is centred on.
+function arcPaint(g, fx, mid, arc, span) {
+  const s = Math.abs(arc), sg = Math.sign(arc), R = (span * span / 4 + s * s) / (2 * s);
+  const passes = fx.passes || [fx];
+  return (t, x, y) => {
+    g.save(); g.textAlign = 'left';
+    let pre = '';
+    const glyphs = [...t].map(ch => { const x0 = x + g.measureText(pre).width; pre += ch; return { ch, x0, w: g.measureText(ch).width }; });
+    for (const p of passes) for (const c of glyphs) {
+      const th = (c.x0 + c.w / 2 - mid) / R;
+      g.save(); g.translate(mid + R * Math.sin(th), y + sg * R * (1 - Math.cos(th))); g.rotate(sg * th);
+      p(c.ch, -c.w / 2, 0); g.restore();
+    }
+    g.restore();
+  };
+}
 function makePaint(g, L, size) {
   const k = +L.effSize || 1, ec = L.effColor, col = L.color;
   if (L.effect === 'outline') return (t, x, y) => {
@@ -3854,13 +3872,14 @@ function makePaint(g, L, size) {
     for (let i = n; i >= 1; i--) { g.strokeText(t, x + i * .6, y + i); g.fillText(t, x + i * .6, y + i); }
     g.strokeText(t, x, y); g.restore(); g.fillStyle = col; g.fillText(t, x, y);
   };
-  if (L.effect === 'rim') return (t, x, y) => { // metal-logo lettering: a heavy outline that merges the letters, edged in a thin rim
+  if (L.effect === 'rim') { // metal-logo lettering: a heavy outline that merges the letters, edged in a thin rim
     const lw = size * .22 * k, rim = Math.max(3, size * .05);
-    g.save(); g.lineJoin = 'miter'; g.miterLimit = 3;
-    g.strokeStyle = L.rimColor || '#ffffff'; g.lineWidth = lw + 2 * rim; g.strokeText(t, x, y);
-    g.strokeStyle = ec; g.lineWidth = lw; g.strokeText(t, x, y);
-    g.restore(); g.fillStyle = col; g.fillText(t, x, y);
-  };
+    const stroke = (c, w) => (t, x, y) => { g.save(); g.lineJoin = 'miter'; g.miterLimit = 3; g.strokeStyle = c; g.lineWidth = w; g.strokeText(t, x, y); g.restore(); };
+    // Drawn in passes (every letter's rim, then every outline, then the faces) so that letters set one by
+    // one, as on a curve, still merge into one shape.
+    const passes = [stroke(L.rimColor || '#ffffff', lw + 2 * rim), stroke(ec, lw), (t, x, y) => { g.fillStyle = col; g.fillText(t, x, y); }];
+    return Object.assign((t, x, y) => passes.forEach(p => p(t, x, y)), { passes });
+  }
   if (L.effect === 'extrude') return (t, x, y) => {
     const n = Math.max(2, Math.round(size * .07 * k));
     g.fillStyle = ec; for (let i = n; i >= 1; i--) g.fillText(t, x + i * .7, y + i);
@@ -4152,15 +4171,16 @@ function drawLayer(g, L, o, measure) { // measure: only report how much taller a
         }
       }
     }
-    const fx = makePaint(g, L, size);
+    const fx0 = makePaint(g, L, size);
+    const fx = (mid, span) => +L.arc ? arcPaint(g, fx0, mid, +L.arc, span) : fx0;
     const vOff = L.vmid && fixedH ? Math.max(0, (fixedH - lay.h) / 2) : 0;
     paintAll = (bx, by) => {
-      if (squeeze === 1) return drawRich(g, lay, size, bx + pad, by + pad + vOff, L.color, { align: L.align, w: avail, paint: fx });
+      if (squeeze === 1) return drawRich(g, lay, size, bx + pad, by + pad + vOff, L.color, { align: L.align, w: avail, paint: fx(bx + pad + avail / 2, avail) });
       // Narrow the letters about the line's anchor (its left edge, centre or right edge), and lay the line
       // out in a box that, once narrowed, lands exactly on the layer's own box.
       const k = L.align === 'center' ? .5 : L.align === 'right' ? 1 : 0, ax = bx + pad + avail * k, wide = avail / squeeze;
       g.save(); g.translate(ax, 0); g.scale(squeeze, 1); g.translate(-ax, 0);
-      drawRich(g, lay, size, ax - wide * k, by + pad + vOff, L.color, { align: L.align, w: wide, paint: fx });
+      drawRich(g, lay, size, ax - wide * k, by + pad + vOff, L.color, { align: L.align, w: wide, paint: fx(ax - wide * k + wide / 2, wide) });
       g.restore();
     };
   }
