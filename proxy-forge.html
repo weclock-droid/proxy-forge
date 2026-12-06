@@ -521,6 +521,7 @@ h3.sub { margin: 4px 0 0; font-family: var(--f-display); font-size: 14px; font-w
             <select id="pipStyle">
               <option value="classic">Classic colored</option>
               <option value="flat">Flat colored</option>
+              <option value="letters">Letters colored</option>
               <option value="outline">Outline</option>
               <option value="solid">Solid color</option>
               <option value="glyph">Symbol only</option>
@@ -1171,12 +1172,16 @@ function drawSym(g, code, x, y, d, shadow = true) { // x,y = top-left
   }
   const parts = code.split('/'), hybrid = parts.length === 2 && parts[1] !== 'P';
   const cx = x + d / 2, cy = y + d / 2, r = d / 2;
-  const { kind, color } = curPip, filled = kind === 'classic' || kind === 'flat';
+  const { kind, color } = curPip, filled = kind === 'classic' || kind === 'flat' || kind === 'letters';
   const ink = filled ? '#111' : kind === 'solid' ? (lum(color) > .55 ? '#111' : '#fff') : color;
   const t = g.getTransform(), scale = Math.hypot(t.a, t.b) || 1;
-  const put = (c, gx, gy, gs) => g.drawImage(glyphImg(c, ink, gs * scale), gx, gy, gs, gs);
+  const put = (c, gx, gy, gs) => { // Letters colored: the colour's letter in place of its drawing; everything else keeps its glyph
+    if (kind !== 'letters' || !/^[WUBRGC]$/.test(c)) return g.drawImage(glyphImg(c, ink, gs * scale), gx, gy, gs, gs);
+    g.save(); g.fillStyle = ink; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    g.font = `800 ${gs * .8}px "Rubik", system-ui, sans-serif`; g.fillText(c, gx + gs / 2, gy + gs * .8); g.restore();
+  };
   g.save();
-  if (kind === 'classic' && shadow) { g.fillStyle = 'rgba(0,0,0,.85)'; g.beginPath(); g.arc(cx - d * .05, cy + d * .07, r, 0, 7); g.fill(); }
+  if ((kind === 'classic' || kind === 'letters') && shadow) { g.fillStyle = 'rgba(0,0,0,.85)'; g.beginPath(); g.arc(cx - d * .05, cy + d * .07, r, 0, 7); g.fill(); }
   if (filled || kind === 'solid') {
     g.save(); g.beginPath(); g.arc(cx, cy, r, 0, 7); g.clip();
     if (filled && hybrid) {
