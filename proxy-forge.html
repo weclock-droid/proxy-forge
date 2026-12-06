@@ -3176,6 +3176,21 @@ const PRESETS = {
     { src: 'pt', x: 600, y: 908, w: 110, size: 42, font: 'spectral', color: '#ffe44d', align: 'right', effect: 'outline', effColor: '#0a0806', effSize: 1 },
     { src: 'credit', x: 40, y: 1004, w: 670, size: 13, font: 'plex', color: '#f2efe6', effect: 'shadow' },
   ],
+  arena: () => [ // Arena: an anime trading-card frame in the card's colour, full art, white outlined text over a dark fade
+    { src: 'art', x: 26, y: 26, w: 698, h: 998, bg: 'box', effect: 'none' },
+    { src: 'custom', text: ' ', x: 26, y: 470, w: 698, h: 555, bg: 'shade', bgColor: '#000000', bgOp: .78, pad: 0, effect: 'none' },
+    { src: 'custom', text: ' ', x: -40, y: -40, w: 830, h: 1130, bg: 'arenaframe', pad: 0, effect: 'none' },
+    { src: 'custom', text: ' ', x: 42, y: 40, w: 104, h: 116, bg: 'arenahex', pad: 0, effect: 'none' },
+    { src: 'cost', x: 44, y: 162, w: 180, size: 30, align: 'left', pip: 'classic', effect: 'none' },
+    { src: 'name', x: 160, y: 40, w: 500, size: 58, font: 'rubik', color: '#ffd84a', align: 'center', fit: true, effect: 'outline', effColor: '#140a00', effSize: 1.5 },
+    { src: 'type', x: 50, y: 590, w: 560, size: 26, font: 'plex', color: '#ffffff', fit: true, bg: 'arenapill', bgOp: 1, pad: 10, effect: 'none' },
+    { src: 'rulesflavor', x: 50, y: 640, w: 650, h: 216, size: 30, font: 'plex', color: '#ffffff', lh: 1.18, pip: 'classic', kw: 'chip', kwColor: '#2a9be0', effect: 'outline', effColor: '#000000', effSize: .9 },
+    { src: 'realname', x: 158, y: 852, w: 540, size: 24, font: 'plex', color: '#111111', fit: true, bg: 'box', bgColor: '#f4f4f4', bgOp: 1, pad: 10, rad: 6, bdW: 2, bdColor: '#555555', effect: 'none' },
+    { src: 'maintype', x: 290, y: 902, w: 170, size: 21, font: 'rubik', upper: true, color: '#ffffff', align: 'center', fit: true, bg: 'arenatab', pad: 5, effect: 'none' },
+    { src: 'custom', text: ' ', x: 466, y: 926, w: 236, h: 84, bg: 'arenaorbs', pad: 0, effect: 'none' },
+    { src: 'pt', x: 52, y: 936, w: 220, size: 62, font: 'rubik', color: '#ffffff', align: 'left', effect: 'outline', effColor: '#000000', effSize: 1.1 },
+    { src: 'credit', x: 54, y: 1008, w: 400, size: 13, font: 'plex', color: '#ffffff', effect: 'shadow', effColor: '#000000', effSize: 1 },
+  ],
   scales: () => [ // a dragon-scale showcase frame: pale fire for the name, scaled bodies down both sides, parchment for the rules
     { src: 'art', x: 20, y: 96, w: 710, h: 530, bg: 'box', effect: 'none' }, // the art sits in the opening between the fire banner, the two bodies and the type line
     { src: 'custom', text: ' ', x: -40, y: 540, w: 830, h: 550, bg: 'mist', bgColor: '#ece2c8', bgOp: 1, pad: 0, vig: 1, effect: 'none' },
@@ -4547,6 +4562,11 @@ function drawLayer(g, L, o, measure) { // measure: only report how much taller a
     g.lineWidth = 1.2; g.strokeStyle = 'rgba(0,0,0,.28)'; g.beginPath(); g.roundRect(bx + rw, fy, bw - 2 * rw, fh, ri); g.stroke(); g.restore();
   }
   else if (L.bg === 'glove') drawGlove(g, bx, by, bw, bh);
+  else if (L.bg === 'arenaframe') drawArenaFrame(g, o);
+  else if (L.bg === 'arenahex') drawArenaHex(g, o, bx, by, bw, bh);
+  else if (L.bg === 'arenapill') drawArenaPill(g, L, bx, by, bw, bh);
+  else if (L.bg === 'arenatab') drawArenaTab(g, bx, by, bw, bh);
+  else if (L.bg === 'arenaorbs') drawArenaOrbs(g, o, bx, by, bw, bh);
   else if (L.bg === 'dragonframe') drawDragonFrame(g, L.bgColor);
   else if (L.bg === 'dragonfire') drawDragonFire(g, bx, by, bw, bh, L.bgColor);
   else if (L.bg === 'regalplaque') drawRegalPlaque(g, L, bx, by, bw, bh);
@@ -4735,6 +4755,120 @@ function bodySamples(pts, ws, n) {
     if (i) len += Math.hypot(p.x - S[i - 1].x, p.y - S[i - 1].y); p.s = len;
   });
   return S;
+}
+// Arena: an anime trading-card look. A coloured border with a honeycomb, gold lines and corner rings,
+// a gold hexagon for the mana value, a black type pill, a red type tab and glossy mana orbs.
+const ARENA = { W: ['#e9b62c', '#7a5208', '#fff0a8'], U: ['#119fb7', '#083f52', '#86f0fb'], B: ['#5b2d91', '#1f0b3d', '#c49cf0'],
+  R: ['#d41f27', '#650a0e', '#ff8576'], G: ['#2c9a45', '#0f421b', '#97eaa3'], M: ['#5d2f96', '#1c0c36', '#9ef06a'],
+  A: ['#7d8795', '#262c35', '#dfe6ee'], L: ['#8a6a3e', '#3a2a14', '#e8d2a8'], C: ['#7d8795', '#262c35', '#dfe6ee'] };
+const ARENA_ORB = { W: ['#fffbe0', '#e5c85a', 'WHITE'], U: ['#c6f2ff', '#1386c9', 'BLUE'], B: ['#9c8fb0', '#2b1d3d', 'BLACK'],
+  R: ['#ffb3a0', '#d1201f', 'RED'], G: ['#bdf5c2', '#1f8a3a', 'GREEN'], C: ['#f0f0f0', '#8a8f96', 'COLORLESS'] };
+function arenaColors(o) { // the card's colours in WUBRG order; lands by the mana they make
+  const pips = new Set([...(o.cost || '').matchAll(/\{([^}]+)\}/g)].flatMap(m => m[1].toUpperCase().split('/')));
+  let cols = ['W', 'U', 'B', 'R', 'G'].filter(c => pips.has(c));
+  if (!cols.length && /(^|[^a-z])land([^a-z]|$)/i.test(o.type || '')) {
+    if (/any color/i.test(o.rules || '')) cols = ['W', 'U', 'B', 'R', 'G'];
+    else {
+      const BASIC = { Plains: 'W', Island: 'U', Swamp: 'B', Mountain: 'R', Forest: 'G' }, words = (o.type || '').split(/[^A-Za-z]+/);
+      const made = new Set([...(o.rules || '').matchAll(/\{([WUBRG])\}/g)].map(m => m[1]));
+      for (const [t, c] of Object.entries(BASIC)) if (words.includes(t)) made.add(c);
+      cols = ['W', 'U', 'B', 'R', 'G'].filter(c => made.has(c));
+    }
+  }
+  return cols;
+}
+function drawArenaFrame(g, o) {
+  const [main, dark, light] = ARENA[cardColor(o)] || ARENA.C, cols = arenaColors(o);
+  const ring = () => { g.beginPath(); g.rect(-40, -40, 830, 1130); g.rect(26, 26, 698, 998); };
+  const fill = g.createLinearGradient(0, 0, 750, 1050);
+  if (cols.length > 1) cols.forEach((c, i) => fill.addColorStop(i / (cols.length - 1), ARENA[c][0]));
+  else { fill.addColorStop(0, light); fill.addColorStop(.25, main); fill.addColorStop(.7, main); fill.addColorStop(1, dark); }
+  g.save(); ring(); g.fillStyle = fill; g.fill('evenodd'); g.clip('evenodd');
+  g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = 1.2; // honeycomb
+  for (let y = -40; y < 1090; y += 40) for (let x = -40; x < 790; x += 46) {
+    const cx = x + ((Math.round((y + 40) / 40) % 2) ? 23 : 0);
+    g.beginPath(); for (let k = 0; k < 6; k++) { const a = Math.PI / 6 + k * Math.PI / 3; g.lineTo(cx + 13 * Math.cos(a), y + 13 * Math.sin(a)); } g.closePath(); g.stroke();
+  }
+  if (cols.length > 1) { g.fillStyle = 'rgba(40,16,70,.3)'; g.fillRect(-40, -40, 830, 1130); }
+  g.restore();
+  const gold = g.createLinearGradient(0, 0, 0, 1050);
+  gold.addColorStop(0, '#fff6c2'); gold.addColorStop(.35, '#f2c94c'); gold.addColorStop(.6, '#b9861b'); gold.addColorStop(1, '#ffe38a');
+  g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+  g.strokeStyle = gold; g.lineWidth = 4; g.strokeRect(25, 25, 700, 1000);
+  g.globalAlpha = .7; g.strokeStyle = light; g.lineWidth = 1.6; g.strokeRect(11, 11, 728, 1028); g.globalAlpha = 1;
+  g.strokeStyle = gold; g.lineWidth = 2.6; g.fillStyle = gold;
+  const path = d => { g.beginPath(); d(); g.stroke(); };
+  path(() => { g.moveTo(18, 120); g.lineTo(18, 230); g.lineTo(32, 252); g.lineTo(18, 274); g.lineTo(18, 880); });
+  path(() => { g.moveTo(732, 120); g.lineTo(732, 230); g.lineTo(718, 252); g.lineTo(732, 274); g.lineTo(732, 880); });
+  for (const s of [1, -1]) { const x0 = s > 0 ? 32 : 718; g.beginPath(); g.moveTo(x0, 252); g.lineTo(x0 + 20 * s, 238); g.lineTo(x0 + 20 * s, 266); g.closePath(); g.fill(); }
+  path(() => { g.moveTo(60, 22); g.lineTo(100, 60); g.lineTo(220, 60); g.lineTo(250, 38); g.moveTo(690, 22); g.lineTo(650, 60); g.lineTo(530, 60); g.lineTo(500, 38); });
+  g.lineWidth = 3; path(() => { g.moveTo(330, 4); g.lineTo(375, 40); g.lineTo(420, 4); });
+  g.lineWidth = 2; path(() => { g.moveTo(350, 4); g.lineTo(375, 24); g.lineTo(400, 4); });
+  g.lineWidth = 2.6; path(() => { g.moveTo(18, 950); g.lineTo(44, 972); g.lineTo(44, 1028); g.moveTo(732, 950); g.lineTo(706, 972); g.lineTo(706, 1028); });
+  g.lineWidth = 3; path(() => g.arc(688, 62, 30, 0, Math.PI * 2)); g.lineWidth = 1.8; path(() => g.arc(688, 62, 20, 0, Math.PI * 2));
+  g.beginPath(); g.arc(688, 62, 6, 0, Math.PI * 2); g.fill();
+  g.lineWidth = 2.4; path(() => { g.moveTo(688, 22); g.lineTo(688, 8); g.moveTo(688, 102); g.lineTo(688, 116); g.moveTo(648, 62); g.lineTo(634, 62); g.moveTo(728, 62); g.lineTo(742, 62); });
+  g.beginPath(); g.moveTo(375, 38); g.lineTo(384, 47); g.lineTo(375, 56); g.lineTo(366, 47); g.closePath(); g.fill();
+  g.restore();
+}
+function drawArenaHex(g, o, bx, by, bw, bh) { // the mana value in a gold hexagon, with the colour named above; lands get a LAND tag
+  const cols = arenaColors(o), land = /(^|[^a-z])land([^a-z]|$)/i.test(o.type || '') && !(o.cost || '').trim();
+  g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  if (land) {
+    g.beginPath(); g.roundRect(bx, by + 8, bw + 30, 56, 10); g.fillStyle = '#0a0a0a'; g.fill();
+    g.lineWidth = 3; g.strokeStyle = '#e8e2d0'; g.stroke();
+    g.font = '800 30px "Rubik", system-ui, sans-serif'; g.fillStyle = '#ffffff'; g.fillText('LAND', bx + (bw + 30) / 2, by + 38);
+    g.restore(); return;
+  }
+  const s = Math.min(bw / 104, bh / 116), cx = bx + bw / 2, cy = by + bh / 2 + 4 * s;
+  const hexPath = r => { g.beginPath(); for (let k = 0; k < 6; k++) { const a = -Math.PI / 2 + k * Math.PI / 3; g.lineTo(cx + r * Math.cos(a), cy + r * 1.08 * Math.sin(a)); } g.closePath(); };
+  const gold = g.createLinearGradient(0, cy - 54 * s, 0, cy + 54 * s);
+  gold.addColorStop(0, '#fff6c2'); gold.addColorStop(.5, '#e2b23a'); gold.addColorStop(1, '#8a5f0c');
+  hexPath(50 * s); g.fillStyle = gold; g.fill(); g.lineWidth = 3 * s; g.strokeStyle = '#2a1a00'; g.stroke();
+  const inner = g.createLinearGradient(cx - 30 * s, cy - 30 * s, cx + 30 * s, cy + 30 * s);
+  const ic = cols.length ? cols : ['C'];
+  ic.forEach((c, i) => inner.addColorStop(ic.length > 1 ? i / (ic.length - 1) : 0, (ARENA[c] || ARENA.C)[0])); if (ic.length === 1) inner.addColorStop(1, (ARENA[ic[0]] || ARENA.C)[0]);
+  hexPath(34 * s); g.fillStyle = inner; g.fill();
+  const label = !cols.length ? 'COLORLESS' : cols.length > 2 ? 'MULTICOLOR' : cols.map(c => ARENA_ORB[c][2]).join('·');
+  g.font = `900 ${12 * s}px "Rubik", system-ui, sans-serif`;
+  const lw = g.measureText(label).width + 14 * s, lg = g.createLinearGradient(0, by - 4 * s, 0, by + 14 * s);
+  lg.addColorStop(0, '#fff6c2'); lg.addColorStop(1, '#e2b23a');
+  g.beginPath(); g.roundRect(cx - lw / 2, by - 6 * s, lw, 20 * s, 8 * s); g.fillStyle = lg; g.fill(); g.lineWidth = 2 * s; g.strokeStyle = '#2a1a00'; g.stroke();
+  g.fillStyle = '#3a2600'; g.fillText(label, cx, by + 4.5 * s);
+  g.font = `800 ${64 * s}px "Rubik", system-ui, sans-serif`;
+  const mv = String(manaValue(o));
+  g.lineWidth = 9 * s; g.strokeStyle = '#2a1500'; g.strokeText(mv, cx, cy + 3 * s); g.fillStyle = '#fff6c9'; g.fillText(mv, cx, cy + 3 * s);
+  g.restore();
+}
+function drawArenaPill(g, L, bx, by, bw, bh) { // black type pill with a gold tick, fading out on the right
+  const gr = g.createLinearGradient(bx, 0, bx + bw, 0);
+  gr.addColorStop(0, '#000000'); gr.addColorStop(.85, '#1c1c1c'); gr.addColorStop(1, 'rgba(30,30,30,0)');
+  g.save(); g.beginPath(); g.moveTo(bx, by); g.lineTo(bx + bw - bh / 2, by); g.arc(bx + bw - bh / 2, by + bh / 2, bh / 2, -Math.PI / 2, Math.PI / 2); g.lineTo(bx, by + bh); g.closePath();
+  g.globalAlpha = L.bgOp ?? 1; g.fillStyle = gr; g.fill(); g.globalAlpha = 1;
+  const tk = g.createLinearGradient(0, by, 0, by + bh); tk.addColorStop(0, '#fff2b0'); tk.addColorStop(1, '#b98a20');
+  g.fillStyle = tk; g.fillRect(bx, by, Math.min(12, bh * .25), bh); g.restore();
+}
+function drawArenaTab(g, bx, by, bw, bh) { // the red tab hanging under the name bar
+  const gr = g.createLinearGradient(0, by, 0, by + bh); gr.addColorStop(0, '#ff3b3b'); gr.addColorStop(1, '#c00d12');
+  g.save(); g.beginPath(); g.moveTo(bx + bw * .06, by); g.lineTo(bx + bw * .94, by); g.lineTo(bx + bw, by + bh); g.lineTo(bx, by + bh); g.closePath();
+  g.fillStyle = gr; g.fill(); g.restore();
+}
+function drawArenaOrbs(g, o, bx, by, bw, bh) { // one glossy orb per colour, right-aligned, colourless gets a silver one
+  const cols = arenaColors(o), list = cols.length ? cols : ['C'];
+  const gap = 10, d = Math.min(bh - 14, 70, (bw - 14 - gap * (list.length - 1)) / list.length);
+  let x = bx + bw - list.length * d - (list.length - 1) * gap;
+  g.save(); g.textAlign = 'center'; g.lineJoin = 'round';
+  for (const c of list) {
+    const [hi, lo, name] = ARENA_ORB[c], cx = x + d / 2, cy = by + d / 2;
+    g.beginPath(); g.arc(cx, cy, d / 2 + 7, 0, Math.PI * 2); g.fillStyle = '#c9a23a'; g.fill();
+    g.beginPath(); g.arc(cx, cy, d / 2 + 5, 0, Math.PI * 2); g.fillStyle = '#111111'; g.fill();
+    const r = g.createRadialGradient(cx - d * .15, cy - d * .2, 0, cx, cy, d * .65);
+    r.addColorStop(0, '#ffffff'); r.addColorStop(.18, hi); r.addColorStop(.75, lo); r.addColorStop(1, '#000000');
+    g.beginPath(); g.arc(cx, cy, d / 2, 0, Math.PI * 2); g.fillStyle = r; g.fill();
+    g.font = '800 11px "Rubik", system-ui, sans-serif'; g.lineWidth = 3; g.strokeStyle = '#000'; g.strokeText(name, cx, by + d + 2); g.fillStyle = '#fff'; g.fillText(name, cx, by + d + 2);
+    x += d + gap;
+  }
+  g.restore();
 }
 function drawDragonFrame(g, col) {
   const hi = mixHex(col, '#ffffff', .65), lo = mixHex(col, '#000000', .45), mid = mixHex(col, '#000000', .12), ink = mixHex(col, '#000000', .7);
@@ -6992,6 +7126,7 @@ const STYLES = [
   { id: 'token', name: 'Token', preset: 'token', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
   { id: 'bronze', name: 'Comic cover', preset: 'bronze', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff', wear: 'light' } },
   { id: 'fantasypb', name: 'Fantasy paperback', preset: 'fantasypb', f: { layout: 'custom', border: 'none', pipStyle: 'outline', pipColor: '#f2efe6', artFx: 'cardtone', fxAmt: '0.4', wear: 'light' } },
+  { id: 'arena', name: 'Arena', preset: 'arena', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
   { id: 'scales', name: 'Scales & scroll', preset: 'scales', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
   { id: 'pixel', name: 'Pixel hero', preset: 'pixel', f: { layout: 'custom', border: '#0b0b0c', pipStyle: 'pixel', pipColor: '#ffffff', artFx: 'pixel', fxAmt: '0.45' } },
   { id: 'storybook', name: 'Storybook gold', preset: 'storybook', f: { layout: 'custom', border: 'gilt', pipStyle: 'classic', pipColor: '#ffffff' } },
@@ -7014,7 +7149,7 @@ const STYLES = [
 const STYLE_CAT = {
   classic: 'classic', retro: 'classic', gilded: 'classic', fullart: 'classic', borderless: 'classic', showcase: 'classic', noir: 'classic', oil: 'classic', minimal: 'classic',
   kanji: 'fantasy', storybook: 'fantasy', scales: 'fantasy', fantasypb: 'fantasy', glass: 'fantasy', tarot: 'fantasy', manuscript: 'fantasy', edict: 'fantasy', atlas: 'fantasy', token: 'classic',
-  retrogame: 'games', pixglow: 'games', collector: 'games', desktop: 'games', menublue: 'games', menuslate: 'games', menuround: 'games', menubluefull: 'games', menuslatefull: 'games', menuroundfull: 'games', rpgitem: 'games', boardgame: 'games', sports: 'games', monster: 'games', monsterbw: 'games', modern: 'games', vhs: 'games', pixel: 'games', pack: 'games',
+  arena: 'games', retrogame: 'games', pixglow: 'games', collector: 'games', desktop: 'games', menublue: 'games', menuslate: 'games', menuround: 'games', menubluefull: 'games', menuslatefull: 'games', menuroundfull: 'games', rpgitem: 'games', boardgame: 'games', sports: 'games', monster: 'games', monsterbw: 'games', modern: 'games', vhs: 'games', pixel: 'games', pack: 'games',
   showdown: 'comics', popart: 'comics', bronze: 'comics', pulp: 'comics', comic: 'comics', poster: 'comics', strips: 'comics', manga: 'comics', zine: 'comics',
   console: 'scifi', wrist: 'scifi', neon: 'scifi', macro: 'memes', demotiv: 'memes', fried: 'memes', blueprint: 'scifi', synth: 'scifi',
   riso: 'print', splatter: 'print', glowline: 'print', retroposter: 'print', xray: 'print', album: 'print', altered: 'print', linocut: 'print', handdrawn: 'print', paperback: 'print', playtest: 'print', misprint: 'print', irezumi: 'print', yakisugi: 'print', kintsugi: 'print', woodblock: 'print', vignette: 'print', sketch: 'print', polaroid: 'print',
