@@ -4,7 +4,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Bebas+Neue&family=Bungee&family=Caveat:wght@700&family=Cinzel:wght@700&family=Comic+Neue:ital,wght@0,700;1,700&family=Cormorant+SC:wght@700&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IM+Fell+English+SC&family=Noto+Sans+JP:wght@700&family=Oswald:wght@600&family=Pacifico&family=Permanent+Marker&family=Pirata+One&family=Rubik:wght@800&family=Special+Elite&family=Spectral:wght@600;700;800&family=Yellowtail&family=Uncial+Antiqua&family=Metal+Mania&family=MedievalSharp&family=Almendra:wght@700&family=Cinzel+Decorative:wght@700&family=Eagle+Lake&family=UnifrakturMaguntia&family=Grenze+Gotisch:wght@700&family=New+Rocker&family=Creepster&family=Nosifer&family=Orbitron:wght@800&family=Audiowide&family=Russo+One&family=Monoton&family=Press+Start+2P&family=VT323&family=Playfair+Display:ital,wght@0,800;1,800&family=Abril+Fatface&family=Righteous&family=Dela+Gothic+One&family=Rock+Salt&family=Shadows+Into+Light&family=Antonio:wght@400;600;700&family=Nunito:ital,wght@0,700;1,700&family=Barlow+Semi+Condensed:ital,wght@0,500;1,500&family=M+PLUS+Rounded+1c:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Oranienbaum&family=Bangers&family=Bebas+Neue&family=Bungee&family=Caveat:wght@700&family=Cinzel:wght@700&family=Comic+Neue:ital,wght@0,700;1,700&family=Cormorant+SC:wght@700&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IM+Fell+English+SC&family=Noto+Sans+JP:wght@700&family=Oswald:wght@600&family=Pacifico&family=Permanent+Marker&family=Pirata+One&family=Rubik:wght@800&family=Special+Elite&family=Spectral:wght@600;700;800&family=Yellowtail&family=Uncial+Antiqua&family=Metal+Mania&family=MedievalSharp&family=Almendra:wght@700&family=Cinzel+Decorative:wght@700&family=Eagle+Lake&family=UnifrakturMaguntia&family=Grenze+Gotisch:wght@700&family=New+Rocker&family=Creepster&family=Nosifer&family=Orbitron:wght@800&family=Audiowide&family=Russo+One&family=Monoton&family=Press+Start+2P&family=VT323&family=Playfair+Display:ital,wght@0,800;1,800&family=Abril+Fatface&family=Righteous&family=Dela+Gothic+One&family=Rock+Salt&family=Shadows+Into+Light&family=Antonio:wght@400;600;700&family=Nunito:ital,wght@0,700;1,700&family=Barlow+Semi+Condensed:ital,wght@0,500;1,500&family=M+PLUS+Rounded+1c:wght@500;700&display=swap">
 <style>
 /* Layout: workbench — scrolling control column on the left, sticky card proof on the right; stacks on phones */
 :root {
@@ -3024,6 +3024,7 @@ const FONTS = {
   monoton: { label: 'Monoton (neon lines)', f: '"Monoton", Georgia, serif', wt: 400, g: 'Sci-fi & retro' },
   pixel: { label: 'Press Start 2P (pixel)', f: '"Press Start 2P", Georgia, serif', wt: 400, g: 'Sci-fi & retro' },
   terminal: { label: 'VT323 (terminal)', f: '"VT323", Georgia, serif', wt: 400, g: 'Sci-fi & retro' },
+  oranienbaum: { label: 'Oranienbaum (condensed serif)', f: '"Oranienbaum", "Times New Roman", serif', wt: 400, g: 'Display' },
   playfair: { label: 'Playfair Display (fashion)', f: '"Playfair Display", Georgia, serif', wt: 800, g: 'Display' },
   abril: { label: 'Abril Fatface', f: '"Abril Fatface", Georgia, serif', wt: 400, g: 'Display' },
   righteous: { label: 'Righteous (70s)', f: '"Righteous", Georgia, serif', wt: 400, g: 'Display' },
@@ -3170,6 +3171,50 @@ const PRESETS = {
     { src: 'rulesflavor', x: 40, y: 690, w: 540, h: 270, size: 28, font: 'crimson', color: '#fbf7ec', effect: 'outline', effColor: '#0a0806', effSize: .6, pip: 'classic' },
     { src: 'pt', x: 600, y: 908, w: 110, size: 42, font: 'spectral', color: '#ffe44d', align: 'right', effect: 'outline', effColor: '#0a0806', effSize: 1 },
     { src: 'credit', x: 40, y: 1004, w: 670, size: 13, font: 'plex', color: '#f2efe6', effect: 'shadow' },
+  ],
+  titlecard: () => [ // Title card: black, a towering condensed serif title, thin white rules, the art in the middle
+    { src: 'custom', text: ' ', x: -40, y: -40, w: 830, h: 1130, bg: 'box', bgColor: '#000000', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
+    { src: 'art', x: -40, y: 120, w: 830, h: 970, bg: 'box', effect: 'none' },
+    { src: 'custom', text: ' ', x: -40, y: -40, w: 830, h: 520, bg: 'shadetop', bgColor: '#000000', bgOp: 1, pad: 0, effect: 'none' },
+    { src: 'custom', text: ' ', x: -40, y: 560, w: 830, h: 530, bg: 'shade', bgColor: '#000000', bgOp: 1, pad: 0, effect: 'none' },
+    { src: 'name', x: 46, y: 40, w: 500, size: 118, font: 'oranienbaum', upper: true, color: '#ffffff', lh: .86, effect: 'none' },
+    { src: 'realname', x: 48, y: 646, w: 520, size: 20, font: 'oswald', upper: true, ls: 5, color: '#d8d8d8', fit: true, effect: 'none' },
+    { src: 'cost', x: 520, y: 46, w: 184, size: 38, align: 'right', pip: 'classic', effect: 'none' },
+    { src: 'custom', text: ' ', x: 46, y: 680, w: 658, h: 2, bg: 'box', bgColor: '#ffffff', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
+    { src: 'type', x: 46, y: 688, w: 658, size: 26, font: 'oranienbaum', upper: true, ls: 1, color: '#ffffff', fit: true, effect: 'none' },
+    { src: 'custom', text: ' ', x: 46, y: 728, w: 658, h: 1, bg: 'box', bgColor: '#ffffff', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
+    { src: 'rulesflavor', x: 46, y: 742, w: 658, h: 200, size: 30, font: 'spectral', color: '#ffffff', lh: 1.2, pip: 'classic', effect: 'none' },
+    { src: 'pt', x: 560, y: 944, w: 144, size: 56, font: 'oranienbaum', color: '#ffffff', align: 'right', effect: 'none' },
+    { src: 'credit', x: 48, y: 966, w: 480, size: 14, font: 'oswald', upper: true, ls: 2, color: '#a8a8a8', effect: 'none' },
+  ],
+  monitor: () => [ // Monitor: a command-room screen; amber readouts, octagon rings, a blue-edged readout panel
+    { src: 'custom', text: ' ', x: -40, y: -40, w: 830, h: 1130, bg: 'box', bgColor: '#081428', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
+    { src: 'custom', text: ' ', x: -40, y: -40, w: 830, h: 1130, bg: 'consolegrid', bgColor: '#2a5a8a', pad: 0, effect: 'none' },
+    { src: 'custom', text: ' ', x: -60, y: 40, w: 870, h: 870, bg: 'octrings', bgColor: '#ff9b2f', bgOp: .55, pad: 0, effect: 'none' },
+    { src: 'art', x: 40, y: 140, w: 670, h: 560, bg: 'box', effect: 'none' },
+    { src: 'custom', text: ' ', x: 30, y: 30, w: 690, h: 96, bg: 'chamfer', bgColor: '#050a16', bgOp: .9, pad: 0, rad: 22, bdW: 2.5, bdColor: '#ff9b2f', effect: 'none' },
+    { src: 'mv', x: 44, y: 40, w: 70, size: 58, font: 'antonio', color: '#ff9b2f', align: 'center', effect: 'none' },
+    { src: 'name', x: 124, y: 38, w: 400, size: 44, font: 'antonio', upper: true, ls: 2, color: '#ffd08a', fit: true, effect: 'none' },
+    { src: 'realname', x: 126, y: 88, w: 400, size: 20, font: 'plex', upper: true, ls: 1, color: '#ffc06a', fit: true, effect: 'none' },
+    { src: 'cost', x: 520, y: 52, w: 186, size: 34, align: 'right', pip: 'classic', effect: 'none' },
+    { src: 'custom', text: ' ', x: 520, y: 156, w: 188, h: 200, bg: 'gauges', bgColor: '#ffc06a', pad: 0, effect: 'none' },
+    { src: 'type', x: 40, y: 704, w: 670, size: 26, font: 'antonio', upper: true, ls: 1, color: '#9ad4ff', fit: true, bg: 'box', bgColor: '#050a16', bgOp: .92, pad: 10, rad: 0, bdW: 2, bdColor: '#3fa7ff', effect: 'none' },
+    { src: 'rulesflavor', x: 40, y: 756, w: 670, h: 180, size: 28, font: 'plex', color: '#e8f1ff', lh: 1.2, bg: 'box', bgColor: '#050a16', bgOp: .92, pad: 16, rad: 0, bdW: 2, bdColor: '#3fa7ff', pip: 'classic', effect: 'none' },
+    { src: 'pt', x: 582, y: 948, w: 128, size: 40, font: 'antonio', color: '#ff9b2f', align: 'center', bg: 'chamfer', bgColor: '#050a16', bgOp: 1, pad: 8, rad: 12, bdW: 2.5, bdColor: '#ff9b2f', effect: 'none' },
+    { src: 'credit', x: 44, y: 962, w: 520, size: 20, font: 'plex', upper: true, color: '#9ad4ff', effect: 'shadow', effColor: '#000000', effSize: 1 },
+  ],
+  alert: () => [ // Alert: hazard stripes, a red warning banner, an orange octagon field behind the art
+    { src: 'art', x: -40, y: -40, w: 830, h: 1130, bg: 'box', effect: 'none' },
+    { src: 'custom', text: ' ', x: -40, y: -40, w: 830, h: 1130, bg: 'box', bgColor: '#000000', bgOp: .25, pad: 0, rad: 0, effect: 'none' },
+    { src: 'custom', text: ' ', x: -40, y: 110, w: 830, h: 830, bg: 'octrings', bgColor: '#ff6a00', bgOp: .7, pad: 0, effect: 'none' },
+    { src: 'custom', text: ' ', x: -40, y: -40, w: 830, h: 1130, bg: 'hazard', bgColor: '#141414', bdColor: '#ffb000', pad: 66, effect: 'none' },
+    { src: 'name', x: 40, y: 44, w: 670, size: 50, font: 'oswald', upper: true, ls: 1, color: '#ffffff', fit: true, bg: 'box', bgColor: '#c8121a', bgOp: 1, pad: 16, rad: 0, bdW: 4, bdColor: '#ffffff', effect: 'none' },
+    { src: 'cost', x: 520, y: 62, w: 176, size: 36, align: 'right', pip: 'classic', effect: 'none' },
+    { src: 'realname', x: 46, y: 140, w: 600, size: 20, font: 'oswald', color: '#ffd36a', fit: true, effect: 'shadow', effColor: '#000000', effSize: 1 },
+    { src: 'type', x: 46, y: 712, w: 658, size: 26, font: 'oswald', upper: true, ls: 1, color: '#ffb000', fit: true, bg: 'box', bgColor: '#0c0c0c', bgOp: .92, pad: 10, rad: 0, bdW: 3, bdColor: '#ffb000', effect: 'none' },
+    { src: 'rulesflavor', x: 46, y: 766, w: 658, h: 172, size: 28, font: 'plex', color: '#f3f3f3', lh: 1.18, bg: 'box', bgColor: '#0c0c0c', bgOp: .92, pad: 16, rad: 0, bdW: 3, bdColor: '#ffb000', pip: 'classic', effect: 'none' },
+    { src: 'pt', x: 586, y: 948, w: 118, size: 42, font: 'oswald', color: '#ffffff', align: 'center', bg: 'box', bgColor: '#c8121a', bgOp: 1, pad: 6, rad: 0, bdW: 3, bdColor: '#ffffff', effect: 'none' },
+    { src: 'credit', x: 48, y: 960, w: 500, size: 15, font: 'oswald', upper: true, color: '#111111', bg: 'box', bgColor: '#ffb000', bgOp: 1, pad: 4, rad: 0, effect: 'none' },
   ],
   scales: () => [ // a dragon-scale showcase frame: pale fire for the name, scaled bodies down both sides, parchment for the rules
     { src: 'art', x: 20, y: 96, w: 710, h: 530, bg: 'box', effect: 'none' }, // the art sits in the opening between the fire banner, the two bodies and the type line
@@ -4542,6 +4587,11 @@ function drawLayer(g, L, o, measure) { // measure: only report how much taller a
     g.lineWidth = 1.2; g.strokeStyle = 'rgba(0,0,0,.28)'; g.beginPath(); g.roundRect(bx + rw, fy, bw - 2 * rw, fh, ri); g.stroke(); g.restore();
   }
   else if (L.bg === 'glove') drawGlove(g, bx, by, bw, bh);
+  else if (L.bg === 'octrings') drawOctRings(g, L, bx, by, bw, bh);
+  else if (L.bg === 'consolegrid') drawConsoleGrid(g, L, bx, by, bw, bh);
+  else if (L.bg === 'gauges') drawGauges(g, L, o, bx, by, bw, bh);
+  else if (L.bg === 'hazard') drawHazardFrame(g, L, bx, by, bw, bh);
+  else if (L.bg === 'shadetop') drawShadeTop(g, L, bx, by, bw, bh);
   else if (L.bg === 'dragonframe') drawDragonFrame(g, L.bgColor);
   else if (L.bg === 'dragonfire') drawDragonFire(g, bx, by, bw, bh, L.bgColor);
   else if (L.bg === 'regalplaque') drawRegalPlaque(g, L, bx, by, bw, bh);
@@ -4730,6 +4780,48 @@ function bodySamples(pts, ws, n) {
     if (i) len += Math.hypot(p.x - S[i - 1].x, p.y - S[i - 1].y); p.s = len;
   });
   return S;
+}
+// Title card / Monitor / Alert: three frames in a late-90s anime look. Octagon rings, a console grid,
+// telemetry gauges and a hazard-stripe border are drawn here; the rest is ordinary layers.
+function drawOctRings(g, L, bx, by, bw, bh) { // concentric octagons fading outward
+  const cx = bx + bw / 2, cy = by + bh / 2, n = 9, step = Math.min(bw, bh) / 2 / n;
+  g.save(); g.strokeStyle = L.bgColor; g.lineJoin = 'miter';
+  for (let i = 0; i < n; i++) {
+    const r = step * (i + 1); g.globalAlpha = (+L.bgOp || .6) * (1 - i / n); g.lineWidth = Math.max(1.5, 6 - i * .45);
+    g.beginPath(); for (let k = 0; k < 8; k++) { const a = Math.PI / 8 + k * Math.PI / 4; g.lineTo(cx + r * Math.cos(a), cy + r * Math.sin(a)); } g.closePath(); g.stroke();
+  }
+  g.restore();
+}
+function drawConsoleGrid(g, L, bx, by, bw, bh) { // a faint grid with scanlines over it
+  g.save(); g.beginPath(); g.rect(bx, by, bw, bh); g.clip();
+  g.strokeStyle = hexA(L.bgColor, .35); g.lineWidth = 1;
+  for (let x = bx; x <= bx + bw; x += 75) { g.beginPath(); g.moveTo(x, by); g.lineTo(x, by + bh); g.stroke(); }
+  for (let y = by; y <= by + bh; y += 75) { g.beginPath(); g.moveTo(bx, y); g.lineTo(bx + bw, y); g.stroke(); }
+  g.fillStyle = 'rgba(0,0,0,.16)'; for (let y = by; y < by + bh; y += 4) g.fillRect(bx, y + 3, bw, 1);
+  g.restore();
+}
+function drawGauges(g, L, o, bx, by, bw, bh) { // four labelled telemetry bars; the readings come from the card's name
+  const labels = ['SYNC', 'FIELD', 'POWER', 'LINK'], seed = seedOf(String(o.name || 'card')), rowH = bh / labels.length;
+  g.save(); g.font = `700 ${Math.round(rowH * .32)}px "IBM Plex Sans", system-ui, sans-serif`; g.textBaseline = 'top'; g.shadowColor = '#000';
+  labels.forEach((lab, i) => {
+    const v = 35 + ((seed >>> (i * 5)) % 60), y = by + i * rowH;
+    g.fillStyle = L.bgColor; g.fillText(`${lab} ${v}.${(seed >>> (i * 3)) % 10}%`, bx, y);
+    g.shadowColor = L.bgColor; g.shadowBlur = 6; g.fillRect(bx, y + rowH * .42, bw * v / 100, rowH * .2); g.shadowBlur = 0;
+  });
+  g.restore();
+}
+function drawHazardFrame(g, L, bx, by, bw, bh) { // a diagonal hazard-stripe border, L.pad wide
+  const t = +L.pad || 26, s = t * .7;
+  g.save(); g.beginPath(); g.rect(bx, by, bw, bh); g.rect(bx + t, by + t, bw - 2 * t, bh - 2 * t); g.clip('evenodd');
+  g.fillStyle = L.bdColor; g.fillRect(bx, by, bw, bh);
+  g.fillStyle = L.bgColor;
+  for (let d = -bh; d < bw + bh; d += s * 2) { g.beginPath(); g.moveTo(bx + d, by); g.lineTo(bx + d + s, by); g.lineTo(bx + d + s - bh, by + bh); g.lineTo(bx + d - bh, by + bh); g.closePath(); g.fill(); }
+  g.restore();
+}
+function drawShadeTop(g, L, bx, by, bw, bh) { // a dark fade that falls from the top of the box
+  const [r0, g0, b0] = hex(L.bgColor), op = +L.bgOp || .9, gr = g.createLinearGradient(0, by, 0, by + bh);
+  gr.addColorStop(0, `rgba(${r0},${g0},${b0},${op})`); gr.addColorStop(.55, `rgba(${r0},${g0},${b0},${op * .7})`); gr.addColorStop(1, `rgba(${r0},${g0},${b0},0)`);
+  g.fillStyle = gr; g.fillRect(bx, by, bw, bh);
 }
 function drawDragonFrame(g, col) {
   const hi = mixHex(col, '#ffffff', .65), lo = mixHex(col, '#000000', .45), mid = mixHex(col, '#000000', .12), ink = mixHex(col, '#000000', .7);
@@ -6987,6 +7079,9 @@ const STYLES = [
   { id: 'token', name: 'Token', preset: 'token', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
   { id: 'bronze', name: 'Comic cover', preset: 'bronze', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff', wear: 'light' } },
   { id: 'fantasypb', name: 'Fantasy paperback', preset: 'fantasypb', f: { layout: 'custom', border: 'none', pipStyle: 'outline', pipColor: '#f2efe6', artFx: 'cardtone', fxAmt: '0.4', wear: 'light' } },
+  { id: 'titlecard', name: 'Title card', preset: 'titlecard', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
+  { id: 'monitor', name: 'Monitor', preset: 'monitor', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
+  { id: 'alert', name: 'Alert', preset: 'alert', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
   { id: 'scales', name: 'Scales & scroll', preset: 'scales', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
   { id: 'pixel', name: 'Pixel hero', preset: 'pixel', f: { layout: 'custom', border: '#0b0b0c', pipStyle: 'pixel', pipColor: '#ffffff', artFx: 'pixel', fxAmt: '0.45' } },
   { id: 'storybook', name: 'Storybook gold', preset: 'storybook', f: { layout: 'custom', border: 'gilt', pipStyle: 'classic', pipColor: '#ffffff' } },
@@ -7011,7 +7106,7 @@ const STYLE_CAT = {
   kanji: 'fantasy', storybook: 'fantasy', scales: 'fantasy', fantasypb: 'fantasy', glass: 'fantasy', tarot: 'fantasy', manuscript: 'fantasy', edict: 'fantasy', atlas: 'fantasy', token: 'classic',
   retrogame: 'games', pixglow: 'games', collector: 'games', desktop: 'games', menublue: 'games', menuslate: 'games', menuround: 'games', menubluefull: 'games', menuslatefull: 'games', menuroundfull: 'games', rpgitem: 'games', boardgame: 'games', sports: 'games', monster: 'games', monsterbw: 'games', modern: 'games', vhs: 'games', pixel: 'games', pack: 'games',
   showdown: 'comics', popart: 'comics', bronze: 'comics', pulp: 'comics', comic: 'comics', poster: 'comics', strips: 'comics', manga: 'comics', zine: 'comics',
-  console: 'scifi', wrist: 'scifi', neon: 'scifi', macro: 'memes', demotiv: 'memes', fried: 'memes', blueprint: 'scifi', synth: 'scifi',
+  titlecard: 'comics', monitor: 'scifi', alert: 'scifi', console: 'scifi', wrist: 'scifi', neon: 'scifi', macro: 'memes', demotiv: 'memes', fried: 'memes', blueprint: 'scifi', synth: 'scifi',
   riso: 'print', splatter: 'print', glowline: 'print', retroposter: 'print', xray: 'print', album: 'print', altered: 'print', linocut: 'print', handdrawn: 'print', paperback: 'print', playtest: 'print', misprint: 'print', irezumi: 'print', yakisugi: 'print', kintsugi: 'print', woodblock: 'print', vignette: 'print', sketch: 'print', polaroid: 'print',
 };
 const STYLE_TABS = [['all', 'All'], ['classic', 'Classic'], ['fantasy', 'Fantasy'], ['games', 'Retro & games'], ['comics', 'Comics & pulp'], ['scifi', 'Sci-fi'], ['print', 'Print & paper'], ['memes', 'Memes'], ['mine', 'My styles']];
