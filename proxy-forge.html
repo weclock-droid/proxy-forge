@@ -6759,7 +6759,8 @@ function cardText(card, i = 0) {
   const colors = f.colors || card.colors || [], type = pick('type_line') || '';
   const color = colors.length > 1 ? 'M' : colors[0] || (/\bLand\b/.test(type) ? 'L' : /\bArtifact\b/.test(type) ? 'A' : 'C');
   return {
-    name: pick('name') || '', cost: pick('mana_cost') || '', type, type_line: type,
+    // realName is cleared: a real card's text replaces whatever card was renamed before (a stale real name would print under the new card)
+    name: pick('name') || '', realName: '', cost: pick('mana_cost') || '', type, type_line: type,
     rules: pick('oracle_text') || '', flavor: pick('flavor_text') || '', pt: String(pt),
     info: [card.collector_number, (card.set || '').toUpperCase(), (card.lang || 'en').toUpperCase()].filter(Boolean).join(' · '),
     rarity: RARITY_CODE[card.rarity] || '', setCode: (card.set || '').toUpperCase(), color, artist: pick('artist') || '',
@@ -6929,7 +6930,7 @@ $('landGo').onclick = async () => {
         if (!a) a = await placeholderArt(m);
         const form = {
           ...base, name, cost: '', type: (snow ? 'Basic Snow Land' : 'Basic Land') + (land === 'Wastes' ? '' : ' — ' + land),
-          rules: `({T}: Add {${m}}.)`, flavor: '', pt: '', color: m, artist,
+          rules: `({T}: Add {${m}}.)`, flavor: '', pt: '', color: m, artist, realName: '', rarity: base.rarity ? 'C' : '', // basics are common; not the real name or rarity of the card that was on screen
         };
         const e = { id: newId(), kind: 'made', form, img: a.img, blob: a.blob, zoom: 1, ox: 0, oy: 0, copies: vary ? 1 : n, order: Date.now() + made };
         await fontsReadyFor(form); makeThumb(e); sheet.push(e); persist(e);
@@ -7141,7 +7142,7 @@ async function remix(parts, firstVisit = false) {
     let card = null, fields = null;
     if (parts.includes('text')) {
       try { card = await sf('/cards/random?q=' + encodeURIComponent(SF_RANDOM)); const { art, artist, ...f } = cardText(card); fields = f; }
-      catch (e) { const ex = pick(EXAMPLES); fields = { ...ex, color: costColor(ex), info: '', rarity: '' }; notes.push('Scryfall didn’t answer, so this is one of the built-in examples.'); }
+      catch (e) { const ex = pick(EXAMPLES); fields = { ...ex, realName: '', color: costColor(ex), info: '', rarity: '' }; notes.push('Scryfall didn’t answer, so this is one of the built-in examples.'); }
     }
     let art = null;
     if (parts.includes('art')) {
