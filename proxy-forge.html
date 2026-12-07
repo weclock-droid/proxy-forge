@@ -355,6 +355,16 @@ h3.sub { margin: 4px 0 0; font-family: var(--f-display); font-size: 14px; font-w
           <div class="actions" style="align-self:end"><button type="button" id="resetArt">Recenter art</button></div>
         </div>
         <div class="row">
+          <label for="artFit">Picture fit
+            <select id="artFit">
+              <option value="fill">Fill the art area</option>
+              <option value="whole">Whole picture (blurred copy behind)</option>
+            </select>
+          </label>
+          <div class="actions" style="align-self:end"><button type="button" id="cutBg">Remove plain background</button></div>
+        </div>
+        <span class="hint" style="margin-top:-6px">“Whole picture” shows all of a picture that doesn't match the art area's shape. “Remove plain background” cuts a character out of a white, light grey or checkerboard background; the card's color shows behind it.</span>
+        <div class="row">
           <label for="artFx">Art filter
             <select id="artFx">
               <option value="none">None</option>
@@ -872,7 +882,7 @@ const W = 750, H = 1050, BLEED = 37.5, RES = 2;
 const SAFE = BLEED;
 const $ = id => document.getElementById(id);
 const canvas = $('card'), ctx = canvas.getContext('2d');
-const FIELDS = ['name','realName','cost','type','rules','flavor','pt','artist','info','note','battleLand','layout','border','color','titleFont','shade','size','bleed','round','pipStyle','pipColor','rarity','setTint','artFx','fxDark','fxLight','fxAmt','wear','wearSeed','gloss','misprint','label','aiArt','aiModel','setCode'];
+const FIELDS = ['name','realName','cost','type','rules','flavor','pt','artist','info','note','battleLand','layout','border','color','titleFont','shade','size','bleed','round','pipStyle','pipColor','rarity','setTint','artFit','artFx','fxDark','fxLight','fxAmt','wear','wearSeed','gloss','misprint','label','aiArt','aiModel','setCode'];
 const TEXT_KEYS = ['name','realName','cost','type','rules','flavor','pt','artist','info','note'];
 
 const SAMPLE = {
@@ -882,7 +892,7 @@ const SAMPLE = {
   pt: '3/3', artist: 'Sample art', info: '001 · PRX · EN', note: 'Playtest card — not for sale',
   layout: 'fade', border: 'none', color: 'B', titleFont: 'Spectral', shade: '0.78', size: '31', bleed: false, round: true,
   pipStyle: 'classic', pipColor: '#ffffff', rarity: '', setTint: true,
-  artFx: 'none', fxDark: '#1d1442', fxLight: '#ffcf70', fxAmt: '0.5', wear: 'none', wearSeed: '0', gloss: false, misprint: 'none', label: 'design', aiArt: false, aiModel: '', setCode: ''
+  artFit: 'fill', artFx: 'none', fxDark: '#1d1442', fxLight: '#ffcf70', fxAmt: '0.5', wear: 'none', wearSeed: '0', gloss: false, misprint: 'none', label: 'design', aiArt: false, aiModel: '', setCode: ''
 };
 // Original example cards used for the random first-visit card.
 const EXAMPLES = [
@@ -1655,9 +1665,54 @@ function drawArt(g, rect, img, fw = W, fh = H) {
   rect = bleedRect(rect, fw, fh);
   if (!img || !img.naturalWidth) { g.fillStyle = '#222'; g.fillRect(rect.x, rect.y, rect.w, rect.h); return; }
   const src = fxImage(img, curFx);
-  const base = Math.max(rect.w / img.naturalWidth, rect.h / img.naturalHeight);
+  const whole = curFx && curFx.artFit === 'whole';
+  if (img.cutOut) { // a cut-out character: a soft glow in the card's color behind it
+    const col = TINT[cardColor(curFx || {})] || TINT.C, gr = g.createRadialGradient(rect.x + rect.w / 2, rect.y + rect.h * .42, 0, rect.x + rect.w / 2, rect.y + rect.h * .42, Math.max(rect.w, rect.h) * .75);
+    gr.addColorStop(0, mixHex(col, '#ffffff', .18)); gr.addColorStop(.6, col); gr.addColorStop(1, mixHex(col, '#000000', .65));
+    g.fillStyle = gr; g.fillRect(rect.x, rect.y, rect.w, rect.h);
+  }
+  if (whole && !img.cutOut) { // the gaps around the whole picture get a blurred, darkened copy of it
+    const k = Math.max(rect.w / img.naturalWidth, rect.h / img.naturalHeight) * 1.08, bw = img.naturalWidth * k, bh = img.naturalHeight * k;
+    g.save(); g.beginPath(); g.rect(rect.x, rect.y, rect.w, rect.h); g.clip();
+    if ('filter' in g) g.filter = 'blur(18px) brightness(.45)';
+    g.drawImage(src, rect.x + (rect.w - bw) / 2, rect.y + (rect.h - bh) / 2, bw, bh);
+    g.restore();
+  }
+  const base = (whole ? Math.min : Math.max)(rect.w / img.naturalWidth, rect.h / img.naturalHeight);
   const s = base * st.zoom, w = img.naturalWidth * s, h = img.naturalHeight * s;
   g.drawImage(src, rect.x + (rect.w - w) / 2 + st.ox, rect.y + (rect.h - h) / 2 + st.oy, w, h);
+}
+// Cuts a character out of a plain background: white, light grey, or a painted grey-and-white checkerboard
+// (common in "transparent" PNGs saved from the web). Only background connected to the picture's edges goes,
+// so white inside the character (eyes, shirts, highlights) stays. Returns a new canvas, or null if the edges
+// aren't a plain light background.
+function cutPlainBackground(img) {
+  const k = Math.min(1, 1800 / Math.max(img.naturalWidth, img.naturalHeight));
+  const w = Math.round(img.naturalWidth * k), h = Math.round(img.naturalHeight * k);
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, w, h);
+  const id = g.getImageData(0, 0, w, h), d = id.data;
+  const light = i => d[i + 3] < 20 || (Math.min(d[i], d[i + 1], d[i + 2]) > 178 && Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2]) < 18);
+  let edge = 0, lit = 0;
+  for (let x = 0; x < w; x += 2) for (const y of [0, h - 1]) { edge++; if (light((y * w + x) * 4)) lit++; }
+  for (let y = 0; y < h; y += 2) for (const x of [0, w - 1]) { edge++; if (light((y * w + x) * 4)) lit++; }
+  if (lit / edge < .6) return null;
+  const seen = new Uint8Array(w * h), stack = [];
+  const push = (x, y) => { const j = y * w + x; if (!seen[j] && light(j * 4)) { seen[j] = 1; stack.push(j); } };
+  for (let x = 0; x < w; x++) { push(x, 0); push(x, h - 1); }
+  for (let y = 0; y < h; y++) { push(0, y); push(w - 1, y); }
+  while (stack.length) {
+    const j = stack.pop(), x = j % w, y = (j - x) / w;
+    if (x > 0) push(x - 1, y); if (x < w - 1) push(x + 1, y); if (y > 0) push(x, y - 1); if (y < h - 1) push(x, y + 1);
+  }
+  for (let j = 0; j < w * h; j++) if (seen[j]) d[j * 4 + 3] = 0;
+  // soften the cut by one pixel: edge pixels next to removed background become half transparent
+  for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+    const j = y * w + x; if (seen[j]) continue;
+    if (seen[j - 1] || seen[j + 1] || seen[j - w] || seen[j + w]) d[j * 4 + 3] = Math.min(d[j * 4 + 3], 150);
+  }
+  g.putImageData(id, 0, 0);
+  return c;
 }
 
 // ---------- art filters ----------
@@ -2138,9 +2193,20 @@ function swapLabel(t, mode) {
 // The artist / collector line is drawn last of all, after wear, misprints and gloss, so no effect can hide it.
 // Layouts register how to draw theirs here instead of drawing it straight away.
 let footerPass = null;
+// A renamed card: rules that mention the card by its real name ("Sisay, Weatherlight Captain gets +1/+1",
+// "less than Sisay's power") use the new name instead.
+function selfName(rules, real, name) {
+  real = real.trim(); name = name.trim(); if (!rules) return rules;
+  const esc = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  let out = rules.replace(new RegExp(esc(real), 'g'), name);
+  const short = real.includes(',') ? real.split(',')[0].trim() : '';
+  if (short && short.length > 2) out = out.replace(new RegExp('\\b' + esc(short) + '\\b(?!,)', 'g'), name);
+  return out;
+}
 function render(g, o, bleed) {
   footerPass = null;
   if (o.label && o.label !== 'design') o = { ...o, note: swapLabel(o.note, o.label) };
+  if ((o.realName || '').trim() && (o.name || '').trim() && o.realName.trim() !== o.name.trim()) o = { ...o, rules: selfName(o.rules, o.realName, o.name) };
   if (o.aiArt) o = { ...o, artist: [o.artist, 'AI: ' + ((o.aiModel || '').trim() || 'model not given')].filter(Boolean).join(' · ') };
   const borderCol = o.border === 'none' ? '#0b0b0c' : o.border === 'gilt' ? '#b8964c' : o.border;
   const shade = +o.shade, size = +o.size;
@@ -6040,6 +6106,21 @@ $('zoom').oninput = e => { st.zoom = +e.target.value; draw(); };
 $('guides').onchange = draw;
 $('safeGuides').onchange = () => { try { localStorage.setItem('proxyforge.safeGuides', $('safeGuides').checked ? '1' : ''); } catch (e) {} draw(); };
 try { if (localStorage.getItem('proxyforge.safeGuides')) $('safeGuides').checked = true; } catch (e) {}
+$('artFit').onchange = () => draw();
+$('cutBg').onclick = () => {
+  if (!st.img || st.sample) { $('status').textContent = 'Add your own picture first, then remove its background.'; return; }
+  const c = cutPlainBackground(st.img);
+  if (!c) { $('status').textContent = 'This picture’s edges aren’t a plain white, grey or checkerboard background, so there’s nothing to cut away.'; return; }
+  c.toBlob(blob => {
+    const img = new Image();
+    img.onload = () => {
+      st.prev = { img: st.img, blob: st.blob, zoom: st.zoom, ox: st.ox, oy: st.oy, sample: st.sample };
+      img.cutOut = true; st.img = img; st.blob = blob; st.edits++;
+      $('status').textContent = 'Background removed. The card’s color now shows behind the picture.'; draw();
+    };
+    img.src = URL.createObjectURL(blob);
+  }, 'image/png');
+};
 $('resetArt').onclick = () => { st.zoom = 1; st.ox = 0; st.oy = 0; $('zoom').value = 1; draw(); };
 $('save').onclick = () => exportPng(false);
 $('setCode').addEventListener('input', () => { $('setCodeHint').textContent = 'Uses the symbol from Scryfall instead of your own. Clear it to use your own symbol.'; });
