@@ -127,6 +127,7 @@ canvas#card.dragging { cursor: grabbing; }
 .thumb .ctl input { width: 52px; padding: 5px 6px; font: inherit; font-size: 13px; color: var(--ink); background: var(--field); border: 1px solid var(--line); border-radius: 6px; }
 .thumb .ctl button { padding: 5px 8px; font-size: 12px; }
 .thumb .ctl .x { margin-left: auto; }
+.thumb .ctl select { padding: 4px 4px; font: inherit; font-size: 12px; color: var(--ink); background: var(--field); border: 1px solid var(--line); border-radius: 6px; max-width: 100%; }
 .thumb .name { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 button:disabled { opacity: .5; cursor: not-allowed; }
 .notice { border: 1px solid var(--warn); background: color-mix(in srgb, var(--warn) 10%, var(--field)); border-radius: 9px; padding: 12px 14px; display: grid; gap: 10px; }
@@ -733,7 +734,7 @@ h3.sub { margin: 4px 0 0; font-family: var(--f-display); font-size: 14px; font-w
         <button type="button" id="pickBleed" title="Pick a card PNG you already saved and get the same image back with a ⅛″ bleed edge added (same resolution): borders are stretched outward, full art is mirrored, rounded corners are squared.">Add bleed to images…</button>
         <input type="file" id="bleedFiles" accept="image/*" multiple hidden>
         <input type="file" id="finished" accept="image/*" multiple hidden>
-        <button type="button" id="saveZip" disabled title="Every card on the sheet as its own 800 dpi PNG with ⅛″ bleed, in one zip: ready to upload to a print shop">Save all as print-shop PNGs (zip)</button>
+        <button type="button" id="saveZip" disabled title="Every card on the sheet as its own PNG with ⅛″ bleed, numbered in sheet order, in one zip: ready to upload to a print shop">Save all as print-shop PNGs (zip)</button>
         <button type="button" class="primary" id="savePdf" disabled>Save PDF</button>
       </div>
     </div>
@@ -750,16 +751,24 @@ h3.sub { margin: 4px 0 0; font-family: var(--f-display); font-size: 14px; font-w
           <option value="#00b7eb">Cyan</option><option value="none">Off</option>
         </select>
       </label>
-      <label for="cardBack">Card back (print-shop zip)
-        <select id="cardBack"><option value="none">None</option><option value="plain">Plain playtest back</option><option value="mine">My own image…</option></select>
-      </label>
-      <input type="file" id="cardBackFile" accept="image/*" hidden>
       <label for="cornerColor">Corner crosshairs (between cards)
         <select id="cornerColor">
           <option value="#ff00ff">Magenta</option><option value="#00b7eb">Cyan</option><option value="#39d353">Green</option>
           <option value="#ff3b30">Red</option><option value="#ffffff">White</option><option value="#000000">Black</option><option value="none">Off</option>
         </select>
       </label>
+      <label for="cardBack">Card back (print-shop zip)
+        <select id="cardBack"><option value="none">None</option><option value="plain">Plain playtest back</option><option value="mine">My own image…</option></select>
+      </label>
+      <input type="file" id="cardBackFile" accept="image/*" hidden>
+      <label for="zipDpi">Print-shop files (zip)
+        <select id="zipDpi"><option value="800">800 dpi</option><option value="600">600 dpi (smaller, faster uploads)</option></select>
+      </label>
+      <label class="inline" title="Many print shops fill one slot per file. Turn this off for shops that let you set a quantity per image."><input type="checkbox" id="zipEach" checked> One file per copy</label>
+      <label for="orderSizes">Print shop's order sizes (optional)
+        <input type="text" id="orderSizes" inputmode="numeric" placeholder="e.g. 18, 36, 54, 72" title="If your print shop prices by set order sizes, list them here: the card count shows how many free slots the next size leaves.">
+      </label>
+      <input type="file" id="entryBackFile" accept="image/*" hidden>
     </div>
     <div class="deck" id="deckPanel" hidden>
       <label for="deckText">Paste a deck list, one card per line
@@ -6301,7 +6310,7 @@ const idb = (() => {
   };
 })();
 function persist(e) {
-  const { img, thumb, ...rest } = e;
+  const { img, thumb, backImg, ...rest } = e;
   // a cut-out's flag and its backdrop live on the picture, which isn't stored, so they're saved alongside it
   idb.put({ ...rest, cutOut: !!(img && img.cutOut), bdBlob: (img && img.backdropBlob) || null }).catch(() => {});
 }
@@ -6399,6 +6408,11 @@ function renderSheet() {
     n.oninput = () => { const v = Math.max(1, Math.min(99, parseInt(n.value) || 1)); e.copies = v; persist(e); updateCount(); };
     const times = document.createElement('span'); times.className = 'hint'; times.textContent = 'Copies';
     ctl.append(times, n);
+    const bk = document.createElement('select'); bk.id = 'back-' + e.id; bk.title = 'Card back for this card (print-shop zip)'; bk.setAttribute('aria-label', 'Card back for ' + (e.form.name || 'card'));
+    for (const [v, t] of [['', 'Sheet’s back'], ['plain', 'Plain back'], ['image', e.backImg ? 'Own back ✓' : 'Own back…'], ['none', 'No back']]) bk.add(new Option(t, v));
+    bk.value = e.back || '';
+    bk.onchange = () => { if (bk.value === 'image') { pickEntryBack(e); return; } e.back = bk.value; persist(e); };
+    ctl.append(bk);
     if (e.kind === 'made') { const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Edit'; b.onclick = () => editEntry(e.id); ctl.append(b); }
     const x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '✕'; x.title = 'Remove from sheet'; x.setAttribute('aria-label', 'Remove ' + (e.form.name || 'card') + ' from sheet'); x.onclick = () => removeEntry(e.id);
     ctl.append(x);
@@ -6409,7 +6423,7 @@ function renderSheet() {
 }
 function updateCount() {
   const total = sheet.reduce((s, e) => s + e.copies, 0), pages = Math.ceil(total / 9);
-  $('sheetCount').textContent = total ? `${total} card${total > 1 ? 's' : ''} · ${pages} page${pages > 1 ? 's' : ''} · 9 per page` : 'No cards yet.';
+  $('sheetCount').textContent = total ? `${total} card${total > 1 ? 's' : ''} · ${pages} page${pages > 1 ? 's' : ''} · 9 per page${orderFit(total)}` : 'No cards yet.';
   $('savePdf').disabled = !total; $('saveZip').disabled = !total;
 }
 async function saveZip() {
@@ -6417,26 +6431,69 @@ async function saveZip() {
   if (!window.JSZip) { status.textContent = 'The zip builder didn’t load. Check your internet connection and reload the page.'; return; }
   const btn = $('saveZip'); btn.disabled = true;
   try {
-    const zip = new window.JSZip(), used = new Map(), missing = [];
+    // Files are numbered in sheet order (001, 002…) so a print shop's upload keeps the order; with "one file per
+    // copy" each copy is its own file, for shops that fill one slot per file. When cards have different backs,
+    // each front gets a back with the same number in backs/.
+    const zip = new window.JSZip(), missing = [], dpi = +$('zipDpi').value || 800, each = $('zipEach').checked;
+    const total = sheet.reduce((s, e) => s + (each ? e.copies : 1), 0), pad = Math.max(3, String(total).length);
+    const backKey = e => e.back === 'image' ? (e.backImg ? 'img:' + e.id : 'sheet') : e.back || 'sheet';
+    const mixed = new Set(sheet.map(backKey)).size > 1, backs = new Map();
+    const backFor = async e => {
+      const key = backKey(e); if (backs.has(key)) return backs.get(key);
+      const c = key === 'sheet' ? backPng(dpi / 300) : key === 'none' ? null : key === 'plain' ? plainBack(dpi / 300)
+        : cardPng({}, { img: e.backImg, finished: true, hasBleed: Math.abs(e.backImg.naturalWidth / e.backImg.naturalHeight - 2.75 / 3.75) < .006 }, dpi, true);
+      const blob = c ? await new Promise(r => c.toBlob(r, 'image/png')) : null; backs.set(key, blob); return blob;
+    };
+    let num = 0;
     for (let i = 0; i < sheet.length; i++) {
       const e = sheet[i]; status.textContent = `Rendering card ${i + 1} of ${sheet.length}…`;
       if (e.kind === 'made') { await fontsReadyFor(e.form); if (!(e.form.artist || '').trim() && !e.form.aiArt) missing.push(e.form.name || 'Untitled'); }
-      const c = e.kind === 'made' ? cardPng(e.form, { img: e.img, zoom: e.zoom, ox: e.ox, oy: e.oy }, 800, true) : cardPng({}, { img: e.img, finished: true, hasBleed: e.hasBleed }, 800, true);
+      const c = e.kind === 'made' ? cardPng(e.form, { img: e.img, zoom: e.zoom, ox: e.ox, oy: e.oy }, dpi, true) : cardPng({}, { img: e.img, finished: true, hasBleed: e.hasBleed }, dpi, true);
       const blob = await new Promise(r => c.toBlob(r, 'image/png'));
-      let base = fileBase(e.form && e.form.name); const n = (used.get(base) || 0) + 1; used.set(base, n);
-      zip.file(`${base}${n > 1 ? ' ' + n : ''}${e.copies > 1 ? ` (x${e.copies})` : ''}.png`, blob);
+      const base = fileBase(e.form && e.form.name), back = mixed ? await backFor(e) : null;
+      for (let k = 0; k < (each ? e.copies : 1); k++) {
+        const no = String(++num).padStart(pad, '0');
+        zip.file(`${no} ${base}${!each && e.copies > 1 ? ` (x${e.copies})` : ''}.png`, blob);
+        if (back) zip.file(`backs/${no} back.png`, back);
+      }
       await new Promise(r => setTimeout(r, 0));
     }
-    const back = backPng(800 / 300);
-    if (back) zip.file('back.png', await new Promise(r => back.toBlob(r, 'image/png')));
+    if (!mixed) { const back = await backFor(sheet[0] || {}); if (back) zip.file('back.png', back); }
     status.textContent = 'Zipping…';
     const out = await zip.generateAsync({ type: 'blob' });
-    await saveBlob(out, 'proxy-sheet-800dpi-bleed.zip', status);
+    await saveBlob(out, `proxy-sheet-${dpi}dpi-bleed.zip`, status);
     if (missing.length) status.textContent += ` · No artist credit on: ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? '…' : ''}`;
   } catch (err) { status.textContent = 'Couldn’t build the zip: ' + (err.message || err); }
   btn.disabled = !sheet.length;
 }
 $('saveZip').onclick = saveZip;
+// "Print shop's order sizes": shops that price by set order sizes charge the same for any count up to the next size,
+// so the card count shows the size it falls in and the free slots left.
+function orderSizes() { return [...new Set(($('orderSizes').value.match(/\d+/g) || []).map(Number).filter(n => n > 0))].sort((a, b) => a - b); }
+function orderFit(total) {
+  const sizes = orderSizes(); if (!sizes.length) return '';
+  const fit = sizes.find(n => n >= total);
+  if (!fit) return ` · more than your largest order size (${sizes[sizes.length - 1]})`;
+  return fit === total ? ` · exactly fills the ${fit} order size` : ` · fits the ${fit} order size, ${fit - total} free slot${fit - total > 1 ? 's' : ''}`;
+}
+let backTarget = null;
+function pickEntryBack(e) { backTarget = e; $('entryBackFile').click(); }
+$('entryBackFile').onchange = async ev => {
+  const f = ev.target.files[0], e = backTarget; ev.target.value = ''; backTarget = null;
+  if (e && f) {
+    try { e.backImg = await loadImage(URL.createObjectURL(f)); e.backBlob = f; e.back = 'image'; persist(e); sheetStatus().textContent = `Card back for “${e.form.name || 'Untitled'}” set to “${f.name}”.`; }
+    catch (err) { sheetStatus().textContent = 'That card back couldn’t be read.'; }
+  }
+  renderSheet();
+};
+$('entryBackFile').addEventListener('cancel', () => { backTarget = null; renderSheet(); }); // put the card's back menu back
+for (const [id, def] of [['zipDpi', '800'], ['orderSizes', '']]) {
+  try { const v = localStorage.getItem('proxyforge.' + id); if (v != null) $(id).value = v || def; } catch (e) {}
+  $(id).addEventListener('change', () => { try { localStorage.setItem('proxyforge.' + id, $(id).value); } catch (e) {} });
+}
+try { if (localStorage.getItem('proxyforge.zipEach') === '0') $('zipEach').checked = false; } catch (e) {}
+$('zipEach').addEventListener('change', () => { try { localStorage.setItem('proxyforge.zipEach', $('zipEach').checked ? '1' : '0'); } catch (e) {} });
+$('orderSizes').addEventListener('input', updateCount);
 // Adds a 1/8" bleed to a finished card image that has none, at the image's own resolution (its pixels are kept
 // exactly; only the edge is added). Rounded corners (transparent, or on a plain background) are squared off first
 // by carrying the straight border next to them into the corner. Then a card with a solid border has that border
@@ -6643,7 +6700,8 @@ async function restoreSheet() {
         img.cutOut = !!r.cutOut;
         if (r.bdBlob) { try { img.backdrop = await loadImage(URL.createObjectURL(r.bdBlob)); img.backdropBlob = r.bdBlob; } catch (err) {} }
       }
-      const { cutOut, bdBlob, ...rr } = r, e = { ...rr, img }; if (e.kind === 'made') await fontsReadyFor(e.form); makeThumb(e); sheet.push(e);
+      const { cutOut, bdBlob, ...rr } = r, e = { ...rr, img };
+      if (r.backBlob) { try { e.backImg = await loadImage(URL.createObjectURL(r.backBlob)); } catch (err) { e.back = ''; } } if (e.kind === 'made') await fontsReadyFor(e.form); makeThumb(e); sheet.push(e);
     } catch (err) {}
   }
   renderSheet();
