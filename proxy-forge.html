@@ -361,9 +361,10 @@ h3.sub { margin: 4px 0 0; font-family: var(--f-display); font-size: 14px; font-w
               <option value="whole">Whole picture (blurred copy behind)</option>
             </select>
           </label>
-          <div class="actions" style="align-self:end"><button type="button" id="cutBg">Remove plain background</button></div>
+          <div class="actions" style="align-self:end"><button type="button" id="cutBg">Remove plain background</button>
+            <button type="button" id="bdPick">Add backdrop picture</button><input type="file" id="bdFile" accept="image/*" hidden></div>
         </div>
-        <span class="hint" style="margin-top:-6px">“Whole picture” shows all of a picture that doesn't match the art area's shape. “Remove plain background” cuts a character out of a white, light grey or checkerboard background; the card's color shows behind it.</span>
+        <span class="hint" style="margin-top:-6px">“Whole picture” shows all of a picture that doesn't match the art area's shape. “Remove plain background” cuts a character out of a white, light grey or checkerboard background; the card's color shows behind it. “Add backdrop picture” puts a second picture (a scene, a sky, a texture) behind a cut-out or a transparent PNG instead.</span>
         <div class="row">
           <label for="artFx">Art filter
             <select id="artFx">
@@ -1666,12 +1667,19 @@ function drawArt(g, rect, img, fw = W, fh = H) {
   if (!img || !img.naturalWidth) { g.fillStyle = '#222'; g.fillRect(rect.x, rect.y, rect.w, rect.h); return; }
   const src = fxImage(img, curFx);
   const whole = curFx && curFx.artFit === 'whole';
-  if (img.cutOut) { // a cut-out character: a soft glow in the card's color behind it
+  const bd = img.backdrop && img.backdrop.naturalWidth ? img.backdrop : null;
+  if (bd) { // a backdrop picture behind a cut-out or transparent picture: fills the art area, a little darker so the character stands out
+    const k = Math.max(rect.w / bd.naturalWidth, rect.h / bd.naturalHeight), bw = bd.naturalWidth * k, bh = bd.naturalHeight * k;
+    g.save(); g.beginPath(); g.rect(rect.x, rect.y, rect.w, rect.h); g.clip();
+    if ('filter' in g) g.filter = 'brightness(.78)';
+    g.drawImage(fxImage(bd, curFx), rect.x + (rect.w - bw) / 2, rect.y + (rect.h - bh) / 2, bw, bh);
+    g.restore();
+  } else if (img.cutOut) { // a cut-out character: a soft glow in the card's color behind it
     const col = TINT[cardColor(curFx || {})] || TINT.C, gr = g.createRadialGradient(rect.x + rect.w / 2, rect.y + rect.h * .42, 0, rect.x + rect.w / 2, rect.y + rect.h * .42, Math.max(rect.w, rect.h) * .75);
     gr.addColorStop(0, mixHex(col, '#ffffff', .18)); gr.addColorStop(.6, col); gr.addColorStop(1, mixHex(col, '#000000', .65));
     g.fillStyle = gr; g.fillRect(rect.x, rect.y, rect.w, rect.h);
   }
-  if (whole && !img.cutOut) { // the gaps around the whole picture get a blurred, darkened copy of it
+  if (whole && !img.cutOut && !bd) { // the gaps around the whole picture get a blurred, darkened copy of it
     const k = Math.max(rect.w / img.naturalWidth, rect.h / img.naturalHeight) * 1.08, bw = img.naturalWidth * k, bh = img.naturalHeight * k;
     g.save(); g.beginPath(); g.rect(rect.x, rect.y, rect.w, rect.h); g.clip();
     if ('filter' in g) g.filter = 'blur(18px) brightness(.45)';
@@ -5697,6 +5705,7 @@ function draw() {
   cancelAnimationFrame(raf);
   raf = requestAnimationFrame(() => {
     const o = readForm();
+    $('bdPick').textContent = st.img && st.img.backdrop ? 'Remove backdrop picture' : 'Add backdrop picture';
     ctx.setTransform(RES, 0, 0, RES, 0, 0);
     render(ctx, o, false);
     drawGuides(ctx, o);
@@ -6121,6 +6130,26 @@ $('cutBg').onclick = () => {
     img.src = URL.createObjectURL(blob);
   }, 'image/png');
 };
+// The backdrop belongs to the picture it sits behind: a copy of the picture carries it, so cards already on the
+// print sheet keep theirs until they're updated.
+function withBackdrop(bd, blob) {
+  const img = new Image();
+  img.onload = () => {
+    st.prev = { img: st.img, blob: st.blob, zoom: st.zoom, ox: st.ox, oy: st.oy, sample: st.sample };
+    img.cutOut = st.img.cutOut; if (bd) { img.backdrop = bd; img.backdropBlob = blob; }
+    st.img = img; st.edits++;
+    $('status').textContent = bd ? 'Backdrop added. It shows wherever the picture is see-through.' : 'Backdrop removed.'; draw();
+  };
+  img.src = st.img.src;
+}
+$('bdPick').onclick = () => {
+  if (!st.img || st.sample) { $('status').textContent = 'Add your own picture first, then a backdrop to go behind it.'; return; }
+  if (st.img.backdrop) withBackdrop(null); else $('bdFile').click();
+};
+$('bdFile').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f || !st.img) return;
+  try { withBackdrop(await loadImage(URL.createObjectURL(f)), f); } catch (err) { $('status').textContent = 'Couldn’t open that picture.'; }
+};
 $('resetArt').onclick = () => { st.zoom = 1; st.ox = 0; st.oy = 0; $('zoom').value = 1; draw(); };
 $('save').onclick = () => exportPng(false);
 $('setCode').addEventListener('input', () => { $('setCodeHint').textContent = 'Uses the symbol from Scryfall instead of your own. Clear it to use your own symbol.'; });
@@ -6273,7 +6302,8 @@ const idb = (() => {
 })();
 function persist(e) {
   const { img, thumb, ...rest } = e;
-  idb.put(rest).catch(() => {});
+  // a cut-out's flag and its backdrop live on the picture, which isn't stored, so they're saved alongside it
+  idb.put({ ...rest, cutOut: !!(img && img.cutOut), bdBlob: (img && img.backdropBlob) || null }).catch(() => {});
 }
 const newId = () => 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
@@ -6609,7 +6639,11 @@ async function restoreSheet() {
   for (const r of rows) {
     try {
       const img = r.blob ? await loadImage(URL.createObjectURL(r.blob)) : (st.sampleImg.complete ? st.sampleImg : await loadImage(st.sampleImg.src));
-      const e = { ...r, img }; if (e.kind === 'made') await fontsReadyFor(e.form); makeThumb(e); sheet.push(e);
+      if (r.blob) {
+        img.cutOut = !!r.cutOut;
+        if (r.bdBlob) { try { img.backdrop = await loadImage(URL.createObjectURL(r.bdBlob)); img.backdropBlob = r.bdBlob; } catch (err) {} }
+      }
+      const { cutOut, bdBlob, ...rr } = r, e = { ...rr, img }; if (e.kind === 'made') await fontsReadyFor(e.form); makeThumb(e); sheet.push(e);
     } catch (err) {}
   }
   renderSheet();
