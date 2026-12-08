@@ -631,7 +631,7 @@ h3.sub { margin: 4px 0 0; font-family: var(--f-display); font-size: 14px; font-w
           </div>
           <h3>Mana symbols in this layer</h3>
           <div class="row">
-            <label>Style <select id="L-pip"><option value="inherit">Same as card</option><option value="classic">Classic colored</option><option value="flat">Flat colored</option><option value="outline">Outline</option><option value="solid">Solid color</option><option value="glyph">Symbol only</option><option value="pixel">Pixel</option><option value="letters">Plain letters (2W)</option></select></label>
+            <label>Style <select id="L-pip"><option value="inherit">Same as card</option><option value="classic">Classic colored</option><option value="flat">Flat colored</option><option value="outline">Outline</option><option value="inked">Outline colored</option><option value="solid">Solid color</option><option value="glyph">Symbol only</option><option value="pixel">Pixel</option><option value="letters">Plain letters (2W)</option></select></label>
             <label>Keywords <select id="L-kw"><option value="none">Plain</option><option value="color">Colored capitals</option><option value="chip">Highlighted tags</option></select></label>
             <label>Keyword color <input type="color" id="L-kwColor"></label>
             <label>Symbol color <input type="color" id="L-pipColor"></label>
@@ -1192,7 +1192,9 @@ function drawSym(g, code, x, y, d, shadow = true) { // x,y = top-left
   }
   const parts = code.split('/'), hybrid = parts.length === 2 && parts[1] !== 'P';
   const cx = x + d / 2, cy = y + d / 2, r = d / 2;
-  const { kind, color } = curPip, filled = kind === 'classic' || kind === 'flat' || kind === 'letters';
+  let { kind, color } = curPip;
+  if (kind === 'inked') { kind = 'outline'; if (/^[WUBRG]$/.test(parts[0])) color = TINT[parts[0]]; } // an outline in each colour's own ink; generic mana keeps the layer's ink
+  const filled = kind === 'classic' || kind === 'flat' || kind === 'letters';
   const ink = filled ? '#111' : kind === 'solid' ? (lum(color) > .55 ? '#111' : '#fff') : color;
   const t = g.getTransform(), scale = Math.hypot(t.a, t.b) || 1;
   const put = (c, gx, gy, gs) => { // Letters colored: the colour's letter in place of its drawing; everything else keeps its glyph
@@ -3454,7 +3456,7 @@ const PRESETS = {
     { src: 'cost', x: 516, y: 52, w: 180, size: 40, align: 'right', pip: 'classic', effect: 'none' },
     { src: 'art', x: 44, y: 136, w: 662, h: 456, bg: 'box', rad: 2, bdW: 6, bdColor: '#060607', effect: 'none' },
     { src: 'type', x: 30, y: 608, w: 690, size: 26, font: 'notojp', color: '#f4e6c8', fit: true, bg: 'burntplank', tintBg: 'main', bgColor: '#7a4a2a', bgOp: 1, pad: 14, effect: 'shadow', effColor: '#000000', effSize: 1.2 },
-    { src: 'rulesflavor', x: 44, y: 682, w: 662, h: 238, size: 31, font: 'crimson', color: '#1b140e', lh: 1.18, bg: 'burntplank', bgColor: '#dcc39a', grain: .35, bgOp: 1, pad: 24, pip: 'classic', effect: 'none' },
+    { src: 'rulesflavor', x: 44, y: 682, w: 662, h: 238, size: 31, font: 'crimson', color: '#140d07', lh: 1.18, bg: 'burntplank', bgColor: '#e6d2ab', grain: .2, bgOp: 1, pad: 24, pip: 'classic', effect: 'none' },
     { src: 'pt', x: 580, y: 932, w: 130, size: 34, font: 'notojp', color: '#f4e6c8', align: 'center', bg: 'burntplank', tintBg: 'main', bgColor: '#7a4a2a', bgOp: 1, pad: 12, effect: 'shadow', effColor: '#000000', effSize: 1.2 },
     { src: 'credit', x: 44, y: 990, w: 520, size: 13, font: 'plex', color: '#f4e6c8', effect: 'shadow', effColor: '#000000', effSize: 1 },
   ],
@@ -3748,16 +3750,17 @@ const PRESETS = {
   ],
   handdrawn: () => [
     { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, bg: 'box', bgColor: '#f6f5f0', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
-    { src: 'custom', text: '\u00a0', x: 10, y: 10, w: 730, h: 1030, bg: 'box', bgColor: '#000000', bgOp: 0, pad: 0, rad: 46, bdW: 10, bdColor: '#151515', effect: 'none' },
+    // the frame, rules and P/T circle are drawn in the card's colour (a marker per colour); the words stay graphite
+    { src: 'custom', text: '\u00a0', x: 10, y: 10, w: 730, h: 1030, bg: 'box', bgColor: '#000000', bgOp: 0, pad: 0, rad: 46, bdW: 10, tintBd: 'main', bdColor: '#151515', effect: 'none' },
     { src: 'name', x: 40, y: 34, w: 540, size: 64, font: 'shadows', upper: true, color: '#3a3a3c', align: 'center', fit: true, effect: 'none' },
-    { src: 'cost', x: 552, y: 34, w: 172, size: 42, align: 'right', pip: 'outline', pipColor: '#3a3a3c', effect: 'none' },
-    { src: 'custom', text: '\u00a0', x: 26, y: 128, w: 698, h: 3, bg: 'box', bgColor: '#2a2a2c', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
+    { src: 'cost', x: 552, y: 34, w: 172, size: 42, align: 'right', pip: 'inked', pipColor: '#3a3a3c', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 26, y: 128, w: 698, h: 3, bg: 'box', tintBg: 'main', bgColor: '#2a2a2c', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
     { src: 'art', x: 26, y: 132, w: 698, h: 560, bg: 'box', effect: 'none' },
-    { src: 'custom', text: '\u00a0', x: 26, y: 692, w: 698, h: 3, bg: 'box', bgColor: '#2a2a2c', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
-    { src: 'rulesflavor', x: 60, y: 712, w: 630, h: 160, size: 44, font: 'shadows', upper: true, color: '#2a2a2c', align: 'center', vmid: true, pip: 'outline', pipColor: '#2a2a2c', effect: 'none' },
-    { src: 'custom', text: '\u00a0', x: 26, y: 890, w: 698, h: 3, bg: 'box', bgColor: '#2a2a2c', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 26, y: 692, w: 698, h: 3, bg: 'box', tintBg: 'main', bgColor: '#2a2a2c', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
+    { src: 'rulesflavor', x: 60, y: 712, w: 630, h: 160, size: 44, font: 'shadows', upper: true, color: '#2a2a2c', align: 'center', vmid: true, pip: 'inked', pipColor: '#2a2a2c', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 26, y: 890, w: 698, h: 3, bg: 'box', tintBg: 'main', bgColor: '#2a2a2c', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
     { src: 'type', x: 50, y: 902, w: 470, h: 84, size: 32, font: 'shadows', upper: true, color: '#2a2a2c', lh: 1.2, vmid: true, effect: 'none' },
-    { src: 'custom', text: '\u00a0', x: 540, y: 870, w: 260, h: 260, bg: 'box', bgColor: '#000000', bgOp: 0, pad: 0, rad: 130, bdW: 3, bdColor: '#2a2a2c', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 540, y: 870, w: 260, h: 260, bg: 'box', bgColor: '#000000', bgOp: 0, pad: 0, rad: 130, bdW: 3, tintBd: 'main', bdColor: '#2a2a2c', effect: 'none' },
     { src: 'pt', x: 580, y: 930, w: 140, size: 66, font: 'shadows', color: '#2a2a2c', align: 'center', effect: 'none' },
     { src: 'credit', x: 50, y: 990, w: 480, size: 20, font: 'plex', color: '#55555a', effect: 'none' },
   ],
@@ -3878,12 +3881,12 @@ const PRESETS = {
     { src: 'credit', x: 50, y: 978, w: 650, size: 16, font: 'plex', color: '#ffffff', effect: 'none' },
   ],
   scrawl: () => [
-    { src: 'name', x: 30, y: 36, w: 690, size: 74, font: 'pacifico', color: '#3fb6ff', align: 'center', fit: true, effect: 'outline', effColor: '#0b1a33' },
+    { src: 'name', x: 30, y: 36, w: 690, size: 74, font: 'pacifico', color: '#3fb6ff', tintInk: 'bright', align: 'center', fit: true, effect: 'outline', effColor: '#10141c' },
     { src: 'type', x: 480, y: 160, w: 230, size: 34, font: 'marker', color: '#ffffff', align: 'center', effect: 'shadow' },
     // Right-aligned from x470: at x40 the row ran from x52 leftward for any cost past a couple of symbols,
     // which put the first pip off the card.
-    { src: 'cost', x: 250, y: 170, w: 220, size: 40, align: 'right', pip: 'glyph', pipColor: '#ffffff', effect: 'shadow' },
-    { src: 'rules', x: 30, y: 300, w: 250, size: 32, font: 'caveat', color: '#ffffff', effect: 'shadow' },
+    { src: 'cost', x: 250, y: 170, w: 220, size: 40, align: 'right', pip: 'flat', effect: 'shadow' },
+    { src: 'rules', x: 30, y: 300, w: 250, size: 32, font: 'caveat', color: '#ffffff', pip: 'glyph', pipColor: '#ffffff', effect: 'shadow' },
     { src: 'flavor', x: 470, y: 520, w: 250, size: 30, font: 'caveat', color: '#ffffff', effect: 'shadow' },
     { src: 'pt', x: 590, y: 880, w: 120, size: 60, font: 'marker', color: '#ffffff', align: 'center', effect: 'shadow' },
     { src: 'credit', x: 40, y: 978, w: 600, size: 16, font: 'caveat', color: '#ffffff', effect: 'shadow' },
@@ -5237,25 +5240,37 @@ function drawCharWood(g, L, bx, by, bw, bh) {
   const rnd = rng(Math.round(bx * 3 + by * 7 + bw)), ph = +L.plank || 150;
   g.save(); g.beginPath(); g.rect(bx, by, bw, bh); g.clip();
   g.fillStyle = '#060607'; g.fillRect(bx, by, bw, bh);
-  for (let y0 = by; y0 < by + bh; y0 += ph) {
-    const top = y0 + 4, h0 = ph - 8;
-    g.fillStyle = '#121215'; g.fillRect(bx, top, bw, h0);
-    for (let y = top + 2; y < top + h0 - 8; ) { // rows of narrow, uneven blocks: the "alligator" crackle of charred cedar
-      const ch = 16 + rnd() * 12; let x = bx - rnd() * 14;
+  for (let y0 = by; y0 < by + bh; ) { // planks of uneven widths, each burnt differently
+    const pH = ph * (.75 + rnd() * .55), top = y0 + 3, h0 = pH - 6;
+    g.fillStyle = '#0d0d10'; g.fillRect(bx, top, bw, h0);
+    // the char's sheen drifts along the board in slow, overlapping waves, so no stretch looks like the next
+    const waves = [0, 1, 2].map(() => [.004 + rnd() * .012, rnd() * 7, .4 + rnd() * .6]);
+    const sheen = x => waves.reduce((s, [f, p, a]) => s + Math.sin(x * f + p) * a, 0) / 2;
+    const scale = .7 + rnd() * .7; // some boards burn to fine crackle, some to big scales
+    for (let y = top + 1; y < top + h0 - 4; ) { // the "alligator" crackle: rows of uneven blocks split by dark fissures
+      const ch = (12 + rnd() * 16) * scale; let x = bx - rnd() * 20;
       while (x < bx + bw) {
-        const cw = 7 + rnd() * 14, v = 28 + rnd() * 20 | 0, hh = ch * (.72 + rnd() * .3), dy = (rnd() - .5) * 4;
-        g.fillStyle = 'rgb(' + v + ',' + v + ',' + (v + 4) + ')'; g.beginPath(); g.roundRect(x + 1.2, y + dy + 1.5, cw - 2.4, hh - 3, 3.5); g.fill();
-        g.fillStyle = 'rgba(255,255,255,' + (.05 + rnd() * .1).toFixed(3) + ')'; g.fillRect(x + 2.4, y + dy + 1.5, cw - 4.8, 1.4);
+        const cw = (6 + rnd() * rnd() * 34) * scale, hh = Math.min(ch * (.7 + rnd() * .35), top + h0 - y - 1);
+        if (hh < 4) break;
+        const v = Math.max(14, Math.min(70, 30 + sheen(x) * 16 + (rnd() - .5) * 18)) | 0;
+        const j = () => (rnd() - .5) * Math.min(cw, hh) * .22, gap = 1 + rnd() * 1.8; // jittered corners: cracks, not bricks
+        g.fillStyle = 'rgb(' + v + ',' + v + ',' + (v + 3) + ')'; g.beginPath();
+        g.moveTo(x + gap + j(), y + gap + j()); g.lineTo(x + cw - gap + j(), y + gap + j());
+        g.lineTo(x + cw - gap + j(), y + hh - gap + j()); g.lineTo(x + gap + j(), y + hh - gap + j()); g.closePath(); g.fill();
+        if (v > 34) { g.fillStyle = 'rgba(255,255,255,' + ((v - 30) / 260).toFixed(3) + ')'; g.fillRect(x + gap + 1, y + gap, cw - gap * 2 - 2, 1.2); } // glossy lip
         x += cw;
       }
-      y += ch * .86;
+      y += ch * (.8 + rnd() * .15);
+    }
+    for (let c = rnd() * 3 | 0; c > 0; c--) { // a long check running with the grain
+      const cy = top + h0 * (.2 + rnd() * .6), x0 = bx + rnd() * bw, len = 80 + rnd() * 260;
+      g.strokeStyle = 'rgba(0,0,0,.85)'; g.lineWidth = 1.5 + rnd() * 2; g.beginPath(); g.moveTo(x0, cy);
+      for (let x = x0; x < x0 + len; x += 10) g.lineTo(x, cy + (rnd() - .5) * 3);
+      g.stroke();
     }
     const sh = g.createLinearGradient(0, top, 0, top + h0); // each plank a touch darker toward its lower edge
     sh.addColorStop(0, 'rgba(255,255,255,.03)'); sh.addColorStop(1, 'rgba(0,0,0,.35)'); g.fillStyle = sh; g.fillRect(bx, top, bw, h0);
-    if (rnd() < .6) { // a knot
-      const kx = bx + rnd() * bw, ky = top + h0 * (.3 + rnd() * .4); g.strokeStyle = 'rgba(0,0,0,.7)';
-      for (let k = 1; k <= 4; k++) { g.lineWidth = 2; g.beginPath(); g.ellipse(kx, ky, k * 9, k * 4.5, 0, 0, Math.PI * 2); g.stroke(); }
-    }
+    y0 += pH;
   }
   g.restore();
 }
@@ -5275,12 +5290,13 @@ function drawBurntPlank(g, L, bx, by, bw, bh) {
     for (let x = bx; x <= bx + bw + 8; x += 8) { const y = y0 + Math.sin(x * fr + ph) * amp + Math.sin(x * fr * 2.7 + ph0) * amp * .35; x === bx ? g.moveTo(x, y) : g.lineTo(x, y); }
     g.stroke();
   }
-  if (bw > 260) { // a knot with its grain swirling round it
+  if (bw > 260 && bh > 120 && k0 >= .5) { // a knot with its grain swirling round it (not on a narrow bar or quiet board, where it sits behind the text)
     const kx = bx + bw * (.25 + rnd() * .5), ky = by + bh * (.35 + rnd() * .3);
     for (let k = 1; k <= 6; k++) { g.strokeStyle = 'rgba(12,7,3,' + (.55 * k0).toFixed(3) + ')'; g.lineWidth = 1.6; g.beginPath(); g.ellipse(kx, ky, k * 11, Math.min(bh * .45, k * 4.2), 0, 0, Math.PI * 2); g.stroke(); }
     g.fillStyle = 'rgba(12,7,3,' + (.7 * k0).toFixed(3) + ')'; g.beginPath(); g.ellipse(kx, ky, 7, 3.5, 0, 0, Math.PI * 2); g.fill();
   }
-  for (const [x0, y0, x1, y1, d] of [[0, by, 0, by + bh * .22, 1], [0, by + bh, 0, by + bh * .78, 1], [bx, 0, bx + Math.min(40, bw * .1), 0, 1], [bx + bw, 0, bx + bw - Math.min(40, bw * .1), 0, 1]]) {
+  const quiet = k0 < .5, ed = quiet ? Math.min(bh * .22, 20) : bh * .22, es = Math.min(quiet ? 20 : 40, bw * .1); // a quiet board chars only a thin rim, so text near its edges stays clear
+  for (const [x0, y0, x1, y1, d] of [[0, by, 0, by + ed, 1], [0, by + bh, 0, by + bh - ed, 1], [bx, 0, bx + es, 0, 1], [bx + bw, 0, bx + bw - es, 0, 1]]) {
     const e = g.createLinearGradient(x0, y0, x1, y1); e.addColorStop(0, 'rgba(6,4,2,.85)'); e.addColorStop(1, 'rgba(6,4,2,0)'); g.fillStyle = e; g.fillRect(bx, by, bw, bh); // charred edges
   }
   g.restore();
@@ -7344,7 +7360,7 @@ const STYLES = [
   { id: 'showcase', name: 'Showcase', f: { layout: 'panel', border: '#a9abae', titleFont: 'Cinzel', shade: '0.8', pipStyle: 'flat', pipColor: '#ffffff' } },
   { id: 'noir', name: 'Noir', f: { layout: 'fade', border: 'none', titleFont: 'Playfair Display', shade: '0.85', pipStyle: 'glyph', pipColor: '#ffffff', artFx: 'bw', fxAmt: '0.7' } },
   { id: 'popart', name: 'Pop art', preset: 'comic', f: { layout: 'custom', border: '#0b0b0c', pipStyle: 'outline', pipColor: '#ffffff', artFx: 'pop', fxAmt: '0.45' } },
-  { id: 'riso', name: 'Risograph', f: { layout: 'panel', border: '#f3f1ec', titleFont: 'Righteous', shade: '0.8', pipStyle: 'solid', pipColor: '#ff6b4a', artFx: 'duotone', fxDark: '#0b2545', fxLight: '#ff8fd8', fxAmt: '0.55' } },
+  { id: 'riso', name: 'Risograph', f: { layout: 'panel', border: '#f3f1ec', titleFont: 'Righteous', shade: '0.8', pipStyle: 'flat', artFx: 'duotone', fxDark: '#0b2545', fxLight: '#ff8fd8', fxAmt: '0.55' } },
   { id: 'retrogame', name: 'Retro game', preset: 'retro', f: { layout: 'custom', border: '#0b0b0c', pipStyle: 'classic', pipColor: '#ffffff', wear: 'light' } },
   { id: 'modern', name: 'Modern game', preset: 'modern', f: { layout: 'custom', border: 'none', pipStyle: 'flat', pipColor: '#ffffff', gloss: true } },
   { id: 'vhs', name: 'VHS tape', preset: 'vhs', f: { layout: 'custom', border: '#0b0b0c', pipStyle: 'classic', pipColor: '#ffffff', wear: 'worn', gloss: true } },
