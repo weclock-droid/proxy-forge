@@ -3841,11 +3841,11 @@ const PRESETS = {
     { src: 'credit', x: 60, y: 980, w: 560, size: 15, font: 'plex', color: '#f2c230', align: 'center', ls: 1.5, upper: true, effect: 'none' },
   ],
   strips: () => [
-    { src: 'name', x: 42, y: 44, w: 80, h: 900, size: 60, font: 'pirata', color: '#efe6d2', vert: true, lh: .86, bg: 'box', bgColor: '#b0281e', bgOp: 1, pad: 12, rad: 0, effect: 'none' },
-    { src: 'cost', x: 470, y: 50, w: 236, size: 38, align: 'right', pip: 'solid', pipColor: '#efe6d2', effect: 'none' },
-    { src: 'type', x: 150, y: 56, w: 300, size: 28, font: 'pirata', color: '#efe6d2', bg: 'strips', bgColor: '#b0281e', bgOp: 1, pad: 10, rad: 0, effect: 'none' },
-    { src: 'rulesflavor', x: 150, y: 590, w: 540, h: 320, size: 40, font: 'pirata', color: '#efe6d2', align: 'right', lh: 1.5, rot: -2, bg: 'strips', bgColor: '#b0281e', bgOp: .95, pad: 12, rad: 0, effect: 'none', pip: 'solid', pipColor: '#efe6d2' },
-    { src: 'pt', x: 560, y: 905, w: 140, size: 52, font: 'pirata', color: '#efe6d2', align: 'right', bg: 'strips', bgColor: '#b0281e', bgOp: 1, pad: 12, rad: 0, effect: 'none' },
+    { src: 'name', x: 42, y: 44, w: 80, h: 900, size: 60, font: 'pirata', color: '#efe6d2', tintInk: 'paperInk', vert: true, lh: .86, bg: 'strips', tintBg: 'paper', bgColor: '#b0281e', bgOp: 1, pad: 12, rad: 0, effect: 'none' },
+    { src: 'cost', x: 470, y: 50, w: 236, size: 38, align: 'right', pip: 'flat', effect: 'none' },
+    { src: 'type', x: 150, y: 56, w: 300, size: 28, font: 'pirata', color: '#efe6d2', tintInk: 'paperInk', bg: 'strips', tintBg: 'paper', bgColor: '#b0281e', bgOp: 1, pad: 10, rad: 0, effect: 'none' },
+    { src: 'rulesflavor', x: 150, y: 590, w: 540, h: 320, size: 40, font: 'pirata', color: '#efe6d2', tintInk: 'paperInk', align: 'right', lh: 1.5, rot: -2, bg: 'strips', tintBg: 'paper', bgColor: '#b0281e', bgOp: .95, pad: 12, rad: 0, effect: 'none', pip: 'flat' },
+    { src: 'pt', x: 560, y: 905, w: 140, size: 52, font: 'pirata', color: '#efe6d2', tintInk: 'paperInk', align: 'right', bg: 'strips', tintBg: 'paper', bgColor: '#b0281e', bgOp: 1, pad: 12, rad: 0, effect: 'none' },
     { src: 'credit', x: 150, y: 980, w: 400, size: 15, font: 'plex', color: '#efe6d2', effect: 'shadow' },
   ],
   poster: () => [
@@ -4093,6 +4093,8 @@ function artShape(g, x, y, w, h, arch, rad, crt) {
 // Card-color tints for layers marked tintBg / tintInk: 'main' is a strong color, 'pale' a light one, 'deep' a dark one.
 const NEON = { W: '#fff3c4', U: '#29c6ff', B: '#b45cff', R: '#ff3b47', G: '#2bff88', M: '#ffd21f', A: '#c9d3de', L: '#ffb547', C: '#9aa6b2' };
 const PASTEL = { W: '#e2e690', U: '#bdeeee', B: '#e0c8e6', R: '#e8a892', G: '#a6d6ae', M: '#f1d98e', A: '#d4d8dc', L: '#e2cfae', C: '#dcd9cf' };
+// Coloured paper for torn strips: strong enough to read as the card's colour at a glance (white is cream, black is black)
+const STRIP_PAPER = { W: '#ece4cc', U: '#1f5196', B: '#1a181c', R: '#b0281e', G: '#2b6b3a', M: '#d9a72e', A: '#555d68', L: '#7a5a36', C: '#5f5a52' };
 const BRIGHT = { W: '#efe3b8', U: '#6fb2ea', B: '#9b86bd', R: '#ef8455', G: '#86c867', M: '#f4cf3c', A: '#c4cad2', L: '#c9a473', C: '#d6d8db' };
 const TINT = { W: '#b8963a', U: '#2f5f9e', B: '#4a3d57', R: '#a8392c', G: '#2f6b5a', M: '#b08a2e', A: '#6f7780', L: '#7a6446', C: '#6f6a60' };
 // The card's frame color as real cards work it out: its mana cost's colors (two or more = gold), else lands by the
@@ -4118,6 +4120,8 @@ function tintOf(o, kind) {
   if (kind === 'neon') return NEON[col] || NEON.C;
   if (kind === 'bright') return BRIGHT[col] || BRIGHT.C;
   if (kind === 'pastel') return PASTEL[col] || PASTEL.C;
+  if (kind === 'paper') return STRIP_PAPER[col] || STRIP_PAPER.C;
+  if (kind === 'paperInk') return lum(STRIP_PAPER[col] || STRIP_PAPER.C) > .55 ? '#1b1714' : '#efe6d2'; // dark words on a pale strip, cream on a dark one
   return kind === 'pale' ? mix(.62, [232, 228, 218]) : kind === 'deep' ? mix(.45, [16, 14, 12]) : c;
 }
 function drawLayer(g, L, o, measure) { // measure: only report how much taller a text box must get
@@ -4355,9 +4359,10 @@ function drawLayer(g, L, o, measure) { // measure: only report how much taller a
     boxes.forEach((b, i) => {
       const sw = b.w + 2 * pad, sh = size * 1.08 + pad * .9, sx = b.x - pad, sy = b.y + size * .02 - pad * .45;
       g.save(); g.translate(sx + sw / 2, sy + sh / 2); g.rotate((i % 2 ? .6 : -.5) * Math.PI / 180);
-      g.beginPath(); g.roundRect(-sw / 2, -sh / 2, sw, sh, Math.min(+L.rad || 0, sh / 2)); fillStroke(); g.restore();
+      tornStrip(g, L, -sw / 2, -sh / 2, sw, sh, Math.round(b.x * 7 + b.y * 13 + i)); g.restore();
     });
-  } else if (L.bg === 'box' || L.bg === 'strips') {
+  } else if (L.bg === 'strips') tornStrip(g, L, bx, by, bw, bh, Math.round(bx * 7 + by * 13));
+  else if (L.bg === 'box') {
     g.beginPath(); g.roundRect(bx, by, bw, bh, Math.min(+L.rad || 0, bw / 2, bh / 2)); fillStroke();
   } else if (L.bg === 'sticker' || L.bg === 'barcode' || L.bg === 'price') drawSticker(g, L, bx, by, bw, bh, size);
   else if (L.bg === 'ribbon') { // a banner with swallowtail ends folded behind it
@@ -5236,6 +5241,36 @@ function drawKintsugiCross(g, bx, by, bw, bh, seed) {
 // ---------- Yakisugi (charred wood) pieces ----------
 // Charred boards: horizontal planks with dark gaps, their faces cracked into the small raised blocks of burnt
 // cedar (each block a little lighter along its top edge), and the odd knot.
+// A strip torn from coloured paper: ragged short ends, slightly wavering long edges, the pale paper core showing
+// along the tear, and a soft shadow where it sits on the art.
+function tornStrip(g, L, x, y, w, h, seed) {
+  const rnd = rng(seed), wide = w >= h, op = +L.bgOp;
+  const bite = Math.min(14, Math.max(6, Math.min(w, h) * .22));
+  const slant = [0, 1].map(() => (rnd() - .5) * bite * 1.6); // torn ends run on a slant, never square
+  const edge = (inset, endAmp, sideAmp) => { // one closed outline; the ends get the big ragged bites
+    const p = [], ea = wide ? endAmp : sideAmp, sa = wide ? sideAmp : endAmp; // ea: left/right edges, sa: top/bottom
+    const j = a => (rnd() - .5) * 2 * a, out = bite * .5; // the ends reach a little past the box, so the bites never touch the words
+    const sx = (k, t) => wide ? slant[k] * (t / h - .5) - out : 0, sy = (k, t) => wide ? 0 : slant[k] * (t / w - .5) - out;
+    for (let t = 0; t < w; t += 5 + rnd() * 5) p.push([x + t, y + sy(0, t) + inset + Math.abs(j(sa))]);
+    for (let t = 0; t < h; t += 2 + rnd() * 4) p.push([x + w - sx(1, t) - inset - Math.abs(j(ea)), y + t]);
+    for (let t = w; t > 0; t -= 5 + rnd() * 5) p.push([x + t, y + h - sy(1, t) - inset - Math.abs(j(sa))]);
+    for (let t = h; t > 0; t -= 2 + rnd() * 4) p.push([x + sx(0, t) + inset + Math.abs(j(ea)), y + t]);
+    g.beginPath(); p.forEach(([px, py], i) => i ? g.lineTo(px, py) : g.moveTo(px, py)); g.closePath();
+  };
+  g.save();
+  edge(0, bite * .7, 1.6); // the torn paper's pale core, which also casts the shadow
+  g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 8; g.shadowOffsetY = 3;
+  g.fillStyle = hexA(mixHex(L.bgColor, '#f6f0e0', .78), Math.min(1, op + .05)); g.fill();
+  g.shadowColor = 'transparent';
+  edge(2.2, bite * .55, 1.2); // the coloured face, torn a little inside it
+  g.fillStyle = hexA(L.bgColor, op); g.fill();
+  if (+L.bdW > 0) { g.lineWidth = +L.bdW; g.strokeStyle = L.bdColor; g.stroke(); }
+  for (let k = 0; k < 3; k++) { // faint fibres and creases in the paper
+    const fy = y + h * (.2 + rnd() * .6); g.strokeStyle = 'rgba(0,0,0,.07)'; g.lineWidth = 1 + rnd();
+    g.beginPath(); g.moveTo(x + 4, fy); g.lineTo(x + w - 4, fy + (rnd() - .5) * 4); g.stroke();
+  }
+  g.restore();
+}
 function drawCharWood(g, L, bx, by, bw, bh) {
   const rnd = rng(Math.round(bx * 3 + by * 7 + bw)), ph = +L.plank || 150;
   g.save(); g.beginPath(); g.rect(bx, by, bw, bh); g.clip();
@@ -7913,8 +7948,9 @@ function recolorDesign(bg, ink) {
   const old = designColors(); if (!old) { $('status').textContent = 'This design has no boxes or strips to recolor.'; return; }
   for (const L of st.layers) {
     if (/sticker|barcode|price|burst/.test(L.bg)) continue;
-    if (bg && (plainBg(L) || /^(bands|ribbon|pinstripe|parchment)$/.test(L.bg))) L.bgColor = bg;
+    if (bg && (plainBg(L) || /^(bands|ribbon|pinstripe|parchment)$/.test(L.bg))) { L.bgColor = bg; delete L.tintBg; } // a chosen colour replaces the card-colour tint
     if (ink && (plainBg(L) || L.color === old.ink)) {
+      delete L.tintInk;
       if (L.pip !== 'inherit' && L.pipColor === L.color) L.pipColor = ink;
       L.color = ink;
     }
