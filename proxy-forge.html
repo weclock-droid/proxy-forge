@@ -3340,62 +3340,77 @@ const PRESETS = {
     { src: 'custom', text: ' ', x: -40, y: -40, w: 830, h: 1130, bg: 'sagaframe', pad: 0, effect: 'none' },
     { src: 'art', x: 40, y: 146, w: 670, h: 640, bg: 'box', effect: 'none' },
     { src: 'custom', text: ' ', x: -40, y: -40, w: 830, h: 1130, bg: 'sagaover', pad: 0, effect: 'none' },
-    { src: 'mv', x: 32, y: 54, w: 84, size: 58, font: 'russo', color: '#f2f0f5', align: 'center', effect: 'none' },
-    { src: 'name', x: 140, y: 42, w: 340, size: 44, font: 'russo', color: '#ffffff', fit: true, effect: 'none' },
-    { src: 'cost', x: 480, y: 46, w: 224, size: 34, align: 'right', pip: 'classic', effect: 'none' },
-    { src: 'type', x: 140, y: 96, w: 560, size: 22, font: 'oswald', upper: true, ls: 1, tintInk: 'bright', color: '#c9b6e6', fit: true, effect: 'none' },
-    { src: 'realname', x: 50, y: 154, w: 600, size: 20, font: 'oswald', upper: true, color: '#ffffff', fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.4 },
-    { src: 'rulesflavor', x: 166, y: 784, w: 536, h: 184, size: 28, font: 'barlowsc', color: '#f2f0f5', lh: 1.15, pip: 'classic', effect: 'none' },
-    { src: 'power', x: 40, y: 794, w: 64, size: 52, font: 'russo', color: '#ffffff', align: 'center', effect: 'none' },
-    { src: 'tough', x: 40, y: 886, w: 64, size: 52, font: 'russo', color: '#ffffff', align: 'center', effect: 'none' },
-    { src: 'credit', x: 46, y: 990, w: 660, size: 14, font: 'plex', color: '#9fa2aa', effect: 'none' },
+    { src: 'mv', x: 40, y: 44, w: 68, h: 84, size: 54, font: 'russo', color: '#f2f0f5', align: 'center', pad: 0, vmid: true, fit: true, effect: 'none' },
+    { src: 'name', x: 136, y: 44, w: 344, h: 48, size: 42, font: 'russo', color: '#ffffff', pad: 0, vmid: true, fit: true, effect: 'none' },
+    { src: 'cost', x: 486, y: 50, w: 222, size: 34, align: 'right', pad: 0, pip: 'classic', effect: 'none' },
+    { src: 'type', x: 136, y: 98, w: 572, size: 22, font: 'oswald', upper: true, ls: 1, tintInk: 'bright', color: '#c9b6e6', pad: 0, fit: true, effect: 'none' },
+    { src: 'realname', x: 48, y: 150, w: 654, size: 19, font: 'oswald', upper: true, color: '#f2f0f5', fit: true, bg: 'box', bgColor: '#100f14', bgOp: .82, pad: 5, rad: 6, bdW: 1.5, tintBd: 'bright', bdColor: '#c9b6e6', effect: 'none' },
+    { src: 'rulesflavor', x: 164, y: 784, w: 542, h: 184, size: 28, font: 'barlowsc', color: '#f2f0f5', lh: 1.15, pad: 0, pip: 'classic', effect: 'none' },
+    { src: 'power', x: 40, y: 786, w: 64, h: 74, size: 48, font: 'russo', color: '#ffffff', align: 'center', pad: 0, vmid: true, fit: true, effect: 'none' },
+    { src: 'tough', x: 40, y: 878, w: 64, h: 74, size: 48, font: 'russo', color: '#ffffff', align: 'center', pad: 0, vmid: true, fit: true, effect: 'none' },
+    { src: 'credit', x: 46, y: 990, w: 420, size: 14, font: 'plex', color: '#9fa2aa', pad: 0, effect: 'none' },
   ],
   galaxyunit: () => [ // modern space-opera unit: coloured band round the art, gold cost hexagon, power and health badges, a white rules box
     { src: 'custom', text: ' ', x: -40, y: -40, w: 830, h: 1130, bg: 'unitframe', pad: 0, effect: 'none' },
-    { src: 'art', x: 36, y: 168, w: 678, h: 500, bg: 'box', effect: 'none' },
+    { src: 'art', x: 36, y: 170, w: 678, h: 498, bg: 'box', effect: 'none' },
     { src: 'custom', text: ' ', x: -40, y: -40, w: 830, h: 1130, bg: 'unitover', pad: 0, effect: 'none' },
-    { src: 'mv', x: 38, y: 44, w: 80, size: 58, font: 'oswald', color: '#1b1408', align: 'center', effect: 'none' },
-    { src: 'cost', x: 52, y: 142, w: 52, size: 36, vert: true, pip: 'classic', effect: 'none' },
-    { src: 'typeleft', x: 132, y: 33, w: 284, size: 22, font: 'oswald', upper: true, ls: 2, color: '#ffffff', align: 'center', fit: true, effect: 'none' },
-    { src: 'name', part: 'head', x: 140, y: 64, w: 560, size: 38, font: 'oswald', upper: true, color: '#141414', align: 'center', fit: true, effect: 'none' },
-    { src: 'name', part: 'tail', x: 180, y: 116, w: 480, size: 26, font: 'oswald', upper: true, ls: 2, color: '#3a3a3a', align: 'center', fit: true, effect: 'none' },
-    { src: 'realname', x: 120, y: 176, w: 560, size: 20, font: 'oswald', upper: true, color: '#ffffff', fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.4 },
-    { src: 'traits', x: 136, y: 648, w: 478, size: 26, font: 'oswald', upper: true, italic: true, color: '#1a1a1a', align: 'center', fit: true, effect: 'none' },
-    { src: 'power', x: 40, y: 630, w: 88, size: 56, font: 'oswald', color: '#ffffff', align: 'center', effect: 'outline', effColor: '#000000', effSize: 1 },
-    { src: 'tough', x: 622, y: 630, w: 88, size: 56, font: 'oswald', color: '#ffffff', align: 'center', effect: 'outline', effColor: '#000000', effSize: 1 },
-    { src: 'rulesflavor', x: 52, y: 714, w: 646, h: 252, size: 30, font: 'barlowsc', color: '#18181a', lh: 1.15, kw: 'color', kwColor: '#9c1c1c', pip: 'classic', effect: 'none' },
-    { src: 'credit', x: 44, y: 992, w: 660, size: 14, font: 'plex', color: '#d8d8d8', effect: 'none' },
+    { src: 'mv', x: 42, y: 50, w: 72, h: 68, size: 54, font: 'oswald', color: '#1b1408', align: 'center', pad: 0, vmid: true, fit: true, effect: 'none' },
+    { src: 'cost', x: 53, y: 142, w: 50, h: 320, size: 36, vert: true, bg: 'box', bgColor: '#0d0d12', bgOp: .8, pad: 7, rad: 25, bdW: 2, bdColor: '#e2b33a', pip: 'classic', effect: 'none' },
+    { src: 'typeleft', x: 132, y: 44, w: 284, h: 24, size: 20, font: 'oswald', upper: true, ls: 2, color: '#ffffff', align: 'center', pad: 0, vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1 },
+    { src: 'name', part: 'head', x: 136, y: 78, w: 568, h: 40, size: 36, font: 'oswald', upper: true, color: '#141414', align: 'center', pad: 0, vmid: true, fit: true, effect: 'none' },
+    { src: 'name', part: 'tail', x: 156, y: 126, w: 528, h: 32, size: 24, font: 'oswald', upper: true, ls: 2, color: '#3a3a3a', align: 'center', pad: 0, vmid: true, fit: true, effect: 'none' },
+    { src: 'realname', x: 118, y: 176, w: 580, size: 19, font: 'oswald', upper: true, color: '#ffffff', fit: true, bg: 'box', bgColor: '#121218', bgOp: .82, pad: 5, rad: 6, bdW: 1.5, tintBd: 'bright', bdColor: '#e2b33a', effect: 'none' },
+    { src: 'traits', x: 136, y: 646, w: 478, h: 38, size: 24, font: 'oswald', upper: true, italic: true, color: '#1a1a1a', align: 'center', pad: 0, vmid: true, fit: true, effect: 'none' },
+    { src: 'power', x: 40, y: 618, w: 88, h: 86, size: 54, font: 'oswald', color: '#ffffff', align: 'center', pad: 0, vmid: true, fit: true, effect: 'outline', effColor: '#000000', effSize: 1 },
+    { src: 'tough', x: 622, y: 618, w: 88, h: 88, size: 54, font: 'oswald', color: '#ffffff', align: 'center', pad: 0, vmid: true, fit: true, effect: 'outline', effColor: '#000000', effSize: 1 },
+    { src: 'rulesflavor', x: 52, y: 706, w: 646, h: 256, size: 29, font: 'barlowsc', color: '#18181a', lh: 1.15, pad: 0, kw: 'color', kwColor: '#9c1c1c', pip: 'classic', effect: 'none' },
+    { src: 'credit', x: 44, y: 992, w: 420, size: 14, font: 'plex', color: '#d8d8d8', pad: 0, effect: 'none' },
   ],
   galaxyonline: () => [ // 2008 online space-opera card: brushed sand, a bronze cost medallion, two bars for name and type, stat pills on the art
     { src: 'custom', text: ' ', x: -40, y: -40, w: 830, h: 1130, bg: 'onlineframe', pad: 0, effect: 'none' },
     { src: 'art', x: 56, y: 150, w: 658, h: 500, rad: 34, bdW: 7, bdColor: '#5a3519', effect: 'none' },
     { src: 'custom', text: ' ', x: -40, y: -40, w: 830, h: 1130, bg: 'onlineover', pad: 0, effect: 'none' },
-    { src: 'mv', x: 48, y: 56, w: 80, size: 56, font: 'rubik', color: '#2a1a0c', align: 'center', effect: 'none' },
-    { src: 'name', x: 174, y: 44, w: 330, size: 34, font: 'plex', color: '#1d1208', fit: true, effect: 'none' },
-    { src: 'cost', x: 500, y: 45, w: 206, size: 32, align: 'right', pip: 'classic', effect: 'none' },
-    { src: 'type', x: 174, y: 100, w: 520, size: 24, font: 'plex', color: '#3a2614', fit: true, effect: 'none' },
-    { src: 'power', x: 76, y: 242, w: 60, size: 44, font: 'rubik', color: '#1d1208', align: 'center', effect: 'none' },
-    { src: 'tough', x: 76, y: 328, w: 60, size: 44, font: 'rubik', color: '#1d1208', align: 'center', effect: 'none' },
-    { src: 'realname', x: 160, y: 606, w: 520, size: 20, font: 'plex', upper: true, color: '#ffffff', align: 'right', fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.4 },
-    { src: 'rulesflavor', x: 62, y: 686, w: 626, h: 250, size: 30, font: 'plex', color: '#1d1208', lh: 1.15, kw: 'color', kwColor: '#1f4fd0', pip: 'classic', effect: 'none' },
-    { src: 'credit', x: 48, y: 972, w: 520, size: 14, font: 'plex', color: '#2a1a0c', effect: 'none' },
-    { src: 'rarity', x: 600, y: 966, w: 106, size: 28, align: 'right', effect: 'none' },
+    { src: 'mv', x: 48, y: 48, w: 80, h: 80, size: 54, font: 'rubik', color: '#2a1a0c', align: 'center', pad: 0, vmid: true, fit: true, effect: 'none' },
+    { src: 'name', x: 168, y: 44, w: 326, h: 40, size: 32, font: 'plex', color: '#1d1208', pad: 0, vmid: true, fit: true, effect: 'none' },
+    { src: 'cost', x: 498, y: 48, w: 206, size: 32, align: 'right', pad: 0, pip: 'classic', effect: 'none' },
+    { src: 'type', x: 168, y: 100, w: 530, h: 32, size: 22, font: 'plex', color: '#3a2614', pad: 0, vmid: true, fit: true, effect: 'none' },
+    { src: 'power', x: 78, y: 230, w: 60, h: 72, size: 42, font: 'rubik', color: '#1d1208', align: 'center', pad: 0, vmid: true, fit: true, effect: 'none' },
+    { src: 'tough', x: 78, y: 316, w: 60, h: 72, size: 42, font: 'rubik', color: '#1d1208', align: 'center', pad: 0, vmid: true, fit: true, effect: 'none' },
+    { src: 'realname', x: 164, y: 598, w: 532, size: 19, font: 'plex', upper: true, color: '#fbf3e2', align: 'center', fit: true, bg: 'box', bgColor: '#26170a', bgOp: .82, pad: 5, rad: 14, bdW: 2, bdColor: '#c99a5c', effect: 'none' },
+    { src: 'rulesflavor', x: 60, y: 684, w: 630, h: 252, size: 29, font: 'plex', color: '#1d1208', lh: 1.15, pad: 0, kw: 'color', kwColor: '#1f4fd0', pip: 'classic', effect: 'none' },
+    { src: 'credit', x: 48, y: 974, w: 420, size: 14, font: 'plex', color: '#2a1a0c', pad: 0, effect: 'none' },
+    { src: 'rarity', x: 600, y: 968, w: 106, size: 28, align: 'right', pad: 0, effect: 'none' },
   ],
   fourcard: () => [ // four-number card game: brushed gold (rare, mythic) or silver frame, numbers in a diamond, a name strip at the foot
     { src: 'custom', text: ' ', x: -40, y: -40, w: 830, h: 1130, bg: 'fourframe', pad: 0, effect: 'none' },
     { src: 'art', x: 46, y: 64, w: 658, h: 814, bg: 'box', effect: 'none' },
     { src: 'custom', text: ' ', x: -40, y: -40, w: 830, h: 1130, bg: 'fourover', pad: 0, effect: 'none' },
-    { src: 'mv', x: 82, y: 72, w: 60, size: 60, font: 'spectral', color: '#ffffff', align: 'center', effect: 'outline', effColor: '#1a1a1a', effSize: 1.1 },
-    { src: 'power', x: 48, y: 126, w: 60, size: 60, font: 'spectral', color: '#ffffff', align: 'center', effect: 'outline', effColor: '#1a1a1a', effSize: 1.1 },
-    { src: 'tough', x: 116, y: 126, w: 60, size: 60, font: 'spectral', color: '#ffffff', align: 'center', effect: 'outline', effColor: '#1a1a1a', effSize: 1.1 },
-    { src: 'rarityletter', x: 82, y: 180, w: 60, size: 60, font: 'spectral', color: '#ffffff', align: 'center', effect: 'outline', effColor: '#1a1a1a', effSize: 1.1 },
-    { src: 'cost', x: 470, y: 78, w: 222, size: 36, align: 'right', pip: 'classic', effect: 'none' },
-    { src: 'realname', x: 300, y: 128, w: 392, size: 20, font: 'plex', upper: true, color: '#ffffff', align: 'right', fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.4 },
-    { src: 'type', x: 76, y: 650, w: 598, size: 24, font: 'oswald', upper: true, ls: 1, color: '#2a2a2e', fit: true, effect: 'none' },
-    { src: 'rulesflavor', x: 76, y: 686, w: 598, h: 170, size: 28, font: 'plex', color: '#17171a', lh: 1.15, pip: 'classic', effect: 'none' },
-    { src: 'level', x: 64, y: 896, w: 110, size: 26, font: 'plex', color: '#2a2a2e', effect: 'none' },
-    { src: 'name', x: 180, y: 888, w: 510, size: 36, font: 'spectral', color: '#17171a', fit: true, effect: 'none' },
-    { src: 'credit', x: 60, y: 958, w: 630, size: 14, font: 'plex', color: '#1a1a1e', align: 'center', effect: 'none' },
+    { src: 'mv', x: 84, y: 68, w: 68, h: 58, size: 54, font: 'spectral', color: '#ffffff', align: 'center', pad: 0, vmid: true, fit: true, effect: 'outline', effColor: '#1a1a1a', effSize: 1.2 },
+    { src: 'power', x: 46, y: 120, w: 68, h: 58, size: 54, font: 'spectral', color: '#ffffff', align: 'center', pad: 0, vmid: true, fit: true, effect: 'outline', effColor: '#1a1a1a', effSize: 1.2 },
+    { src: 'tough', x: 122, y: 120, w: 68, h: 58, size: 54, font: 'spectral', color: '#ffffff', align: 'center', pad: 0, vmid: true, fit: true, effect: 'outline', effColor: '#1a1a1a', effSize: 1.2 },
+    { src: 'rarityletter', x: 84, y: 172, w: 68, h: 58, size: 54, font: 'spectral', color: '#ffffff', align: 'center', pad: 0, vmid: true, fit: true, effect: 'outline', effColor: '#1a1a1a', effSize: 1.2 },
+    { src: 'cost', x: 450, y: 74, w: 242, size: 34, align: 'right', pad: 0, pip: 'classic', effect: 'none' },
+    { src: 'realname', x: 240, y: 120, w: 452, size: 19, font: 'plex', upper: true, color: '#ffffff', align: 'right', fit: true, bg: 'box', bgColor: '#16161c', bgOp: .8, pad: 5, rad: 6, bdW: 1.5, bdColor: '#d0d2d8', effect: 'none' },
+    { src: 'type', x: 74, y: 650, w: 602, size: 23, font: 'oswald', upper: true, ls: 1, color: '#2a2a2e', pad: 0, fit: true, effect: 'none' },
+    { src: 'rulesflavor', x: 74, y: 684, w: 602, h: 172, size: 28, font: 'plex', color: '#17171a', lh: 1.15, pad: 0, pip: 'classic', effect: 'none' },
+    { src: 'level', x: 60, y: 882, w: 110, h: 56, size: 24, font: 'plex', color: '#2a2a2e', pad: 0, vmid: true, fit: true, effect: 'none' },
+    { src: 'name', x: 174, y: 882, w: 518, h: 56, size: 36, font: 'spectral', color: '#17171a', pad: 0, vmid: true, fit: true, effect: 'none' },
+    { src: 'credit', x: 54, y: 956, w: 642, size: 14, font: 'plex', color: '#1a1a1e', pad: 0, align: 'center', effect: 'none' },
+  ],
+  fourornate: () => [ // ornate four-number card: black rounded frame, thorny silver corner flourishes, colour-tinted patterned ground, colour chip at bottom left
+    { src: 'custom', text: ' ', x: -40, y: -40, w: 830, h: 1130, bg: 'fourornframe', pad: 0, effect: 'none' },
+    { src: 'art', x: 56, y: 58, w: 638, h: 804, rad: 14, effect: 'none' },
+    { src: 'custom', text: ' ', x: -40, y: -40, w: 830, h: 1130, bg: 'fourornover', pad: 0, effect: 'none' },
+    { src: 'mv', x: 86, y: 62, w: 68, h: 56, size: 54, font: 'cinzel', color: '#ffffff', align: 'center', pad: 0, vmid: true, fit: true, effect: 'outline', effColor: '#0e1015', effSize: 1.35 },
+    { src: 'power', x: 48, y: 112, w: 68, h: 56, size: 54, font: 'cinzel', color: '#ffffff', align: 'center', pad: 0, vmid: true, fit: true, effect: 'outline', effColor: '#0e1015', effSize: 1.35 },
+    { src: 'tough', x: 124, y: 112, w: 68, h: 56, size: 54, font: 'cinzel', color: '#ffffff', align: 'center', pad: 0, vmid: true, fit: true, effect: 'outline', effColor: '#0e1015', effSize: 1.35 },
+    { src: 'rarityletter', x: 86, y: 162, w: 68, h: 56, size: 54, font: 'cinzel', color: '#ffffff', align: 'center', pad: 0, vmid: true, fit: true, effect: 'outline', effColor: '#0e1015', effSize: 1.35 },
+    { src: 'cost', x: 450, y: 68, w: 244, size: 34, align: 'right', pad: 0, pip: 'classic', effect: 'none' },
+    { src: 'realname', x: 240, y: 114, w: 452, size: 19, font: 'plex', upper: true, color: '#ffffff', align: 'right', fit: true, bg: 'box', bgColor: '#0e1015', bgOp: .82, pad: 5, rad: 6, bdW: 1.5, bdColor: '#c7ccd6', effect: 'none' },
+    { src: 'type', x: 74, y: 642, w: 602, size: 23, font: 'oswald', upper: true, ls: 1, color: '#22242a', pad: 0, fit: true, effect: 'none' },
+    { src: 'rulesflavor', x: 74, y: 678, w: 602, h: 174, size: 28, font: 'plex', color: '#14151a', lh: 1.15, pad: 0, pip: 'classic', effect: 'none' },
+    { src: 'name', x: 122, y: 882, w: 566, h: 54, size: 36, font: 'cinzel', color: '#121318', align: 'center', pad: 0, vmid: true, fit: true, effect: 'none' },
+    { src: 'credit', x: 54, y: 958, w: 642, size: 14, font: 'plex', color: '#c8ccd4', pad: 0, align: 'center', effect: 'none' },
   ],
   pixel: () => [
     { src: 'custom', text: ' ', x: 26, y: 26, w: 698, h: 92, bg: 'pixel', bgColor: '#000000', bgOp: .92, pad: 0, bdW: 4, bdColor: '#2e9bd6', effect: 'none' },
@@ -3964,7 +3979,7 @@ function layerText(L, o) {
     case 'custom': return swapLabel(L.text || '', o.label);
     case 'realname': return (o.realName || '').trim();
     case 'monogram': return (o.name || '').trim().charAt(0).toUpperCase();
-    case 'mv': return String(manaValue(o));
+    case 'mv': return (o.cost || '').trim() ? String(manaValue(o)) : '';
     case 'subtype': return ((o.type || '').split(/[—-]/)[1] || '').trim();
     case 'typeleft': return (o.type || '').split(/[—-]/)[0].trim();
     case 'rulesx': { // rules and flavor, but nothing for a basic land's plain mana reminder
@@ -4280,7 +4295,8 @@ function drawLayer(g, L, o, measure) { // measure: only report how much taller a
     // A design's cost layer has a box, and the row has to live inside it: without this the row grew left
     // out of its own box and off the card for anything past four or five symbols. A vertical row is
     // measured against the card's height instead, so it cannot run past the bottom either.
-    const room = L.vert ? H - SAFE - 2 - +L.y - 2 * pad : Math.max(40, +L.w - 2 * pad);
+    const maxVert = H - SAFE - 2 - +L.y;
+    const room = L.vert ? (+L.h > 0 ? Math.min(+L.h, maxVert) : maxVert) - 2 * pad : Math.max(40, +L.w - 2 * pad);
     if (L.bg === 'winbtns' && !L.vert) {
       // Each symbol on its own Windows 95 title-bar button (black outline around a two-step bevel), lined up
       // from the right like minimise / maximise / close. The buttons shrink, never the gaps, when a long
@@ -4354,11 +4370,13 @@ function drawLayer(g, L, o, measure) { // measure: only report how much taller a
     kind = 'rich';
     curKw = L.kw === 'color' || L.kw === 'chip' ? { mode: L.kw, color: L.kwColor, ink: lum(/^#[0-9a-f]{6}$/i.test(L.kwColor) ? L.kwColor : '#f5e663') > .55 ? '#0a0a0a' : '#ffffff' } : null;
     const up = s => lz(L.upper ? upper(s || '') : (s || ''));
+    const stat = /^(mv|power|tough|pt|ptline|loyalty|atkdef|level|rarityletter)$/.test(L.src);
+    const parseVal = s => stat ? up(s).split('\n').map(l => l ? [[{ t: 'txt', s: l, it: !!L.italic }]] : []) : parseRich(up(s), L.src === 'flavor' || !!L.italic);
     const paras = L.src === 'rulesflavor'
       ? [...(o.rules ? parseRules(o, up(o.rules), !!L.italic) : []), ...(o.flavor ? parseRich(up(o.flavor), true) : [])]
       : L.src === 'rules' || L.src === 'rulesx' || L.src === 'dialog'
         ? parseRules(o, up(text), !!L.italic)
-        : parseRich(up(text), L.src === 'flavor' || !!L.italic);
+        : parseVal(text);
     avail = Math.max(10, +L.w - 2 * pad);
     const fixedH = +L.h > 0 ? Math.max(4, +L.h - 2 * pad) : 0;
     for (;;) {
@@ -4368,10 +4386,10 @@ function drawLayer(g, L, o, measure) { // measure: only report how much taller a
       const tall = fixedH && lay.h > fixedH;
       if ((over || wraps || tall) && size > minSize) size = Math.max(minSize, size - Math.max(1, size * .04)); else break;
     }
-    // still too tall at the smallest readable size: the box grows upward (the bottom stays put)
-    if (fixedH && lay.h > fixedH) grow = shape ? 0 : lay.h - fixedH;
     // a one-line layer (fit) that still wraps at the smallest size: keep it on one line and narrow the letters
     if (L.fit && lay.paras.some(p => p.length > 1)) lay = layoutRich(g, paras, size, 1e6);
+    // still too tall at the smallest readable size: the box grows upward (the bottom stays put)
+    if (fixedH && lay.h > fixedH && !L.fit) grow = shape ? 0 : lay.h - fixedH;
     // still too wide (a single line that can't wrap): narrow the letters a little instead of shrinking them
     let widest = Math.max(0, ...lay.paras.flatMap(p => p.map(line => lineW(line, lay))));
     // a one-line layer too long even at 60% width: shorten it with an ellipsis rather than run off the card
@@ -4379,7 +4397,7 @@ function drawLayer(g, L, o, measure) { // measure: only report how much taller a
       let cut = String(text);
       while (cut.length > 1 && widest * .6 > avail + .5) {
         cut = cut.slice(0, -1).trimEnd();
-        lay = layoutRich(g, parseRich(up(cut + '…'), L.src === 'flavor' || !!L.italic), size, 1e6);
+        lay = layoutRich(g, parseVal(cut + '…'), size, 1e6);
         widest = Math.max(0, ...lay.paras.flatMap(p => p.map(line => lineW(line, lay))));
       }
     }
@@ -4785,6 +4803,8 @@ function drawLayer(g, L, o, measure) { // measure: only report how much taller a
   else if (L.bg === 'onlineover') drawOnlineOver(g, o);
   else if (L.bg === 'fourframe') drawFourFrame(g, o);
   else if (L.bg === 'fourover') drawFourOver(g, o);
+  else if (L.bg === 'fourornframe') drawFourOrnateFrame(g, o);
+  else if (L.bg === 'fourornover') drawFourOrnateOver(g, o);
   else if (L.bg === 'dragonframe') drawDragonFrame(g, L.bgColor);
   else if (L.bg === 'dragonfire') drawDragonFire(g, bx, by, bw, bh, L.bgColor);
   else if (L.bg === 'regalplaque') drawRegalPlaque(g, L, bx, by, bw, bh);
@@ -5147,6 +5167,7 @@ function idFill(g, o, table, x0, y0, x1, y1, a = 1) {
 }
 const hasPT = o => numberKind(o) === 'pt' && String(o.pt || '').includes('/');
 const hasOne = o => (numberKind(o) === 'loyalty' || numberKind(o) === 'defense') && String(o.pt || '').trim();
+const hasCost = o => !!(o.cost || '').trim();
 const polyPath = (g, pts) => { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); };
 function drawSagaFrame(g, o) { // 2004 dice-era: charcoal card, metal ladder rails down both edges
   g.save();
@@ -5171,6 +5192,8 @@ function sagaTab(g, x, y, w, h, letter) { // a chamfered metal stat tab with a l
 }
 function drawSagaOver(g, o) {
   const acc = SAGA_ACC[cardColor(o)] || SAGA_ACC.C, accF = idFill(g, o, SAGA_ACC, 30, 0, 720, 0);
+  const rf = (o.layers || []).find(l => l.src === 'rulesflavor'), grow = rf ? Math.max(0, 784 - +rf.y) : 0;
+  const rTop = 770 - grow, rH = 210 + grow;
   g.save(); g.lineJoin = 'round';
   // title plate, outlined in the card's colour
   g.beginPath(); g.roundRect(96, 32, 624, 108, 20); g.fillStyle = 'rgba(16,15,19,.96)'; g.fill();
@@ -5180,13 +5203,18 @@ function drawSagaOver(g, o) {
   polyPath(g, [[30, 40], [106, 40], [124, 58], [124, 114], [106, 132], [30, 132]]);
   const tg = g.createLinearGradient(0, 40, 0, 132); tg.addColorStop(0, '#4a4950'); tg.addColorStop(1, '#212025');
   g.fillStyle = tg; g.fill(); g.lineWidth = 3; g.strokeStyle = accF; g.stroke();
+  if (!hasCost(o)) { // lands and back faces: a bevelled colour-identity emblem instead of a zero
+    polyPath(g, [[74, 62], [96, 86], [74, 110], [52, 86]]);
+    g.fillStyle = idFill(g, o, SAGA_ACC, 52, 62, 96, 110); g.fill();
+    g.lineWidth = 2; g.strokeStyle = '#e9e9ec'; g.stroke();
+  }
   // lower half: a column in the card's colour for the stats, a dark rules panel rounded on the right
-  g.beginPath(); g.roundRect(30, 770, 130, 210, [18, 0, 0, 18]); g.fillStyle = idFill(g, o, SAGA_ACC, 0, 770, 0, 980, .45); g.fill();
-  g.beginPath(); g.roundRect(146, 770, 574, 210, [0, 34, 34, 0]); g.fillStyle = 'rgba(12,11,15,.95)'; g.fill();
-  g.lineWidth = 4; g.strokeStyle = accF; g.beginPath(); g.roundRect(30, 770, 690, 210, [18, 34, 34, 18]); g.stroke();
-  g.fillStyle = idFill(g, o, SAGA_ACC, 0, 770, 0, 980); g.fillRect(138, 770, 10, 210);
-  if (hasPT(o)) { sagaTab(g, 26, 786, 112, 74, 'P'); sagaTab(g, 26, 878, 112, 74, 'T'); }
-  else if (hasOne(o)) sagaTab(g, 26, 878, 112, 74, numberKind(o) === 'loyalty' ? 'L' : 'D');
+  g.beginPath(); g.roundRect(30, rTop, 130, rH, [18, 0, 0, 18]); g.fillStyle = idFill(g, o, SAGA_ACC, 0, rTop, 0, rTop + rH, .45); g.fill();
+  g.beginPath(); g.roundRect(146, rTop, 574, rH, [0, 34, 34, 0]); g.fillStyle = 'rgba(12,11,15,.95)'; g.fill();
+  g.lineWidth = 4; g.strokeStyle = accF; g.beginPath(); g.roundRect(30, rTop, 690, rH, [18, 34, 34, 18]); g.stroke();
+  g.fillStyle = idFill(g, o, SAGA_ACC, 0, rTop, 0, rTop + rH); g.fillRect(142, rTop, 10, rH);
+  if (hasPT(o)) { sagaTab(g, 26, 786, 116, 74, 'P'); sagaTab(g, 26, 878, 116, 74, 'T'); }
+  else if (hasOne(o)) sagaTab(g, 26, 878, 116, 74, numberKind(o) === 'loyalty' ? 'L' : 'D');
   else { // no numbers: a small faction disc in the column
     const cx = 86, cy = 875; g.beginPath(); g.arc(cx, cy, 34, 0, Math.PI * 2);
     const dg = g.createRadialGradient(cx - 10, cy - 12, 4, cx, cy, 36); dg.addColorStop(0, mixHex(acc, '#ffffff', .6)); dg.addColorStop(1, mixHex(acc, '#000000', .45));
@@ -5218,31 +5246,37 @@ function drawUnitFrame(g, o) { // modern unit card: black card with a few white 
 function drawUnitOver(g, o) {
   const col = UNIT_COL[cardColor(o)] || UNIT_COL.C, light = mixHex(col, '#ffffff', .45), paper = '#f3f1ec';
   const colF = idFill(g, o, UNIT_COL, 24, 24, 726, 1000), cs = arenaColors(o).filter(c => UNIT_COL[c]);
+  const rf = (o.layers || []).find(l => l.src === 'rulesflavor'), grow = rf ? Math.max(0, 706 - +rf.y) : 0;
   g.save(); g.lineJoin = 'round';
   // the coloured band round the art window, with tick marks down both sides
-  g.beginPath(); g.roundRect(24, 24, 702, 676, 22); g.rect(36, 168, 678, 500);
+  g.beginPath(); g.roundRect(24, 24, 702, 676, 22); g.rect(36, 170, 678, Math.max(120, 498 - grow));
   g.fillStyle = colF; g.fill('evenodd');
   g.fillStyle = cs.length > 1 ? 'rgba(255,255,255,.45)' : light;
-  for (let y = 250; y < 640; y += 26) { g.fillRect(26, y, 8, 12); g.fillRect(716, y, 8, 12); }
-  // header: the card type in the colour, a cream bar with ticks beside it
-  g.fillStyle = idFill(g, o, UNIT_COL, 124, 0, 424, 0); g.fillRect(124, 30, 300, 32); g.fillStyle = 'rgba(0,0,0,.2)'; g.fillRect(124, 30, 300, 32);
-  g.fillStyle = paper; g.fillRect(430, 30, 288, 32);
-  g.fillStyle = '#8f8a80'; for (let i = 0; i < 4; i++) g.fillRect(680 - i * 12, 36, 6, 20);
+  for (let y = 250; y < 640 - grow; y += 26) { g.fillRect(26, y, 8, 12); g.fillRect(716, y, 8, 12); }
+  // header: the card type in the colour (darkened slightly so white text stays crisp on white/5c cards), a cream bar with ticks beside it
+  g.fillStyle = idFill(g, o, UNIT_COL, 124, 0, 424, 0); g.fillRect(124, 38, 300, 32); g.fillStyle = 'rgba(0,0,0,.32)'; g.fillRect(124, 38, 300, 32);
+  g.fillStyle = paper; g.fillRect(430, 38, 288, 32);
+  g.fillStyle = '#8f8a80'; for (let i = 0; i < 4; i++) g.fillRect(680 - i * 12, 44, 6, 20);
   // name plate: cream paper, angled at the bottom right
-  polyPath(g, [[124, 66], [718, 66], [718, 146], [698, 164], [124, 164]]);
-  const pg = g.createLinearGradient(0, 66, 0, 164); pg.addColorStop(0, '#fbfaf6'); pg.addColorStop(1, '#e8e3d6');
+  polyPath(g, [[124, 74], [718, 74], [718, 148], [698, 166], [124, 166]]);
+  const pg = g.createLinearGradient(0, 74, 0, 166); pg.addColorStop(0, '#fbfaf6'); pg.addColorStop(1, '#e8e3d6');
   g.fillStyle = pg; g.fill(); g.lineWidth = 3; g.strokeStyle = colF; g.stroke();
-  g.fillStyle = hexA(col, .55); g.fillRect(220, 112, 400, 2);
-  // the cost hexagon in gold
-  facet(g, hexPts(78, 78, 44, 50), '#e2b33a');
-  // rules box
-  g.beginPath(); g.roundRect(28, 690, 694, 290, 16); g.fillStyle = paper; g.fill(); g.lineWidth = 6; g.strokeStyle = colF; g.stroke();
+  if (/^.+?,\s+.+$/.test(o.name || '')) { g.fillStyle = hexA(col, .55); g.fillRect(220, 122, 400, 2); }
+  // the cost hexagon in gold (or a colour-identity gem when the card has no mana cost)
+  if (hasCost(o)) facet(g, hexPts(78, 84, 44, 50), '#e2b33a');
+  else {
+    facet(g, hexPts(78, 84, 44, 50), col);
+    polyPath(g, [[78, 62], [96, 84], [78, 106], [60, 84]]);
+    g.fillStyle = '#f3f1ec'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#141414'; g.stroke();
+  }
+  // rules box, traits bar and stat badges (all rise together when rules text grows)
+  g.beginPath(); g.roundRect(28, 690 - grow, 694, 290 + grow, 16); g.fillStyle = paper; g.fill(); g.lineWidth = 6; g.strokeStyle = colF; g.stroke();
   const sub = ((o.type || '').split(/[—-]/)[1] || '').trim();
   if (sub || hasPT(o) || hasOne(o)) { // traits bar between the two badges
-    g.beginPath(); g.roundRect(120, 640, 510, 50, 6); g.fillStyle = paper; g.fill(); g.lineWidth = 3; g.strokeStyle = colF; g.stroke();
+    g.beginPath(); g.roundRect(120, 640 - grow, 510, 50, 6); g.fillStyle = paper; g.fill(); g.lineWidth = 3; g.strokeStyle = colF; g.stroke();
   }
-  if (hasPT(o)) facet(g, shieldPts(84, 664, 50, 54), '#c62a2a');
-  if (hasPT(o) || hasOne(o)) facet(g, hexPts(666, 664, 50, 56), '#2a84d0');
+  if (hasPT(o)) facet(g, shieldPts(84, 664 - grow, 50, 54), '#c62a2a');
+  if (hasPT(o) || hasOne(o)) facet(g, hexPts(666, 664 - grow, 50, 56), '#2a84d0');
   g.restore();
 }
 function drawOnlineFrame(g, o) { // 2008 online card: sand, brushed through with the card's colour, a dark rim
@@ -5270,15 +5304,18 @@ function onlinePill(g, x, y, w, h) {
   g.beginPath(); g.roundRect(x + 4, y + 4, w - 8, h - 8, R0 - 4); g.fillStyle = face; g.fill();
 }
 function onlineTab(g, y, icon) { // a stat tab over the art's left edge: an icon, then the number (drawn by its own layer)
-  const x = 28, w = 112, h = 72;
+  const x = 28, w = 120, h = 72;
   onlinePill(g, x, y, w, h);
-  const cx = 62, cy = y + h / 2;
+  const cx = 60, cy = y + h / 2;
   g.save();
-  if (icon === 'blade') {
-    g.lineCap = 'round'; g.shadowColor = '#1f7cff'; g.shadowBlur = 10; g.strokeStyle = '#2f8cff'; g.lineWidth = 9;
-    g.beginPath(); g.moveTo(cx, cy - 26); g.lineTo(cx, cy + 8); g.stroke(); g.shadowBlur = 0;
-    g.strokeStyle = '#e8f6ff'; g.lineWidth = 3; g.stroke();
-    g.strokeStyle = '#2b2b2b'; g.lineWidth = 9; g.beginPath(); g.moveTo(cx, cy + 10); g.lineTo(cx, cy + 26); g.stroke();
+  if (icon === 'blade') { // crisp dark-edged blue energy blade + dark hilt so it reads clearly on cream
+    g.lineCap = 'round';
+    g.strokeStyle = '#0d2448'; g.lineWidth = 13; g.beginPath(); g.moveTo(cx, cy - 23); g.lineTo(cx, cy + 7); g.stroke();
+    g.strokeStyle = '#1866e0'; g.lineWidth = 8; g.stroke();
+    g.strokeStyle = '#ffffff'; g.lineWidth = 2.8; g.stroke();
+    g.strokeStyle = '#111216'; g.lineWidth = 9; g.beginPath(); g.moveTo(cx, cy + 10); g.lineTo(cx, cy + 24); g.stroke();
+    g.strokeStyle = '#242730'; g.lineWidth = 5; g.beginPath(); g.moveTo(cx - 8, cy + 9); g.lineTo(cx + 8, cy + 9); g.stroke();
+    g.fillStyle = '#c4cad4'; g.fillRect(cx - 4, cy + 14, 8, 3);
   } else {
     g.beginPath(); g.moveTo(cx, cy + 20);
     g.bezierCurveTo(cx - 30, cy, cx - 18, cy - 24, cx, cy - 10); g.bezierCurveTo(cx + 18, cy - 24, cx + 30, cy, cx, cy + 20);
@@ -5287,6 +5324,8 @@ function onlineTab(g, y, icon) { // a stat tab over the art's left edge: an icon
   g.restore();
 }
 function drawOnlineOver(g, o) {
+  const rf = (o.layers || []).find(l => l.src === 'rulesflavor'), grow = rf ? Math.max(0, 684 - +rf.y) : 0;
+  const rTop = 664 - grow, rH = 292 + grow;
   g.save();
   // the cost medallion
   const cx = 88, cy = 88, ring = g.createLinearGradient(cx - 56, cy - 56, cx + 56, cy + 56);
@@ -5294,13 +5333,19 @@ function drawOnlineOver(g, o) {
   g.beginPath(); g.arc(cx, cy, 54, 0, Math.PI * 2); g.fillStyle = ring; g.fill();
   const face = g.createRadialGradient(cx - 12, cy - 14, 6, cx, cy, 44); face.addColorStop(0, '#fffaf0'); face.addColorStop(1, '#ddc9a2');
   g.beginPath(); g.arc(cx, cy, 44, 0, Math.PI * 2); g.fillStyle = face; g.fill();
-  onlinePill(g, 150, 34, 568, 54); onlinePill(g, 150, 92, 568, 46);
+  if (!hasCost(o)) { // lands and back faces: a colour-identity gem inside the medallion
+    polyPath(g, [[cx, cy - 24], [cx + 22, cy], [cx, cy + 24], [cx - 22, cy]]);
+    g.fillStyle = idFill(g, o, TINT, cx - 22, cy - 24, cx + 22, cy + 24); g.fill();
+    g.lineWidth = 2.5; g.strokeStyle = '#4a2c12'; g.stroke();
+  }
+  onlinePill(g, 150, 38, 568, 52); onlinePill(g, 150, 94, 568, 44);
   // rules box with a faint emblem in the card's colour
-  g.beginPath(); g.roundRect(32, 664, 686, 292, 26); g.fillStyle = '#7a4c22'; g.fill();
-  g.beginPath(); g.roundRect(38, 670, 674, 280, 22); const pg = g.createLinearGradient(0, 670, 0, 950); pg.addColorStop(0, '#f6eedc'); pg.addColorStop(1, '#e6d8ba'); g.fillStyle = pg; g.fill();
+  g.beginPath(); g.roundRect(32, rTop, 686, rH, 26); g.fillStyle = '#7a4c22'; g.fill();
+  g.beginPath(); g.roundRect(38, rTop + 6, 674, rH - 12, 22); const pg = g.createLinearGradient(0, rTop + 6, 0, rTop + rH - 6); pg.addColorStop(0, '#f6eedc'); pg.addColorStop(1, '#e6d8ba'); g.fillStyle = pg; g.fill();
+  const ey = rTop + rH / 2;
   g.save(); g.globalAlpha = .12; g.strokeStyle = g.fillStyle = idFill(g, o, TINT, 265, 0, 485, 0); g.lineWidth = 10;
-  g.beginPath(); g.arc(375, 810, 110, 0, Math.PI * 2); g.stroke();
-  for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; g.beginPath(); g.moveTo(375 + Math.cos(a) * 30, 824 + Math.sin(a) * 30); g.lineTo(375 + Math.cos(a + .2) * 95, 824 + Math.sin(a + .2) * 95); g.lineTo(375 + Math.cos(a - .2) * 95, 824 + Math.sin(a - .2) * 95); g.fill(); }
+  g.beginPath(); g.arc(375, ey, 110, 0, Math.PI * 2); g.stroke();
+  for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; g.beginPath(); g.moveTo(375 + Math.cos(a) * 30, ey + 14 + Math.sin(a) * 30); g.lineTo(375 + Math.cos(a + .2) * 95, ey + 14 + Math.sin(a + .2) * 95); g.lineTo(375 + Math.cos(a - .2) * 95, ey + 14 + Math.sin(a - .2) * 95); g.fill(); }
   g.restore();
   if (hasPT(o)) { onlineTab(g, 230, 'blade'); onlineTab(g, 316, 'heart'); }
   else if (hasOne(o)) onlineTab(g, 316, 'heart');
@@ -5333,15 +5378,138 @@ function drawFourFrame(g, o) {
 }
 function drawFourOver(g, o) {
   const gold = fourGold(o), cs = arenaColors(o).filter(c => FOUR_BACK[c]), b = cs.length > 1 ? FOUR_BACK[cs[cs.length - 1]][1] : (FOUR_BACK[cardColor(o)] || FOUR_BACK.C)[1];
+  const rf = (o.layers || []).find(l => l.src === 'rulesflavor'), grow = rf ? Math.max(0, 684 - +rf.y) : 0;
   g.save();
-  const w = g.createLinearGradient(0, 420, 0, 932); w.addColorStop(0, hexA(b, 0)); w.addColorStop(1, hexA(b, .6)); // the backdrop's colour washing up over the art
-  g.fillStyle = w; g.fillRect(46, 420, 658, 458);
-  // rules panel: frosted white over the lower backdrop, the name strip under it in the frame's metal
-  g.beginPath(); g.roundRect(60, 640, 630, 226, 10); g.fillStyle = 'rgba(255,255,255,.78)'; g.fill();
+  const w = g.createLinearGradient(0, 420 - grow, 0, 932); w.addColorStop(0, hexA(b, 0)); w.addColorStop(1, hexA(b, .6)); // the backdrop's colour washing up over the art
+  g.fillStyle = w; g.fillRect(46, 420 - grow, 658, 458 + grow);
+  // rules panel: frosted white over the lower backdrop, growing up with long rules; name strip under it in the frame's metal
+  g.beginPath(); g.roundRect(60, 640 - grow, 630, 226 + grow, 10); g.fillStyle = 'rgba(255,255,255,.78)'; g.fill();
   g.lineWidth = 2; g.strokeStyle = gold ? '#8a6410' : '#6d7179'; g.stroke();
   g.beginPath(); g.roundRect(46, 878, 658, 68, 4);
   const s = g.createLinearGradient(0, 878, 0, 946); s.addColorStop(0, '#fbfbfb'); s.addColorStop(1, '#dcdde0');
   g.fillStyle = s; g.fill(); g.lineWidth = 2; g.strokeStyle = gold ? '#8a6410' : '#6d7179'; g.stroke();
+  g.restore();
+}
+// Ornate four-number variant: rounded obsidian border, pale patterned ground tinted by colour identity,
+// thorny silver corner flourishes, and a round colour-identity chip at the bottom left.
+function drawFourOrnateFrame(g, o) {
+  const cs = arenaColors(o).filter(c => FOUR_BACK[c]);
+  const [a, b] = FOUR_BACK[cardColor(o)] || FOUR_BACK.C;
+  g.save();
+  const bg = g.createLinearGradient(-40, -40, 790, 1090);
+  bg.addColorStop(0, '#14161c'); bg.addColorStop(.5, '#090a0d'); bg.addColorStop(1, '#121318');
+  g.fillStyle = bg; g.fillRect(-40, -40, 830, 1130);
+  g.beginPath(); g.roundRect(38, 42, 674, 910, 22);
+  const gr = g.createLinearGradient(38, 42, 712, 952);
+  if (cs.length > 1) cs.forEach((c, i) => gr.addColorStop(i / (cs.length - 1), mixHex(FOUR_BACK[c][1], '#ffffff', .58)));
+  else { gr.addColorStop(0, mixHex(a, '#ffffff', .35)); gr.addColorStop(1, mixHex(b, '#ffffff', .48)); }
+  g.fillStyle = gr; g.fill();
+  // pale diamond-lattice filigree pattern over the ground
+  g.save(); g.clip();
+  g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1.4;
+  for (let d = -950; d < 1700; d += 36) {
+    g.beginPath(); g.moveTo(d, 42); g.lineTo(d + 910, 952); g.stroke();
+    g.beginPath(); g.moveTo(d, 952); g.lineTo(d + 910, 42); g.stroke();
+  }
+  g.fillStyle = 'rgba(60,64,78,.14)';
+  for (let y = 52; y < 950; y += 36) for (let x = 44 + ((Math.round(y / 36) % 2) ? 18 : 0); x < 710; x += 36) {
+    g.beginPath(); g.arc(x, y, 2, 0, Math.PI * 2); g.fill();
+  }
+  g.restore();
+  g.restore();
+}
+function ornateThornCorner(g, cx, cy, sx, sy) { // thorny gothic silver flourish anchored at an inner frame corner
+  g.save(); g.translate(cx, cy); g.scale(sx, sy); g.lineCap = 'round'; g.lineJoin = 'round';
+  const sil = g.createLinearGradient(0, 0, 120, 120);
+  sil.addColorStop(0, '#ffffff'); sil.addColorStop(.45, '#c7cdd6'); sil.addColorStop(1, '#6f7582');
+  const drawStrokes = (col, extra) => {
+    g.strokeStyle = col;
+    g.lineWidth = 6 + extra; g.beginPath(); g.moveTo(0, 108); g.bezierCurveTo(2, 34, 18, 12, 114, 0); g.stroke();
+    g.lineWidth = 4.2 + extra; g.beginPath(); g.moveTo(4, 72); g.quadraticCurveTo(38, 40, 26, 12); g.stroke();
+    g.beginPath(); g.moveTo(76, 4); g.quadraticCurveTo(44, 38, 14, 24); g.stroke();
+    g.lineWidth = 3.2 + extra; g.beginPath(); g.moveTo(18, 20); g.quadraticCurveTo(54, 54, 42, 38); g.stroke();
+  };
+  drawStrokes('#090a0e', 3.4);
+  drawStrokes(sil, 0);
+  const spikes = [
+    [[4, 8], [26, 2], [12, 18]],
+    [[6, 36], [24, 32], [12, 46]],
+    [[34, 6], [30, 24], [46, 12]],
+    [[0, 88], [-12, 74], [3, 66]],
+    [[88, 0], [74, -12], [66, 3]],
+    [[14, 14], [46, 46], [26, 36]],
+  ];
+  for (const pts of spikes) {
+    polyPath(g, pts); g.fillStyle = sil; g.fill();
+    g.lineWidth = 1.6; g.strokeStyle = '#090a0e'; g.stroke();
+  }
+  g.beginPath(); g.arc(11, 11, 6.5, 0, Math.PI * 2); g.fillStyle = '#ffffff'; g.fill();
+  g.lineWidth = 2; g.strokeStyle = '#090a0e'; g.stroke();
+  g.restore();
+}
+function drawFourOrnateOver(g, o) {
+  const cs = arenaColors(o).filter(c => UNIT_COL[c]), col = UNIT_COL[cardColor(o)] || UNIT_COL.C;
+  const rf = (o.layers || []).find(l => l.src === 'rulesflavor'), grow = rf ? Math.max(0, 678 - +rf.y) : 0;
+  g.save();
+  // colour wash fading up behind the lower frosted panel
+  const w = g.createLinearGradient(0, 440 - grow, 0, 880);
+  w.addColorStop(0, 'rgba(255,255,255,0)');
+  w.addColorStop(1, hexA(cs.length ? UNIT_COL[cs[cs.length - 1]] : col, .28));
+  g.fillStyle = w; g.fillRect(56, 440 - grow, 638, 422 + grow);
+  // frosted white rules panel, growing up with long rules
+  g.beginPath(); g.roundRect(58, 632 - grow, 634, 232 + grow, 12);
+  g.fillStyle = 'rgba(255,255,255,.82)'; g.fill();
+  g.lineWidth = 2.5; g.strokeStyle = '#6c727f'; g.stroke();
+  g.beginPath(); g.roundRect(63, 637 - grow, 624, 222 + grow, 9);
+  g.lineWidth = 1; g.strokeStyle = 'rgba(255,255,255,.85)'; g.stroke();
+  // art frame trim
+  g.beginPath(); g.roundRect(56, 58, 638, 804, 14);
+  g.lineWidth = 2.5; g.strokeStyle = '#4e535f'; g.stroke();
+  // silver name strip along the bottom
+  g.beginPath(); g.roundRect(46, 876, 658, 66, 8);
+  const sg = g.createLinearGradient(0, 876, 0, 942);
+  sg.addColorStop(0, '#f7f8fa'); sg.addColorStop(.5, '#d7dbe2'); sg.addColorStop(1, '#aeb4bf');
+  g.fillStyle = sg; g.fill(); g.lineWidth = 3; g.strokeStyle = '#181a20'; g.stroke();
+  g.beginPath(); g.roundRect(50, 880, 650, 58, 5);
+  g.lineWidth = 1.2; g.strokeStyle = 'rgba(255,255,255,.8)'; g.stroke();
+  // outer rounded silver frame around the card's inner ground
+  const rim = g.createLinearGradient(38, 42, 712, 952);
+  rim.addColorStop(0, '#eef1f6'); rim.addColorStop(.5, '#9ea5b3'); rim.addColorStop(1, '#dfe3ea');
+  g.beginPath(); g.roundRect(38, 42, 674, 910, 22);
+  g.lineWidth = 5; g.strokeStyle = rim; g.stroke();
+  g.beginPath(); g.roundRect(43, 47, 664, 900, 18);
+  g.lineWidth = 1.4; g.strokeStyle = '#1b1d24'; g.stroke();
+  // thorny silver flourishes at all four corners + side clasps
+  ornateThornCorner(g, 38, 42, 1, 1);
+  ornateThornCorner(g, 712, 42, -1, 1);
+  ornateThornCorner(g, 38, 952, 1, -1);
+  ornateThornCorner(g, 712, 952, -1, -1);
+  // small mid-top silver thorn finial
+  polyPath(g, [[375, 22], [388, 42], [375, 52], [362, 42]]);
+  g.fillStyle = '#dfe3ea'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#090a0e'; g.stroke();
+  // small round colour chip at the bottom left
+  const cx = 84, cy = 909, r = 23;
+  g.beginPath(); g.arc(cx, cy, r + 4, 0, Math.PI * 2); g.fillStyle = '#121318'; g.fill();
+  const bezel = g.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+  bezel.addColorStop(0, '#ffffff'); bezel.addColorStop(.5, '#a8aeb9'); bezel.addColorStop(1, '#585d68');
+  g.beginPath(); g.arc(cx, cy, r + 2.5, 0, Math.PI * 2); g.fillStyle = bezel; g.fill();
+  g.save(); g.beginPath(); g.arc(cx, cy, r - 1.5, 0, Math.PI * 2); g.clip();
+  if (cs.length > 1) {
+    cs.forEach((c, i) => {
+      const a0 = -Math.PI / 2 + i * Math.PI * 2 / cs.length, a1 = a0 + Math.PI * 2 / cs.length;
+      g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, r, a0, a1); g.closePath();
+      g.fillStyle = UNIT_COL[c]; g.fill();
+    });
+  } else {
+    const cg = g.createRadialGradient(cx - r * .25, cy - r * .25, 2, cx, cy, r);
+    cg.addColorStop(0, mixHex(col, '#ffffff', .5)); cg.addColorStop(.65, col); cg.addColorStop(1, mixHex(col, '#000000', .4));
+    g.fillStyle = cg; g.fillRect(cx - r, cy - r, r * 2, r * 2);
+  }
+  const gl = g.createRadialGradient(cx - r * .3, cy - r * .32, 1, cx - r * .2, cy - r * .2, r * .9);
+  gl.addColorStop(0, 'rgba(255,255,255,.62)'); gl.addColorStop(.5, 'rgba(255,255,255,.12)'); gl.addColorStop(1, 'rgba(0,0,0,.22)');
+  g.fillStyle = gl; g.fillRect(cx - r, cy - r, r * 2, r * 2);
+  g.restore();
+  g.beginPath(); g.arc(cx, cy, r - 1.5, 0, Math.PI * 2); g.lineWidth = 1.6; g.strokeStyle = '#181a20'; g.stroke();
   g.restore();
 }
 function drawDragonFrame(g, col) {
@@ -7742,6 +7910,7 @@ const STYLES = [
   { id: 'galaxyunit', name: 'Galaxy unit', preset: 'galaxyunit', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
   { id: 'galaxyonline', name: 'Galaxy online (2008)', preset: 'galaxyonline', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
   { id: 'fourcard', name: 'Four-number card', preset: 'fourcard', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
+  { id: 'fourornate', name: 'Four-number card (ornate)', preset: 'fourornate', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
   { id: 'wrist', name: 'Wrist computer', f: { layout: 'wrist', border: '#0b0b0c', pipStyle: 'classic', pipColor: '#ffffff' } },
   { id: 'console', name: 'Starship console', f: { layout: 'console', border: '#0b0b0c', pipStyle: 'flat', pipColor: '#ffffff' } },
   { id: 'oil', name: 'Oil painting', f: { layout: 'framed', border: '#0b0b0c', titleFont: 'Cormorant SC', shade: '0.78', pipStyle: 'classic', pipColor: '#ffffff', artFx: 'paint', fxAmt: '0.45' } },
@@ -7761,7 +7930,7 @@ const STYLE_CAT = {
   arena: 'games', retrogame: 'games', pixglow: 'games', collector: 'games', desktop: 'games', menublue: 'games', menuslate: 'games', menuround: 'games', menubluefull: 'games', menuslatefull: 'games', menuroundfull: 'games', rpgitem: 'games', boardgame: 'games', sports: 'games', monster: 'games', monsterbw: 'games', modern: 'games', vhs: 'games', pixel: 'games', pack: 'games',
   showdown: 'comics', popart: 'comics', bronze: 'comics', pulp: 'comics', comic: 'comics', poster: 'comics', strips: 'comics', manga: 'comics', zine: 'comics',
   titlecard: 'comics', monitor: 'scifi', alert: 'scifi', console: 'scifi', wrist: 'scifi', neon: 'scifi', macro: 'memes', demotiv: 'memes', fried: 'memes', blueprint: 'scifi', synth: 'scifi',
-  galaxydice: 'space', galaxyunit: 'space', galaxyonline: 'space', fourcard: 'games',
+  galaxydice: 'space', galaxyunit: 'space', galaxyonline: 'space', fourcard: 'games', fourornate: 'games',
   riso: 'print', splatter: 'print', glowline: 'print', retroposter: 'print', xray: 'print', album: 'print', altered: 'print', linocut: 'print', handdrawn: 'print', paperback: 'print', playtest: 'print', misprint: 'print', irezumi: 'print', yakisugi: 'print', kintsugi: 'print', woodblock: 'print', vignette: 'print', sketch: 'print', polaroid: 'print',
 };
 const STYLE_TABS = [['all', 'All'], ['classic', 'Classic'], ['fantasy', 'Fantasy'], ['games', 'Retro & games'], ['comics', 'Comics & pulp'], ['scifi', 'Sci-fi'], ['space', 'Space opera'], ['print', 'Print & paper'], ['memes', 'Memes'], ['mine', 'My styles']];

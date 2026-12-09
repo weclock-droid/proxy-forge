@@ -71,6 +71,7 @@ const STYLES = [
   { id: 'galaxyunit', name: 'Galaxy unit', preset: 'galaxyunit', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
   { id: 'galaxyonline', name: 'Galaxy online (2008)', preset: 'galaxyonline', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
   { id: 'fourcard', name: 'Four-number card', preset: 'fourcard', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
+  { id: 'fourornate', name: 'Four-number card (ornate)', preset: 'fourornate', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
   { id: 'wrist', name: 'Wrist computer', f: { layout: 'wrist', border: '#0b0b0c', pipStyle: 'classic', pipColor: '#ffffff' } },
   { id: 'console', name: 'Starship console', f: { layout: 'console', border: '#0b0b0c', pipStyle: 'flat', pipColor: '#ffffff' } },
   { id: 'oil', name: 'Oil painting', f: { layout: 'framed', border: '#0b0b0c', titleFont: 'Cormorant SC', shade: '0.78', pipStyle: 'classic', pipColor: '#ffffff', artFx: 'paint', fxAmt: '0.45' } },
@@ -90,7 +91,7 @@ const STYLE_CAT = {
   arena: 'games', retrogame: 'games', pixglow: 'games', collector: 'games', desktop: 'games', menublue: 'games', menuslate: 'games', menuround: 'games', menubluefull: 'games', menuslatefull: 'games', menuroundfull: 'games', rpgitem: 'games', boardgame: 'games', sports: 'games', monster: 'games', monsterbw: 'games', modern: 'games', vhs: 'games', pixel: 'games', pack: 'games',
   showdown: 'comics', popart: 'comics', bronze: 'comics', pulp: 'comics', comic: 'comics', poster: 'comics', strips: 'comics', manga: 'comics', zine: 'comics',
   titlecard: 'comics', monitor: 'scifi', alert: 'scifi', console: 'scifi', wrist: 'scifi', neon: 'scifi', macro: 'memes', demotiv: 'memes', fried: 'memes', blueprint: 'scifi', synth: 'scifi',
-  galaxydice: 'space', galaxyunit: 'space', galaxyonline: 'space', fourcard: 'games',
+  galaxydice: 'space', galaxyunit: 'space', galaxyonline: 'space', fourcard: 'games', fourornate: 'games',
   riso: 'print', splatter: 'print', glowline: 'print', retroposter: 'print', xray: 'print', album: 'print', altered: 'print', linocut: 'print', handdrawn: 'print', paperback: 'print', playtest: 'print', misprint: 'print', irezumi: 'print', yakisugi: 'print', kintsugi: 'print', woodblock: 'print', vignette: 'print', sketch: 'print', polaroid: 'print',
 };
 const STYLE_TABS = [['all', 'All'], ['classic', 'Classic'], ['fantasy', 'Fantasy'], ['games', 'Retro & games'], ['comics', 'Comics & pulp'], ['scifi', 'Sci-fi'], ['space', 'Space opera'], ['print', 'Print & paper'], ['memes', 'Memes'], ['mine', 'My styles']];

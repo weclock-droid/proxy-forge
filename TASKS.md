@@ -74,7 +74,7 @@ custom-layout drawing code in `proxy-forge.html`, so they go to the same agent, 
 | 7 | Battles printed sideways | Claude | 3, 8 | L | Done (PR #11) |
 | 8 | "Playtest card — not for sale" on every style | Gemini | 3 | M | Done (PR #3) |
 | 9 | Fantasy album shows no P/T, loyalty or defense | Gemini | 3 | XS | Done (PR #7) |
-| 10 | Space opera & four-number styles: follow-ups | Gemini | PR #26, Star Wars styles PR | M | Open |
+| 10 | Space opera & four-number styles: follow-ups | Gemini | PR #26, Star Wars styles PR | M | In review |
 | H1 | Purge the old leaked commit from GitHub | Maintainer | — | — | Open |
 | H2 | Protect the `main` branch | Maintainer | 1 | — | Done |
 
@@ -357,7 +357,7 @@ change the style ids above (saved drafts reference them).
 `styleCount` in `tests/proxy-forge.test.mjs` is bumped for the new style (it pins the count; that's the only
 reason to touch it), and `npm run verify`, `npm run real-cards`, `npm run safe-area` pass.
 
-**Status:** Open — start from `origin/claude/star-wars-styles` until it merges, then from `origin/main`.
+**Status:** In review.
 
 ---
 
