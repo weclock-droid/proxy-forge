@@ -84,11 +84,12 @@ Download `proxy-forge.html` and open it in your browser. It needs an internet co
 
 ## Working on Proxy Forge
 
-The page is one file, so it works from disk, from a web server or offline. It has an optional reference panel whose data comes from private files that are not in this repository; the published page carries none of it and hides the panel. With those files present, build a local copy that includes them:
+The published page is one self-contained file (`proxy-forge.html`), assembled from `src/` (`src/index.html`, `src/styles.css`, and `src/js/*.js`) so it works from disk, from a web server or offline. Edit the source files under `src/`, then rebuild `proxy-forge.html`. It has an optional reference panel whose data comes from private files that are not in this repository; the published page carries none of it and hides the panel. With those files present, build a local copy that includes them:
 
 ```sh
+npm run build                 # assembles proxy-forge.html from src/
 npm run build:local           # writes proxy-forge.local.html (git-ignored, never published)
-node tools/build.mjs --check  # CI: confirms proxy-forge.html carries no reference data
+node tools/build.mjs --check  # CI: confirms proxy-forge.html matches src/ with no reference data
 ```
 
 Tests drive a real browser with Playwright, stubbing the CDNs and Scryfall so nothing touches the network:

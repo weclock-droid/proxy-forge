@@ -71,11 +71,11 @@ custom-layout drawing code in `proxy-forge.html`, so they go to the same agent, 
 | 4 | Flaky IndexedDB cache test | Claude (from Nemo) | — | S | Done (PR #9) |
 | 5 | Flaky safety-guide test | Claude (from Nemo) | — | S | Done (PR #9) |
 | 6 | GitHub Actions on Node 24 | Copilot | 1 | XS | Done (PR #1) |
-| 7 | Battles printed sideways | Claude | 3, 8 | L | In review |
+| 7 | Battles printed sideways | Claude | 3, 8 | L | Done (PR #11) |
 | 8 | "Playtest card — not for sale" on every style | Gemini | 3 | M | Done (PR #3) |
 | 9 | Fantasy album shows no P/T, loyalty or defense | Gemini | 3 | XS | Done (PR #7) |
 | H1 | Purge the old leaked commit from GitHub | Maintainer | — | — | Open |
-| H2 | Protect the `main` branch | Maintainer | 1 | — | Open |
+| H2 | Protect the `main` branch | Maintainer | 1 | — | Done |
 
 ---
 
@@ -187,7 +187,7 @@ needs otherwise.
 **Do.** Tasks 3 and 8 are merged, so this can start: propose a design in the PR description first
 (which layouts get a landscape version, and how the print sheet handles a sideways card) before writing it.
 
-**Status:** In review: built to the design below (defaults accepted), with two corrections from checking a real battle (noted under c and h). Gemini, Codex and Copilot were each blocked by their account limits (Google free tier, the OpenRouter budget, the Copilot monthly quota), so Claude wrote the design.
+**Status:** Done (PR #11). Built to the design below (defaults accepted), with two corrections from checking a real battle (noted under c and h). Gemini, Codex and Copilot were each blocked by their account limits (Google free tier, the OpenRouter budget, the Copilot monthly quota), so Claude wrote the design.
 
 ### Design
 
@@ -332,4 +332,4 @@ After task 1 lands: repo **Settings → Branches → Add rule** for `main`, requ
 `verify` status check, and block force-pushes. This is what actually stops an agent from pushing to
 `main`; the rules above only ask nicely.
 
-**Status:** Open
+**Status:** Done. Branch protection is active on `main` (`verify` required status check, PR reviews required, `enforce_admins: true`, force-pushes and deletions blocked).

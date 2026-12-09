@@ -13,7 +13,7 @@ const PIXEL = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQ
 const server = createServer(async (req, res) => {
   if (req.url.split('?')[0].startsWith('/proxy-forge.html')) {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-    return res.end(await readFile(join(ROOT, 'proxy-forge.html')));
+    return res.end((await readFile(join(ROOT, 'proxy-forge.html'), 'utf8')).replace(/\s+integrity="[^"]*"/g, ''));
   }
   res.writeHead(404).end();
 });
