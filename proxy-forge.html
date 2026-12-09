@@ -3336,18 +3336,18 @@ const PRESETS = {
     { src: 'pt', x: 608, y: 962, w: 104, size: 32, font: 'spectral', color: '#f3ead6', align: 'center', bg: 'regalplaque', bgColor: '#3a2f25', bgOp: 1, pad: 8, bdColor: '#d8c9a2', effect: 'none' },
     { src: 'credit', x: 86, y: 1012, w: 500, size: 13, font: 'plex', color: '#f1e9d8', effect: 'shadow', effColor: '#000000', effSize: 1 },
   ],
-  galaxydice: () => [ // 2004 dice-era space opera: glossy obsidian card, thin chrome edge ribs, curved top visor, bowed bracket rules panel
+  galaxydice: () => [ // 2004 dice-era space opera: sleek black card, flush-left steel tabs, chamfered curved visor and lower rules panel
     { src: 'custom', text: ' ', x: -40, y: -40, w: 830, h: 1130, bg: 'sagaframe', pad: 0, effect: 'none' },
-    { src: 'art', x: 40, y: 146, w: 670, h: 640, bg: 'box', effect: 'none' },
+    { src: 'art', x: 24, y: 140, w: 702, h: 634, bg: 'box', effect: 'none' },
     { src: 'custom', text: ' ', x: -40, y: -40, w: 830, h: 1130, bg: 'sagaover', pad: 0, effect: 'none' },
     { src: 'mv', x: 40, y: 44, w: 68, h: 84, size: 54, font: 'russo', tintInk: 'bright', color: '#d8c2f0', align: 'center', pad: 0, vmid: true, fit: true, effect: 'none' },
-    { src: 'name', x: 136, y: 44, w: 344, h: 48, size: 42, font: 'russo', color: '#ffffff', pad: 0, vmid: true, fit: true, effect: 'none' },
-    { src: 'cost', x: 486, y: 50, w: 222, size: 34, align: 'right', pad: 0, pip: 'classic', effect: 'none' },
-    { src: 'type', x: 136, y: 98, w: 572, size: 22, font: 'oswald', upper: true, ls: 1, tintInk: 'bright', color: '#c9b6e6', pad: 0, fit: true, effect: 'none' },
-    { src: 'realname', x: 48, y: 150, w: 654, size: 19, font: 'oswald', upper: true, color: '#f2f0f5', fit: true, bg: 'box', bgColor: '#100f14', bgOp: .82, pad: 5, rad: 6, bdW: 1.5, tintBd: 'bright', bdColor: '#c9b6e6', effect: 'none' },
-    { src: 'rulesflavor', x: 164, y: 784, w: 530, h: 184, size: 28, font: 'barlowsc', color: '#f2f0f5', lh: 1.15, pad: 0, pip: 'classic', effect: 'none' },
-    { src: 'power', x: 40, y: 786, w: 64, h: 74, size: 48, font: 'russo', color: '#ffffff', align: 'center', pad: 0, vmid: true, fit: true, effect: 'none' },
-    { src: 'tough', x: 40, y: 878, w: 64, h: 74, size: 48, font: 'russo', color: '#ffffff', align: 'center', pad: 0, vmid: true, fit: true, effect: 'none' },
+    { src: 'name', x: 136, y: 42, w: 344, h: 48, size: 42, font: 'russo', color: '#ffffff', pad: 0, vmid: true, fit: true, effect: 'none' },
+    { src: 'cost', x: 486, y: 48, w: 222, size: 34, align: 'right', pad: 0, pip: 'classic', effect: 'none' },
+    { src: 'type', x: 136, y: 96, w: 572, size: 22, font: 'oswald', upper: true, ls: 1, tintInk: 'bright', color: '#c9b6e6', pad: 0, fit: true, effect: 'none' },
+    { src: 'realname', x: 40, y: 148, w: 670, size: 19, font: 'oswald', upper: true, color: '#f2f0f5', fit: true, bg: 'box', bgColor: '#100f14', bgOp: .82, pad: 5, rad: 6, bdW: 1.5, tintBd: 'bright', bdColor: '#c9b6e6', effect: 'none' },
+    { src: 'rulesflavor', x: 162, y: 786, w: 530, h: 184, size: 28, font: 'barlowsc', color: '#f2f0f5', lh: 1.15, pad: 0, pip: 'classic', effect: 'none' },
+    { src: 'power', x: 40, y: 804, w: 64, h: 66, size: 46, font: 'russo', color: '#ffffff', align: 'center', pad: 0, vmid: true, fit: true, effect: 'none' },
+    { src: 'tough', x: 40, y: 888, w: 64, h: 66, size: 46, font: 'russo', color: '#ffffff', align: 'center', pad: 0, vmid: true, fit: true, effect: 'none' },
     { src: 'credit', x: 46, y: 990, w: 420, size: 14, font: 'plex', color: '#9fa2aa', pad: 0, effect: 'none' },
   ],
   galaxyunit: () => [ // modern space-opera unit: stepped tech rails, white art pinstripe, stepped subtitle banner, faceted badges
@@ -5169,77 +5169,99 @@ const hasPT = o => numberKind(o) === 'pt' && String(o.pt || '').includes('/');
 const hasOne = o => (numberKind(o) === 'loyalty' || numberKind(o) === 'defense') && String(o.pt || '').trim();
 const hasCost = o => !!(o.cost || '').trim();
 const polyPath = (g, pts) => { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); };
-function drawSagaFrame(g, o) { // 2004 dice-era: glossy obsidian card, sleek horizontal chrome edge ribs, vertical side channels
+function drawSagaFrame(g, o) { // 2004 dice-era: clean obsidian card with a subtle steel viewport trim
   g.save();
   const bg = g.createLinearGradient(0, -40, 0, 1090);
-  bg.addColorStop(0, '#16161b'); bg.addColorStop(.5, '#0b0b0e'); bg.addColorStop(1, '#121216');
+  bg.addColorStop(0, '#14151a'); bg.addColorStop(.5, '#09090c'); bg.addColorStop(1, '#111216');
   g.fillStyle = bg; g.fillRect(-40, -40, 830, 1130);
-  for (let y = 148; y < 996; y += 26) for (const x0 of [-40, 710]) {
-    const gr = g.createLinearGradient(0, y, 0, y + 6); gr.addColorStop(0, '#c8cbd2'); gr.addColorStop(.45, '#787b84'); gr.addColorStop(1, '#2b2d33');
-    g.fillStyle = gr; g.fillRect(x0, y, 80, 6);
-  }
-  g.fillStyle = '#2e3038'; g.fillRect(36, 138, 4, 650); g.fillRect(710, 138, 4, 650);
+  g.lineWidth = 2; g.strokeStyle = '#262830'; g.strokeRect(23, 139, 704, 636);
   g.restore();
 }
-function sagaTab(g, x, y, w, h, letter) { // brushed-steel chamfered stat tab with specular top lip and letter chip
-  const k = 14;
-  polyPath(g, [[x, y], [x + w - k, y], [x + w, y + k], [x + w, y + h - k], [x + w - k, y + h], [x, y + h]]);
-  const gr = g.createLinearGradient(0, y, 0, y + h); gr.addColorStop(0, '#686b74'); gr.addColorStop(.48, '#383a42'); gr.addColorStop(1, '#202127');
-  g.fillStyle = gr; g.fill(); g.lineWidth = 2.2; g.strokeStyle = '#b4b8c2'; g.stroke();
-  g.beginPath(); g.moveTo(x + 2, y + 2.5); g.lineTo(x + w - k - 1, y + 2.5); g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1.4; g.stroke();
-  const cs = 26, cx = x + w - cs - 8, cy = y + (h - cs) / 2;
-  g.beginPath(); g.roundRect(cx, cy, cs, cs, 7); g.fillStyle = '#eceef2'; g.fill(); g.lineWidth = 1.6; g.strokeStyle = '#14151a'; g.stroke();
-  g.fillStyle = '#14151a'; g.font = '700 18px "Russo One", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+function sagaTab(g, y, h, letter) { // flush-left brushed-steel ribbon bleeding off the left edge with chamfered cap and small letter chip
+  polyPath(g, [[-40, y], [126, y], [138, y + 12], [138, y + h - 12], [126, y + h], [-40, y + h]]);
+  const gr = g.createLinearGradient(0, y, 0, y + h);
+  gr.addColorStop(0, '#666b76'); gr.addColorStop(.5, '#454852'); gr.addColorStop(1, '#2d3038');
+  g.fillStyle = gr; g.fill(); g.lineWidth = 2.2; g.strokeStyle = '#c2c7d2'; g.stroke();
+  g.beginPath(); g.moveTo(-40, y + 2.5); g.lineTo(125, y + 2.5); g.strokeStyle = 'rgba(255,255,255,.32)'; g.lineWidth = 1.4; g.stroke();
+  const cs = 24, cx = 104, cy = y + (h - cs) / 2;
+  g.beginPath(); g.roundRect(cx, cy, cs, cs, 6); g.fillStyle = '#eff1f5'; g.fill(); g.lineWidth = 1.6; g.strokeStyle = '#14151a'; g.stroke();
+  g.fillStyle = '#14151a'; g.font = '700 17px "Russo One", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillText(letter, cx + cs / 2, cy + cs / 2 + 1);
 }
 function drawSagaOver(g, o) {
   const acc = SAGA_ACC[cardColor(o)] || SAGA_ACC.C, accF = idFill(g, o, SAGA_ACC, 30, 0, 720, 0);
-  const rf = (o.layers || []).find(l => l.src === 'rulesflavor'), grow = rf ? Math.max(0, 784 - +rf.y) : 0;
-  const rTop = 770 - grow, rBot = 980, rH = rBot - rTop, midY = (rTop + rBot) / 2;
+  const rf = (o.layers || []).find(l => l.src === 'rulesflavor'), grow = rf ? Math.max(0, 786 - +rf.y) : 0;
+  const rTop = 770 - grow, rBot = 976, rH = rBot - rTop, midY = (rTop + rBot) / 2;
   g.save(); g.lineJoin = 'round';
-  // top title visor: curved outer coloured accent rails around dark charcoal plate
-  g.beginPath(); g.moveTo(106, 32); g.lineTo(686, 32); g.quadraticCurveTo(722, 34, 724, 74); g.lineTo(724, 98); g.quadraticCurveTo(722, 138, 686, 140); g.lineTo(106, 140); g.closePath();
-  g.fillStyle = 'rgba(13,12,17,.96)'; g.fill();
-  g.lineWidth = 4; g.strokeStyle = accF; g.stroke();
-  g.lineWidth = 1.2; g.strokeStyle = hexA('#ffffff', .2); g.beginPath(); g.roundRect(114, 40, 598, 92, 16); g.stroke();
-  // subtle metallic accent ring on the right behind mana cost
-  g.beginPath(); g.arc(672, 86, 34, 0, Math.PI * 2); g.fillStyle = 'rgba(255,255,255,.06)'; g.fill(); g.lineWidth = 1.8; g.strokeStyle = hexA('#ffffff', .18); g.stroke();
-  // chamfered cost tab hanging off the left
-  polyPath(g, [[26, 38], [108, 38], [124, 54], [124, 118], [108, 134], [26, 134]]);
-  const tg = g.createLinearGradient(0, 38, 0, 134); tg.addColorStop(0, '#4d4e58'); tg.addColorStop(.5, '#2b2c34'); tg.addColorStop(1, '#1a1a20');
-  g.fillStyle = tg; g.fill(); g.lineWidth = 3; g.strokeStyle = accF; g.stroke();
-  if (!hasCost(o)) { // lands and back faces: bevelled colour-identity emblem
-    polyPath(g, [[74, 62], [96, 86], [74, 110], [52, 86]]);
-    g.fillStyle = idFill(g, o, SAGA_ACC, 52, 62, 96, 110); g.fill();
+  // flush-right steel bridge connecting top visor to the right bleed edge
+  const rb = g.createLinearGradient(0, 58, 0, 114); rb.addColorStop(0, '#5c606a'); rb.addColorStop(.5, '#444752'); rb.addColorStop(1, '#343740');
+  g.fillStyle = rb; g.fillRect(704, 58, 86, 56);
+  g.lineWidth = 2; g.strokeStyle = '#b8bdc8';
+  g.beginPath(); g.moveTo(704, 59); g.lineTo(790, 59); g.moveTo(704, 113); g.lineTo(790, 113); g.stroke();
+  // top title visor: dark plate framed top & bottom by coloured accent rails
+  g.beginPath(); g.moveTo(110, 32); g.lineTo(688, 32); g.quadraticCurveTo(716, 36, 716, 68); g.lineTo(716, 104); g.quadraticCurveTo(716, 136, 688, 140); g.lineTo(110, 140); g.closePath();
+  const vg = g.createLinearGradient(0, 32, 0, 140); vg.addColorStop(0, '#14151c'); vg.addColorStop(1, '#0b0c10');
+  g.fillStyle = vg; g.fill();
+  g.lineWidth = 4.5; g.strokeStyle = accF; g.stroke();
+  g.beginPath(); g.moveTo(116, 39); g.lineTo(686, 39); g.strokeStyle = 'rgba(255,255,255,.16)'; g.lineWidth = 1.4; g.stroke();
+  // flush-left metallic cost sleeve bleeding off the left edge + recessed dark slate pocket
+  polyPath(g, [[-40, 38], [108, 38], [122, 54], [122, 118], [108, 134], [-40, 134]]);
+  const tg = g.createLinearGradient(0, 38, 0, 134); tg.addColorStop(0, '#6a6f7a'); tg.addColorStop(.5, '#444752'); tg.addColorStop(1, '#2a2c34');
+  g.fillStyle = tg; g.fill(); g.lineWidth = 2.4; g.strokeStyle = '#b8bdc8'; g.stroke();
+  polyPath(g, [[26, 46], [102, 46], [112, 58], [112, 114], [102, 126], [26, 126]]);
+  g.fillStyle = '#16171d'; g.fill(); g.lineWidth = 1.6; g.strokeStyle = accF; g.stroke();
+  if (!hasCost(o)) { // lands and back faces: bevelled colour-identity diamond inside the pocket
+    polyPath(g, [[72, 66], [92, 86], [72, 106], [52, 86]]);
+    g.fillStyle = idFill(g, o, SAGA_ACC, 52, 66, 92, 106); g.fill();
     g.lineWidth = 2; g.strokeStyle = '#e9e9ec'; g.stroke();
   }
-  // iconic bowed/parenthesis-curved lower rules frame
+  // 5 horizontal silver-grey metallic grooves radiating from behind the lower rules panel only
+  for (let i = 0; i < 5; i++) {
+    const gy = rTop + 14 + (i * (rH - 28)) / 4 - 2;
+    const gr = g.createLinearGradient(0, gy, 0, gy + 4); gr.addColorStop(0, '#b8bdc8'); gr.addColorStop(1, '#5c606a');
+    g.fillStyle = gr; g.fillRect(-40, gy, 100, 4); g.fillRect(690, gy, 100, 4);
+  }
+  // chamfered + bowed lower rules panel
   const panelShape = () => {
     g.beginPath();
-    g.moveTo(54, rTop); g.lineTo(692, rTop);
-    g.quadraticCurveTo(728, midY, 692, rBot);
-    g.lineTo(54, rBot);
-    g.quadraticCurveTo(20, midY, 54, rTop);
+    g.moveTo(44, rTop); g.lineTo(680, rTop); g.lineTo(704, rTop + 24);
+    g.quadraticCurveTo(726, midY, 704, rBot - 22);
+    g.lineTo(680, rBot); g.lineTo(44, rBot);
+    g.quadraticCurveTo(22, midY, 44, rTop);
     g.closePath();
   };
   g.save(); panelShape(); g.clip();
-  g.fillStyle = 'rgba(11,10,15,.95)'; g.fillRect(16, rTop, 720, rH);
-  // left curved coloured band & right curved coloured bracket
-  g.beginPath(); g.moveTo(16, rTop); g.lineTo(148, rTop); g.lineTo(148, rBot); g.lineTo(16, rBot); g.closePath();
-  g.fillStyle = idFill(g, o, SAGA_ACC, 0, rTop, 0, rBot, .48); g.fill();
-  g.fillStyle = idFill(g, o, SAGA_ACC, 0, rTop, 0, rBot); g.fillRect(142, rTop, 8, rH);
-  g.beginPath(); g.moveTo(696, rTop); g.lineTo(732, rTop); g.lineTo(732, rBot); g.lineTo(696, rBot);
-  g.quadraticCurveTo(718, midY, 696, rTop); g.closePath();
-  g.fillStyle = idFill(g, o, SAGA_ACC, 0, rTop, 0, rBot, .85); g.fill();
+  const rg = g.createLinearGradient(0, rTop, 0, rBot); rg.addColorStop(0, '#1c1e26'); rg.addColorStop(1, '#0c0d12');
+  g.fillStyle = rg; g.fillRect(16, rTop, 720, rH);
+  // left curved coloured crescent & divider rail
+  g.beginPath(); g.moveTo(20, rTop); g.lineTo(146, rTop); g.lineTo(146, rBot); g.lineTo(20, rBot); g.closePath();
+  g.fillStyle = idFill(g, o, SAGA_ACC, 0, rTop, 0, rBot, .72); g.fill();
+  g.fillStyle = accF; g.fillRect(144, rTop, 5, rH);
+  // bold right-hand curved coloured bracket with subtle bright inner bevel edge
+  g.beginPath(); g.moveTo(676, rTop); g.lineTo(732, rTop); g.lineTo(732, rBot); g.lineTo(676, rBot);
+  g.quadraticCurveTo(708, midY, 676, rTop); g.closePath();
+  g.fillStyle = idFill(g, o, SAGA_ACC, 0, rTop, 0, rBot, .92); g.fill();
+  g.beginPath(); g.moveTo(676, rTop); g.quadraticCurveTo(708, midY, 676, rBot);
+  g.lineWidth = 1.6; g.strokeStyle = 'rgba(255,255,255,.32)'; g.stroke();
   g.restore();
-  panelShape(); g.lineWidth = 4; g.strokeStyle = accF; g.stroke();
-  g.save(); g.beginPath(); g.roundRect(156, rTop + 6, 534, rH - 12, 14); g.lineWidth = 1.1; g.strokeStyle = 'rgba(255,255,255,.16)'; g.stroke(); g.restore();
-  if (hasPT(o)) { sagaTab(g, 26, 786, 116, 74, 'P'); sagaTab(g, 26, 878, 116, 74, 'T'); }
-  else if (hasOne(o)) sagaTab(g, 26, 878, 116, 74, numberKind(o) === 'loyalty' ? 'L' : 'D');
-  else { // no numbers: small faction disc in the left column
-    const cx = 86, cy = 875; g.beginPath(); g.arc(cx, cy, 34, 0, Math.PI * 2);
-    const dg = g.createRadialGradient(cx - 10, cy - 12, 4, cx, cy, 36); dg.addColorStop(0, mixHex(acc, '#ffffff', .6)); dg.addColorStop(1, mixHex(acc, '#000000', .45));
-    g.fillStyle = dg; g.fill(); g.lineWidth = 4; g.strokeStyle = '#a7aab2'; g.stroke();
+  panelShape(); g.lineWidth = 3.6; g.strokeStyle = accF; g.stroke();
+  g.beginPath(); g.moveTo(50, rTop + 5); g.lineTo(676, rTop + 5); g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = 1.2; g.stroke();
+  const crest = (cx, cy, s) => {
+    polyPath(g, [[cx, cy - s], [cx + s, cy], [cx, cy + s], [cx - s, cy]]);
+    g.fillStyle = idFill(g, o, SAGA_ACC, cx - s, cy - s, cx + s, cy + s); g.fill();
+    g.lineWidth = 2; g.strokeStyle = '#e4e6ec'; g.stroke();
+  };
+  if (hasPT(o)) {
+    if (804 - rTop >= 28) crest(82, Math.min(788, rTop + (804 - rTop) / 2), 804 - rTop >= 36 ? 12 : 9);
+    sagaTab(g, 804, 66, 'P'); sagaTab(g, 888, 66, 'T');
+  } else if (hasOne(o)) {
+    crest(82, 834, 18);
+    sagaTab(g, 888, 66, numberKind(o) === 'loyalty' ? 'L' : 'D');
+  } else { // no numbers: bevelled colour-identity medallion in the left column
+    const cx = 84, cy = midY; g.beginPath(); g.arc(cx, cy, 32, 0, Math.PI * 2);
+    const dg = g.createRadialGradient(cx - 10, cy - 12, 4, cx, cy, 34);
+    dg.addColorStop(0, mixHex(acc, '#ffffff', .6)); dg.addColorStop(1, mixHex(acc, '#000000', .45));
+    g.fillStyle = dg; g.fill(); g.lineWidth = 3.6; g.strokeStyle = '#c2c7d2'; g.stroke();
   }
   g.restore();
 }
