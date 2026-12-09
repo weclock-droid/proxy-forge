@@ -615,7 +615,7 @@ describe('playtest footer note', () => {
       }
       return { styleCount: __pf.styles().length, failures: empty };
     });
-    assert.equal(result.styleCount, 78);
+    assert.equal(result.styleCount, 82);
     assert.deepEqual(result.failures, []);
     await context.close();
   });
