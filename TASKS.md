@@ -17,7 +17,7 @@ another agent's branch.
 | Agent | Folder | Branch |
 |---|---|---|
 | Maintainer | `C:\Users\iansc\proxyforge` | `main` |
-| Copilot | `C:\Users\iansc\proxyforge-copilot` | `ci/pages-after-verify` |
+| Copilot | `C:\Users\iansc\proxyforge-copilot` | `copilot/gta-inspired-frame` |
 | Gemini | `C:\Users\iansc\proxyforge-gemini` | `shield-for-loyalty-defense-pt` |
 | Nemo | `C:\Users\iansc\proxyforge-nemo` | `nemo/flaky-tests` |
 
@@ -74,6 +74,7 @@ custom-layout drawing code in `proxy-forge.html`, so they go to the same agent, 
 | 7 | Battles printed sideways | Claude | 3, 8 | L | Done (PR #11) |
 | 8 | "Playtest card — not for sale" on every style | Gemini | 3 | M | Done (PR #3) |
 | 9 | Fantasy album shows no P/T, loyalty or defense | Gemini | 3 | XS | Done (PR #7) |
+| 10 | Neon-coast art-frame style inspired by GTA VI | Copilot | — | M | In progress |
 | H1 | Purge the old leaked commit from GitHub | Maintainer | — | — | Open |
 | H2 | Protect the `main` branch | Maintainer | 1 | — | Done |
 
@@ -315,6 +316,27 @@ name band and the credit, inside the safety line). Task 3's shield then applies 
 **Done when.** Album prints a creature's P/T and Jace's loyalty shield, and the three checks pass.
 
 **Status:** Done (PR #7)
+
+---
+
+## 10. Neon-coast art-frame style inspired by GTA VI — Copilot
+
+**Goal.** Add a new selectable custom card style with a sun-faded, neon-coast crime-game-poster feel,
+using the requester's Drive folder as visual reference where accessible. Keep all card information and
+the playtest note legible and within the existing safety rules.
+
+**Do.** Build the look from the existing custom-style renderer and card assets. Do not reproduce GTA
+logos, characters, maps, or exact game UI. Do not add or publish the Drive files; they are reference
+material only. If the folder cannot be accessed, ask the requester to provide accessible reference
+files before choosing a design.
+
+**Files.** `src/js/05-custom-layout.js`, `src/js/08-styles-library.js`, generated `proxy-forge.html`, and focused tests.
+
+**Done when.** The new style is selectable and renders the art, name, cost, type, rules, stats, artist
+credit and playtest note legibly; PNG and print-shop exports still work; the usual verification checks
+pass; and rendered examples are visually reviewed.
+
+**Status:** In progress. Local SVG layers were reviewed as reference; source art and logo assets are not included.
 
 ---
 

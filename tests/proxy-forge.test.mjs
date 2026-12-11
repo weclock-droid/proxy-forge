@@ -414,10 +414,15 @@ describe('safety margin guide', () => {
         misprint: 'none', gloss: false, aiArt: false, aiModel: '', setCode: '', label: 'design', layers: [],
       };
       const out = {};
+      const neonCoast = __pf.styles().find(style => style.id === 'neoncoast');
+      const variants = [
+        ...['fade', 'panel', 'framed', 'console', 'wrist'].map(layout => ({ id: layout, form: { layout } })),
+        { id: 'neoncoast', form: { ...neonCoast.f, layers: neonCoast.layers } },
+      ];
       try {
-        for (const layout of ['fade', 'panel', 'framed', 'console', 'wrist']) {
+        for (const { id, form: styleForm } of variants) {
           drawn.length = 0; watching = true;
-          __pf.cardCanvas({ kind: 'made', form: { ...form, layout }, img, zoom: 1, ox: 0, oy: 0 }, 1);
+          __pf.cardCanvas({ kind: 'made', form: { ...form, ...styleForm }, img, zoom: 1, ox: 0, oy: 0 }, 1);
           watching = false;
           // The collector and artist line is deliberately allowed nearer the cut than the margin, and the
           // layouts sprinkle small id numbers and labels (WRIST-COMP, PWR, PNL 12345) around their chrome.
@@ -425,7 +430,7 @@ describe('safety margin guide', () => {
           // Console uppercases its text, so match without case.
           const GUARDED = /^(A Very Long|Legendary Creature|Flying,|Some debts|3\/3)$/i;
           const guarded = drawn.filter(d => d.s === '[pip]' || GUARDED.test(d.s));
-          out[layout] = {
+          out[id] = {
             worst: Math.min(...guarded.map(d => Math.min(d.l, 750 - d.r, d.t, 1050 - d.b))),
             found: guarded.length, total: drawn.length,
           };
@@ -509,21 +514,27 @@ describe('safety margin guide', () => {
       // Anything on the card counts here: unlike the test above this is a cross-check on *every* string,
       // so a font that pushes some piece of chrome slightly wide is a failure too, not something to filter.
       const out = [];
+      const neonCoast = __pf.styles().find(style => style.id === 'neoncoast');
+      const variants = [
+        ...['fade', 'panel', 'framed', 'console', 'wrist'].map(layout => ({ id: layout, form: { layout } })),
+        { id: 'neoncoast', form: { ...neonCoast.f, layers: neonCoast.layers } },
+      ];
       try {
         for (const c of cases) {
           const f = { ...form, ...c.form };
-          for (const layout of ['fade', 'panel', 'framed', 'console', 'wrist']) {
+          for (const { id, form: styleForm } of variants) {
             drawn.length = 0; watching = true;
-            __pf.cardCanvas({ kind: 'made', form: { ...f, layout }, img, zoom: 1, ox: 0, oy: 0 }, 1);
+            __pf.cardCanvas({ kind: 'made', form: { ...f, ...styleForm }, img, zoom: 1, ox: 0, oy: 0 }, 1);
             watching = false;
             // Chrome is allowed in the bleed strip; only the strings that have to survive the cut are
             // judged, which is the same set the README promises and the other test checks.
             const GUARDED = /^(A Very Long|Èowyn|Legendary Creature|Flying,|Some debts|3\/3|1234567890)/i;
-            const guarded = drawn.filter(d => d.s === '[pip]' || GUARDED.test(d.s));
+            const NEON_WORDS = /^(A|VERY|LONG|ÈOWYN|ÑAMELESS|LEGENDARY|CREATURE|FLYING,|SOME|DEBTS|3\/3|1234567890)$/i;
+            const guarded = drawn.filter(d => d.s === '[pip]' || GUARDED.test(d.s) || (id === 'neoncoast' && NEON_WORDS.test(d.s)));
             const worst = guarded.length
               ? guarded.reduce((a, d) => Math.min(a, d.l, 750 - d.r, d.t, 1050 - d.b), Infinity)
               : NaN;
-            out.push({ why: c.why, layout, worst, found: guarded.length, total: drawn.length });
+            out.push({ why: c.why, layout: id, worst, found: guarded.length, total: drawn.length });
           }
         }
       } finally { restore(); }
@@ -615,7 +626,7 @@ describe('playtest footer note', () => {
       }
       return { styleCount: __pf.styles().length, failures: empty };
     });
-    assert.equal(result.styleCount, 80);
+    assert.equal(result.styleCount, 81);
     assert.deepEqual(result.failures, []);
     await context.close();
   });
@@ -936,10 +947,11 @@ describe('art library and style coverage', () => {
           }
         }
       }
-      return { styleCount: styles.length, rendered, failures };
+      return { styleCount: styles.length, rendered, failures, neonCoast: styles.some(style => style.id === 'neoncoast' && style.preset === 'neoncoast') };
     }, picks);
 
     assert.equal(res.failures.length, 0, `style render failures: ${JSON.stringify(res.failures)}`);
+    assert.ok(res.neonCoast, 'Neon Coast should be a selectable preset style');
     assert.equal(res.rendered, res.styleCount * picks.length);
     assert.equal(pageErrors.length, 0, `unexpected page errors: ${pageErrors.join('; ')}`);
     await context.close();
