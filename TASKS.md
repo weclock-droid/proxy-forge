@@ -321,16 +321,16 @@ name band and the credit, inside the safety line). Task 3's shield then applies 
 
 ## 10. Neon-coast art-frame style inspired by GTA VI — Copilot
 
-**Goal.** Add a new selectable custom card style with a sun-faded, neon-coast crime-game-poster feel,
-using the requester's Drive folder as visual reference where accessible. Keep all card information and
-the playtest note legible and within the existing safety rules.
+**Goal.** Add a selectable custom card style that closely follows
+`001_Lucia_Caminos_Laurine_GTA6.jpg`, with editable replacement art and card text. Keep all card
+information and the playtest note legible and within the existing safety rules.
 
-**Do.** Build the look from the existing custom-style renderer and card assets. Do not reproduce GTA
-logos, characters, maps, or exact game UI. Do not add or publish the Drive files; they are reference
-material only. If the folder cannot be accessed, ask the requester to provide accessible reference
-files before choosing a design.
+**Do.** Use the supplied SVG template geometry and layer order to recreate the sample's angled art
+frame, overlapping name bars, type strip, rules panel, stats plate, gold nameplate, and footer. Use
+generic editable branding instead of GTA/Rockstar logos. Do not add the Drive's source artwork or logo
+files.
 
-**Files.** `src/js/05-custom-layout.js`, `src/js/08-styles-library.js`, generated `proxy-forge.html`, and focused tests.
+**Files.** `src/js/03-art-filters.js`, `src/js/05-custom-layout.js`, `src/js/08-styles-library.js`, generated `proxy-forge.html`, and focused tests.
 
 **Done when.** The new style is selectable and renders the art, name, cost, type, rules, stats, artist
 credit and playtest note legibly; PNG and print-shop exports still work; the usual verification checks

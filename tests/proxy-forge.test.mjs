@@ -429,7 +429,8 @@ describe('safety margin guide', () => {
           // Both are excluded by what the string is, not by where it happened to land.
           // Console uppercases its text, so match without case.
           const GUARDED = /^(A Very Long|Legendary Creature|Flying,|Some debts|3\/3)$/i;
-          const guarded = drawn.filter(d => d.s === '[pip]' || GUARDED.test(d.s));
+          const NEON_WORDS = /^(A|VERY|LONG|LEGENDARY|CREATURE|FLYING,|SOME|DEBTS|3\/3)$/i;
+          const guarded = drawn.filter(d => d.s === '[pip]' || GUARDED.test(d.s) || (id === 'neoncoast' && NEON_WORDS.test(d.s)));
           out[id] = {
             worst: Math.min(...guarded.map(d => Math.min(d.l, 750 - d.r, d.t, 1050 - d.b))),
             found: guarded.length, total: drawn.length,
@@ -529,7 +530,7 @@ describe('safety margin guide', () => {
             // Chrome is allowed in the bleed strip; only the strings that have to survive the cut are
             // judged, which is the same set the README promises and the other test checks.
             const GUARDED = /^(A Very Long|Èowyn|Legendary Creature|Flying,|Some debts|3\/3|1234567890)/i;
-            const NEON_WORDS = /^(A|VERY|LONG|ÈOWYN|ÑAMELESS|LEGENDARY|CREATURE|FLYING,|SOME|DEBTS|3\/3|1234567890)$/i;
+            const NEON_WORDS = /^(NC|NEON COAST|A|VERY|LONG|ÈOWYN|ÑAMELESS|LEGENDARY|CREATURE|FLYING,|SOME|DEBTS|3\/3|1234567890)$/i;
             const guarded = drawn.filter(d => d.s === '[pip]' || GUARDED.test(d.s) || (id === 'neoncoast' && NEON_WORDS.test(d.s)));
             const worst = guarded.length
               ? guarded.reduce((a, d) => Math.min(a, d.l, 750 - d.r, d.t, 1050 - d.b), Infinity)
@@ -954,6 +955,30 @@ describe('art library and style coverage', () => {
     assert.ok(res.neonCoast, 'Neon Coast should be a selectable preset style');
     assert.equal(res.rendered, res.styleCount * picks.length);
     assert.equal(pageErrors.length, 0, `unexpected page errors: ${pageErrors.join('; ')}`);
+    await context.close();
+  });
+
+  test('Neon Coast keeps replaceable art visible through the sample frame and rules panel', async () => {
+    const { page, context } = await newPage();
+    const pixels = await page.evaluate(async () => {
+      const style = __pf.styles().find(item => item.id === 'neoncoast');
+      const art = document.createElement('canvas'); art.width = 750; art.height = 1050;
+      const ag = art.getContext('2d'); ag.fillStyle = '#00ff00'; ag.fillRect(0, 0, 750, 1050);
+      const img = new Image(); img.src = art.toDataURL('image/png'); await img.decode();
+      const form = {
+        name: 'Frame test', cost: '{2}', type: 'Creature — Human', rules: 'Reach',
+        flavor: '', pt: '2/2', artist: 'A. Painter', info: '001 · TST · EN', note: '',
+        layout: 'custom', border: '#140c1f', ...style.f, artFx: 'none', layers: style.layers,
+      };
+      const canvas = __pf.cardCanvas({ kind: 'made', form, img, zoom: 1, ox: 0, oy: 0 }, 1);
+      const ctx = canvas.getContext('2d');
+      const rgb = (x, y) => [...ctx.getImageData(x, y, 1, 1).data].slice(0, 3);
+      return { art: rgb(300, 300), frame: rgb(40, 300), panel: rgb(650, 750) };
+    });
+
+    assert.ok(pixels.art[1] > 200, `art window should show replacement art: ${pixels.art}`);
+    assert.ok(pixels.frame[1] < 80, `frame should cover art outside the angled opening: ${pixels.frame}`);
+    assert.ok(pixels.panel[1] > pixels.frame[1] + 8, `rules panel should reveal faint art below its tint: ${pixels.panel}`);
     await context.close();
   });
 });

@@ -40,7 +40,7 @@ const STYLES = [
   { id: 'monsterbw', name: 'Monster (manga)', preset: 'monster', f: { layout: 'custom', border: 'none', pipStyle: 'outline', pipColor: '#26262c', artFx: 'bw', fxAmt: '0.85' } },
   { id: 'kanji', name: 'Kanji landscape', preset: 'kanji', f: { layout: 'custom', border: 'none', pipStyle: 'glyph', pipColor: '#f6f2e8' } },
   { id: 'neon', name: 'Neon street', preset: 'neon', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
-  { id: 'neoncoast', name: 'Neon Coast', preset: 'neoncoast', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff', artFx: 'duotone', fxDark: '#1b102d', fxLight: '#ff986e', fxAmt: '0.3' } },
+  { id: 'neoncoast', name: 'Neon Coast', preset: 'neoncoast', f: { layout: 'custom', border: '#140c1f', pipStyle: 'classic', pipColor: '#ffffff', artFx: 'duotone', fxDark: '#1b102d', fxLight: '#ff986e', fxAmt: '0.3' } },
   { id: 'glass', name: 'Stained glass', preset: 'glass', f: { layout: 'custom', border: '#0b0b0c', pipStyle: 'classic', pipColor: '#ffffff', artFx: 'glass', fxAmt: '0.45' } },
   { id: 'tarot', name: 'Tarot card', preset: 'tarot', f: { layout: 'custom', border: '#efeadc', pipStyle: 'outline', pipColor: '#2a1d12', wear: 'light' } },
   { id: 'manuscript', name: 'Illuminated', preset: 'manuscript', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
