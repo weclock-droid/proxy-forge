@@ -3012,7 +3012,7 @@ function placeAutoNote(g, o, L, boxes, footTop = H - 60) {
     g.save(); g.font = `600 ${sz}px "IBM Plex Sans", system-ui, sans-serif`; const tw = g.measureText(text).width; g.restore();
     const h = sz + 8; // the pill: 4 above the cap height, 4 below the baseline
     // Only the footer band: beside, below or just above the credit. Higher up it would sit among the rules.
-    for (let top = H - 14 - h; top >= Math.max(H * .75, footTop - h - 12); top -= 2) {
+    for (let top = Math.min(H - 14, +L.noteBottom || H) - h; top >= Math.max(H * .75, footTop - h - 12); top -= 2) {
       for (const align of pref) {
         const anchor = align === 'left' ? 34 : align === 'center' ? W / 2 : W - 34;
         const l = (align === 'left' ? anchor : align === 'center' ? anchor - tw / 2 : anchor - tw) - 10, r = l + tw + 20;
@@ -3514,7 +3514,7 @@ const PRESETS = {
     { src: 'rulesflavor', x: 44, y: 744, w: 470, h: 236, size: 24, font: 'plex', color: '#ffffff', bg: 'box', bgColor: '#1a4a87', bgOp: .9, pad: 16, rad: 0, bdW: 2, bdColor: '#e8f2ff', pip: 'outline', pipColor: '#ffffff', effect: 'none' },
     { src: 'custom', text: 'DWG. NO.  0042\nSCALE  1 : 1\nREV.  B', x: 528, y: 744, w: 178, h: 150, size: 18, font: 'plex', upper: true, color: '#e8f2ff', lh: 1.5, bg: 'box', bgColor: '#1a4a87', bgOp: .9, pad: 14, rad: 0, bdW: 2, bdColor: '#e8f2ff', effect: 'none' },
     { src: 'pt', x: 528, y: 906, w: 178, size: 40, font: 'plex', color: '#ffffff', align: 'center', bg: 'box', bgColor: '#1a4a87', bgOp: .9, pad: 12, rad: 0, bdW: 2, bdColor: '#e8f2ff', effect: 'none' },
-    { src: 'credit', x: 44, y: 996, w: 600, size: 13, font: 'plex', color: '#e8f2ff', effect: 'none' },
+    { src: 'credit', x: 44, y: 996, w: 600, size: 13, font: 'plex', color: '#e8f2ff', noteBottom: 1012, effect: 'none' },
   ],
   synth: () => [
     { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, bg: 'synth', bgColor: '#000000', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
@@ -5664,6 +5664,7 @@ function reflowLayers(g, o) {
       const split = Math.max(34, Math.min(W - 34, +credit.x + +credit.w + 18));
       note = { ...note, x: split, w: W - 34 - split };
     }
+    if (credit && +credit.noteBottom) note.noteBottom = +credit.noteBottom; // a style with its own frame keeps the note above it
     layers.push({ ...LDEF, ...note, id: 'auto-note' });
   }
   // The artist / collector line sits in a strip along the bottom, ~0.08" from the edge like printed cards.

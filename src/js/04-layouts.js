@@ -1011,7 +1011,7 @@ function placeAutoNote(g, o, L, boxes, footTop = H - 60) {
     g.save(); g.font = `600 ${sz}px "IBM Plex Sans", system-ui, sans-serif`; const tw = g.measureText(text).width; g.restore();
     const h = sz + 8; // the pill: 4 above the cap height, 4 below the baseline
     // Only the footer band: beside, below or just above the credit. Higher up it would sit among the rules.
-    for (let top = H - 14 - h; top >= Math.max(H * .75, footTop - h - 12); top -= 2) {
+    for (let top = Math.min(H - 14, +L.noteBottom || H) - h; top >= Math.max(H * .75, footTop - h - 12); top -= 2) {
       for (const align of pref) {
         const anchor = align === 'left' ? 34 : align === 'center' ? W / 2 : W - 34;
         const l = (align === 'left' ? anchor : align === 'center' ? anchor - tw / 2 : anchor - tw) - 10, r = l + tw + 20;

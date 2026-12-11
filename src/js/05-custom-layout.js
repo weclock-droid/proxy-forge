@@ -428,7 +428,7 @@ const PRESETS = {
     { src: 'rulesflavor', x: 44, y: 744, w: 470, h: 236, size: 24, font: 'plex', color: '#ffffff', bg: 'box', bgColor: '#1a4a87', bgOp: .9, pad: 16, rad: 0, bdW: 2, bdColor: '#e8f2ff', pip: 'outline', pipColor: '#ffffff', effect: 'none' },
     { src: 'custom', text: 'DWG. NO.  0042\nSCALE  1 : 1\nREV.  B', x: 528, y: 744, w: 178, h: 150, size: 18, font: 'plex', upper: true, color: '#e8f2ff', lh: 1.5, bg: 'box', bgColor: '#1a4a87', bgOp: .9, pad: 14, rad: 0, bdW: 2, bdColor: '#e8f2ff', effect: 'none' },
     { src: 'pt', x: 528, y: 906, w: 178, size: 40, font: 'plex', color: '#ffffff', align: 'center', bg: 'box', bgColor: '#1a4a87', bgOp: .9, pad: 12, rad: 0, bdW: 2, bdColor: '#e8f2ff', effect: 'none' },
-    { src: 'credit', x: 44, y: 996, w: 600, size: 13, font: 'plex', color: '#e8f2ff', effect: 'none' },
+    { src: 'credit', x: 44, y: 996, w: 600, size: 13, font: 'plex', color: '#e8f2ff', noteBottom: 1012, effect: 'none' },
   ],
   synth: () => [
     { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, bg: 'synth', bgColor: '#000000', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
@@ -2578,6 +2578,7 @@ function reflowLayers(g, o) {
       const split = Math.max(34, Math.min(W - 34, +credit.x + +credit.w + 18));
       note = { ...note, x: split, w: W - 34 - split };
     }
+    if (credit && +credit.noteBottom) note.noteBottom = +credit.noteBottom; // a style with its own frame keeps the note above it
     layers.push({ ...LDEF, ...note, id: 'auto-note' });
   }
   // The artist / collector line sits in a strip along the bottom, ~0.08" from the edge like printed cards.
