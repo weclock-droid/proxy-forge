@@ -522,7 +522,11 @@ function drawShield(g, text, right, top, h, face, ink, font) {
   g.fillStyle = face; g.fill();
   g.lineWidth = Math.max(1.5, h * .07); g.strokeStyle = ink; g.stroke();
   g.fillStyle = ink; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-  g.fillText(fitText(g, text, font, h * .62, h * .34, w - h * .2), right - w / 2, top + h * .54);
+  const t = fitText(g, text, font, h * .62, h * .34, w - h * .2), m = g.measureText(t);
+  // Centre the glyphs themselves, a third of the way down: with a cap-height font the baseline lands at 54%
+  // as before, and a font whose digits fill the whole em (the pixel font) no longer pokes out of the top.
+  const asc = m.actualBoundingBoxAscent || h * .34, desc = m.actualBoundingBoxDescent || 0;
+  g.fillText(t, right - w / 2, top + h * .33 + (asc - desc) / 2);
   g.restore();
   return w;
 }

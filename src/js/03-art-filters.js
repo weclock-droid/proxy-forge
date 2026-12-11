@@ -124,6 +124,7 @@ function fxImage(img, o) {
   let fx = o && o.artFx; if (!fx || fx === 'none') return img;
   if (fx === 'lino') { const [d] = CARDTONE[cardColor(o)] || CARDTONE.C; o = { ...o, fxDark: TINT[cardColor(o)] || d }; }
   if (fx === 'linedraw' || fx === 'pixtone') o = { ...o, fxDark: NEON[cardColor(o)] || NEON.C, fxLight: '#fff1c4' };
+  if (fx === 'risotone') { const [ink, paper] = RISO[cardColor(o)] || RISO.C, [r, g2, b] = hex(ink); o = { ...o, fxDark: '#' + [r, g2, b].map(v => Math.round(v * .8).toString(16).padStart(2, '0')).join(''), fxLight: paper }; fx = 'duotone'; }
   if (fx === 'cardtone') { const [d, l] = CARDTONE[cardColor(o)] || CARDTONE.C; o = { ...o, fxDark: d, fxLight: l }; fx = 'duotone'; }
   const amt = Math.max(0, Math.min(1, +o.fxAmt || 0)), key = [fx, /^(lino|linedraw|pixtone)$/.test(fx) ? cardColor(o) : '', o.fxDark, o.fxLight, amt].join('|');
   let m = fxCache.get(img); if (!m) fxCache.set(img, m = new Map());
@@ -133,10 +134,12 @@ function fxImage(img, o) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   const g = c.getContext('2d', { willReadFrequently: true });
   if (fx === 'pixel') { // shrink to a few dozen pixels across, cut the colors, and blow it back up with hard edges
-    const cols = Math.round(150 - amt * 100), rows = Math.max(1, Math.round(cols * h / w));
+    // below 0.25 the effect also keeps more pixels and more colour levels, for busy art that turns to mush
+    const extra = Math.max(0, .25 - amt) / .25;
+    const cols = Math.round(150 - amt * 100 + extra * 60), rows = Math.max(1, Math.round(cols * h / w));
     const t = document.createElement('canvas'); t.width = cols; t.height = rows;
     const tg = t.getContext('2d', { willReadFrequently: true }); tg.drawImage(img, 0, 0, cols, rows);
-    const id = tg.getImageData(0, 0, cols, rows), d = id.data, step = 255 / 5;
+    const id = tg.getImageData(0, 0, cols, rows), d = id.data, step = 255 / (5 + Math.round(extra * 3));
     for (let i = 0; i < d.length; i += 4) for (let k = 0; k < 3; k++) d[i + k] = Math.min(255, Math.round(Math.min(255, d[i + k] * 1.08) / step) * step);
     tg.putImageData(id, 0, 0);
     g.imageSmoothingEnabled = false; g.drawImage(t, 0, 0, w, h);
