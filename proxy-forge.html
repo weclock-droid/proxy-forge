@@ -373,7 +373,7 @@ h3.sub { margin: 4px 0 0; font-family: var(--f-display); font-size: 14px; font-w
               <option value="bw">Black &amp; white</option>
               <option value="sepia">Sepia</option>
               <option value="duotone">Duotone</option>
-              <option value="cardtone">Duotone in the card's color</option>
+              <option value="risotone">Riso print in the card's color</option><option value="cardtone">Duotone in the card's color</option>
               <option value="halftone">Halftone dots</option>
               <option value="pop">Color halftone (pop art)</option>
               <option value="posterize">Posterize</option>
@@ -1498,7 +1498,11 @@ function drawShield(g, text, right, top, h, face, ink, font) {
   g.fillStyle = face; g.fill();
   g.lineWidth = Math.max(1.5, h * .07); g.strokeStyle = ink; g.stroke();
   g.fillStyle = ink; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-  g.fillText(fitText(g, text, font, h * .62, h * .34, w - h * .2), right - w / 2, top + h * .54);
+  const t = fitText(g, text, font, h * .62, h * .34, w - h * .2), m = g.measureText(t);
+  // Centre the glyphs themselves, a third of the way down: with a cap-height font the baseline lands at 54%
+  // as before, and a font whose digits fill the whole em (the pixel font) no longer pokes out of the top.
+  const asc = m.actualBoundingBoxAscent || h * .34, desc = m.actualBoundingBoxDescent || 0;
+  g.fillText(t, right - w / 2, top + h * .33 + (asc - desc) / 2);
   g.restore();
   return w;
 }
@@ -1746,6 +1750,7 @@ function fxImage(img, o) {
   let fx = o && o.artFx; if (!fx || fx === 'none') return img;
   if (fx === 'lino') { const [d] = CARDTONE[cardColor(o)] || CARDTONE.C; o = { ...o, fxDark: TINT[cardColor(o)] || d }; }
   if (fx === 'linedraw' || fx === 'pixtone') o = { ...o, fxDark: NEON[cardColor(o)] || NEON.C, fxLight: '#fff1c4' };
+  if (fx === 'risotone') { const [ink, paper] = RISO[cardColor(o)] || RISO.C, [r, g2, b] = hex(ink); o = { ...o, fxDark: '#' + [r, g2, b].map(v => Math.round(v * .8).toString(16).padStart(2, '0')).join(''), fxLight: paper }; fx = 'duotone'; }
   if (fx === 'cardtone') { const [d, l] = CARDTONE[cardColor(o)] || CARDTONE.C; o = { ...o, fxDark: d, fxLight: l }; fx = 'duotone'; }
   const amt = Math.max(0, Math.min(1, +o.fxAmt || 0)), key = [fx, /^(lino|linedraw|pixtone)$/.test(fx) ? cardColor(o) : '', o.fxDark, o.fxLight, amt].join('|');
   let m = fxCache.get(img); if (!m) fxCache.set(img, m = new Map());
@@ -1755,10 +1760,12 @@ function fxImage(img, o) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   const g = c.getContext('2d', { willReadFrequently: true });
   if (fx === 'pixel') { // shrink to a few dozen pixels across, cut the colors, and blow it back up with hard edges
-    const cols = Math.round(150 - amt * 100), rows = Math.max(1, Math.round(cols * h / w));
+    // below 0.25 the effect also keeps more pixels and more colour levels, for busy art that turns to mush
+    const extra = Math.max(0, .25 - amt) / .25;
+    const cols = Math.round(150 - amt * 100 + extra * 60), rows = Math.max(1, Math.round(cols * h / w));
     const t = document.createElement('canvas'); t.width = cols; t.height = rows;
     const tg = t.getContext('2d', { willReadFrequently: true }); tg.drawImage(img, 0, 0, cols, rows);
-    const id = tg.getImageData(0, 0, cols, rows), d = id.data, step = 255 / 5;
+    const id = tg.getImageData(0, 0, cols, rows), d = id.data, step = 255 / (5 + Math.round(extra * 3));
     for (let i = 0; i < d.length; i += 4) for (let k = 0; k < 3; k++) d[i + k] = Math.min(255, Math.round(Math.min(255, d[i + k] * 1.08) / step) * step);
     tg.putImageData(id, 0, 0);
     g.imageSmoothingEnabled = false; g.drawImage(t, 0, 0, w, h);
@@ -3859,6 +3866,58 @@ const PRESETS = {
   // Showdown: full art in a white frame, a two-tier outlined name (the part before the comma huge, the rest
   // under it), the type on two lines in a black plate, rules over a dark fade, and the P/T large and centred,
   // set into the dip of a black band along the bottom.
+  // Pixel console: an 8-bit take on a starship computer screen. Black, with chunky orange brackets that have
+  // stepped pixel corners, coloured pill blocks on the side bars, pixel lettering and pixelated art.
+  pxconsole: () => {
+    const K = '#000000', O = '#f7963a', B = '#4f8ff7', C = '#3fb6f0', Y = '#f0be3c', P = '#f47cb6', N = '\u00a0';
+    const box = (x, y, w, h, c) => ({ src: 'custom', text: N, x, y, w, h, bg: 'box', bgColor: c, bgOp: 1, pad: 0, rad: 0, effect: 'none' });
+    const pill = (x, y, w, h, c) => ({ src: 'custom', text: N, x, y, w, h, bg: 'pxpill', bgColor: c, bgOp: 1, px: 4, pad: 0, effect: 'none' });
+    return [
+      box(0, 0, 750, 1050, K),
+      // the picture frame: a "[" bracket whose bars are broken into segments, with a pill cap on each bar's end
+      { src: 'custom', text: N, x: 40, y: 62, w: 600, h: 520, bg: 'pxelbow', bgColor: O, bgOp: 1, sideW: 34, barH: 18, rad: 44, pad: 0, effect: 'none' },
+      pill(652, 62, 58, 18, O), pill(652, 564, 58, 18, B),
+      box(280, 564, 10, 18, K), box(440, 564, 10, 18, K),
+      box(40, 190, 34, 10, K), box(40, 200, 34, 96, C), box(40, 296, 34, 10, K), box(40, 306, 34, 40, Y), box(40, 346, 34, 10, K),
+      box(40, 470, 34, 10, K), box(40, 480, 34, 52, P), box(40, 532, 34, 10, K),
+      { src: 'art', x: 90, y: 104, w: 620, h: 446, bg: 'box', effect: 'none' },
+      // the name is the frame's header: its black box cuts a gap in the top bar
+      { src: 'name', x: 98, y: 46, w: 380, size: 28, font: 'pixel', upper: true, color: B, fit: true, bg: 'box', bgColor: K, bgOp: 1, pad: 12, rad: 0, effect: 'none' },
+      { src: 'cost', x: 486, y: 50, w: 154, size: 32, align: 'right', pip: 'pixel', bg: 'box', bgColor: K, bgOp: 1, pad: 6, rad: 0, effect: 'none' },
+      // the text frame: the type line is its header, set into a gap in the top bar like a menu title
+      { src: 'custom', text: N, x: 40, y: 622, w: 600, h: 342, bg: 'pxelbow', bgColor: O, bgOp: 1, sideW: 30, barH: 14, rad: 38, pad: 0, effect: 'none' },
+      pill(652, 622, 58, 14, Y), pill(652, 950, 58, 14, O),
+      box(230, 950, 10, 14, K),
+      box(40, 714, 30, 10, K), box(40, 724, 30, 56, C), box(40, 780, 30, 10, K), box(40, 790, 30, 30, B), box(40, 820, 30, 10, K),
+      box(40, 880, 30, 10, K), box(40, 890, 30, 24, P), box(40, 914, 30, 10, K),
+      { src: 'type', x: 96, y: 603, w: 480, size: 24, font: 'pixel', upper: true, color: B, fit: true, bg: 'box', bgColor: K, bgOp: 1, pad: 12, rad: 0, effect: 'none' },
+      { src: 'rulesflavor', x: 92, y: 662, w: 600, h: 272, size: 28, fill: 46, font: 'terminal', color: P, lh: 1.02, vmid: true, pip: 'pixel', effect: 'none' },
+      { src: 'pt', x: 500, y: 930, w: 140, size: 26, font: 'pixel', color: K, align: 'center', bg: 'pxpill', bgColor: B, bgOp: 1, px: 4, pad: 14, effect: 'none' },
+      { src: 'credit', x: 50, y: 986, w: 440, size: 16, font: 'plex', color: O, effect: 'none' },
+    ];
+  },
+  // Riso poster: a two-colour anime print. Pink paper, a header strip with the credit and the mana cost, a huge heavy title,
+  // and the art in a red duotone filling the rest of the card, with the rules as a caption box over it.
+  risoposter: () => {
+    const R = '#9a0d12', PAPER = '#f3c6c4', N = '\u00a0';
+    return [
+      { src: 'custom', text: N, x: 0, y: 0, w: 750, h: 1050, bg: 'box', bgColor: PAPER, tintBg: 'risoPaper', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
+      { src: 'custom', text: N, x: 40, y: 40, w: 670, h: 52, bg: 'box', bgColor: '#000000', bgOp: 0, pad: 0, rad: 16, bdW: 2, bdColor: R, tintBd: 'riso', effect: 'none' },
+      // the artist credit (with the set line) sits top left in the header strip, as on a poster
+      { src: 'credit', x: 56, y: 53, w: 344, size: 20, font: 'plex', upper: true, color: R, tintInk: 'riso', fit: true, bg: 'box', bgColor: PAPER, tintBg: 'risoPaper', bgOp: .6, pad: 2, rad: 0, effect: 'none' },
+      { src: 'cost', x: 400, y: 43, w: 292, size: 28, align: 'right', pip: 'glyph', pipColor: R, tintPip: 'riso', effect: 'none' },
+      { src: 'name', x: 36, y: 98, w: 678, h: 140, size: 124, font: 'dela', upper: true, color: R, tintInk: 'riso', lh: .86, vmid: true, effect: 'none' },
+      { src: 'type', x: 40, y: 242, w: 670, size: 24, font: 'plex', upper: true, color: R, tintInk: 'riso', fit: true, bg: 'box', bgColor: '#000000', bgOp: 0, pad: 8, rad: 14, bdW: 2, bdColor: R, tintBd: 'riso', effect: 'none' },
+      { src: 'custom', text: N, x: 40, y: 296, w: 670, h: 3, bg: 'box', bgColor: R, tintBg: 'riso', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
+      // the art keeps its full size: a long rules caption grows up over it instead of squeezing it
+      { src: 'art', x: 40, y: 312, w: 670, h: 676, bdW: 3, bdColor: R, tintBd: 'riso', keep: true, effect: 'none' },
+      { src: 'subtype', part: 'head', x: 58, y: 332, w: 96, h: 236, size: 54, fit: true, font: 'dela', upper: true, vert: true, color: '#f9dcda', tintInk: 'risoPaper', effect: 'outline', effColor: R, tintEff: 'riso', effSize: 1.4 },
+      // no caption box: the rules sit on a paper-coloured fade over the bottom of the art, which shows through
+      { src: 'custom', text: N, x: 42, y: 690, w: 666, h: 296, bg: 'shade', bgColor: PAPER, tintBg: 'risoPaper', bgOp: .9, pad: 0, rad: 0, effect: 'none' },
+      { src: 'rulesflavor', x: 66, y: 830, w: 514, h: 144, size: 24, fill: 30, font: 'plex', color: R, tintInk: 'riso', lh: 1.1, vmid: true, pip: 'glyph', pipColor: R, tintPip: 'riso', effect: 'outline', effColor: PAPER, tintEff: 'risoPaper', effSize: 1.2 },
+      { src: 'pt', x: 594, y: 890, w: 96, h: 78, size: 44, font: 'dela', color: R, tintInk: 'riso', align: 'center', vmid: true, bg: 'box', bgColor: PAPER, tintBg: 'risoPaper', bgOp: .9, pad: 0, rad: 0, bdW: 2, bdColor: R, tintBd: 'riso', effect: 'none' },
+    ];
+  },
   showdown: () => [
     { src: 'custom', text: '\u00a0', x: 0, y: 600, w: 750, h: 450, bg: 'shade', bgColor: '#000000', bgOp: .4, pad: 0, rad: 0, effect: 'none' },
     { src: 'custom', text: '\u00a0', x: 16, y: 16, w: 718, h: 1000, bg: 'box', bgColor: '#000000', bgOp: 0, pad: 0, rad: 30, bdW: 10, bdColor: '#f4f4f4', effect: 'none' },
@@ -3903,7 +3962,10 @@ function layerText(L, o) {
     case 'realname': return (o.realName || '').trim();
     case 'monogram': return (o.name || '').trim().charAt(0).toUpperCase();
     case 'mv': return String(manaValue(o));
-    case 'subtype': return ((o.type || '').split(/[—-]/)[1] || '').trim();
+    case 'subtype': { // with part: 'head', only the first subtype word
+      const st = ((o.type || '').split(/[—-]/)[1] || '').trim();
+      return L.part === 'head' ? st.split(/\s+/)[0] : st;
+    }
     case 'typeleft': return (o.type || '').split(/[—-]/)[0].trim();
     case 'rulesx': { // rules and flavor, but nothing for a basic land's plain mana reminder
       const r = /^\s*\(?\{T\}: Add \{[WUBRGC]\}\.\)?\s*$/.test(o.rules || '') && /basic/i.test(o.type || '') ? '' : o.rules;
@@ -4017,6 +4079,19 @@ function arcPaint(g, fx, mid, arc, span) {
     g.restore();
   };
 }
+// Fills a shape with hard, stepped edges, like 8-bit graphics: the path is drawn on a canvas `px` card
+// units to the pixel, its edge pixels are snapped fully on or off, and the result is scaled back up
+// without smoothing. path(q, w, h) traces the shape in a w×h box.
+function pixelShape(g, bx, by, bw, bh, color, px, path) {
+  const cw = Math.max(1, Math.round(bw / px)), ch = Math.max(1, Math.round(bh / px));
+  const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+  const q = c.getContext('2d');
+  q.scale(cw / bw, ch / bh); q.beginPath(); path(q, bw, bh); q.fillStyle = color; q.fill();
+  const d = q.getImageData(0, 0, cw, ch);
+  for (let i = 3; i < d.data.length; i += 4) if (d.data[i]) d.data[i] = d.data[i] >= 96 ? 255 : 0;
+  q.putImageData(d, 0, 0);
+  g.save(); g.imageSmoothingEnabled = false; g.drawImage(c, bx, by, bw, bh); g.restore();
+}
 function makePaint(g, L, size) {
   const k = +L.effSize || 1, ec = L.effColor, col = L.color;
   if (L.effect === 'outline') return (t, x, y) => {
@@ -4096,6 +4171,8 @@ const PASTEL = { W: '#e2e690', U: '#bdeeee', B: '#e0c8e6', R: '#e8a892', G: '#a6
 // Coloured paper for torn strips: strong enough to read as the card's colour at a glance (white is cream, black is black)
 const STRIP_PAPER = { W: '#ece4cc', U: '#1f5196', B: '#1a181c', R: '#b0281e', G: '#2b6b3a', M: '#d9a72e', A: '#555d68', L: '#7a5a36', C: '#5f5a52' };
 const BRIGHT = { W: '#efe3b8', U: '#6fb2ea', B: '#9b86bd', R: '#ef8455', G: '#86c867', M: '#f4cf3c', A: '#c4cad2', L: '#c9a473', C: '#d6d8db' };
+// Riso poster ink and paper for each colour: [ink, paper]
+const RISO = { W: ['#8a6414', '#f4ead0'], U: ['#1c4f9c', '#d3e0f3'], B: ['#3a2e48', '#ddd6e2'], R: ['#9a0d12', '#f3c6c4'], G: ['#1e6b3c', '#d2ead2'], M: ['#a5740e', '#f3e3bf'], A: ['#4d5560', '#e0e3e7'], L: ['#6b4a26', '#eadfcc'], C: ['#55504a', '#e6e2da'] };
 const TINT = { W: '#b8963a', U: '#2f5f9e', B: '#4a3d57', R: '#a8392c', G: '#2f6b5a', M: '#b08a2e', A: '#6f7780', L: '#7a6446', C: '#6f6a60' };
 // The card's frame color as real cards work it out: its mana cost's colors (two or more = gold), else lands by the
 // mana they make, artifacts silver, other colorless cards gray. Without a cost, the frame-color setting is used.
@@ -4117,6 +4194,7 @@ function cardColor(o) {
 }
 function tintOf(o, kind) {
   const col = cardColor(o), c = TINT[col] || TINT.C, [r, g2, b] = hex(c), mix = (t, [r2, g3, b3]) => '#' + [r + (r2 - r) * t, g2 + (g3 - g2) * t, b + (b3 - b) * t].map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
+  if (kind === 'riso' || kind === 'risoPaper') return (RISO[col] || RISO.C)[kind === 'riso' ? 0 : 1];
   if (kind === 'neon') return NEON[col] || NEON.C;
   if (kind === 'bright') return BRIGHT[col] || BRIGHT.C;
   if (kind === 'pastel') return PASTEL[col] || PASTEL.C;
@@ -4125,7 +4203,7 @@ function tintOf(o, kind) {
   return kind === 'pale' ? mix(.62, [232, 228, 218]) : kind === 'deep' ? mix(.45, [16, 14, 12]) : c;
 }
 function drawLayer(g, L, o, measure) { // measure: only report how much taller a text box must get
-  if (L.tintBg || L.tintInk || L.tintBd || L.tintKw || L.tintPip) { L = { ...L }; if (L.tintPip) { L.pipColor = tintOf(o, L.tintPip); if (L.pip === 'inherit') L.pip = 'glyph'; } if (L.tintBg) L.bgColor = tintOf(o, L.tintBg); if (L.tintInk) L.color = tintOf(o, L.tintInk); if (L.tintBd) L.bdColor = tintOf(o, L.tintBd); if (L.tintKw) L.kwColor = tintOf(o, L.tintKw); }
+  if (L.tintBg || L.tintInk || L.tintBd || L.tintKw || L.tintPip || L.tintEff) { L = { ...L }; if (L.tintEff) L.effColor = tintOf(o, L.tintEff); if (L.tintPip) { L.pipColor = tintOf(o, L.tintPip); if (L.pip === 'inherit') L.pip = 'glyph'; } if (L.tintBg) L.bgColor = tintOf(o, L.tintBg); if (L.tintInk) L.color = tintOf(o, L.tintInk); if (L.tintBd) L.bdColor = tintOf(o, L.tintBd); if (L.tintKw) L.kwColor = tintOf(o, L.tintKw); }
   // A planeswalker's loyalty and a battle's defense are printed in a shield, never as a bare number. The
   // layer keeps its place, size, colours, shadow and rotation; only the shape changes, so every style that
   // has a P/T layer (pt, ptline or loyalty) gets it without editing its preset. Creatures never reach this block.
@@ -4298,6 +4376,15 @@ function drawLayer(g, L, o, measure) { // measure: only report how much taller a
       const wraps = L.fit && lay.paras.some(p => p.length > 1);
       const tall = fixedH && lay.h > fixedH;
       if ((over || wraps || tall) && size > minSize) size = Math.max(minSize, size - Math.max(1, size * .04)); else break;
+    }
+    // fill: a short text grows (up to L.fill) while it still fits the box, so a vanilla creature isn't a few
+    // small lines in an empty panel
+    if (+L.fill > size && fixedH && lay.h <= fixedH) {
+      for (let s2 = size + 1; s2 <= +L.fill; s2 += 1) {
+        const l2 = layoutRich(g, paras, s2, avail);
+        if (l2.h > fixedH || l2.paras.some(p => p.some(line => lineW(line, l2) > avail + .5))) break;
+        size = s2; lay = l2;
+      }
     }
     // still too tall at the smallest readable size: the box grows upward (the bottom stays put)
     if (fixedH && lay.h > fixedH) grow = shape ? 0 : lay.h - fixedH;
@@ -4570,6 +4657,17 @@ function drawLayer(g, L, o, measure) { // measure: only report how much taller a
     const [r0, g0, b0] = hex(L.bgColor), op = +L.bgOp || .9, gr = g.createLinearGradient(0, by, 0, by + bh);
     gr.addColorStop(0, `rgba(${r0},${g0},${b0},0)`); gr.addColorStop(.35, `rgba(${r0},${g0},${b0},${op * .7})`); gr.addColorStop(1, `rgba(${r0},${g0},${b0},${op})`);
     g.fillStyle = gr; g.fillRect(bx, by, bw, bh);
+  }
+  else if (L.bg === 'pxelbow' || L.bg === 'pxpill') { // 8-bit panel shapes: a bracket of thick bars, or a pill, with stepped pixel edges
+    const sw = +L.sideW || 34, t = +L.barH || 16, R = Math.min(+L.rad || 30, bw / 2, bh / 2), r = Math.min(12, t);
+    pixelShape(g, bx, by, bw, bh, hexA(L.bgColor || '#f7963a', +L.bgOp || 1), +L.px || 6, (q, w, h) => {
+      if (L.flip) { q.translate(w, 0); q.scale(-1, 1); }
+      if (L.bg === 'pxpill') { q.roundRect(0, 0, w, h, Math.min(w, h) / 2); return; }
+      // "[": bars along the top and bottom, a thick side on the left, round outside corners, tight inside ones
+      q.moveTo(R, 0); q.lineTo(w, 0); q.lineTo(w, t); q.lineTo(sw + r, t); q.arcTo(sw, t, sw, t + r, r);
+      q.lineTo(sw, h - t - r); q.arcTo(sw, h - t, sw + r, h - t, r); q.lineTo(w, h - t); q.lineTo(w, h);
+      q.lineTo(R, h); q.arcTo(0, h, 0, h - R, R); q.lineTo(0, R); q.arcTo(0, 0, R, 0, R); q.closePath();
+    });
   }
   else if (L.bg === 'smile') { // a solid band whose top edge dips in the middle, for a P/T set into the dip
     const d = Math.min(bh * .6, 70);
@@ -5685,7 +5783,7 @@ function reflowLayers(g, o) {
     const frames = [];
     for (const A of layers) {
       // (rotated side text runs along an edge; its unrotated box says nothing about where it sits)
-      if (A === R || +A.rot || !overlapsX(A)) continue;
+      if (A === R || +A.rot || A.keep || !overlapsX(A)) continue; // (keep: a poster's art, which the text grows over)
       const aTop = +A.y, aBot = aTop + hOf(A);
       // a panel the text box sits inside (a window, a plaque): it grows with the text
       if (A.src !== 'art' && +A.h > 0 && +A.h < H * .85 && aTop <= top + 2 && aBot >= top + +R.h - 2 && +A.x <= l + 2 && +A.x + +A.w >= r - 2) { A.y = aTop - grow; A.h = +A.h + grow; continue; }
@@ -7448,7 +7546,7 @@ const STYLES = [
   { id: 'alert', name: 'Alert', preset: 'alert', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
   { id: 'arena', name: 'Arena', preset: 'arena', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
   { id: 'scales', name: 'Scales & scroll', preset: 'scales', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
-  { id: 'pixel', name: 'Pixel hero', preset: 'pixel', f: { layout: 'custom', border: '#0b0b0c', pipStyle: 'pixel', pipColor: '#ffffff', artFx: 'pixel', fxAmt: '0.45' } },
+  { id: 'pixel', name: 'Pixel hero', preset: 'pixel', f: { layout: 'custom', border: '#0b0b0c', pipStyle: 'pixel', pipColor: '#ffffff', artFx: 'pixel', fxAmt: '0.1' } },
   { id: 'storybook', name: 'Storybook gold', preset: 'storybook', f: { layout: 'custom', border: 'gilt', pipStyle: 'classic', pipColor: '#ffffff' } },
   { id: 'pack', name: 'Vintage pack', preset: 'pack', f: { layout: 'custom', border: 'none', pipStyle: 'outline', pipColor: '#1d1d1d' } },
   { id: 'playtest', name: 'Playtest', preset: 'playtest', f: { layout: 'custom', border: '#efeadc', pipStyle: 'glyph', pipColor: '#1b1d26', artFx: 'copy', fxAmt: '0.5', misprint: 'light' } },
@@ -7461,6 +7559,8 @@ const STYLES = [
   { id: 'minimal', name: 'Minimal', preset: 'clean', f: { layout: 'custom', border: 'none', pipStyle: 'glyph', pipColor: '#ffffff' } },
   { id: 'comic', name: 'Comic', preset: 'comic', f: { layout: 'custom', border: 'none', pipStyle: 'outline', pipColor: '#ffffff' } },
   { id: 'poster', name: 'Poster', preset: 'poster', f: { layout: 'custom', border: '#0b0b0c', pipStyle: 'solid', pipColor: '#f2c14e' } },
+  { id: 'risoposter', name: 'Riso poster', preset: 'risoposter', f: { layout: 'custom', border: 'none', pipStyle: 'glyph', pipColor: '#9a0d12', artFx: 'risotone', fxAmt: '1', wear: 'light' } },
+  { id: 'pxconsole', name: 'Pixel console', preset: 'pxconsole', f: { layout: 'custom', border: 'none', pipStyle: 'pixel', pipColor: '#ffffff', artFx: 'pixel', fxAmt: '0.1' } },
   { id: 'showdown', name: 'Showdown', preset: 'showdown', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
   { id: 'strips', name: 'Torn strips', preset: 'strips', f: { layout: 'custom', border: 'none', pipStyle: 'outline', pipColor: '#111111' } },
   { id: 'manga', name: 'Vertical', preset: 'vertical', f: { layout: 'custom', border: 'none', pipStyle: 'glyph', pipColor: '#ffffff' } },
@@ -7470,7 +7570,7 @@ const STYLE_CAT = {
   classic: 'classic', retro: 'classic', gilded: 'classic', fullart: 'classic', borderless: 'classic', showcase: 'classic', noir: 'classic', oil: 'classic', minimal: 'classic',
   kanji: 'fantasy', storybook: 'fantasy', scales: 'fantasy', fantasypb: 'fantasy', glass: 'fantasy', tarot: 'fantasy', manuscript: 'fantasy', edict: 'fantasy', atlas: 'fantasy', token: 'classic',
   arena: 'games', retrogame: 'games', pixglow: 'games', collector: 'games', desktop: 'games', menublue: 'games', menuslate: 'games', menuround: 'games', menubluefull: 'games', menuslatefull: 'games', menuroundfull: 'games', rpgitem: 'games', boardgame: 'games', sports: 'games', monster: 'games', monsterbw: 'games', modern: 'games', vhs: 'games', pixel: 'games', pack: 'games',
-  showdown: 'comics', popart: 'comics', bronze: 'comics', pulp: 'comics', comic: 'comics', poster: 'comics', strips: 'comics', manga: 'comics', zine: 'comics',
+  pxconsole: 'scifi', risoposter: 'print', showdown: 'comics', popart: 'comics', bronze: 'comics', pulp: 'comics', comic: 'comics', poster: 'comics', strips: 'comics', manga: 'comics', zine: 'comics',
   titlecard: 'comics', monitor: 'scifi', alert: 'scifi', console: 'scifi', wrist: 'scifi', neon: 'scifi', macro: 'memes', demotiv: 'memes', fried: 'memes', blueprint: 'scifi', synth: 'scifi',
   riso: 'print', splatter: 'print', glowline: 'print', retroposter: 'print', xray: 'print', album: 'print', altered: 'print', linocut: 'print', handdrawn: 'print', paperback: 'print', playtest: 'print', misprint: 'print', irezumi: 'print', yakisugi: 'print', kintsugi: 'print', woodblock: 'print', vignette: 'print', sketch: 'print', polaroid: 'print',
 };
