@@ -627,7 +627,7 @@ describe('playtest footer note', () => {
       }
       return { styleCount: __pf.styles().length, failures: empty };
     });
-    assert.equal(result.styleCount, 81);
+    assert.equal(result.styleCount, 82);
     assert.deepEqual(result.failures, []);
     await context.close();
   });
@@ -798,6 +798,30 @@ describe('print sheet and export', () => {
     });
     assert.equal(seams.length, 4);
     for (const v of seams) assert.ok(v > 200, `a white bleed against a black card should read as a seam, got ${seams.join()}`);
+    await context.close();
+  });
+
+  test('MPC export uses the specified canvas and trim offsets', async () => {
+    const { page, context } = await newPage();
+    const pixels = await page.evaluate(async () => {
+      const art = document.createElement('canvas'); art.width = 750; art.height = 1050;
+      const g = art.getContext('2d'); g.fillStyle = '#ff0000'; g.fillRect(0, 0, 750, 1050);
+      const img = new Image(); img.src = art.toDataURL(); await img.decode();
+      const c = __pf.mpcCanvas({}, { img, finished: true, hasBleed: false });
+      const px = (x, y) => [...c.getContext('2d').getImageData(x, y, 1, 1).data];
+      return { size: [c.width, c.height], outer: px(0, 0), beforeTrim: px(32, 30), trim: px(33, 30), lastTrim: px(782, 1079), afterTrim: px(783, 1080) };
+    });
+    assert.deepEqual(pixels.size, [816, 1110]);
+    assert.deepEqual(pixels.outer, [18, 7, 33, 255]);
+    assert.deepEqual(pixels.beforeTrim, [18, 7, 33, 255]);
+    assert.deepEqual(pixels.trim, [255, 0, 0, 255]);
+    assert.deepEqual(pixels.lastTrim, [255, 0, 0, 255]);
+    assert.deepEqual(pixels.afterTrim, [18, 7, 33, 255]);
+    await page.fill('#name', 'MPC Test');
+    await page.fill('#artist', 'A. Painter');
+    const download = page.waitForEvent('download');
+    await page.click('#saveMpc');
+    assert.equal((await download).suggestedFilename(), 'MPC Test (MPC 816x1110).png');
     await context.close();
   });
 
@@ -1002,6 +1026,40 @@ describe('art library and style coverage', () => {
     assert.ok(pixels.nameplate.some(d => d.y >= 960 && d.y <= 980),
       'the gold nameplate should keep the character name on the plate, clear of the footer');
     assert.ok(pixels.rules && pixels.rules.size >= 24, `rules text should meet its 24px floor: ${pixels.rules?.size}`);
+    await context.close();
+  });
+
+  test('Vice City MPC template follows normalized zones and layer order', async () => {
+    const { page, context } = await newPage();
+    const spec = await page.evaluate(() => {
+      const style = __pf.styles().find(item => item.id === 'vicecitympc');
+      const layer = (src, part) => style.layers.find(item => item.src === src && item.part === part);
+      const name = layer('name', undefined), cost = layer('cost', undefined);
+      const subtitle = layer('realname', undefined), type = layer('type', undefined);
+      const rules = layer('rulesflavor', undefined), pt = layer('pt', undefined);
+      return {
+        preset: style.preset,
+        backgrounds: style.layers.filter(item => item.bg?.startsWith('mpc')).map(item => item.bg),
+        title: { x: name.x, y: name.y, w: name.w, h: name.h, rot: name.rot },
+        costRotation: cost.rot,
+        subtitleRotation: subtitle.rot,
+        type: { x: type.x, y: type.y, w: type.w, h: type.h },
+        rules: { x: rules.x, y: rules.y, w: rules.w, h: rules.h, minSize: rules.minSize },
+        pt: { x: pt.x, y: pt.y, w: pt.w, h: pt.h },
+        textAfterFrame: style.layers.findIndex(item => item.src === 'name') > style.layers.findIndex(item => item.bg === 'mpcgold'),
+      };
+    });
+    assert.equal(spec.preset, 'vicecitympc');
+    assert.deepEqual(spec.backgrounds, ['mpcframe', 'mpcsubtitle', 'mpcstar', 'mpcpt', 'mpcgold']);
+    assert.ok(Math.abs(spec.title.x - 206.25) < .01 && Math.abs(spec.title.y - 75.6) < .01);
+    assert.ok(Math.abs(spec.title.w - 360) < .01 && Math.abs(spec.title.h - 58.8) < .01);
+    assert.equal(spec.title.rot, -4.2);
+    assert.equal(spec.costRotation, -4.2);
+    assert.equal(spec.subtitleRotation, -4.2);
+    assert.ok(Math.abs(spec.type.x - 71.25) < .01 && Math.abs(spec.type.y - 614.25) < .01);
+    assert.ok(Math.abs(spec.rules.x - 78.75) < .01 && spec.rules.minSize >= 24);
+    assert.ok(Math.abs(spec.pt.x - 562.5) < .01 && Math.abs(spec.pt.y - 934.5) < .01);
+    assert.ok(spec.textAfterFrame, 'dynamic card text should draw above the frame overlays');
     await context.close();
   });
 });

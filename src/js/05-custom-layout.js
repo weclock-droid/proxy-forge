@@ -80,6 +80,24 @@ const LDEF = {
   pip: 'inherit', pipColor: '#ffffff', kw: 'none', kwColor: '#f5e663'
 };
 // Starting designs, in card units (750 × 1050). Later layers draw on top.
+const MPC_TEXT_ZONES = {
+  title: { x: .275, y: .072, w: .48, h: .056 },
+  mana_cost: { x: .745, y: .058, w: .165, h: .048 },
+  subtitle_nickname: { x: .275, y: .136, w: .51, h: .032 },
+  typeline: { x: .095, y: .585, w: .735, h: .038 },
+  rules_text: { x: .105, y: .655, w: .79, h: .255 },
+  power_toughness: { x: .75, y: .89, w: .155, h: .048 },
+  gold_nameplate_text: { x: .36, y: .916, w: .28, h: .036 },
+};
+const MPC_OVERLAY_ZONES = {
+  subtitle: { x: .25, y: .132, w: .56, h: .042 },
+  star: { x: .845, y: .58, w: .068, h: .046 },
+  pt: { x: .72, y: .876, w: .215, h: .072 },
+  gold: { x: .34, y: .908, w: .32, h: .052 },
+};
+const mpcZone = zone => ({
+  x: zone.x * W, y: zone.y * H, w: zone.w * W, h: zone.h * H,
+});
 const PRESETS = {
   modern: () => [
     { src: 'custom', text: ' ', x: 0, y: 0, w: 750, h: 74, size: 20, bg: 'box', bgColor: '#1f5fd1', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
@@ -517,6 +535,24 @@ const PRESETS = {
     { src: 'name', part: 'head', x: 302, y: 985, w: 142, h: 34, size: 22, font: 'caveat', color: '#120a1e', align: 'center', upper: true, fit: true, keep: true, effect: 'none' },
     { src: 'credit', x: 46, y: 1002, w: 658, size: 13, font: 'plex', color: '#e8dfea', noteBottom: 1034, effect: 'none' },
   ],
+  vicecitympc: () => {
+    const overlay = (bg, zone) => ({ src: 'custom', text: '\u00a0', ...mpcZone(zone), bg, pad: 0, effect: 'none' });
+    return [
+      overlay('mpcframe', { x: 0, y: 0, w: 1, h: 1 }),
+      overlay('mpcsubtitle', MPC_OVERLAY_ZONES.subtitle),
+      overlay('mpcstar', MPC_OVERLAY_ZONES.star),
+      overlay('mpcpt', MPC_OVERLAY_ZONES.pt),
+      overlay('mpcgold', MPC_OVERLAY_ZONES.gold),
+      { src: 'name', ...mpcZone(MPC_TEXT_ZONES.title), size: 32, minSize: 26, font: 'oswald', italic: true, upper: true, color: '#ffffff', align: 'left', fit: true, rot: -4.2, effect: 'shadow', effColor: '#ff2e93', effSize: 1 },
+      { src: 'cost', ...mpcZone(MPC_TEXT_ZONES.mana_cost), size: 32, align: 'right', rot: -4.2, pip: 'classic', color: '#ffffff', effect: 'none' },
+      { src: 'realname', ...mpcZone(MPC_TEXT_ZONES.subtitle_nickname), size: 22, minSize: 20, font: 'plex', italic: true, color: '#e8d5ff', align: 'center', fit: true, rot: -4.2, effect: 'shadow' },
+      { src: 'type', ...mpcZone(MPC_TEXT_ZONES.typeline), size: 26, font: 'plex', upper: true, color: '#ffffff', align: 'left', fit: true, effect: 'none' },
+      { src: 'rulesflavor', ...mpcZone(MPC_TEXT_ZONES.rules_text), size: 28, minSize: 24, font: 'plex', color: '#f5f2ff', lh: 1.1, pip: 'classic', effect: 'none' },
+      { src: 'pt', ...mpcZone(MPC_TEXT_ZONES.power_toughness), size: 36, font: 'oswald', color: '#ffffff', align: 'center', fit: true, effect: 'none' },
+      { src: 'name', part: 'head', ...mpcZone(MPC_TEXT_ZONES.gold_nameplate_text), size: 24, font: 'oswald', upper: true, color: '#1a0a2a', align: 'center', fit: true, vmid: true, keep: true, effect: 'none' },
+      { src: 'credit', x: 46, y: 1002, w: 658, size: 13, font: 'plex', color: '#e8dfea', noteBottom: 1034, effect: 'none' },
+    ];
+  },
   macro: () => [
     { src: 'name', x: 20, y: 22, w: 710, size: 96, font: 'anton', upper: true, color: '#ffffff', align: 'center', fit: true, lh: .95, effect: 'outline', effColor: '#000000', effSize: 1.5 },
     { src: 'cost', x: 540, y: 140, w: 190, size: 36, align: 'right', pip: 'classic', effect: 'none' },
@@ -1219,6 +1255,63 @@ function drawNeonCoastTemplate(g, kind) {
   g.restore();
 }
 
+function drawMpcTemplate(g, kind, L) {
+  const polygon = points => {
+    g.beginPath();
+    points.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y));
+    g.closePath();
+  };
+  const stroke = (color0 = '#ff2e93', color1 = '#00e7f2') => {
+    const grad = g.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, color0); grad.addColorStop(1, color1);
+    return grad;
+  };
+  const rect = zone => mpcZone(zone);
+  g.save();
+  g.lineJoin = 'round';
+  if (kind === 'mpcframe') {
+    const title = rect(MPC_TEXT_ZONES.title), type = rect(MPC_TEXT_ZONES.typeline), rules = rect(MPC_TEXT_ZONES.rules_text);
+    g.lineWidth = 12; g.strokeStyle = '#120721'; g.strokeRect(12, 12, W - 24, H - 24);
+    g.lineWidth = 3; g.strokeStyle = stroke(); g.strokeRect(20, 20, W - 40, H - 40);
+    g.globalAlpha = .85; g.lineWidth = 5; g.strokeStyle = stroke();
+    g.beginPath(); g.moveTo(20, 165); g.lineTo(20, type.y - 12); g.moveTo(W - 20, 165); g.lineTo(W - 20, type.y - 12); g.stroke();
+    g.beginPath(); g.moveTo(36, type.y + type.h + 12); g.lineTo(36, rules.y + rules.h - 18); g.moveTo(W - 36, type.y + type.h + 12); g.lineTo(W - 36, rules.y + rules.h - 18); g.stroke();
+    const titleBand = [[title.x - 24, title.y - 23], [title.x + title.w + 38, title.y - 43], [title.x + title.w + 22, title.y + title.h + 21], [title.x - 30, title.y + title.h + 30]];
+    polygon(titleBand); g.fillStyle = '#170d2a'; g.fill(); g.lineWidth = 5; g.strokeStyle = stroke(); g.stroke();
+    const typeBand = [[type.x - 20, type.y - 9], [type.x + type.w + 19, type.y - 9], [type.x + type.w + 6, type.y + type.h + 11], [type.x - 30, type.y + type.h + 11]];
+    polygon(typeBand); g.fillStyle = '#170d2a'; g.fill(); g.lineWidth = 4; g.strokeStyle = stroke(); g.stroke();
+    const rulesPanel = [[rules.x - 17, rules.y - 12], [rules.x + rules.w + 18, rules.y - 12], [rules.x + rules.w - 3, rules.y + rules.h + 12], [rules.x - 9, rules.y + rules.h + 12]];
+    polygon(rulesPanel); g.fillStyle = 'rgba(18,7,33,.88)'; g.fill(); g.lineWidth = 3.5; g.strokeStyle = stroke(); g.stroke();
+    g.globalAlpha = 1; g.fillStyle = 'rgba(18,7,33,.94)'; g.fillRect(0, 996, W, 54);
+    g.lineWidth = 3; g.strokeStyle = stroke(); g.beginPath(); g.moveTo(0, 998); g.lineTo(W, 998); g.stroke();
+  } else if (kind === 'mpcsubtitle') {
+    const { x, y, w, h } = mpcZone(MPC_OVERLAY_ZONES.subtitle);
+    polygon([[x - 6, y + h * .22], [x + w + 9, y - h * .23], [x + w, y + h * 1.15], [x - 12, y + h * 1.36]]);
+    g.fillStyle = '#211333'; g.fill(); g.lineWidth = 3; g.strokeStyle = stroke('#00e7f2', '#ff2e93'); g.stroke();
+  } else if (kind === 'mpcstar') {
+    const { x, y, w, h } = L, cx = x + w / 2, cy = y + h / 2, outer = Math.min(w, h) * .44, inner = outer * .48;
+    g.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? inner : outer;
+      g[i ? 'lineTo' : 'moveTo'](cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+    }
+    g.closePath(); g.fillStyle = '#170d2a'; g.fill(); g.lineWidth = 3; g.strokeStyle = stroke(); g.stroke();
+  } else if (kind === 'mpcpt') {
+    const { x, y, w, h } = L;
+    polygon([[x + 8, y], [x + w, y], [x + w - 9, y + h], [x, y + h]]);
+    g.fillStyle = '#170d2a'; g.fill(); g.lineWidth = 4; g.strokeStyle = stroke('#00e7f2', '#ff2e93'); g.stroke();
+  } else if (kind === 'mpcgold') {
+    const { x, y, w, h } = L;
+    polygon([[x + 10, y], [x + w, y], [x + w - 11, y + h], [x, y + h]]);
+    const gold = g.createLinearGradient(x, y, x + w, y + h);
+    gold.addColorStop(0, '#f8c56a'); gold.addColorStop(.52, '#ef9861'); gold.addColorStop(1, '#d96b57');
+    g.fillStyle = gold; g.fill(); g.lineWidth = 3; g.strokeStyle = '#211333'; g.stroke();
+    g.beginPath(); g.moveTo(x + 12, y + 5); g.lineTo(x + w - 7, y + 5); g.lineTo(x + w - 16, y + h - 5); g.lineTo(x + 7, y + h - 5); g.closePath();
+    g.lineWidth = 1.2; g.strokeStyle = 'rgba(255,255,255,.55)'; g.stroke();
+  }
+  g.restore();
+}
+
 function drawLayer(g, L, o, measure) { // measure: only report how much taller a text box must get
   if (L.tintBg || L.tintInk || L.tintBd || L.tintKw || L.tintPip || L.tintEff) { L = { ...L }; if (L.tintEff) L.effColor = tintOf(o, L.tintEff); if (L.tintPip) { L.pipColor = tintOf(o, L.tintPip); if (L.pip === 'inherit') L.pip = 'glyph'; } if (L.tintBg) L.bgColor = tintOf(o, L.tintBg); if (L.tintInk) L.color = tintOf(o, L.tintInk); if (L.tintBd) L.bdColor = tintOf(o, L.tintBd); if (L.tintKw) L.kwColor = tintOf(o, L.tintKw); }
   // A planeswalker's loyalty and a battle's defense are printed in a shield, never as a bare number. The
@@ -1457,7 +1550,8 @@ function drawLayer(g, L, o, measure) { // measure: only report how much taller a
     if (+L.bgOp > 0) { g.fillStyle = hexA(L.bgColor, +L.bgOp); g.fill(); }
     if (+L.bdW > 0) { g.lineWidth = +L.bdW; g.strokeStyle = L.bdColor; g.stroke(); }
   };
-  if (['viceframe', 'vicetitle', 'vicenickname', 'vicetype', 'vicerules', 'vicept', 'vicestar', 'vicegold'].includes(L.bg)) drawNeonCoastTemplate(g, L.bg);
+  if (typeof L.bg === 'string' && L.bg.startsWith('mpc')) drawMpcTemplate(g, L.bg, L);
+  else if (['viceframe', 'vicetitle', 'vicenickname', 'vicetype', 'vicerules', 'vicept', 'vicestar', 'vicegold'].includes(L.bg)) drawNeonCoastTemplate(g, L.bg);
   else if (L.bg === 'strips' && kind === 'rich') {
     const boxes = [];
     drawRich(g, lay, size, bx + pad, by + pad, L.color, { align: L.align, w: avail, boxes, dry: true });
