@@ -37,7 +37,7 @@ const cards = JSON.parse(await readFile(FIXTURES, 'utf8'));
 
 const server = createServer(async (req, res) => {
   res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-  res.end(await readFile(join(ROOT, 'proxy-forge.html')));
+  res.end((await readFile(join(ROOT, 'proxy-forge.html'), 'utf8')).replace(/\s+integrity="[^"]*"/g, ''));
 });
 await new Promise(r => server.listen(0, '127.0.0.1', r));
 

@@ -880,8 +880,8 @@ h3.sub { margin: 4px 0 0; font-family: var(--f-display); font-size: 14px; font-w
 <script type="application/json" id="refData">{"built":"","docs":[]}</script>
 <!-- refs:end -->
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG" crossorigin="anonymous"></script>
 <script>
 (() => {
 const W = 750, H = 1050, BLEED = 37.5, RES = 2;
@@ -1248,16 +1248,12 @@ function saveSymbols() {
   catch (e) { return false; }
 }
 function shrinkImage(file, max = 256) {
-  return new Promise((res, rej) => {
-    const img = new Image();
-    img.onload = () => {
-      let w = img.naturalWidth || max, h = img.naturalHeight || max;
-      const k = Math.min(1, max / Math.max(w, h)); w = Math.max(1, Math.round(w * k)); h = Math.max(1, Math.round(h * k));
-      const c = document.createElement('canvas'); c.width = w; c.height = h;
-      c.getContext('2d').drawImage(img, 0, 0, w, h);
-      URL.revokeObjectURL(img.src); res(c.toDataURL('image/png'));
-    };
-    img.onerror = rej; img.src = URL.createObjectURL(file);
+  return loadBlobImage(file).then(img => {
+    let w = img.naturalWidth || max, h = img.naturalHeight || max;
+    const k = Math.min(1, max / Math.max(w, h)); w = Math.max(1, Math.round(w * k)); h = Math.max(1, Math.round(h * k));
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    c.getContext('2d').drawImage(img, 0, 0, w, h);
+    return c.toDataURL('image/png');
   });
 }
 // Rarity colors follow the usual card convention: common black, uncommon silver, rare gold, mythic orange-red.
@@ -1677,7 +1673,7 @@ function bleedRect(r, fw = W, fh = H) {
   const rt = r.x + r.w >= fw - .5 ? fw + BLEED : r.x + r.w, b = r.y + r.h >= fh - .5 ? fh + BLEED : r.y + r.h;
   return { x: l, y: t, w: rt - l, h: b - t };
 }
-function drawArt(g, rect, img, fw = W, fh = H) {
+function drawArt(g, rect, img, fw = W, fh = H, art = curArt || st) {
   rect = bleedRect(rect, fw, fh);
   if (!img || !img.naturalWidth) { g.fillStyle = '#222'; g.fillRect(rect.x, rect.y, rect.w, rect.h); return; }
   const src = fxImage(img, curFx);
@@ -1702,8 +1698,8 @@ function drawArt(g, rect, img, fw = W, fh = H) {
     g.restore();
   }
   const base = (whole ? Math.min : Math.max)(rect.w / img.naturalWidth, rect.h / img.naturalHeight);
-  const s = base * st.zoom, w = img.naturalWidth * s, h = img.naturalHeight * s;
-  g.drawImage(src, rect.x + (rect.w - w) / 2 + st.ox, rect.y + (rect.h - h) / 2 + st.oy, w, h);
+  const s = base * (art?.zoom ?? 1), w = img.naturalWidth * s, h = img.naturalHeight * s;
+  g.drawImage(src, rect.x + (rect.w - w) / 2 + (art?.ox ?? 0), rect.y + (rect.h - h) / 2 + (art?.oy ?? 0), w, h);
 }
 // Cuts a character out of a plain background: white, light grey, or a painted grey-and-white checkerboard
 // (common in "transparent" PNGs saved from the web). Only background connected to the picture's edges goes,
@@ -1741,6 +1737,7 @@ function cutPlainBackground(img) {
 // ---------- art filters ----------
 // The filtered art is made once per image and setting (at most 1800 px on the long side) and cached.
 let curFx = null;
+let curArt = null;
 const fxCache = new WeakMap();
 const hex = c => [1, 3, 5].map(i => parseInt((c || '#000000').slice(i, i + 2), 16) || 0);
 // Duotone pairs for each card color (shadows, highlights), like old paperback cover printing.
@@ -2097,7 +2094,7 @@ function renderWrist(g, o) {
   rr(100, 134 + hdr, W - 200, 412 - hdr - G, 32); g.lineWidth = 2; g.strokeStyle = 'rgba(255,255,230,.12)'; g.stroke();
   const ar = artRect(o);
   g.save(); rr(ar.x, ar.y, ar.w, ar.h, 28); g.clip();
-  drawArt(g, ar, st.img);
+  drawArt(g, ar, (curArt || st).img);
   g.globalCompositeOperation = 'soft-light'; g.fillStyle = 'rgba(70,255,120,.45)'; g.fillRect(ar.x, ar.y, ar.w, ar.h);
   g.globalCompositeOperation = 'source-over';
   g.fillStyle = 'rgba(0,0,0,.34)'; for (let y = ar.y; y < ar.y + ar.h; y += 3) g.fillRect(ar.x, y, ar.w, 1.3);
@@ -2229,8 +2226,11 @@ function selfName(rules, real, name) {
   if (short && short.length > 2) out = out.replace(new RegExp('\\b' + esc(short) + '\\b(?!,)', 'g'), name);
   return out;
 }
-function render(g, o, bleed) {
+function render(g, o, bleed, art = st) {
   footerPass = null;
+  const prevArt = curArt;
+  curArt = art || st;
+  try {
   if (o.label && o.label !== 'design') o = { ...o, note: swapLabel(o.note, o.label) };
   if ((o.realName || '').trim() && (o.name || '').trim() && o.realName.trim() !== o.name.trim()) o = { ...o, rules: selfName(o.rules, o.realName, o.name) };
   if (o.aiArt) o = { ...o, artist: [o.artist, 'AI: ' + ((o.aiModel || '').trim() || 'model not given')].filter(Boolean).join(' · ') };
@@ -2262,6 +2262,7 @@ function render(g, o, bleed) {
   if (footerPass && !o.noText) { const f = footerPass; footerPass = null; g.save(); f(); g.restore(); }
   g.restore();
   g.restore();
+  } finally { curArt = prevArt; }
 }
 // Gold foil: a warm gradient, a tiled pattern of dark and bright flecks, and a soft diagonal sheen.
 let giltTile = null;
@@ -2651,11 +2652,11 @@ function renderFullArt(g, o, shade, size, bleed, fw = W, fh = H) {
   if (borderless) {
     const r = bleed ? { x: -BLEED, y: -BLEED, w: fw + BLEED * 2, h: fh + BLEED * 2 } : ar;
     // keep art framing identical to non-bleed: draw relative to ar, but don't clip to it
-    drawArt(g, ar, st.img, fw, fh);
+    drawArt(g, ar, (curArt || st).img, fw, fh);
     if (bleed) { g.globalCompositeOperation = 'destination-over'; g.fillStyle = '#0b0b0c'; g.fillRect(r.x, r.y, r.w, r.h); g.globalCompositeOperation = 'source-over'; }
   } else {
     g.beginPath(); g.roundRect(ar.x, ar.y, ar.w, ar.h, 14); g.clip();
-    drawArt(g, ar, st.img, fw, fh);
+    drawArt(g, ar, (curArt || st).img, fw, fh);
   }
 
   // Sideways, the upright footer (credit, collector line, note) runs along the card's bottom edge, which is
@@ -2769,7 +2770,7 @@ function renderConsole(g, o, size) {
   g.save();
   g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
   const ar = artRect(o);
-  g.save(); g.beginPath(); g.rect(ar.x, ar.y, ar.w, ar.h); g.clip(); drawArt(g, ar, st.img); g.restore();
+  g.save(); g.beginPath(); g.rect(ar.x, ar.y, ar.w, ar.h); g.clip(); drawArt(g, ar, (curArt || st).img); g.restore();
   // art window frame: thin pastel lines with short colored segments
   const segLine = (x, y, w, h, cols) => { let cx = x; const parts = [.42, .2, .08, .3]; cols.forEach((c, i) => { const ww = w * parts[i % parts.length]; g.fillStyle = c; g.fillRect(cx, y, ww - 3, h); cx += ww; }); };
   segLine(18, ar.y - 10, W - 36, 5, [c1, c3, c2, c1]);
@@ -2929,7 +2930,7 @@ function renderFramed(g, o, size, borderCol) {
   }
   // art
   const ar = artRect(o);
-  g.save(); g.beginPath(); g.rect(ar.x, ar.y, ar.w, ar.h); g.clip(); drawArt(g, ar, st.img); g.restore();
+  g.save(); g.beginPath(); g.rect(ar.x, ar.y, ar.w, ar.h); g.clip(); drawArt(g, ar, (curArt || st).img); g.restore();
   g.strokeStyle = 'rgba(0,0,0,.6)'; g.lineWidth = 3; g.strokeRect(ar.x, ar.y, ar.w, ar.h);
   // The text is measured before the type bar is drawn, because a text box that has to grow upward takes
   // the type bar with it — the same trade the full-art layouts make, and the one the README describes.
@@ -5822,14 +5823,14 @@ function renderCustom(g, o, bleed) {
   g.save();
   if (ar.win) {
     // drawn with its layer below
-  } else if (o.border === 'none' && !st.img && !(o.layers || []).length) { // blank template: plain white, edge to edge
+  } else if (o.border === 'none' && !(curArt || st).img && !(o.layers || []).length) { // blank template: plain white, edge to edge
     g.fillStyle = '#ffffff'; g.fillRect(-BLEED, -BLEED, W + BLEED * 2, H + BLEED * 2);
   } else if (o.border === 'none') {
-    drawArt(g, ar, st.img);
+    drawArt(g, ar, (curArt || st).img);
     if (bleed) { g.globalCompositeOperation = 'destination-over'; g.fillStyle = '#0b0b0c'; g.fillRect(-BLEED, -BLEED, W + BLEED * 2, H + BLEED * 2); }
   } else {
     g.beginPath(); g.roundRect(ar.x, ar.y, ar.w, ar.h, 14); g.clip();
-    drawArt(g, ar, st.img);
+    drawArt(g, ar, (curArt || st).img);
   }
   g.restore();
   const rec = g === ctx;
@@ -5844,7 +5845,7 @@ function renderCustom(g, o, bleed) {
         for (const [px, py] of [[ar.x + ar.w, ar.y], [ar.x + ar.w, ar.y + ar.h], [ar.x, ar.y + ar.h]]) g.lineTo(px + j(), py + j());
         g.closePath(); g.clip();
       }
-      drawArt(g, ar, st.img);
+      drawArt(g, ar, (curArt || st).img);
       if (ar.crt) crtGlass(g, ar.x, ar.y, ar.w, ar.h);
       g.restore();
     }
@@ -5981,32 +5982,28 @@ function cardPng(o, art, dpi, bleed) {
     g.fillStyle = '#000'; g.fillRect(-m, -m, W + m * 2, H + m * 2); g.drawImage(art.img, (W - w) / 2, (H - h) / 2, w, h);
     return c;
   }
-  const saved = { img: st.img, zoom: st.zoom, ox: st.ox, oy: st.oy };
-  Object.assign(st, { img: art.img, zoom: art.zoom, ox: art.ox, oy: art.oy });
-  try {
-    render(g, { ...o, bleed: !!bleed, round: bleed ? false : o.round }, bleed);
-    // Print shops need whatever touches the cut line to carry on to the bleed edge. Many styles only draw the card
-    // itself and leave the bleed one flat color; when the bleed doesn't continue the card's edges, build it from
-    // the card: render the card on its own (square corners) and extend its edges outward.
-    // Checked side by side: real art already reaching the bleed is kept, only the sides that stop at the cut are extended.
-    const M = Math.round(BLEED * k), seams = bleed ? bleedSeam(c, M) : [0, 0, 0, 0];
-    if (seams.some(v => v > 22)) {
-      const cc = document.createElement('canvas'); cc.width = Math.round(W * k); cc.height = Math.round(H * k);
-      const cg = cc.getContext('2d'); cg.setTransform(k, 0, 0, k, 0, 0);
-      // only the art and backgrounds: no names, rules or credits get mirrored into the bleed
-      const bare = { ...o, bleed: false, round: false, noText: true, name: '', cost: '', type: '', rules: '', flavor: '', pt: '', artist: '', info: '', note: '', rarity: '', setCode: '', wear: 'none', misprint: 'none', gloss: false };
-      bare.layers = (o.layers || []).filter(L => L.src === 'art' || (L.src === 'custom' && !String(L.text || '').trim()));
-      render(cg, bare, false);
-      const b = addBleed(cc), ext = document.createElement('canvas'); ext.width = c.width; ext.height = c.height;
-      ext.getContext('2d').drawImage(b, 0, 0, c.width, c.height);
-      g.setTransform(1, 0, 0, 1, 0, 0);
-      const strip = (x, y, w, h) => { g.clearRect(x, y, w, h); g.drawImage(ext, x, y, w, h, x, y, w, h); };
-      if (seams[0] > 22) strip(0, 0, c.width, M);
-      if (seams[1] > 22) strip(0, c.height - M, c.width, M);
-      if (seams[2] > 22) strip(0, 0, M, c.height);
-      if (seams[3] > 22) strip(c.width - M, 0, M, c.height);
-    }
-  } finally { Object.assign(st, saved); }
+  render(g, { ...o, bleed: !!bleed, round: bleed ? false : o.round }, bleed, art);
+  // Print shops need whatever touches the cut line to carry on to the bleed edge. Many styles only draw the card
+  // itself and leave the bleed one flat color; when the bleed doesn't continue the card's edges, build it from
+  // the card: render the card on its own (square corners) and extend its edges outward.
+  // Checked side by side: real art already reaching the bleed is kept, only the sides that stop at the cut are extended.
+  const M = Math.round(BLEED * k), seams = bleed ? bleedSeam(c, M) : [0, 0, 0, 0];
+  if (seams.some(v => v > 22)) {
+    const cc = document.createElement('canvas'); cc.width = Math.round(W * k); cc.height = Math.round(H * k);
+    const cg = cc.getContext('2d'); cg.setTransform(k, 0, 0, k, 0, 0);
+    // only the art and backgrounds: no names, rules or credits get mirrored into the bleed
+    const bare = { ...o, bleed: false, round: false, noText: true, name: '', cost: '', type: '', rules: '', flavor: '', pt: '', artist: '', info: '', note: '', rarity: '', setCode: '', wear: 'none', misprint: 'none', gloss: false };
+    bare.layers = (o.layers || []).filter(L => L.src === 'art' || (L.src === 'custom' && !String(L.text || '').trim()));
+    render(cg, bare, false, art);
+    const b = addBleed(cc), ext = document.createElement('canvas'); ext.width = c.width; ext.height = c.height;
+    ext.getContext('2d').drawImage(b, 0, 0, c.width, c.height);
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    const strip = (x, y, w, h) => { g.clearRect(x, y, w, h); g.drawImage(ext, x, y, w, h, x, y, w, h); };
+    if (seams[0] > 22) strip(0, 0, c.width, M);
+    if (seams[1] > 22) strip(0, c.height - M, c.width, M);
+    if (seams[2] > 22) strip(0, 0, M, c.height);
+    if (seams[3] > 22) strip(c.width - M, 0, M, c.height);
+  }
   return c;
 }
 // How different the bleed is from the card just inside the cut line, for each side [top, bottom, left, right]
@@ -6070,7 +6067,7 @@ function setOrnament(img) {
 }
 function loadOrnament(file) {
   if (!file || !file.type.startsWith('image/')) return;
-  const img = new Image(); img.onload = () => setOrnament(img); img.src = URL.createObjectURL(file);
+  loadBlobImage(file).then(setOrnament).catch(() => {});
 }
 // Draw the ornament centred on (cx, cy), about 2.3r wide (the size of a blossom of radius r), with its cream
 // halo behind it.
@@ -6095,8 +6092,7 @@ function setScaleTex(img) {
 // ---------- image input ----------
 function loadFile(file) {
   if (!file || !file.type.startsWith('image/')) { $('status').textContent = 'That file isn’t an image. Try a JPG, PNG or WebP.'; return; }
-  const img = new Image();
-  img.onload = () => {
+  loadBlobImage(file).then(img => {
     st.prev = { img: st.img, blob: st.blob, zoom: st.zoom, ox: st.ox, oy: st.oy, sample: st.sample };
     checkFinishedCard(img, file);
     st.img = img; st.blob = file; st.zoom = 1; st.ox = 0; st.oy = 0; $('zoom').value = 1;
@@ -6104,9 +6100,7 @@ function loadFile(file) {
     if (st.sample && $('artist').value === 'Sample art') $('artist').value = '';
     st.sample = false; $('status').textContent = ''; setCredit(null); st.edits++; draw();
     if (typeof libAdd === 'function') libAdd(file, file.name, '');
-  };
-  img.onerror = () => { $('status').textContent = 'Couldn’t read that image.'; };
-  img.src = URL.createObjectURL(file);
+  }, () => { $('status').textContent = 'Couldn’t read that image.'; });
 }
 // A finished card is 63 × 88 mm (ratio ≈ 0.716). If a new image has that shape, it's probably
 // a complete card, and running it through the editor would put a second border around it.
@@ -6278,27 +6272,26 @@ $('cutBg').onclick = () => {
   if (!st.img || st.sample) { $('status').textContent = 'Add your own picture first, then remove its background.'; return; }
   const c = cutPlainBackground(st.img);
   if (!c) { $('status').textContent = 'This picture’s edges aren’t a plain white, grey or checkerboard background, so there’s nothing to cut away.'; return; }
-  c.toBlob(blob => {
-    const img = new Image();
-    img.onload = () => {
+  c.toBlob(async blob => {
+    if (!blob) return;
+    try {
+      const img = await loadBlobImage(blob);
       st.prev = { img: st.img, blob: st.blob, zoom: st.zoom, ox: st.ox, oy: st.oy, sample: st.sample };
       img.cutOut = true; st.img = img; st.blob = blob; st.edits++;
       $('status').textContent = 'Background removed. The card’s color now shows behind the picture.'; draw();
-    };
-    img.src = URL.createObjectURL(blob);
+    } catch (e) {}
   }, 'image/png');
 };
 // The backdrop belongs to the picture it sits behind: a copy of the picture carries it, so cards already on the
 // print sheet keep theirs until they're updated.
-function withBackdrop(bd, blob) {
-  const img = new Image();
-  img.onload = () => {
+async function withBackdrop(bd, blob) {
+  try {
+    const img = st.blob ? await loadBlobImage(st.blob) : await loadImage(st.img.src);
     st.prev = { img: st.img, blob: st.blob, zoom: st.zoom, ox: st.ox, oy: st.oy, sample: st.sample };
     img.cutOut = st.img.cutOut; if (bd) { img.backdrop = bd; img.backdropBlob = blob; }
     st.img = img; st.edits++;
     $('status').textContent = bd ? 'Backdrop added. It shows wherever the picture is see-through.' : 'Backdrop removed.'; draw();
-  };
-  img.src = st.img.src;
+  } catch (e) {}
 }
 $('bdPick').onclick = () => {
   if (!st.img || st.sample) { $('status').textContent = 'Add your own picture first, then a backdrop to go behind it.'; return; }
@@ -6306,7 +6299,7 @@ $('bdPick').onclick = () => {
 };
 $('bdFile').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f || !st.img) return;
-  try { withBackdrop(await loadImage(URL.createObjectURL(f)), f); } catch (err) { $('status').textContent = 'Couldn’t open that picture.'; }
+  try { await withBackdrop(await loadBlobImage(f), f); } catch (err) { $('status').textContent = 'Couldn’t open that picture.'; }
 };
 $('resetArt').onclick = () => { st.zoom = 1; st.ox = 0; st.oy = 0; $('zoom').value = 1; draw(); };
 $('save').onclick = () => exportPng(false);
@@ -6469,9 +6462,7 @@ function cardCanvas(e, res) {
   const c = document.createElement('canvas'); c.width = Math.round(W * res); c.height = Math.round(H * res);
   const g = c.getContext('2d'); g.setTransform(res, 0, 0, res, 0, 0);
   if (e.kind === 'made') {
-    const saved = { img: st.img, zoom: st.zoom, ox: st.ox, oy: st.oy };
-    Object.assign(st, { img: e.img, zoom: e.zoom, ox: e.ox, oy: e.oy });
-    try { render(g, { ...e.form, round: false }, false); } finally { Object.assign(st, saved); }
+    render(g, { ...e.form, round: false }, false, { img: e.img, zoom: e.zoom, ox: e.ox, oy: e.oy });
   } else {
     g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
     if (e.hasBleed) { // trim the bleed: the card is the middle 2.5 x 3.5 in of the 2.75 x 3.75 in image
@@ -6512,12 +6503,16 @@ async function addCurrent(asNew) {
 function loadImage(src) {
   return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
 }
+async function loadBlobImage(blob) {
+  const url = URL.createObjectURL(blob);
+  try { return await loadImage(url); } finally { URL.revokeObjectURL(url); }
+}
 async function addFinished(files) {
   let n = 0, bled = 0;
   for (const f of files) {
     if (!f.type.startsWith('image/')) continue;
     try {
-      const img = await loadImage(URL.createObjectURL(f));
+      const img = await loadBlobImage(f);
       // a print-shop render has an extra 1/8" all round: 2.75 x 3.75 in instead of 2.5 x 3.5
       const ratio = img.naturalWidth / img.naturalHeight, hasBleed = Math.abs(ratio - 2.75 / 3.75) < .006;
       if (hasBleed) bled++;
@@ -6630,7 +6625,7 @@ function pickEntryBack(e) { backTarget = e; $('entryBackFile').click(); }
 $('entryBackFile').onchange = async ev => {
   const f = ev.target.files[0], e = backTarget; ev.target.value = ''; backTarget = null;
   if (e && f) {
-    try { e.backImg = await loadImage(URL.createObjectURL(f)); e.backBlob = f; e.back = 'image'; persist(e); sheetStatus().textContent = `Card back for “${e.form.name || 'Untitled'}” set to “${f.name}”.`; }
+    try { e.backImg = await loadBlobImage(f); e.backBlob = f; e.back = 'image'; persist(e); sheetStatus().textContent = `Card back for “${e.form.name || 'Untitled'}” set to “${f.name}”.`; }
     catch (err) { sheetStatus().textContent = 'That card back couldn’t be read.'; }
   }
   renderSheet();
@@ -6743,7 +6738,7 @@ $('bleedFiles').onchange = async e => {
   for (let i = 0; i < files.length; i++) {
     status.textContent = `Adding bleed to ${i + 1} of ${files.length}…`;
     try {
-      const img = await loadImage(URL.createObjectURL(files[i]));
+      const img = await loadBlobImage(files[i]);
       if (Math.abs(img.naturalWidth / img.naturalHeight - 2.75 / 3.75) < .006) { out.push({ name: files[i].name, skip: true }); continue; }
       const c = addBleed(img);
       out.push({ name: fileBase(files[i].name.replace(/\.[^.]+$/, '')) + ' (bleed).png', blob: await new Promise(r => c.toBlob(r, 'image/png')) });
@@ -6786,11 +6781,11 @@ $('cardBack').addEventListener('change', () => {
 });
 $('cardBackFile').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) { if (!backImg) $('cardBack').value = 'none'; return; }
-  try { backImg = await loadImage(URL.createObjectURL(f)); await idb.artPut({ id: '__back', blob: f, name: f.name, added: 0 }); sheetStatus().textContent = `Card back set to “${f.name}”.`; }
+  try { backImg = await loadBlobImage(f); await idb.artPut({ id: '__back', blob: f, name: f.name, added: 0 }); sheetStatus().textContent = `Card back set to “${f.name}”.`; }
   catch (err) { $('cardBack').value = 'none'; sheetStatus().textContent = 'That card back couldn’t be read.'; }
 };
 try { const v = localStorage.getItem('proxyforge.cardBack'); if (v) $('cardBack').value = v; } catch (e) {}
-idb.artAll().then(items => { const b = items.find(x => x.id === '__back'); if (b) loadImage(URL.createObjectURL(b.blob)).then(i => { backImg = i; }); }).catch(() => {});
+idb.artAll().then(items => { const b = items.find(x => x.id === '__back'); if (b) loadBlobImage(b.blob).then(i => { backImg = i; }); }).catch(() => {});
 async function savePdf() {
   const status = sheetStatus();
   if (!window.jspdf) { status.textContent = 'The PDF builder didn’t load. Check your internet connection and reload the page.'; return; }
@@ -6844,13 +6839,13 @@ async function restoreSheet() {
   rows.sort((a, b) => a.order - b.order);
   for (const r of rows) {
     try {
-      const img = r.blob ? await loadImage(URL.createObjectURL(r.blob)) : (st.sampleImg.complete ? st.sampleImg : await loadImage(st.sampleImg.src));
+      const img = r.blob ? await loadBlobImage(r.blob) : (st.sampleImg.complete ? st.sampleImg : await loadImage(st.sampleImg.src));
       if (r.blob) {
         img.cutOut = !!r.cutOut;
-        if (r.bdBlob) { try { img.backdrop = await loadImage(URL.createObjectURL(r.bdBlob)); img.backdropBlob = r.bdBlob; } catch (err) {} }
+        if (r.bdBlob) { try { img.backdrop = await loadBlobImage(r.bdBlob); img.backdropBlob = r.bdBlob; } catch (err) {} }
       }
       const { cutOut, bdBlob, ...rr } = r, e = { ...rr, img };
-      if (r.backBlob) { try { e.backImg = await loadImage(URL.createObjectURL(r.backBlob)); } catch (err) { e.back = ''; } } if (e.kind === 'made') await fontsReadyFor(e.form); makeThumb(e); sheet.push(e);
+      if (r.backBlob) { try { e.backImg = await loadBlobImage(r.backBlob); } catch (err) { e.back = ''; } } if (e.kind === 'made') await fontsReadyFor(e.form); makeThumb(e); sheet.push(e);
     } catch (err) {}
   }
   renderSheet();
@@ -6977,7 +6972,7 @@ function cardText(card, i = 0) {
 async function fetchArt(url) {
   const r = await fetch(url); if (!r.ok) throw new Error('art');
   const blob = await r.blob();
-  return { blob, img: await loadImage(URL.createObjectURL(blob)) };
+  return { blob, img: await loadBlobImage(blob) };
 }
 // Plain art for cards added without official art: a soft gradient in the card's color.
 const PLACE = { W: ['#f4ecd2', '#b9ab84'], U: ['#5e9bd1', '#14324f'], B: ['#5a4a58', '#141014'], R: ['#e0784f', '#5a1a10'], G: ['#6fa46a', '#18341a'],
@@ -6990,7 +6985,7 @@ async function placeholderArt(color) {
   const gr = g.createRadialGradient(300, 300, 40, 300, 420, 620); gr.addColorStop(0, a); gr.addColorStop(1, b);
   g.fillStyle = gr; g.fillRect(0, 0, 600, 840);
   const blob = await new Promise(r => c.toBlob(r, 'image/png'));
-  const v = { blob, img: await loadImage(URL.createObjectURL(blob)) };
+  const v = { blob, img: await loadBlobImage(blob) };
   placeCache.set(color, v); return v;
 }
 
@@ -7127,7 +7122,7 @@ $('landGo').onclick = async () => {
             if (!items.length) throw 0;
             const it = pick(items); usedArt.add(it.key);
             const r = await fetch(it.full); if (!r.ok) throw 0;
-            const blob = await r.blob(); a = { img: await loadImage(URL.createObjectURL(blob)), blob }; artist = it.artist;
+            const blob = await r.blob(); a = { img: await loadBlobImage(blob), blob }; artist = it.artist;
           }
           else if (mode === 'official') {
             const card = await sf('/cards/random?q=' + encodeURIComponent(`!"${name}" game:paper`));
@@ -7290,7 +7285,7 @@ async function cardArt(o, extra = []) {
         const it = pick(items); usedArt.add(it.key);
         const r = await fetch(it.full); if (!r.ok) continue;
         const blob = await r.blob();
-        return { img: await loadImage(URL.createObjectURL(blob)), blob, artist: it.artist, title: it.title, url: it.page, word: w, source: 'Wikimedia Commons photos', license: it.license };
+        return { img: await loadBlobImage(blob), blob, artist: it.artist, title: it.title, url: it.page, word: w, source: 'Wikimedia Commons photos', license: it.license };
       } catch (e) {}
     }
   }
@@ -7318,7 +7313,7 @@ async function findArt(words) {
       const p = pick(pages), i = p.imageinfo[0];
       try {
         const r = await fetch(i.thumburl || i.url); if (!r.ok) throw 0;
-        const blob = await r.blob(), img = await loadImage(URL.createObjectURL(blob));
+        const blob = await r.blob(), img = await loadBlobImage(blob);
         usedArt.add(p.title);
         let artist = plain(i.extmetadata?.Artist?.value);
         if (!artist || /unknown/i.test(artist)) artist = 'Unknown artist';
@@ -7434,8 +7429,8 @@ async function showMyCard() {
     try {
       if (randSrc === 'commons') art = await cardArt({ ...readForm(), ...fields }, z && !/land/i.test(fields.type || '') ? [pick(z[5])] : []);
       else { // your own pictures, picked by the seed
-        if (randSrc === 'folder' && await folderReady(true)) { const f = folder.files[Math.floor(RNG() * folder.files.length)], file = f.getFile ? await f.getFile() : f; art = { img: await loadImage(URL.createObjectURL(file)), blob: file, artist: '', own: true }; }
-        else { const items = (await idb.artAll()).filter(x => x.blob).sort((a, b) => a.added - b.added); if (items.length) { const it = items[Math.floor(RNG() * items.length)]; art = { img: await loadImage(URL.createObjectURL(it.blob)), blob: it.blob, artist: it.artist || '', own: true }; } }
+        if (randSrc === 'folder' && await folderReady(true)) { const f = folder.files[Math.floor(RNG() * folder.files.length)], file = f.getFile ? await f.getFile() : f; art = { img: await loadBlobImage(file), blob: file, artist: '', own: true }; }
+        else { const items = userArtItems(await idb.artAll()).sort((a, b) => a.added - b.added); if (items.length) { const it = items[Math.floor(RNG() * items.length)]; art = { img: await loadBlobImage(it.blob), blob: it.blob, artist: it.artist || '', own: true }; } }
       }
     } catch (e) { note = ' (no art this time: ' + e.message + ')'; }
     const look = randomLook();
@@ -7727,11 +7722,13 @@ renderMyStyleList();
 
 // ---------- your art library ----------
 // Every image you add is kept in this browser (IndexedDB), with a small thumbnail, so you can reuse it later.
+const LIB_MAX = 200;
 const libUrls = new Map();
+const userArtItems = items => items.filter(x => x.blob && !String(x.id).startsWith('__'));
 async function libRender() {
   let items = [];
   try { items = await idb.artAll(); } catch (e) { $('libHint').textContent = 'Your browser blocked saving images here (private window?). You can still use images normally.'; }
-  items = items.filter(x => x.blob); items.sort((a, b) => b.added - a.added);
+  items = userArtItems(items).sort((a, b) => b.added - a.added);
   $('libCount').textContent = items.length;
   const grid = $('libGrid'); grid.textContent = '';
   for (const it of items) {
@@ -7754,18 +7751,27 @@ async function libThumb(img) {
   c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
   return new Promise(r => c.toBlob(r, 'image/jpeg', .8));
 }
+async function libPrune(limit = LIB_MAX) {
+  const items = userArtItems(await idb.artAll()).sort((a, b) => (a.added || 0) - (b.added || 0));
+  for (const old of items.slice(0, Math.max(0, items.length - limit))) {
+    await idb.artDel(old.id).catch(() => {});
+    if (libUrls.has(old.id)) { URL.revokeObjectURL(libUrls.get(old.id)); libUrls.delete(old.id); }
+  }
+}
 async function libAdd(blob, name, artist) {
   if (!blob || !blob.size) return false;
   try {
     const id = 'a' + blob.size + '-' + String(name || '').replace(/[^\w.-]/g, '').slice(0, 40);
-    const img = await loadImage(URL.createObjectURL(blob));
+    const img = await loadBlobImage(blob);
     await idb.artPut({ id, blob, thumb: await libThumb(img), name: String(name || '').slice(0, 80), artist: String(artist || '').slice(0, 80), added: Date.now() });
+    await libPrune();
     libRender(); return true;
   } catch (e) { return false; }
 }
 async function libUse(it) {
   try {
-    const img = await loadImage(URL.createObjectURL(it.blob));
+    const img = await loadBlobImage(it.blob);
+    idb.artPut({ ...it, added: Date.now() }).catch(() => {});
     st.img = img; st.blob = it.blob; st.zoom = 1; st.ox = 0; st.oy = 0; $('zoom').value = 1; st.sample = false; st.edits++; useOwnArt(true);
     if (it.artist) $('artist').value = it.artist;
     setCredit(null); $('cardNotice').hidden = true; saveDraft(); draw();
@@ -7837,15 +7843,15 @@ async function ownArt(ask = true) {
   if (randSrc === 'folder' || (randSrc !== 'library' && (folder.files.length || folder.handle))) {
     if (await folderReady(ask)) {
       const f = drawFromBag(folder.files, folder.bag), file = f.getFile ? await f.getFile() : f;
-      return { img: await loadImage(URL.createObjectURL(file)), blob: file, artist: '', name: file.name };
+      return { img: await loadBlobImage(file), blob: file, artist: '', name: file.name };
     }
     if (randSrc === 'folder') throw new Error('Choose a folder of pictures first (under Art).');
   }
-  const items = (await idb.artAll()).filter(x => x.blob);
+  const items = userArtItems(await idb.artAll());
   if (!items.length) throw new Error('Your art library is empty. Add some pictures first.');
   if (items.length !== libBag.list.length) { libBag.list = items; libBag.bag = []; }
   const it = drawFromBag(libBag.list, libBag.bag);
-  return { img: await loadImage(URL.createObjectURL(it.blob)), blob: it.blob, artist: it.artist || '', name: it.name };
+  return { img: await loadBlobImage(it.blob), blob: it.blob, artist: it.artist || '', name: it.name };
 }
 idb.artAll().then(items => {
   const f = items.find(x => x.id === '__folder');
@@ -8013,7 +8019,7 @@ async function useSearchArt(it, src, q, btn) {
   btn.disabled = true; st.edits++; $('artHint').textContent = `Loading that artwork from ${src.name}…`;
   try {
     const r = await fetch(it.resolve ? await it.resolve() : it.full); if (!r.ok) throw 0;
-    const blob = await r.blob(), img = await loadImage(URL.createObjectURL(blob));
+    const blob = await r.blob(), img = await loadBlobImage(blob);
     let artist = it.artist;
     if (!artist && it.makerUrl) { try { const per = await ldGet(it.makerUrl); artist = (per.identified_by || []).find(x => x.type === 'Name')?.content; } catch (e) {} }
     if (/^(anoniem|anonymous|onbekend)$/i.test(artist || '')) artist = '';
@@ -8272,7 +8278,7 @@ if (draft) writeForm(draft);
 st.img = st.sampleImg = makeSampleArt();
 $('ornFile').addEventListener('change', e => loadOrnament(e.target.files[0]));
 $('ornClear').addEventListener('click', () => { $('ornFile').value = ''; setOrnament(null); });
-$('scaleFile').addEventListener('change', e => { const f = e.target.files[0]; if (!f || !f.type.startsWith('image/')) return; const im = new Image(); im.onload = () => setScaleTex(im); im.src = URL.createObjectURL(f); });
+$('scaleFile').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (!f || !f.type.startsWith('image/')) return; loadBlobImage(f).then(setScaleTex).catch(() => {}); });
 $('scaleClear').addEventListener('click', () => { $('scaleFile').value = ''; setScaleTex(null); });
 try { const kept = localStorage.getItem('pf-scaletex'); if (kept) { const im = new Image(); im.onload = () => setScaleTex(im); im.src = kept; } } catch (e) {}
 try { const kept = localStorage.getItem('pf-ornament'); if (kept) { const im = new Image(); im.onload = () => setOrnament(im); im.src = kept; } } catch (e) {}

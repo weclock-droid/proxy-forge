@@ -25,7 +25,7 @@ before(async () => {
     const path = req.url.split('?')[0];
     if (path === '/' || path === '/proxy-forge.html') {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      res.end(await readFile(PAGE));
+      res.end((await readFile(PAGE, 'utf8')).replace(/\s+integrity="[^"]*"/g, ''));
       return;
     }
     res.writeHead(404).end('not found');
@@ -130,6 +130,11 @@ describe('page boots', () => {
 
     const docs = await page.evaluate(() => __pf.refDocs().length);
     assert.equal(docs, 0, 'the published page must not carry the private reference data');
+
+    const raw = await readFile(PAGE, 'utf8');
+    const sri = [...raw.matchAll(/<script[^>]+cdnjs\.cloudflare\.com[^>]*>/g)];
+    assert.equal(sri.length, 2, 'expected two cdnjs script tags');
+    for (const [tag] of sri) assert.match(tag, /integrity="sha384-[A-Za-z0-9+/=]+"/, 'CDN script must have SRI hash');
     await context.close();
   });
 });
@@ -824,6 +829,119 @@ describe('print sheet and export', () => {
     assert.ok(Math.abs(px.markerWidth - 75) <= 2, `the crop must keep the card's scale: marker is ${px.markerWidth}px, expected 75`);
     assert.ok(Math.abs(px.markerMiddle - 375) <= 2, `the card should be centred, marker at ${px.markerMiddle}`);
     assert.deepEqual(px.centre, [255, 0, 255], 'the card’s own pixels should be untouched');
+    await context.close();
+  });
+
+  test('print-shop zip numbers files, adds back.png, and handles per-card backs', async () => {
+    const { page, context } = await newPage();
+    await page.evaluate(() => {
+      window.__zipCalls = [];
+      window.JSZip = function () {
+        const files = [];
+        window.__zipCalls.push(files);
+        this.file = (name, blob) => files.push({ name, size: blob ? blob.size : 0 });
+        this.generateAsync = async () => new Blob(['zip'], { type: 'application/zip' });
+      };
+    });
+
+    await page.fill('#name', 'Card One');
+    await page.fill('#artist', 'A. Painter');
+    await page.click('#addSheet');
+    await page.waitForFunction(() => document.querySelectorAll('#thumbs li').length === 1);
+    const copyInput = page.locator('#thumbs li input[type="number"]').first();
+    await copyInput.fill('2');
+    await copyInput.dispatchEvent('input');
+
+    await page.click('#addNew');
+    await page.fill('#name', 'Card Two');
+    await page.click('#addSheet');
+    await page.waitForFunction(() => document.querySelectorAll('#thumbs li').length === 2);
+
+    await page.selectOption('#cardBack', 'plain');
+    await page.check('#zipEach');
+    const dl1 = page.waitForEvent('download');
+    await page.click('#saveZip');
+    await dl1;
+
+    await page.uncheck('#zipEach');
+    const secondBack = page.locator('#thumbs li select').nth(1);
+    await secondBack.selectOption('none');
+    const dl2 = page.waitForEvent('download');
+    await page.click('#saveZip');
+    await dl2;
+
+    const runs = await page.evaluate(() => window.__zipCalls);
+    assert.equal(runs.length, 2);
+    assert.deepEqual(runs[0].map(f => f.name), ['001 Card One.png', '002 Card One.png', '003 Card Two.png', 'back.png']);
+    assert.deepEqual(runs[1].map(f => f.name), ['001 Card One (x2).png', 'backs/001 back.png', '002 Card Two.png']);
+    for (const run of runs) for (const f of run) assert.ok(f.size > 0, `${f.name} should have non-empty PNG bytes`);
+    await context.close();
+  });
+});
+
+describe('art library and style coverage', () => {
+  test('art library ignores internal entries and loads uploaded art cleanly', async () => {
+    const { page, context } = await newPage();
+    await page.evaluate(async () => {
+      const b = new Blob([new Uint8Array([137, 80, 78, 71])], { type: 'image/png' });
+      await __pf.idb.artPut({ id: '__back', blob: b, name: 'back.png', added: 1 });
+      await __pf.idb.artPut({ id: '__folder', handle: null, name: 'folder', added: 2 });
+    });
+    await page.setInputFiles('#file', { name: 'hero.png', mimeType: 'image/png', buffer: PIXEL_PNG });
+    await page.waitForFunction(() => document.getElementById('libCount').textContent === '1');
+    const items = await page.evaluate(async () => (await __pf.idb.artAll()).map(x => x.id));
+    assert.ok(items.some(id => id.includes('hero.png')), 'uploaded art should be saved in IndexedDB');
+    assert.equal(await page.locator('#libGrid .item').count(), 1, 'internal __back/__folder entries must not appear in the library grid');
+    await context.close();
+  });
+
+  test('every one-click style renders real creature, planeswalker, battle, saga and land cards cleanly', async () => {
+    const fixtures = JSON.parse(await readFile(join(ROOT, 'tests', 'fixtures', 'cards.json'), 'utf8'));
+    const picks = [
+      fixtures.find(c => !c.error && /Creature/.test(c.type_line || '') && (c.mana_cost || '').length > 2),
+      fixtures.find(c => !c.error && /Planeswalker/.test(c.type_line || '')),
+      fixtures.find(c => !c.error && c.card_faces && /Battle/.test(c.card_faces[0].type_line || '')),
+      fixtures.find(c => !c.error && /Saga/.test(c.type_line || '')),
+      fixtures.find(c => !c.error && /Basic Land/.test(c.type_line || '')),
+    ].filter(Boolean);
+    assert.equal(picks.length, 5, 'expected 5 distinct card archetypes in fixtures');
+
+    const { page, context, pageErrors } = await newPage();
+    const res = await page.evaluate(async cards => {
+      const styles = __pf.styles();
+      const art = document.createElement('canvas'); art.width = 750; art.height = 1050;
+      const ag = art.getContext('2d'); ag.fillStyle = '#556677'; ag.fillRect(0, 0, 750, 1050);
+      const img = new Image(); img.src = art.toDataURL('image/png'); await img.decode();
+      let rendered = 0; const failures = [];
+      for (const card of cards) {
+        const face = (card.card_faces && card.card_faces[0]) || card;
+        const pt = face.power != null ? `${face.power}/${face.toughness}` : (face.loyalty ?? face.defense ?? '');
+        for (const sty of styles) {
+          try {
+            const form = {
+              name: face.name, cost: face.mana_cost || '', type: face.type_line || '',
+              rules: face.oracle_text || '', flavor: face.flavor_text || '', pt: String(pt),
+              artist: face.artist || 'A. Painter', info: '001 · TST · EN', note: 'Playtest card — not for sale',
+              layout: 'fade', border: 'none', color: (face.colors && face.colors[0]) || 'C',
+              titleFont: 'Spectral', shade: '0.78', size: '31', bleed: false, round: true,
+              pipStyle: 'classic', pipColor: '#ffffff', rarity: 'R', setTint: true,
+              artFx: 'none', wear: 'none', misprint: 'none', gloss: false, label: 'design',
+              aiArt: false, aiModel: '', setCode: '', ...sty.f, layers: sty.layers,
+            };
+            const c = __pf.cardCanvas({ kind: 'made', form, img, zoom: 1, ox: 0, oy: 0 }, 0.5);
+            if (c.width !== 375 || c.height !== 525) throw new Error(`unexpected size ${c.width}x${c.height}`);
+            rendered++;
+          } catch (err) {
+            failures.push({ card: face.name, style: sty.id, error: err.message });
+          }
+        }
+      }
+      return { styleCount: styles.length, rendered, failures };
+    }, picks);
+
+    assert.equal(res.failures.length, 0, `style render failures: ${JSON.stringify(res.failures)}`);
+    assert.equal(res.rendered, res.styleCount * picks.length);
+    assert.equal(pageErrors.length, 0, `unexpected page errors: ${pageErrors.join('; ')}`);
     await context.close();
   });
 });

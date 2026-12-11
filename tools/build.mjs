@@ -1,12 +1,15 @@
-// Builds the Reference panel's data into proxy-forge.html.
+// Assembles proxy-forge.html from src/ (HTML shell, CSS, JS modules) and builds the Reference panel's
+// data into it.
 //
-// Reads the project's own markdown, turns it into one JSON block, and writes that block between the
-// <!-- refs:start --> and <!-- refs:end --> markers. The page never fetches anything: the data is baked in,
-// so the single file still works from disk, from a web server, and offline.
+// Reads src/index.html, src/styles.css, and src/js/*.js, plus the project's own markdown (in --local mode),
+// turns the markdown into one JSON block, and writes that block between <!-- refs:start --> and
+// <!-- refs:end -->. The page never fetches anything: the data is baked in, so the single file still works
+// from disk, from a web server, and offline.
 //
 // The reference files are private and are not in the repository, so the published page carries no
 // reference data and hides the panel. Two modes:
-//   node tools/build.mjs           empties the block in proxy-forge.html (add --check to fail instead of writing)
+//   node tools/build.mjs           builds proxy-forge.html from src/ with an empty reference block
+//                                  (add --check to fail instead of writing if proxy-forge.html is out of date)
 //   node tools/build.mjs --local   reads the local files below and writes proxy-forge.local.html, which is
 //                                  git-ignored, so the private data can never end up in the published page
 //
@@ -17,12 +20,13 @@
 //
 // A source that doesn't exist yet is skipped with a warning; the others still build.
 
-import { readFile, writeFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const SRC = join(ROOT, 'src');
 const PAGE = join(ROOT, 'proxy-forge.html');
 const LOCAL_PAGE = join(ROOT, 'proxy-forge.local.html');
 const START = '<!-- refs:start';
@@ -104,6 +108,15 @@ function buildDoc({ id, name, source, sections }) {
   return sections.length ? { id, name, source, sections } : null;
 }
 
+async function assembleFromSrc() {
+  const shell = await readFile(join(SRC, 'index.html'), 'utf8');
+  const css = (await readFile(join(SRC, 'styles.css'), 'utf8')).replace(/\r?\n$/, '');
+  const jsDir = join(SRC, 'js');
+  const files = (await readdir(jsDir)).filter(f => f.endsWith('.js')).sort();
+  const js = (await Promise.all(files.map(f => readFile(join(jsDir, f), 'utf8')))).join('').replace(/\r?\n$/, '');
+  return shell.replace('<!-- app:css -->', () => css).replace('<!-- app:js -->', () => js);
+}
+
 async function main() {
   const local = process.argv.includes('--local');
   const jobs = !local ? [] : [
@@ -127,12 +140,13 @@ async function main() {
     .replace(/<\//g, '<\\/');
   const block = `${START} — built from the project's markdown by tools/build.mjs; edit the markdown, not this block -->\n`
     + `<script type="application/json" id="refData">${json}</script>\n${END}`;
-  const page = await readFile(PAGE, 'utf8');
-  const a = page.indexOf(START), b = page.indexOf(END);
-  if (a < 0 || b < 0 || b < a) { console.error(`Couldn't find the ${START} --> … ${END} markers in proxy-forge.html`); process.exit(1); }
-  const next = page.slice(0, a) + block + page.slice(b + END.length);
+  const template = existsSync(join(SRC, 'index.html')) ? await assembleFromSrc() : await readFile(PAGE, 'utf8');
+  const a = template.indexOf(START), b = template.indexOf(END);
+  if (a < 0 || b < 0 || b < a) { console.error(`Couldn't find the ${START} --> … ${END} markers in source template`); process.exit(1); }
+  const next = template.slice(0, a) + block + template.slice(b + END.length);
 
   if (process.argv.includes('--check')) {
+    const page = await readFile(PAGE, 'utf8');
     if (next !== page) { console.error('proxy-forge.html is out of date: run `node tools/build.mjs`.'); process.exit(1); }
     console.log('proxy-forge.html is up to date.');
     return;
@@ -140,7 +154,7 @@ async function main() {
   await writeFile(local ? LOCAL_PAGE : PAGE, next);
   const kb = (Buffer.byteLength(json, 'utf8') / 1024).toFixed(1);
   console.log(local ? `Wrote ${docs.length} documents (${kb} KB of JSON) into proxy-forge.local.html (not published).`
-    : 'Emptied the reference block in proxy-forge.html.');
+    : 'Built proxy-forge.html from src/.');
 }
 
 main().catch(err => { console.error(err); process.exit(1); });

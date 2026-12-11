@@ -1,0 +1,645 @@
+<meta charset="utf-8">
+<title>Proxy Forge</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Oranienbaum&family=Bangers&family=Bebas+Neue&family=Bungee&family=Caveat:wght@700&family=Cinzel:wght@700&family=Comic+Neue:ital,wght@0,700;1,700&family=Cormorant+SC:wght@700&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IM+Fell+English+SC&family=Noto+Sans+JP:wght@700&family=Oswald:wght@600&family=Pacifico&family=Permanent+Marker&family=Pirata+One&family=Rubik:wght@800&family=Special+Elite&family=Spectral:wght@600;700;800&family=Yellowtail&family=Uncial+Antiqua&family=Metal+Mania&family=MedievalSharp&family=Almendra:wght@700&family=Cinzel+Decorative:wght@700&family=Eagle+Lake&family=UnifrakturMaguntia&family=Grenze+Gotisch:wght@700&family=New+Rocker&family=Creepster&family=Nosifer&family=Orbitron:wght@800&family=Audiowide&family=Russo+One&family=Monoton&family=Press+Start+2P&family=VT323&family=Playfair+Display:ital,wght@0,800;1,800&family=Abril+Fatface&family=Righteous&family=Dela+Gothic+One&family=Rock+Salt&family=Shadows+Into+Light&family=Antonio:wght@400;600;700&family=Nunito:ital,wght@0,700;1,700&family=Barlow+Semi+Condensed:ital,wght@0,500;1,500&family=M+PLUS+Rounded+1c:wght@500;700&display=swap">
+<style>
+<!-- app:css -->
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Proxy Forge</h1>
+    <p>Make your own <i>Magic: The Gathering</i> stand-in cards with any art you like, then print them at home. <a href="#help">New here? How it works ↓</a></p>
+  </header>
+
+  <div class="grid">
+    <div class="controls">
+      <div class="notice intro" id="randomNote" role="status" hidden>
+        <p><b>Welcome!</b> This page makes custom versions of <i>Magic</i> cards for casual play and testing decks. The card on the right is a random example: a real card's text with an old public-domain painting and a random style. Change anything on the left, press <b>Remix</b> for another idea, or <a href="#help">read how it works</a>.</p>
+        <div class="actions">
+          <button type="button" class="primary" id="shuffle">Remix again</button>
+          <button type="button" id="useDefault">Use the default card</button>
+        </div>
+      </div>
+      <fieldset>
+        <legend>Style</legend>
+        <div class="styletabs" id="styleTabs" role="tablist" aria-label="Style groups"></div>
+        <div class="styles" id="styles" role="group" aria-label="One-click styles"></div>
+        <span class="hint">One click changes the whole look and keeps your text and art. Fine-tune it under <b>Look</b>.</span>
+        <div class="mystyles">
+          <div class="row">
+            <label for="myStyleName">Save this look as your own style <input type="text" id="myStyleName" placeholder="Name it, like “Moody blue”" maxlength="40" autocomplete="off"></label>
+            <button type="button" id="saveStyle">Save style</button>
+          </div>
+          <div class="mylist" id="myStyleList" aria-label="Your styles"></div>
+          <div class="actions">
+            <button type="button" id="exportStyles">Export my styles</button>
+            <button type="button" id="importStyles">Import styles…</button>
+            <input type="file" id="importStylesFile" accept=".json,application/json" hidden>
+            <span class="hint">Your styles keep the frame, fonts, filters, effects and every layer, but not the card text or art. They're saved in this browser. Export them to back them up or share them, and import a file someone sent you.</span>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Art</legend>
+        <div class="drop" id="drop">
+          <button type="button" class="primary" id="pick">Choose image…</button>
+          <span class="hint mouse">or drag a file here, or paste one with Ctrl+V.<br>Drag the card to move the art; scroll on it to zoom.</span>
+          <span class="hint touch">Pick a photo or a saved image.<br>Drag the card to move the art; pinch it to zoom.</span>
+          <input type="file" id="file" accept="image/*" hidden>
+        </div>
+        <div class="row">
+          <label for="ornFile" title="A picture with a transparent background. The Irezumi style puts it on black cards in place of its drawn masks.">Ornament image
+            <input type="file" id="ornFile" accept="image/png,image/webp">
+          </label>
+          <button type="button" id="ornClear">Clear</button>
+        </div>
+        <div class="row">
+          <label for="scaleFile" title="A seamless scale texture. Scales &amp; scroll lays it along its dragon bodies, tinted to the card's colour, instead of its drawn scales.">Scale texture
+            <input type="file" id="scaleFile" accept="image/png,image/webp,image/jpeg">
+          </label>
+          <button type="button" id="scaleClear">Clear</button>
+        </div>
+        <div class="row randsrc">
+          <label for="randSrc">Random art comes from
+            <select id="randSrc">
+              <option value="commons">Public-domain paintings (Wikimedia Commons)</option>
+              <option value="library">My art library</option>
+              <option value="folder">My own folder</option>
+            </select>
+          </label>
+          <div class="actions" id="folderRow" hidden>
+            <button type="button" id="folderPick">Choose a folder…</button>
+            <input type="file" id="folderInput" webkitdirectory multiple hidden>
+            <span class="hint" id="folderHint">No folder chosen yet.</span>
+          </div>
+        </div>
+        <span class="hint" style="margin-top:-6px">Used by Remix’s <b>Art</b> button, and by deck lists and basic lands when you pick “random from my own art”. Your folder’s pictures stay on your computer; nothing is uploaded.</span>
+        <details class="artlib" id="artLib">
+          <summary>My art library (<span id="libCount">0</span>)</summary>
+          <div class="libgrid" id="libGrid" role="list" aria-label="Your saved art"></div>
+          <div class="actions">
+            <button type="button" id="libSave">Save current art to my library</button>
+            <span class="hint" id="libHint">Images you add are kept here, in this browser on this device, so you can reuse them on other cards. Nothing is uploaded.</span>
+          </div>
+        </details>
+        <div class="artsearch">
+          <div class="go" style="flex-wrap:wrap">
+            <label for="artSrc" style="flex:0 1 190px">Source
+              <select id="artSrc">
+                <option value="commons">Wikimedia Commons</option>
+                <option value="wellcome">Wellcome Collection</option>
+                <option value="rijks">Rijksmuseum</option>
+                <option value="photos">Wikimedia Commons photos</option>
+                <option value="nasa">NASA Image Library</option>
+              </select>
+            </label>
+          </div>
+          <div class="go">
+            <label for="artQ">Search for public-domain art <input type="text" id="artQ" placeholder="dragon, storm at sea, knight…" autocomplete="off"></label>
+            <button type="button" id="artGo">Search</button>
+          </div>
+          <p class="hint" style="margin:0" id="artAbout"></p>
+          <div class="artgrid" id="artGrid" role="list" aria-label="Art results"></div>
+          <div class="actions"><button type="button" id="artMore" hidden>More results</button><span class="hint" id="artHint"></span></div>
+        </div>
+        <div class="row">
+          <label for="zoom">Zoom <input type="range" id="zoom" min="0.3" max="4" step="0.01" value="1"></label>
+          <div class="actions" style="align-self:end"><button type="button" id="resetArt">Recenter art</button></div>
+        </div>
+        <div class="row">
+          <label for="artFit">Picture fit
+            <select id="artFit">
+              <option value="fill">Fill the art area</option>
+              <option value="whole">Whole picture (blurred copy behind)</option>
+            </select>
+          </label>
+          <div class="actions" style="align-self:end"><button type="button" id="cutBg">Remove plain background</button>
+            <button type="button" id="bdPick">Add backdrop picture</button><input type="file" id="bdFile" accept="image/*" hidden></div>
+        </div>
+        <span class="hint" style="margin-top:-6px">“Whole picture” shows all of a picture that doesn't match the art area's shape. “Remove plain background” cuts a character out of a white, light grey or checkerboard background; the card's color shows behind it. “Add backdrop picture” puts a second picture (a scene, a sky, a texture) behind a cut-out or a transparent PNG instead.</span>
+        <div class="row">
+          <label for="artFx">Art filter
+            <select id="artFx">
+              <option value="none">None</option>
+              <option value="bw">Black &amp; white</option>
+              <option value="sepia">Sepia</option>
+              <option value="duotone">Duotone</option>
+              <option value="risotone">Riso print in the card's color</option><option value="cardtone">Duotone in the card's color</option>
+              <option value="halftone">Halftone dots</option>
+              <option value="pop">Color halftone (pop art)</option>
+              <option value="posterize">Posterize</option>
+              <option value="grain">Film grain</option>
+              <option value="paint">Oil painting</option>
+              <option value="copy">Photocopy</option>
+              <option value="pixel">Pixel art</option>
+              <option value="glass">Stained glass</option>
+              <option value="woodcut">Woodcut</option>
+              <option value="lino">Linocut in the card's color</option>
+              <option value="stencil">Stencil (black & white)</option>
+              <option value="linedraw">Neon outlines in the card's color</option>
+              <option value="pixtone">Glowing pixels in the card's color</option>
+              <option value="xray">X-ray</option>
+              <option value="blueprint">Blueprint</option>
+              <option value="pencil">Pencil sketch</option>
+              <option value="fried">Deep fried</option>
+            </select>
+          </label>
+          <label for="fxAmt" id="fxAmtWrap" hidden><span id="fxAmtLabel">Strength</span> <input type="range" id="fxAmt" min="0" max="1" step="0.01" value="0.5"></label>
+        </div>
+        <div id="fxColors" hidden>
+          <div class="row">
+            <label for="fxDark" id="fxDarkLabel">Shadows <input type="color" id="fxDark" value="#1d1442"></label>
+            <label for="fxLight" id="fxLightLabel">Highlights <input type="color" id="fxLight" value="#ffcf70"></label>
+          </div>
+          <div class="fxpal" id="fxPal" role="group" aria-label="Color pairs"></div>
+        </div>
+        <label class="inline"><input type="checkbox" id="guides" checked> Show art-area guide on the preview (never printed)</label>
+        <label class="inline"><input type="checkbox" id="safeGuides"> Show the safety margin (⅛″ inside the cut, ¼″ in from the bleed edge)</label>
+        <span class="hint" style="margin-top:-6px">Print shops cut slightly off-centre, so keep anything that matters — the name, mana cost, type line, rules and power/toughness — inside the green line. Art and plain background may cross it; the collector line may fall outside it. The ready-made layouts already do this; in the custom layout, you place the text, so check it yourself.</span>
+        <div class="quality" id="quality" aria-live="polite"></div>
+        <p class="credit" id="artCredit" hidden></p>
+        <div class="notice" id="cardNotice" role="status" hidden>
+          <p id="cardNoticeText"></p>
+          <div class="actions">
+            <button type="button" class="primary" id="useAsIs">Add to print sheet as-is</button>
+            <button type="button" id="useAsArt">Use it as art anyway</button>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Card text</legend>
+        <div class="lookup">
+          <div class="go">
+            <label for="lookupName">Look up a real card <input type="text" id="lookupName" list="lookupList" placeholder="Start typing a card name" autocomplete="off" spellcheck="false"></label>
+            <button type="button" id="lookupGo">Fill in</button>
+          </div>
+          <datalist id="lookupList"></datalist>
+          <div class="row" id="lookupMore" hidden>
+            <label for="lookupPrint">Printing <select id="lookupPrint"></select></label>
+            <label for="lookupFace" id="lookupFaceWrap" hidden>Side <select id="lookupFace"></select></label>
+          </div>
+          <label class="inline"><input type="checkbox" id="lookupArt"> Also use the card's official art</label>
+          <span class="hint">Fills in the name, cost, type, rules, flavor, power/toughness, rarity and collector line from <a href="https://scryfall.com" target="_blank" rel="noopener">Scryfall</a>. Only the name you type is sent. Change anything afterwards.</span>
+        </div>
+        <div class="row">
+          <label for="name">Name <input type="text" id="name"></label>
+          <label for="cost">Mana cost <input type="text" id="cost" placeholder="{2}{B}{B}"></label>
+        </div>
+        <label for="realName">Real name <input type="text" id="realName" placeholder="The card's real name, if you renamed it">
+          <span class="hint">Styles with a real-name box print it small under the new name, so everyone at the table knows which card it is.</span>
+        </label>
+        <label for="type">Type line <input type="text" id="type"></label>
+        <label for="rules">Rules text
+          <textarea id="rules" rows="5"></textarea>
+          <span class="hint">Symbols: <code>{T}</code> <code>{W}</code> <code>{U}</code> <code>{B}</code> <code>{R}</code> <code>{G}</code> <code>{C}</code> <code>{X}</code> <code>{3}</code> <code>{W/U}</code>, plus any symbols you add under <b>Symbols</b>. Text in (parentheses) becomes italic reminder text; wrap words in *asterisks* for italics. New line = new paragraph.</span>
+        </label>
+        <label for="flavor">Flavor text <textarea id="flavor" rows="3"></textarea></label>
+        <div class="row">
+          <label for="pt"><span id="ptLabel">Power / toughness</span> <input type="text" id="pt" placeholder="2/3"></label>
+          <label for="artist">Artist <input type="text" id="artist"></label>
+          <div class="aiRow">
+            <label class="inline"><input type="checkbox" id="aiArt"> AI-generated</label>
+            <input type="text" id="aiModel" placeholder="Model name, e.g. Nano Banana Pro" aria-label="AI model name">
+          </div>
+        </div>
+        <div class="row">
+          <label for="info">Collector line <input type="text" id="info" placeholder="666 · SLD · EN"></label>
+          <label for="note">Bottom-right note <input type="text" id="note"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Look</legend>
+        <label for="wear">Wear &amp; aging
+          <select id="wear">
+            <option value="none">None (fresh print)</option>
+            <option value="light">Lightly used</option>
+            <option value="worn">Worn (creases, scuffed edges)</option>
+            <option value="beat">Beat up (tear, folded corner)</option>
+            <option value="wrecked">Falling apart</option>
+          </select>
+        </label>
+        <div class="actions" id="wearMore" hidden>
+          <button type="button" id="wearShuffle">Shuffle damage</button>
+          <span class="hint">Every card wears and misprints differently. Shuffle for new tears, creases, streaks and smears.</span>
+        </div>
+        <input type="hidden" id="wearSeed" value="0">
+        <label for="label">Card wording
+          <select id="label">
+            <option value="design">As each style has it</option>
+            <option value="playtest">Say “Playtest” everywhere</option>
+            <option value="proxy">Say “Proxy” everywhere</option>
+          </select>
+        </label>
+        <label for="misprint">Print errors
+          <select id="misprint">
+            <option value="none">None (clean print)</option>
+            <option value="light">Toner specks (photocopy)</option>
+            <option value="off">Color misprint (stripes, ghosting)</option>
+            <option value="bad">Bad print run (more stripes, miscut)</option>
+          </select>
+        </label>
+        <label class="inline"><input type="checkbox" id="gloss"> Plastic case glare (like a tape in its clamshell case)</label>
+        <label class="inline" id="battleLandRow" hidden title="Real battles are printed sideways. The card file stays upright, so it prints and sleeves like any other card."><input type="checkbox" id="battleLand" checked> Print this battle sideways, like the real card (full-art layouts)</label>
+        <div class="row">
+          <label for="layout">Layout
+            <select id="layout">
+              <option value="fade">Full art · fade</option>
+              <option value="panel">Full art · text panel</option>
+              <option value="framed">Classic frame</option>
+              <option value="console">Starship console</option>
+              <option value="wrist">Wrist computer</option>
+              <option value="custom">Custom (place text anywhere)</option>
+            </select>
+          </label>
+          <label for="border">Border
+            <select id="border">
+              <option value="#0b0b0c">Black</option>
+              <option value="#f3f1ec">White</option>
+              <option value="#efeadc">Cream paper</option>
+              <option value="#a9abae">Silver</option>
+              <option value="#b8964c">Gold</option>
+              <option value="gilt">Gold foil (textured)</option>
+              <option value="none">Borderless</option>
+            </select>
+          </label>
+          <label for="color" class="fixedOnly">Frame color (classic)
+            <select id="color">
+              <option value="W">White</option><option value="U">Blue</option><option value="B" selected>Black</option>
+              <option value="R">Red</option><option value="G">Green</option><option value="M">Gold / multicolor</option>
+              <option value="A">Artifact</option><option value="L">Land</option><option value="C">Colorless</option>
+            </select>
+          </label>
+        </div>
+        <div class="row fixedOnly">
+          <label for="titleFont">Title font
+            <select id="titleFont"><option value="Spectral">Spectral</option></select>
+          </label>
+          <label for="shade">Text shading <input type="range" id="shade" min="0" max="1" step="0.01" value="0.78"></label>
+          <label for="size">Rules text size <input type="range" id="size" min="18" max="40" step="1" value="31"></label>
+        </div>
+        <div class="row">
+          <label for="pipStyle">Mana symbols
+            <select id="pipStyle">
+              <option value="classic">Classic colored</option>
+              <option value="flat">Flat colored</option>
+              <option value="letters">Letters colored</option>
+              <option value="outline">Outline</option>
+              <option value="solid">Solid color</option>
+              <option value="glyph">Symbol only</option>
+              <option value="pixel">Pixel</option>
+            </select>
+          </label>
+          <label for="pipColor">Symbol color <input type="color" id="pipColor" value="#ffffff"></label>
+        </div>
+        <span class="hint" style="margin-top:-6px">Symbol color is used by the outline, solid and symbol-only styles.</span>
+      </fieldset>
+
+      <fieldset id="customSet" hidden>
+        <legend>Custom layout</legend>
+        <p class="hint" style="margin:0">Each piece of text is a layer. <b>Drag a layer</b> on the card to move it, drag its blue handles to resize the box, and scroll or pinch on it to change the text size. Dragging anywhere else moves the art.</p>
+        <div class="row">
+          <label for="preset">Start from a design
+            <select id="preset">
+              <option value="clean">Clean full art</option>
+              <option value="comic">Comic book cover</option>
+              <option value="pulp">Pulp comic with stickers</option>
+              <option value="paperback">Worn paperback with stickers</option>
+              <option value="retro">Retro video game box</option>
+              <option value="vhs">VHS tape sleeve</option>
+              <option value="modern">Modern game case</option>
+              <option value="strips">Torn paper strips</option>
+              <option value="poster">Bold poster</option>
+              <option value="vertical">Vertical title</option>
+              <option value="scrawl">Handwritten</option>
+            </select>
+          </label>
+          <div class="actions" style="align-self:end"><button type="button" id="applyPreset">Use this design</button></div>
+        </div>
+        <span class="hint" style="margin-top:-6px">Using a design replaces your layers. Your card text stays.</span>
+        <div class="row">
+          <label for="dsBg">Box &amp; strip color <input type="color" id="dsBg" value="#b0281e"></label>
+          <label for="dsInk">Text color <input type="color" id="dsInk" value="#efe6d2"></label>
+        </div>
+        <div class="fxpal" id="dsPal" role="group" aria-label="Color pairs for boxes and text"></div>
+        <span class="hint" style="margin-top:-4px">Recolors every box and strip, and the text on and around them, in one go. Stickers keep their paper colors. Change a single layer below.</span>
+        <div class="layers" id="layerList" aria-label="Layers, bottom to top"></div>
+        <div class="actions">
+          <select id="newSrc" aria-label="What the new layer shows" style="width:auto;flex:1 1 160px"></select>
+          <button type="button" id="addLayer">Add layer</button>
+        </div>
+        <div class="layer-ed" id="layerEd" hidden>
+          <div class="actions">
+            <button type="button" id="dupLayer">Duplicate</button>
+            <button type="button" id="upLayer" title="Bring forward">Forward</button>
+            <button type="button" id="downLayer" title="Send backward">Backward</button>
+            <button type="button" id="centerLayer">Center</button>
+            <button type="button" id="delLayer">Delete</button>
+          </div>
+          <div class="row">
+            <label>Shows <select id="L-src"></select></label>
+            <label>Font <select id="L-font"></select></label>
+          </div>
+          <label id="L-textWrap">Text <textarea id="L-text" rows="2" style="min-height:56px"></textarea></label>
+          <div class="row">
+            <label>Text size <input type="range" id="L-size" min="6" max="200" step="1"></label>
+            <label>Text color <input type="color" id="L-color"></label>
+            <label>Align <select id="L-align"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></label>
+          </div>
+          <div class="row">
+            <label>Box width <input type="range" id="L-w" min="40" max="750" step="1"></label>
+            <label>Box height (0 = fit text) <input type="range" id="L-h" min="0" max="1050" step="1"></label>
+            <label>Rotate <input type="range" id="L-rot" min="-180" max="180" step="1"></label>
+          </div>
+          <div class="row">
+            <label>Letter spacing <input type="range" id="L-ls" min="-6" max="30" step="0.5"></label>
+            <label>Line spacing <input type="range" id="L-lh" min="0.7" max="2.2" step="0.01"></label>
+          </div>
+          <div class="checks">
+            <label class="inline"><input type="checkbox" id="L-upper"> ALL CAPS</label>
+            <label class="inline"><input type="checkbox" id="L-vert"> Stack vertically</label>
+            <label class="inline"><input type="checkbox" id="L-fit"> Keep on one line</label>
+            <label class="inline"><input type="checkbox" id="L-italic"> Italic</label>
+          </div>
+          <h3>Text effect</h3>
+          <div class="row">
+            <label>Effect <select id="L-effect"><option value="none">None</option><option value="shadow">Shadow</option><option value="outline">Outline</option><option value="extrude">3D block</option><option value="punch">Comic punch</option><option value="rim">Metal logo</option><option value="chrome">Chrome / metal</option></select></label>
+            <label>Effect color <input type="color" id="L-effColor"></label>
+            <label>Strength <input type="range" id="L-effSize" min="0.3" max="3" step="0.1"></label>
+          </div>
+          <h3>Background</h3>
+          <div class="row">
+            <label>Style <select id="L-bg"><option value="none">None</option><option value="box">Box</option><option value="strips">Strip behind each line</option><option value="sticker">Sticker</option><option value="barcode">Barcode sticker</option><option value="price">Price sticker</option><option value="burst">Starburst</option><option value="bands">Retro color bands</option><option value="ribbon">Ribbon banner</option><option value="pinstripe">Pinstripes</option><option value="pixel">Pixel box</option><option value="scales">Dragon scales</option><option value="parchment">Parchment</option><option value="mist">Parchment mist (soft top)</option><option value="balloon">Speech balloon</option><option value="scroll">Paper scroll</option><option value="breath">Dragon breath banner</option><option value="arch">Arched window (art window)</option><option value="crt">Old TV screen, 4:3 (art window)</option><option value="compass">Compass rose</option><option value="synth">Synthwave sunset</option><option value="chamfer">Neon box (cut corners)</option><option value="bevel">Beveled picture frame</option><option value="drip">Paint drips</option><option value="raised">Raised button (90s computer)</option><option value="sunken">Sunken panel (90s computer)</option><option value="titlebar">Window title bar</option><option value="winbtn">Windows button (95/98)</option><option value="knotpanel">Game menu panel</option><option value="rays">Sunburst rays</option><option value="linofill">Carved color block</option><option value="shade">Dark fade (for text over art)</option><option value="coil">Dragon coil (loops in from the edge)</option><option value="plaque">Ornate plaque</option></select></label>
+            <label>Color <input type="color" id="L-bgColor"></label>
+            <label>Opacity <input type="range" id="L-bgOp" min="0" max="1" step="0.01"></label>
+          </div>
+          <div class="row">
+            <label>Padding <input type="range" id="L-pad" min="0" max="60" step="1"></label>
+            <label>Rounded corners <input type="range" id="L-rad" min="0" max="120" step="1"></label>
+            <label>Border width <input type="range" id="L-bdW" min="0" max="16" step="0.5"></label>
+            <label>Border color <input type="color" id="L-bdColor"></label>
+          </div>
+          <h3>Mana symbols in this layer</h3>
+          <div class="row">
+            <label>Style <select id="L-pip"><option value="inherit">Same as card</option><option value="classic">Classic colored</option><option value="flat">Flat colored</option><option value="outline">Outline</option><option value="inked">Outline colored</option><option value="solid">Solid color</option><option value="glyph">Symbol only</option><option value="pixel">Pixel</option><option value="letters">Plain letters (2W)</option></select></label>
+            <label>Keywords <select id="L-kw"><option value="none">Plain</option><option value="color">Colored capitals</option><option value="chip">Highlighted tags</option></select></label>
+            <label>Keyword color <input type="color" id="L-kwColor"></label>
+            <label>Symbol color <input type="color" id="L-pipColor"></label>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Symbols</legend>
+        <h3 class="sub">Your own mana symbols</h3>
+        <p class="hint" style="margin:0">Upload an image for any symbol code. Use an existing code like <code>B</code>, <code>2</code> or <code>T</code> to replace the built-in drawing, or a new one like <code>HEART</code> and type <code>{HEART}</code> in your text. Transparent PNGs or SVGs look best. Your symbols are saved in this browser and used on every card.</p>
+        <div class="actions">
+          <input type="text" id="symCode" placeholder="Code, e.g. B or HEART" aria-label="Symbol code" style="width:auto;flex:1 1 150px">
+          <button type="button" id="symAdd">Choose image…</button>
+          <input type="file" id="symFile" accept="image/*" hidden>
+        </div>
+        <div class="symlist" id="symList"></div>
+        <h3 class="sub">Set symbol and rarity</h3>
+        <div class="row">
+          <label for="rarity">Rarity
+            <select id="rarity"><option value="">None (no set symbol)</option><option value="C">Common</option><option value="U">Uncommon</option><option value="R">Rare</option><option value="M">Mythic rare</option></select>
+          </label>
+        </div>
+        <label for="setCode">Official set symbol (set code) <input type="text" id="setCode" maxlength="8" placeholder="e.g. MH3, LTR, DSK" autocomplete="off" spellcheck="false"></label>
+        <span class="hint" id="setCodeHint" style="margin-top:-6px">Filled in automatically when you look up a card. Uses the symbol from <a href="https://scryfall.com/sets" target="_blank" rel="noopener">Scryfall</a> instead of your own. Clear it to use your own symbol.</span>
+        <label class="inline"><input type="checkbox" id="setTint" checked> Color my set symbol by rarity (black, silver, gold, orange)</label>
+        <div class="slots" id="setSlots"></div>
+        <span class="hint">The set symbol shows at the right end of the type line. In a custom layout, add a “Set symbol (rarity)” layer to place it anywhere.</span>
+      </fieldset>
+
+      <fieldset>
+        <legend>Export</legend>
+        <input type="checkbox" id="bleed" checked hidden>
+        <span class="hint"><b>Save PNG</b> saves the card as it looks, cut to size. <b>Print-shop PNG</b> adds the ⅛″ bleed (art and backgrounds carried past the cut line, square corners) that print shops ask for.</span>
+        <label class="inline"><input type="checkbox" id="round" checked> Round corners (preview and Save PNG)</label>
+        <p class="hint" style="margin:0">Saves a 1500 × 2100 PNG: 2.5″ × 3.5″ at 600 dpi (1650 × 2250 with bleed). Load it into your print tool like any card image.</p>
+      </fieldset>
+    </div>
+
+    <div class="proof">
+      <div class="mat" id="mat"><canvas id="card" width="1500" height="2100" aria-label="Card preview"></canvas>
+        <button type="button" class="matSize" id="matSize" aria-pressed="false">Bigger</button></div>
+      <div class="remix" role="group" aria-label="Remix">
+        <button type="button" class="primary" id="remixAll" title="Roll everything that isn't locked">Remix</button>
+        <span class="part"><button type="button" id="roll-text" title="A random real card from Scryfall">Text</button><button type="button" class="lock" id="lock-text" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7.5" rx="1.5" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></span>
+        <span class="part"><button type="button" id="roll-art" title="Public-domain art from Wikimedia Commons, picked to match the card">Art</button><button type="button" class="lock" id="lock-art" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7.5" rx="1.5" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></span>
+        <span class="part"><button type="button" id="roll-look" title="A random layout, border, fonts and symbol style">Look</button><button type="button" class="lock" id="lock-look" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7.5" rx="1.5" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></span>
+      </div>
+      <details class="mycard" id="myCardBox">
+        <summary>✦ Your card</summary>
+        <div class="row">
+          <label for="mcBirth">Your birthday <input type="date" id="mcBirth"> <span class="hint" id="mcSign"></span></label>
+          <label for="mcMood">Your mood
+            <select id="mcMood">
+              <option value="any">Let the stars decide (your sign's color)</option>
+              <option value="U">Calm (blue)</option>
+              <option value="G">Balanced (green)</option>
+              <option value="W">Hopeful (white)</option>
+              <option value="R">Passionate (red)</option>
+              <option value="B">Brooding (black)</option>
+              <option value="M">Dreamy (many colors)</option>
+            </select>
+          </label>
+        </div>
+        <label class="inline"><input type="checkbox" id="mcDaily" checked> A new card each day</label>
+        <div class="actions"><button type="button" class="primary" id="mcGo">Show my card</button>
+          <span class="hint">Like a mood ring: your star sign leans the card toward its element (Pisces gets sea creatures, Leo gets cats and nobles), the same birthday and mood always give the same card, art and look, and with “each day” ticked it changes every day. Your birthday stays in this browser.</span></div>
+      </details>
+      <div class="actions">
+        <button type="button" class="primary" id="addSheet">Add to print sheet</button>
+        <button type="button" id="addNew" hidden>Add as a new card</button>
+        <button type="button" id="save" title="Saves the card as it looks, cut to size, at the size you pick">Save PNG</button>
+        <button type="button" id="saveBleed" title="800 dpi with ⅛″ of extra art around every edge and square corners: what online print shops ask for">Print-shop PNG (800 dpi + bleed)</button>
+        <button type="button" id="pickBleed2" title="Pick a card PNG you already saved and get the same image back with a ⅛″ bleed edge added">Add bleed to a saved PNG…</button>
+        <label class="inline" for="exportDpi">Size
+          <select id="exportDpi">
+            <option value="600">600 dpi</option>
+            <option value="800">800 dpi (print shops)</option>
+            <option value="1200">1200 dpi (home printing)</option>
+          </select>
+        </label>
+        <button type="button" id="clear">New blank card</button>
+        <button type="button" id="defaultBtn" title="Replace the card you're editing with the default example">Default card</button>
+        <span class="status" id="status"></span>
+      </div>
+      <p class="small mouse" style="margin:0">If saving is blocked where you're viewing this, right-click the card and choose “Save image as”.</p>
+    </div>
+  </div>
+
+  <section class="sheet" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <div>
+        <h2 id="sheetTitle">Print sheet</h2>
+        <p class="hint" id="sheetCount">No cards yet.</p>
+      </div>
+      <div class="actions">
+        <button type="button" id="deckOpen">Add a deck list…</button>
+        <button type="button" id="landOpen">Make basic lands…</button>
+        <button type="button" id="pickFinished">Add finished card images…</button>
+        <button type="button" id="pickBleed" title="Pick a card PNG you already saved and get the same image back with a ⅛″ bleed edge added (same resolution): borders are stretched outward, full art is mirrored, rounded corners are squared.">Add bleed to images…</button>
+        <input type="file" id="bleedFiles" accept="image/*" multiple hidden>
+        <input type="file" id="finished" accept="image/*" multiple hidden>
+        <button type="button" id="saveZip" disabled title="Every card on the sheet as its own PNG with ⅛″ bleed, numbered in sheet order, in one zip: ready to upload to a print shop">Save all as print-shop PNGs (zip)</button>
+        <button type="button" class="primary" id="savePdf" disabled>Save PDF</button>
+      </div>
+    </div>
+    <div class="sheet-opts">
+      <label for="paper">Paper
+        <select id="paper"><option value="letter">US Letter (8.5 × 11″)</option><option value="a4">A4 (210 × 297 mm)</option></select>
+      </label>
+      <label for="gap">Space between cards
+        <select id="gap"><option value="0">None (shared cut lines)</option><option value="0.0625">1/16″</option><option value="0.125">1/8″</option></select>
+      </label>
+      <label for="edgeColor">Edge lines (in margins)
+        <select id="edgeColor">
+          <option value="#000000">Black</option><option value="#9a9a9a">Gray</option><option value="#ff00ff">Magenta</option>
+          <option value="#00b7eb">Cyan</option><option value="none">Off</option>
+        </select>
+      </label>
+      <label for="cornerColor">Corner crosshairs (between cards)
+        <select id="cornerColor">
+          <option value="#ff00ff">Magenta</option><option value="#00b7eb">Cyan</option><option value="#39d353">Green</option>
+          <option value="#ff3b30">Red</option><option value="#ffffff">White</option><option value="#000000">Black</option><option value="none">Off</option>
+        </select>
+      </label>
+      <label for="cardBack">Card back (print-shop zip)
+        <select id="cardBack"><option value="none">None</option><option value="plain">Plain playtest back</option><option value="mine">My own image…</option></select>
+      </label>
+      <input type="file" id="cardBackFile" accept="image/*" hidden>
+      <label for="zipDpi">Print-shop files (zip)
+        <select id="zipDpi"><option value="800">800 dpi</option><option value="600">600 dpi (smaller, faster uploads)</option></select>
+      </label>
+      <label class="inline" title="Many print shops fill one slot per file. Turn this off for shops that let you set a quantity per image."><input type="checkbox" id="zipEach" checked> One file per copy</label>
+      <label for="orderSizes">Print shop's order sizes (optional)
+        <input type="text" id="orderSizes" inputmode="numeric" placeholder="e.g. 18, 36, 54, 72" title="If your print shop prices by set order sizes, list them here: the card count shows how many free slots the next size leaves.">
+      </label>
+      <input type="file" id="entryBackFile" accept="image/*" hidden>
+    </div>
+    <div class="deck" id="deckPanel" hidden>
+      <label for="deckText">Paste a deck list, one card per line
+        <textarea id="deckText" rows="9" spellcheck="false" placeholder="4 Lightning Bolt&#10;2x Counterspell&#10;1 Sol Ring (C21) 263"></textarea>
+      </label>
+      <label for="deckArt">Art for each card
+        <select id="deckArt">
+          <option value="pd">Public-domain art picked to match each card (Wikimedia Commons)</option>
+          <option value="own">Random from my own art (folder or library, as set under Art)</option>
+          <option value="official">The card's official art (Scryfall)</option>
+          <option value="none">Plain placeholder art</option>
+        </select>
+      </label>
+      <p class="hint" style="margin:0">Works with lists from most deck sites and Arena / MTGO exports. Each card gets the look of the card you're editing, so pick a style first. Press <b>Edit</b> on any card afterwards to change its art or text. Card details come from Scryfall; only the card names are sent. Matching art takes a few seconds per card.</p>
+      <div class="actions">
+        <button type="button" class="primary" id="deckGo">Add cards to sheet</button>
+        <button type="button" id="deckCancel">Cancel</button>
+      </div>
+    </div>
+    <div class="deck" id="landPanel" hidden>
+      <div class="row" role="group" aria-label="Which basic lands">
+        <label class="inline"><input type="checkbox" class="landPick" value="Plains" checked> Plains</label>
+        <label class="inline"><input type="checkbox" class="landPick" value="Island" checked> Island</label>
+        <label class="inline"><input type="checkbox" class="landPick" value="Swamp" checked> Swamp</label>
+        <label class="inline"><input type="checkbox" class="landPick" value="Mountain" checked> Mountain</label>
+        <label class="inline"><input type="checkbox" class="landPick" value="Forest" checked> Forest</label>
+        <label class="inline"><input type="checkbox" class="landPick" value="Wastes"> Wastes</label>
+        <label class="inline"><input type="checkbox" id="landSnow"> Snow-covered</label>
+      </div>
+      <div class="row">
+        <label for="landCopies">Copies of each <input type="number" id="landCopies" min="1" max="40" value="4"></label>
+        <label for="landArt">Art
+          <select id="landArt">
+            <option value="pd">Public-domain landscape paintings (Wikimedia Commons)</option>
+            <option value="photo">Public-domain landscape photos (Wikimedia Commons)</option>
+            <option value="official">Official basic land art (Scryfall)</option>
+            <option value="own">Random from my own art (folder or library, as set under Art)</option>
+            <option value="none">Plain placeholder art</option>
+          </select>
+        </label>
+      </div>
+      <label class="inline"><input type="checkbox" id="landVary" checked> Different art on every copy</label>
+      <p class="hint" style="margin:0">Lands get the look of the card you're editing, so pick a style first (Vintage pack, Wrist computer and Starship console all have land-friendly layouts). For other lands, like duals or utility lands, put them in a deck list.</p>
+      <div class="actions">
+        <button type="button" class="primary" id="landGo">Add lands to sheet</button>
+        <button type="button" id="landCancel">Cancel</button>
+      </div>
+    </div>
+    <ol class="thumbs" id="thumbs"></ol>
+    <p class="hint" id="sheetEmpty">Make a card above and press <b>Add to print sheet</b>, or add card images you already have (scans, other proxies). Nine cards fit on each page at real card size, 2.5 × 3.5″. Print the PDF at 100% / “Actual size”, not “Fit to page”.</p>
+  </section>
+
+  <section class="ref" id="ref" aria-labelledby="refTitle" hidden>
+    <div class="sheet-head">
+      <div>
+        <h2 id="refTitle">Reference</h2>
+        <p class="hint" id="refCount">Loading…</p>
+      </div>
+      <div class="actions">
+        <button type="button" id="refOpenAll">Open all</button>
+        <button type="button" id="refCloseAll">Close all</button>
+      </div>
+    </div>
+    <div class="find">
+      <div class="go">
+        <label for="refQ">Search the guidelines and the reference
+          <input type="text" id="refQ" placeholder="bleed, artist credit, upscaling, pngcrush…" autocomplete="off" spellcheck="false">
+        </label>
+        <button type="button" id="refClear">Clear</button>
+      </div>
+      <div class="meta">
+        <span id="refWhere">Showing every section.</span>
+        <label class="inline" for="refSet" style="margin-left:auto">Sections
+          <select id="refSet">
+            <option value="all">Everything</option>
+            <option value="guidelines">Posting guidelines</option>
+            <option value="pipeline">Tools and print pipeline</option>
+          </select>
+        </label>
+      </div>
+      <div class="reflist" id="refList" role="region" aria-label="Reference sections" aria-live="polite"></div>
+      <div class="actions">
+        <span class="hint" id="refNote">These come from reference files on your own computer, built into your local copy of the page. Nothing here is sent anywhere.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="help" id="help" aria-labelledby="helpTitle">
+    <h2 id="helpTitle">How it works</h2>
+    <p class="hint">Proxy Forge makes <b>proxies</b>: stand-in cards for <i>Magic: The Gathering</i>. People use them to try out a deck before buying the real cards, to play casual games with friends, or just to see a favorite card with different art. Everything happens on this page, in your browser.</p>
+    <ol class="steps">
+      <li><b>Pick a card.</b> Type a real card's name under <b>Card text</b> and press <b>Fill in</b>, or type your own made-up card. Got a whole deck? Use <b>Add a deck list…</b> at the bottom.</li>
+      <li><b>Pick the art.</b> Use your own picture (<b>Choose image…</b>, drag one in, or paste), search old public-domain paintings and photos, or let <b>Remix</b> pick something. Drag the card to move the art; scroll or pinch to zoom.</li>
+      <li><b>Pick a look.</b> Click any style at the top, like Comic cover, Pixel hero or Tarot card. Fine-tune the frame, fonts, filters and wear under <b>Look</b>. In a custom layout, click any text on the card to move or restyle it.</li>
+      <li><b>Print it.</b> Press <b>Add to print sheet</b>, set how many copies, then <b>Save PDF</b>. Print at 100% (“Actual size”), cut along the marks, and slip each card into a sleeve in front of a basic land or an old card.</li>
+    </ol>
+    <div class="faq">
+      <details><summary>Just want to play around?</summary><p>Press <b>Remix</b> to get a random card, art and look. Lock the parts you like with the padlocks, or open <b>✦ Your card</b> and enter your birthday to get “your” card for the day.</p></details>
+      <details><summary>Is this allowed?</summary><p>Proxies are widely used for casual play and playtesting. They aren't allowed in official tournaments, and you shouldn't sell them. Proxy Forge is an unofficial fan tool, not made by or connected to Wizards of the Coast.</p></details>
+      <details><summary>Where do the card details and art come from?</summary><p>Card text comes from <a href="https://scryfall.com" target="_blank" rel="noopener">Scryfall</a>, a free card database. Search art comes from museums and archives (Wikimedia Commons, the Wellcome Collection, the Rijksmuseum, NASA) and is public domain or free to use; each pick is credited under the art controls. You can also use your own pictures.</p></details>
+      <details><summary>Is anything uploaded?</summary><p>No. Your pictures, cards and print sheet stay in your browser on this device. Only card names (to Scryfall) and the words you search for art (to the source you picked) are sent anywhere.</p></details>
+      <details><summary>How do I get them the right size?</summary><p>The PDF puts nine cards on a page at real card size (2.5 × 3.5 inches). In the print dialog choose 100% or “Actual size”, not “Fit to page”. Card stock or regular paper slipped into a sleeve both work.</p></details>
+      <details><summary>Can I save a look I made?</summary><p>Yes. Under the styles, type a name and press <b>Save style</b>. It shows up under <b>My styles</b>, and you can export your styles to a file to share them.</p></details>
+    </div>
+  </section>
+</div>
+
+<!-- refs:start — built from the project's markdown by tools/build.mjs; edit the markdown, not this block -->
+<script type="application/json" id="refData">{"built":"","docs":[]}</script>
+<!-- refs:end -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG" crossorigin="anonymous"></script>
+<script>
+(() => {
+<!-- app:js -->
+})();
+</script>
