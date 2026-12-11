@@ -326,17 +326,18 @@ name band and the credit, inside the safety line). Task 3's shield then applies 
 information and the playtest note legible and within the existing safety rules.
 
 **Do.** Use the supplied SVG template geometry and layer order to recreate the sample's angled art
-frame, overlapping name bars, type strip, rules panel, stats plate, gold nameplate, and footer. Use
-generic editable branding instead of GTA/Rockstar logos. Do not add the Drive's source artwork or logo
-files.
+frame, overlapping name bars, type strip, rules panel, stats plate, gold nameplate, and footer. Put the
+custom character/card title in the first name bar and the underlying Magic card name in the second.
+Reserve the upper-left mark as a replaceable slot; do not add or reproduce the Drive's GTA/Rockstar
+logo or source artwork.
 
-**Files.** `src/js/03-art-filters.js`, `src/js/05-custom-layout.js`, `src/js/08-styles-library.js`, generated `proxy-forge.html`, and focused tests.
+**Files.** `src/js/05-custom-layout.js`, `src/js/08-styles-library.js`, generated `proxy-forge.html`, and focused tests.
 
 **Done when.** The new style is selectable and renders the art, name, cost, type, rules, stats, artist
 credit and playtest note legibly; PNG and print-shop exports still work; the usual verification checks
 pass; and rendered examples are visually reviewed.
 
-**Status:** In review (PR #31). Local SVG layers were reviewed as reference; source art and logo assets are not included.
+**Status:** Draft (PR #31); upper-left logo replacement is pending.
 
 ---
 

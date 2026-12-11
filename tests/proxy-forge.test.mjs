@@ -965,20 +965,43 @@ describe('art library and style coverage', () => {
       const art = document.createElement('canvas'); art.width = 750; art.height = 1050;
       const ag = art.getContext('2d'); ag.fillStyle = '#00ff00'; ag.fillRect(0, 0, 750, 1050);
       const img = new Image(); img.src = art.toDataURL('image/png'); await img.decode();
+      const drawn = [], proto = CanvasRenderingContext2D.prototype, fillText = proto.fillText;
+      proto.fillText = function (text, x, y, ...rest) {
+        if (this.canvas.width === 750 && this.canvas.height === 1050 && String(text).trim()) {
+          const t = this.getTransform(), size = parseFloat((/(\d+(?:\.\d+)?)px/.exec(this.font) || [0, 0])[1]);
+          drawn.push({ text: String(text), y: t.b * x + t.d * y + t.f, size });
+        }
+        return fillText.call(this, text, x, y, ...rest);
+      };
       const form = {
-        name: 'Frame test', cost: '{2}', type: 'Creature — Human', rules: 'Reach',
-        flavor: '', pt: '2/2', artist: 'A. Painter', info: '001 · TST · EN', note: '',
+        name: 'Mara Velez, Night Runner', realName: 'Laurine, the Diversion',
+        cost: '{2}', type: 'Creature — Human', rules: 'Haste',
+        flavor: 'A quiet night in Leonida.', pt: '2/2', artist: 'A. Painter', info: '001 · TST · EN', note: '',
         layout: 'custom', border: '#140c1f', ...style.f, artFx: 'none', layers: style.layers,
       };
-      const canvas = __pf.cardCanvas({ kind: 'made', form, img, zoom: 1, ox: 0, oy: 0 }, 1);
+      let canvas;
+      try { canvas = __pf.cardCanvas({ kind: 'made', form, img, zoom: 1, ox: 0, oy: 0 }, 1); }
+      finally { proto.fillText = fillText; }
       const ctx = canvas.getContext('2d');
       const rgb = (x, y) => [...ctx.getImageData(x, y, 1, 1).data].slice(0, 3);
-      return { art: rgb(300, 300), frame: rgb(40, 300), panel: rgb(650, 750) };
+      return {
+        art: rgb(300, 300), frame: rgb(40, 300), panel: rgb(650, 750),
+        title: drawn.filter(d => /MARA|VELEZ|NIGHT|RUNNER/i.test(d.text)),
+        actualName: drawn.filter(d => /LAURINE|DIVERSION/i.test(d.text)),
+        nameplate: drawn.filter(d => d.text === 'MARA' && d.y > 900),
+        rules: drawn.find(d => /Haste/i.test(d.text)),
+      };
     });
 
     assert.ok(pixels.art[1] > 200, `art window should show replacement art: ${pixels.art}`);
     assert.ok(pixels.frame[1] < 80, `frame should cover art outside the angled opening: ${pixels.frame}`);
     assert.ok(pixels.panel[1] > pixels.frame[1] + 8, `rules panel should reveal faint art below its tint: ${pixels.panel}`);
+    assert.ok(pixels.title.length && pixels.actualName.length, 'both the custom character title and actual card name should render');
+    assert.ok(Math.min(...pixels.actualName.map(d => d.y)) > Math.min(...pixels.title.map(d => d.y)) + 20,
+      'the actual card name belongs in the second, lower name bar');
+    assert.ok(pixels.nameplate.some(d => d.y >= 960 && d.y <= 980),
+      'the gold nameplate should keep the character name on the plate, clear of the footer');
+    assert.ok(pixels.rules && pixels.rules.size >= 24, `rules text should meet its 24px floor: ${pixels.rules?.size}`);
     await context.close();
   });
 });
