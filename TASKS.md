@@ -74,7 +74,7 @@ custom-layout drawing code in `proxy-forge.html`, so they go to the same agent, 
 | 7 | Battles printed sideways | Claude | 3, 8 | L | Done (PR #11) |
 | 8 | "Playtest card — not for sale" on every style | Gemini | 3 | M | Done (PR #3) |
 | 9 | Fantasy album shows no P/T, loyalty or defense | Gemini | 3 | XS | Done (PR #7) |
-| 10 | Neon-coast art-frame style inspired by GTA VI | Copilot | — | M | In progress |
+| 10 | Neon-coast art-frame style inspired by GTA VI | Copilot | — | M | In review (PR #31) |
 | H1 | Purge the old leaked commit from GitHub | Maintainer | — | — | Open |
 | H2 | Protect the `main` branch | Maintainer | 1 | — | Done |
 
@@ -336,7 +336,7 @@ files before choosing a design.
 credit and playtest note legibly; PNG and print-shop exports still work; the usual verification checks
 pass; and rendered examples are visually reviewed.
 
-**Status:** In progress. Local SVG layers were reviewed as reference; source art and logo assets are not included.
+**Status:** In review (PR #31). Local SVG layers were reviewed as reference; source art and logo assets are not included.
 
 ---
 
