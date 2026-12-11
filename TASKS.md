@@ -74,6 +74,7 @@ custom-layout drawing code in `proxy-forge.html`, so they go to the same agent, 
 | 7 | Battles printed sideways | Claude | 3, 8 | L | Done (PR #11) |
 | 8 | "Playtest card — not for sale" on every style | Gemini | 3 | M | Done (PR #3) |
 | 9 | Fantasy album shows no P/T, loyalty or defense | Gemini | 3 | XS | Done (PR #7) |
+| 10 | Space opera & four-number styles: follow-ups | Gemini | PR #26, Star Wars styles PR | M | Open |
 | H1 | Purge the old leaked commit from GitHub | Maintainer | — | — | Open |
 | H2 | Protect the `main` branch | Maintainer | 1 | — | Done |
 
@@ -315,6 +316,48 @@ name band and the credit, inside the safety line). Task 3's shield then applies 
 **Done when.** Album prints a creature's P/T and Jace's loyalty shield, and the three checks pass.
 
 **Status:** Done (PR #7)
+
+---
+
+## 10. Space opera & four-number styles: follow-ups — Gemini
+
+**Background.** Claude added four custom-layout styles (branch `claude/star-wars-styles`, stacked on PR #26,
+which split the page into `src/`). Edit `src/js/*.js`, then `npm run build` to regenerate `proxy-forge.html`;
+never hand-edit the built file.
+
+- `galaxydice` — "Galaxy dice (2004)": charcoal card, metal rails, P/T as stat tabs left of a dark rules panel.
+- `galaxyunit` — "Galaxy unit": coloured band round the art, gold cost hexagon, red power / blue health badges,
+  a traits bar (`Elf • Advisor`) and a white rules box. A name with a comma splits into title + subtitle.
+- `galaxyonline` — "Galaxy online (2008)": brushed sand, bronze cost medallion, name/type bars, stat pills.
+- `fourcard` — "Four-number card" (Retro & games tab): numbers in a diamond (top mana value, left power,
+  right toughness or loyalty/defense, bottom rarity letter), gold frame for rare/mythic, silver otherwise.
+
+How they're built (all in `src/js/05-custom-layout.js`): each preset is a full-bleed `…frame` layer (under
+the art), the `art` window, a full-bleed `…over` layer (plates, badges, tabs), then text layers. The drawers
+are `drawSagaFrame/Over`, `drawUnitFrame/Over`, `drawOnlineFrame/Over`, `drawFourFrame/Over`. Stat shapes are
+drawn only when the card has the number (`hasPT`, `hasOne`). Colours come from the card's colour identity via
+`idFill()` — a multicolour card gets a gradient through each of its colours; keep that for anything you add.
+New text sources: `power`, `tough` (loyalty/defense goes here), `traits`, `level`, `rarityletter`.
+
+**Do.**
+1. **Ornate four-number variant** (`fourornate`): black rounded border with thorny silver flourishes in the
+   corners, art on a pale patterned ground tinted by colour identity, the four numbers in white with a dark
+   outline at the top left, the colour as a small round chip at the bottom left, and the name in a silver
+   strip along the bottom. Rules text still has to be printed (a frosted panel over the lower art is fine).
+2. **Hand-check edge cases** on all five styles and fix what breaks: a land (no cost, no numbers), a
+   double-faced card, a battle, a 5-colour card, a 7+ symbol cost (the vertical pips in Galaxy unit), a
+   very long name and long rules text, `*/*` and `X` power, a renamed card (`realName` must stay readable).
+3. **Contrast**: the vertical cost pips in Galaxy unit sit straight on the art; give them a backing if they
+   disappear on light art. The blade icon in Galaxy online should read on the cream pill.
+
+**Don't.** Use real logos, faction symbols, set names or trademarks — keep the designs generic. Don't
+change the style ids above (saved drafts reference them).
+
+**Done when.** The variant exists, the edge cases render cleanly (screenshots in the PR), the
+`styleCount` in `tests/proxy-forge.test.mjs` is bumped for the new style (it pins the count; that's the only
+reason to touch it), and `npm run verify`, `npm run real-cards`, `npm run safe-area` pass.
+
+**Status:** Open — start from `origin/claude/star-wars-styles` until it merges, then from `origin/main`.
 
 ---
 

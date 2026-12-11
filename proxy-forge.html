@@ -3149,14 +3149,14 @@ function statsBehind(g, x, y, w, h) {
     const mean = sum / n; return { mean, dev: Math.sqrt(Math.max(0, sq / n - mean * mean)) };
   } catch (e) { return null; }
 }
-const TEXT_FLOOR = { rules: 24, rulesflavor: 24, rulesx: 24, dialog: 22, flavor: 22, type: 20, maintype: 20, subtype: 20, typeleft: 20, credit: 20, illus: 20, artist: 20, note: 18, name: 26, loyalty: 26, ptline: 20 };
+const TEXT_FLOOR = { rules: 24, rulesflavor: 24, rulesx: 24, dialog: 22, flavor: 22, type: 20, maintype: 20, subtype: 20, typeleft: 20, credit: 20, illus: 20, artist: 20, note: 18, traits: 20, level: 20, name: 26, loyalty: 26, ptline: 20 };
 // `name` and `loyalty` are the two entries nothing reads. A title is placed by safeTitleBase and shrunk by
 // fitText against the band's own width, and the shield draws the number in its own geometry; neither path
 // consults this table, so the 26s were a promise the code did not make. Kept as the record of the intended
 // floor.
 const SRC_LABEL = {
   name: 'Name', realname: 'Real name (when renamed)', cost: 'Mana cost', type: 'Type line', rules: 'Rules text', flavor: 'Flavor text',
-  rulesflavor: 'Rules + flavor', art: 'Art window', artist: 'Artist name', monogram: 'First letter of the name', kanji: 'Name in Japanese (basic lands)', stars: 'Level stars (mana value)', mv: 'Mana value (number)', subtype: 'Subtypes (after the dash)', typeleft: 'Card type (before the dash)', rulesx: 'Rules + flavor (blank for basics)', paymv: '“PAY” and the mana value', maintype: 'Main card type (BASIC LAND, CREATURE…)', illus: '“Illustrated by” the artist', dialog: 'Rules, or “Tap for 1 mana?” for basics', atkdef: 'Power / toughness as ATK / DEF', landmana: 'Card color as one mana symbol', pt: 'The number (power/toughness, loyalty or defense)', loyalty: 'Loyalty or defense, and nothing for a creature', ptline: 'The number, whichever it is', credit: 'Artist & collector line', note: 'Bottom-right note', rarity: 'Set symbol (rarity)', custom: 'Your own text'
+  rulesflavor: 'Rules + flavor', art: 'Art window', artist: 'Artist name', monogram: 'First letter of the name', kanji: 'Name in Japanese (basic lands)', stars: 'Level stars (mana value)', mv: 'Mana value (number)', subtype: 'Subtypes (after the dash)', typeleft: 'Card type (before the dash)', rulesx: 'Rules + flavor (blank for basics)', paymv: '“PAY” and the mana value', maintype: 'Main card type (BASIC LAND, CREATURE…)', illus: '“Illustrated by” the artist', dialog: 'Rules, or “Tap for 1 mana?” for basics', atkdef: 'Power / toughness as ATK / DEF', landmana: 'Card color as one mana symbol', pt: 'The number (power/toughness, loyalty or defense)', loyalty: 'Loyalty or defense, and nothing for a creature', ptline: 'The number, whichever it is', credit: 'Artist & collector line', note: 'Bottom-right note', power: 'Power alone (creatures)', tough: 'Toughness alone, or loyalty / defense', traits: 'Subtypes, as A • B • C', level: '“Lv-” and the mana value', rarityletter: 'Rarity as a letter (C, U, R, M)', rarity: 'Set symbol (rarity)', custom: 'Your own text'
 };
 const LDEF = {
   src: 'custom', text: '', x: 60, y: 60, w: 630, h: 0, rot: 0, font: 'spectral', size: 40, color: '#ffffff', align: 'left',
@@ -3342,6 +3342,67 @@ const PRESETS = {
     { src: 'type', x: 50, y: 588, w: 650, size: 30, font: 'spectral', color: '#f3ead6', align: 'center', fit: true, bg: 'regalplaque', bgColor: '#3a2f25', bgOp: 1, pad: 12, bdColor: '#d8c9a2', effect: 'none' },
     { src: 'pt', x: 608, y: 962, w: 104, size: 32, font: 'spectral', color: '#f3ead6', align: 'center', bg: 'regalplaque', bgColor: '#3a2f25', bgOp: 1, pad: 8, bdColor: '#d8c9a2', effect: 'none' },
     { src: 'credit', x: 86, y: 1012, w: 500, size: 13, font: 'plex', color: '#f1e9d8', effect: 'shadow', effColor: '#000000', effSize: 1 },
+  ],
+  galaxydice: () => [ // 2004 dice-era space opera: charcoal card, metal rails, stat tabs down the left of a dark rules panel
+    { src: 'custom', text: ' ', x: -40, y: -40, w: 830, h: 1130, bg: 'sagaframe', pad: 0, effect: 'none' },
+    { src: 'art', x: 40, y: 146, w: 670, h: 640, bg: 'box', effect: 'none' },
+    { src: 'custom', text: ' ', x: -40, y: -40, w: 830, h: 1130, bg: 'sagaover', pad: 0, effect: 'none' },
+    { src: 'mv', x: 32, y: 54, w: 84, size: 58, font: 'russo', color: '#f2f0f5', align: 'center', effect: 'none' },
+    { src: 'name', x: 140, y: 42, w: 340, size: 44, font: 'russo', color: '#ffffff', fit: true, effect: 'none' },
+    { src: 'cost', x: 480, y: 46, w: 224, size: 34, align: 'right', pip: 'classic', effect: 'none' },
+    { src: 'type', x: 140, y: 96, w: 560, size: 22, font: 'oswald', upper: true, ls: 1, tintInk: 'bright', color: '#c9b6e6', fit: true, effect: 'none' },
+    { src: 'realname', x: 50, y: 154, w: 600, size: 20, font: 'oswald', upper: true, color: '#ffffff', fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.4 },
+    { src: 'rulesflavor', x: 166, y: 784, w: 536, h: 184, size: 28, font: 'barlowsc', color: '#f2f0f5', lh: 1.15, pip: 'classic', effect: 'none' },
+    { src: 'power', x: 40, y: 794, w: 64, size: 52, font: 'russo', color: '#ffffff', align: 'center', effect: 'none' },
+    { src: 'tough', x: 40, y: 886, w: 64, size: 52, font: 'russo', color: '#ffffff', align: 'center', effect: 'none' },
+    { src: 'credit', x: 46, y: 990, w: 660, size: 14, font: 'plex', color: '#9fa2aa', effect: 'none' },
+  ],
+  galaxyunit: () => [ // modern space-opera unit: coloured band round the art, gold cost hexagon, power and health badges, a white rules box
+    { src: 'custom', text: ' ', x: -40, y: -40, w: 830, h: 1130, bg: 'unitframe', pad: 0, effect: 'none' },
+    { src: 'art', x: 36, y: 168, w: 678, h: 500, bg: 'box', effect: 'none' },
+    { src: 'custom', text: ' ', x: -40, y: -40, w: 830, h: 1130, bg: 'unitover', pad: 0, effect: 'none' },
+    { src: 'mv', x: 38, y: 44, w: 80, size: 58, font: 'oswald', color: '#1b1408', align: 'center', effect: 'none' },
+    { src: 'cost', x: 52, y: 142, w: 52, size: 36, vert: true, pip: 'classic', effect: 'none' },
+    { src: 'typeleft', x: 132, y: 33, w: 284, size: 22, font: 'oswald', upper: true, ls: 2, color: '#ffffff', align: 'center', fit: true, effect: 'none' },
+    { src: 'name', part: 'head', x: 140, y: 64, w: 560, size: 38, font: 'oswald', upper: true, color: '#141414', align: 'center', fit: true, effect: 'none' },
+    { src: 'name', part: 'tail', x: 180, y: 116, w: 480, size: 26, font: 'oswald', upper: true, ls: 2, color: '#3a3a3a', align: 'center', fit: true, effect: 'none' },
+    { src: 'realname', x: 120, y: 176, w: 560, size: 20, font: 'oswald', upper: true, color: '#ffffff', fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.4 },
+    { src: 'traits', x: 136, y: 648, w: 478, size: 26, font: 'oswald', upper: true, italic: true, color: '#1a1a1a', align: 'center', fit: true, effect: 'none' },
+    { src: 'power', x: 40, y: 630, w: 88, size: 56, font: 'oswald', color: '#ffffff', align: 'center', effect: 'outline', effColor: '#000000', effSize: 1 },
+    { src: 'tough', x: 622, y: 630, w: 88, size: 56, font: 'oswald', color: '#ffffff', align: 'center', effect: 'outline', effColor: '#000000', effSize: 1 },
+    { src: 'rulesflavor', x: 52, y: 714, w: 646, h: 252, size: 30, font: 'barlowsc', color: '#18181a', lh: 1.15, kw: 'color', kwColor: '#9c1c1c', pip: 'classic', effect: 'none' },
+    { src: 'credit', x: 44, y: 992, w: 660, size: 14, font: 'plex', color: '#d8d8d8', effect: 'none' },
+  ],
+  galaxyonline: () => [ // 2008 online space-opera card: brushed sand, a bronze cost medallion, two bars for name and type, stat pills on the art
+    { src: 'custom', text: ' ', x: -40, y: -40, w: 830, h: 1130, bg: 'onlineframe', pad: 0, effect: 'none' },
+    { src: 'art', x: 56, y: 150, w: 658, h: 500, rad: 34, bdW: 7, bdColor: '#5a3519', effect: 'none' },
+    { src: 'custom', text: ' ', x: -40, y: -40, w: 830, h: 1130, bg: 'onlineover', pad: 0, effect: 'none' },
+    { src: 'mv', x: 48, y: 56, w: 80, size: 56, font: 'rubik', color: '#2a1a0c', align: 'center', effect: 'none' },
+    { src: 'name', x: 174, y: 44, w: 330, size: 34, font: 'plex', color: '#1d1208', fit: true, effect: 'none' },
+    { src: 'cost', x: 500, y: 45, w: 206, size: 32, align: 'right', pip: 'classic', effect: 'none' },
+    { src: 'type', x: 174, y: 100, w: 520, size: 24, font: 'plex', color: '#3a2614', fit: true, effect: 'none' },
+    { src: 'power', x: 76, y: 242, w: 60, size: 44, font: 'rubik', color: '#1d1208', align: 'center', effect: 'none' },
+    { src: 'tough', x: 76, y: 328, w: 60, size: 44, font: 'rubik', color: '#1d1208', align: 'center', effect: 'none' },
+    { src: 'realname', x: 160, y: 606, w: 520, size: 20, font: 'plex', upper: true, color: '#ffffff', align: 'right', fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.4 },
+    { src: 'rulesflavor', x: 62, y: 686, w: 626, h: 250, size: 30, font: 'plex', color: '#1d1208', lh: 1.15, kw: 'color', kwColor: '#1f4fd0', pip: 'classic', effect: 'none' },
+    { src: 'credit', x: 48, y: 972, w: 520, size: 14, font: 'plex', color: '#2a1a0c', effect: 'none' },
+    { src: 'rarity', x: 600, y: 966, w: 106, size: 28, align: 'right', effect: 'none' },
+  ],
+  fourcard: () => [ // four-number card game: brushed gold (rare, mythic) or silver frame, numbers in a diamond, a name strip at the foot
+    { src: 'custom', text: ' ', x: -40, y: -40, w: 830, h: 1130, bg: 'fourframe', pad: 0, effect: 'none' },
+    { src: 'art', x: 46, y: 64, w: 658, h: 814, bg: 'box', effect: 'none' },
+    { src: 'custom', text: ' ', x: -40, y: -40, w: 830, h: 1130, bg: 'fourover', pad: 0, effect: 'none' },
+    { src: 'mv', x: 82, y: 72, w: 60, size: 60, font: 'spectral', color: '#ffffff', align: 'center', effect: 'outline', effColor: '#1a1a1a', effSize: 1.1 },
+    { src: 'power', x: 48, y: 126, w: 60, size: 60, font: 'spectral', color: '#ffffff', align: 'center', effect: 'outline', effColor: '#1a1a1a', effSize: 1.1 },
+    { src: 'tough', x: 116, y: 126, w: 60, size: 60, font: 'spectral', color: '#ffffff', align: 'center', effect: 'outline', effColor: '#1a1a1a', effSize: 1.1 },
+    { src: 'rarityletter', x: 82, y: 180, w: 60, size: 60, font: 'spectral', color: '#ffffff', align: 'center', effect: 'outline', effColor: '#1a1a1a', effSize: 1.1 },
+    { src: 'cost', x: 470, y: 78, w: 222, size: 36, align: 'right', pip: 'classic', effect: 'none' },
+    { src: 'realname', x: 300, y: 128, w: 392, size: 20, font: 'plex', upper: true, color: '#ffffff', align: 'right', fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.4 },
+    { src: 'type', x: 76, y: 650, w: 598, size: 24, font: 'oswald', upper: true, ls: 1, color: '#2a2a2e', fit: true, effect: 'none' },
+    { src: 'rulesflavor', x: 76, y: 686, w: 598, h: 170, size: 28, font: 'plex', color: '#17171a', lh: 1.15, pip: 'classic', effect: 'none' },
+    { src: 'level', x: 64, y: 896, w: 110, size: 26, font: 'plex', color: '#2a2a2e', effect: 'none' },
+    { src: 'name', x: 180, y: 888, w: 510, size: 36, font: 'spectral', color: '#17171a', fit: true, effect: 'none' },
+    { src: 'credit', x: 60, y: 958, w: 630, size: 14, font: 'plex', color: '#1a1a1e', align: 'center', effect: 'none' },
   ],
   pixel: () => [
     { src: 'custom', text: ' ', x: 26, y: 26, w: 698, h: 92, bg: 'pixel', bgColor: '#000000', bgOp: .92, pad: 0, bdW: 4, bdColor: '#2e9bd6', effect: 'none' },
@@ -3998,6 +4059,13 @@ function layerText(L, o) {
     // panel reads as a creature's power with half of it missing.
     case 'ptline':
       return o.pt || '';
+    // A creature's two numbers apart, for designs that print them in separate badges. A planeswalker's or a
+    // battle's single number goes in the second (health) slot, so it is never shown as a power.
+    case 'power': return numberKind(o) === 'pt' ? (String(o.pt || '').split('/')[0] || '').trim() : '';
+    case 'tough': return numberKind(o) === 'pt' ? (String(o.pt || '').split('/')[1] || '').trim() : String(o.pt || '').trim();
+    case 'traits': return ((o.type || '').split(/[—-]/)[1] || '').trim().split(/\s+/).filter(Boolean).join(' • ');
+    case 'level': return (o.cost || '').trim() ? 'Lv-' + manaValue(o) : '';
+    case 'rarityletter': return /^[CURMST]$/.test(o.rarity || '') ? o.rarity : '';
     case 'kanji': { // the land's name in Japanese; any other card keeps its own name
       const KANJI = { plains: '平地', island: '島', swamp: '沼', mountain: '山', forest: '森', wastes: '荒地' };
       const n = (o.name || '').toLowerCase().replace(/^snow-covered\s+/, '');
@@ -4807,6 +4875,14 @@ function drawLayer(g, L, o, measure) { // measure: only report how much taller a
   else if (L.bg === 'arenapill') drawArenaPill(g, L, bx, by, bw, bh);
   else if (L.bg === 'arenatab') drawArenaTab(g, bx, by, bw, bh);
   else if (L.bg === 'arenaorbs') drawArenaOrbs(g, o, bx, by, bw, bh);
+  else if (L.bg === 'sagaframe') drawSagaFrame(g, o);
+  else if (L.bg === 'sagaover') drawSagaOver(g, o);
+  else if (L.bg === 'unitframe') drawUnitFrame(g, o);
+  else if (L.bg === 'unitover') drawUnitOver(g, o);
+  else if (L.bg === 'onlineframe') drawOnlineFrame(g, o);
+  else if (L.bg === 'onlineover') drawOnlineOver(g, o);
+  else if (L.bg === 'fourframe') drawFourFrame(g, o);
+  else if (L.bg === 'fourover') drawFourOver(g, o);
   else if (L.bg === 'dragonframe') drawDragonFrame(g, L.bgColor);
   else if (L.bg === 'dragonfire') drawDragonFire(g, bx, by, bw, bh, L.bgColor);
   else if (L.bg === 'regalplaque') drawRegalPlaque(g, L, bx, by, bw, bh);
@@ -5150,6 +5226,220 @@ function drawArenaOrbs(g, o, bx, by, bw, bh) { // one glossy orb per colour, rig
     g.font = '800 11px "Rubik", system-ui, sans-serif'; g.lineWidth = 3; g.strokeStyle = '#000'; g.strokeText(name, cx, by + d + 2); g.fillStyle = '#fff'; g.fillText(name, cx, by + d + 2);
     x += d + gap;
   }
+  g.restore();
+}
+// ---------- space-opera frames and the four-number card ----------
+// Each frame comes in two parts: `…frame` paints what sits under the art (the card's ground), `…over` what
+// sits on top of it (plates, badges, stat tabs). The stat shapes are drawn only when the card has the
+// number, so an instant never shows an empty power badge.
+const SAGA_ACC = { W: '#d8c27a', U: '#4b9be0', B: '#9a5ec8', R: '#d24a3c', G: '#4fa85c', M: '#cf9f35', A: '#9aa4b0', L: '#b08a5a', C: '#9aa4b0' };
+const UNIT_COL = { W: '#d9b23f', U: '#2f74c0', B: '#5b4380', R: '#c8352b', G: '#3f8a4c', M: '#c9962e', A: '#7f8893', L: '#9a7a50', C: '#7f8893' };
+// A colour, or for a card of two or more colours a gradient through each of them (WUBRG order), so the
+// frame shows the card's whole colour identity instead of a single gold.
+function idFill(g, o, table, x0, y0, x1, y1, a = 1) {
+  const cs = arenaColors(o).filter(c => table[c]);
+  if (cs.length < 2) return hexA(table[cardColor(o)] || table.C, a);
+  const gr = g.createLinearGradient(x0, y0, x1, y1);
+  cs.forEach((c, i) => gr.addColorStop(i / (cs.length - 1), hexA(table[c], a)));
+  return gr;
+}
+const hasPT = o => numberKind(o) === 'pt' && String(o.pt || '').includes('/');
+const hasOne = o => (numberKind(o) === 'loyalty' || numberKind(o) === 'defense') && String(o.pt || '').trim();
+const polyPath = (g, pts) => { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); };
+function drawSagaFrame(g, o) { // 2004 dice-era: charcoal card, metal ladder rails down both edges
+  g.save();
+  const bg = g.createLinearGradient(0, -40, 0, 1090);
+  bg.addColorStop(0, '#26252a'); bg.addColorStop(.5, '#131216'); bg.addColorStop(1, '#1e1d22');
+  g.fillStyle = bg; g.fillRect(-40, -40, 830, 1130);
+  for (let y = 158; y < 1010; y += 34) for (const x0 of [-40, 702]) {
+    const gr = g.createLinearGradient(0, y, 0, y + 14); gr.addColorStop(0, '#a3a6ae'); gr.addColorStop(.4, '#6d7078'); gr.addColorStop(1, '#3c3e44');
+    g.fillStyle = gr; g.fillRect(x0, y, 88, 14);
+  }
+  g.restore();
+}
+function sagaTab(g, x, y, w, h, letter) { // a chamfered metal stat tab with a letter chip on its right
+  const k = 14;
+  polyPath(g, [[x, y], [x + w - k, y], [x + w, y + k], [x + w, y + h - k], [x + w - k, y + h], [x, y + h]]);
+  const gr = g.createLinearGradient(0, y, 0, y + h); gr.addColorStop(0, '#5f6269'); gr.addColorStop(.5, '#3a3c42'); gr.addColorStop(1, '#2a2b30');
+  g.fillStyle = gr; g.fill(); g.lineWidth = 2; g.strokeStyle = '#a7aab2'; g.stroke();
+  const cs = 26, cx = x + w - cs - 8, cy = y + (h - cs) / 2;
+  g.beginPath(); g.roundRect(cx, cy, cs, cs, 7); g.fillStyle = '#e9e9ec'; g.fill(); g.lineWidth = 1.5; g.strokeStyle = '#1a1a1d'; g.stroke();
+  g.fillStyle = '#1a1a1d'; g.font = '700 18px "Russo One", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(letter, cx + cs / 2, cy + cs / 2 + 1);
+}
+function drawSagaOver(g, o) {
+  const acc = SAGA_ACC[cardColor(o)] || SAGA_ACC.C, accF = idFill(g, o, SAGA_ACC, 30, 0, 720, 0);
+  g.save(); g.lineJoin = 'round';
+  // title plate, outlined in the card's colour
+  g.beginPath(); g.roundRect(96, 32, 624, 108, 20); g.fillStyle = 'rgba(16,15,19,.96)'; g.fill();
+  g.lineWidth = 4; g.strokeStyle = accF; g.stroke();
+  g.lineWidth = 1.2; g.strokeStyle = hexA('#ffffff', .18); g.beginPath(); g.roundRect(104, 40, 608, 92, 15); g.stroke();
+  // the cost tab hanging off the left of the plate
+  polyPath(g, [[30, 40], [106, 40], [124, 58], [124, 114], [106, 132], [30, 132]]);
+  const tg = g.createLinearGradient(0, 40, 0, 132); tg.addColorStop(0, '#4a4950'); tg.addColorStop(1, '#212025');
+  g.fillStyle = tg; g.fill(); g.lineWidth = 3; g.strokeStyle = accF; g.stroke();
+  // lower half: a column in the card's colour for the stats, a dark rules panel rounded on the right
+  g.beginPath(); g.roundRect(30, 770, 130, 210, [18, 0, 0, 18]); g.fillStyle = idFill(g, o, SAGA_ACC, 0, 770, 0, 980, .45); g.fill();
+  g.beginPath(); g.roundRect(146, 770, 574, 210, [0, 34, 34, 0]); g.fillStyle = 'rgba(12,11,15,.95)'; g.fill();
+  g.lineWidth = 4; g.strokeStyle = accF; g.beginPath(); g.roundRect(30, 770, 690, 210, [18, 34, 34, 18]); g.stroke();
+  g.fillStyle = idFill(g, o, SAGA_ACC, 0, 770, 0, 980); g.fillRect(138, 770, 10, 210);
+  if (hasPT(o)) { sagaTab(g, 26, 786, 112, 74, 'P'); sagaTab(g, 26, 878, 112, 74, 'T'); }
+  else if (hasOne(o)) sagaTab(g, 26, 878, 112, 74, numberKind(o) === 'loyalty' ? 'L' : 'D');
+  else { // no numbers: a small faction disc in the column
+    const cx = 86, cy = 875; g.beginPath(); g.arc(cx, cy, 34, 0, Math.PI * 2);
+    const dg = g.createRadialGradient(cx - 10, cy - 12, 4, cx, cy, 36); dg.addColorStop(0, mixHex(acc, '#ffffff', .6)); dg.addColorStop(1, mixHex(acc, '#000000', .45));
+    g.fillStyle = dg; g.fill(); g.lineWidth = 4; g.strokeStyle = '#a7aab2'; g.stroke();
+  }
+  g.restore();
+}
+function facet(g, pts, base) { // a bevelled badge: dark rim, lit face, a highlight across its top
+  const cx = pts.reduce((s, p) => s + p[0], 0) / pts.length, cy = pts.reduce((s, p) => s + p[1], 0) / pts.length;
+  polyPath(g, pts); g.fillStyle = mixHex(base, '#000000', .4); g.fill();
+  g.lineWidth = 3; g.strokeStyle = '#0b0b0b'; g.stroke();
+  const inner = pts.map(([x, y]) => [cx + (x - cx) * .82, cy + (y - cy) * .82]);
+  const ys = pts.map(p => p[1]), top = Math.min(...ys), bot = Math.max(...ys);
+  const gr = g.createLinearGradient(0, top, 0, bot); gr.addColorStop(0, mixHex(base, '#ffffff', .45)); gr.addColorStop(.5, base); gr.addColorStop(1, mixHex(base, '#000000', .2));
+  polyPath(g, inner); g.fillStyle = gr; g.fill();
+  g.save(); polyPath(g, inner); g.clip(); g.fillStyle = 'rgba(255,255,255,.22)';
+  g.beginPath(); g.moveTo(cx - 200, top); g.lineTo(cx + 200, top); g.lineTo(cx + 200, cy - (bot - top) * .1); g.lineTo(cx - 200, cy + (bot - top) * .05); g.closePath(); g.fill();
+  g.restore();
+}
+const hexPts = (cx, cy, rx, ry) => [[cx, cy - ry], [cx + rx, cy - ry / 2], [cx + rx, cy + ry / 2], [cx, cy + ry], [cx - rx, cy + ry / 2], [cx - rx, cy - ry / 2]];
+const shieldPts = (cx, cy, rx, ry) => [[cx - rx, cy - ry], [cx + rx, cy - ry], [cx + rx, cy + ry * .35], [cx, cy + ry], [cx - rx, cy + ry * .35]];
+function sparkle(g, x, y, r) { g.beginPath(); g.moveTo(x, y - r); g.quadraticCurveTo(x, y, x + r, y); g.quadraticCurveTo(x, y, x, y + r); g.quadraticCurveTo(x, y, x - r, y); g.quadraticCurveTo(x, y, x, y - r); g.fill(); }
+function drawUnitFrame(g, o) { // modern unit card: black card with a few white sparkles in the margin
+  g.save(); g.fillStyle = '#0a0a0b'; g.fillRect(-40, -40, 830, 1130);
+  g.fillStyle = 'rgba(255,255,255,.85)';
+  for (const [x, y, r] of [[14, 300, 9], [8, 470, 6], [742, 210, 8], [740, 520, 10], [12, 760, 7], [738, 820, 6], [744, 980, 9], [10, 1000, 6]]) sparkle(g, x, y, r);
+  g.restore();
+}
+function drawUnitOver(g, o) {
+  const col = UNIT_COL[cardColor(o)] || UNIT_COL.C, light = mixHex(col, '#ffffff', .45), paper = '#f3f1ec';
+  const colF = idFill(g, o, UNIT_COL, 24, 24, 726, 1000), cs = arenaColors(o).filter(c => UNIT_COL[c]);
+  g.save(); g.lineJoin = 'round';
+  // the coloured band round the art window, with tick marks down both sides
+  g.beginPath(); g.roundRect(24, 24, 702, 676, 22); g.rect(36, 168, 678, 500);
+  g.fillStyle = colF; g.fill('evenodd');
+  g.fillStyle = cs.length > 1 ? 'rgba(255,255,255,.45)' : light;
+  for (let y = 250; y < 640; y += 26) { g.fillRect(26, y, 8, 12); g.fillRect(716, y, 8, 12); }
+  // header: the card type in the colour, a cream bar with ticks beside it
+  g.fillStyle = idFill(g, o, UNIT_COL, 124, 0, 424, 0); g.fillRect(124, 30, 300, 32); g.fillStyle = 'rgba(0,0,0,.2)'; g.fillRect(124, 30, 300, 32);
+  g.fillStyle = paper; g.fillRect(430, 30, 288, 32);
+  g.fillStyle = '#8f8a80'; for (let i = 0; i < 4; i++) g.fillRect(680 - i * 12, 36, 6, 20);
+  // name plate: cream paper, angled at the bottom right
+  polyPath(g, [[124, 66], [718, 66], [718, 146], [698, 164], [124, 164]]);
+  const pg = g.createLinearGradient(0, 66, 0, 164); pg.addColorStop(0, '#fbfaf6'); pg.addColorStop(1, '#e8e3d6');
+  g.fillStyle = pg; g.fill(); g.lineWidth = 3; g.strokeStyle = colF; g.stroke();
+  g.fillStyle = hexA(col, .55); g.fillRect(220, 112, 400, 2);
+  // the cost hexagon in gold
+  facet(g, hexPts(78, 78, 44, 50), '#e2b33a');
+  // rules box
+  g.beginPath(); g.roundRect(28, 690, 694, 290, 16); g.fillStyle = paper; g.fill(); g.lineWidth = 6; g.strokeStyle = colF; g.stroke();
+  const sub = ((o.type || '').split(/[—-]/)[1] || '').trim();
+  if (sub || hasPT(o) || hasOne(o)) { // traits bar between the two badges
+    g.beginPath(); g.roundRect(120, 640, 510, 50, 6); g.fillStyle = paper; g.fill(); g.lineWidth = 3; g.strokeStyle = colF; g.stroke();
+  }
+  if (hasPT(o)) facet(g, shieldPts(84, 664, 50, 54), '#c62a2a');
+  if (hasPT(o) || hasOne(o)) facet(g, hexPts(666, 664, 50, 56), '#2a84d0');
+  g.restore();
+}
+function drawOnlineFrame(g, o) { // 2008 online card: sand, brushed through with the card's colour, a dark rim
+  const cs = arenaColors(o).filter(c => TINT[c]), tints = cs.length ? cs.map(c => TINT[c]) : [TINT[cardColor(o)] || TINT.C];
+  g.save();
+  const bg = g.createLinearGradient(0, -40, 750, 1090); // sand, warmed toward each of the card's colours
+  tints.forEach((t, i) => { const at = tints.length > 1 ? i / (tints.length - 1) : 0; bg.addColorStop(at, mixHex(mixHex('#dcc092', '#b38a58', at), t, .22)); });
+  if (tints.length < 2) bg.addColorStop(1, mixHex('#b38a58', tints[0], .22));
+  g.fillStyle = bg; g.fillRect(-40, -40, 830, 1130);
+  const R = rng(4242);
+  for (let i = 0; i < 70; i++) { // brushed streaks
+    g.save(); g.translate(-40 + R() * 830, -40 + R() * 1130); g.rotate((R() - .5) * .5);
+    g.fillStyle = hexA(tints[i % tints.length], .08 + R() * .18); g.fillRect(0, 0, 40 + R() * 200, 4 + R() * 14); g.restore();
+  }
+  for (let i = 0; i < 40; i++) { const x = R() * 750, y = R() * 1050, r = 20 + R() * 60, rg = g.createRadialGradient(x, y, 0, x, y, r); rg.addColorStop(0, 'rgba(90,50,20,.18)'); rg.addColorStop(1, 'rgba(90,50,20,0)'); g.fillStyle = rg; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+  g.lineWidth = 6; g.strokeStyle = '#4a2f1a'; g.beginPath(); g.roundRect(16, 16, 718, 1018, 34); g.stroke();
+  g.lineWidth = 2; g.strokeStyle = 'rgba(255,240,210,.6)'; g.beginPath(); g.roundRect(22, 22, 706, 1006, 30); g.stroke();
+  g.restore();
+}
+function onlinePill(g, x, y, w, h) {
+  const R0 = h / 2, rim = g.createLinearGradient(0, y, 0, y + h);
+  rim.addColorStop(0, '#c99a5c'); rim.addColorStop(.5, '#7a4c22'); rim.addColorStop(1, '#4a2c12');
+  g.beginPath(); g.roundRect(x, y, w, h, R0); g.fillStyle = rim; g.fill();
+  const face = g.createLinearGradient(0, y + 4, 0, y + h - 4); face.addColorStop(0, '#fbf3e2'); face.addColorStop(1, '#e2d2b0');
+  g.beginPath(); g.roundRect(x + 4, y + 4, w - 8, h - 8, R0 - 4); g.fillStyle = face; g.fill();
+}
+function onlineTab(g, y, icon) { // a stat tab over the art's left edge: an icon, then the number (drawn by its own layer)
+  const x = 28, w = 112, h = 72;
+  onlinePill(g, x, y, w, h);
+  const cx = 62, cy = y + h / 2;
+  g.save();
+  if (icon === 'blade') {
+    g.lineCap = 'round'; g.shadowColor = '#1f7cff'; g.shadowBlur = 10; g.strokeStyle = '#2f8cff'; g.lineWidth = 9;
+    g.beginPath(); g.moveTo(cx, cy - 26); g.lineTo(cx, cy + 8); g.stroke(); g.shadowBlur = 0;
+    g.strokeStyle = '#e8f6ff'; g.lineWidth = 3; g.stroke();
+    g.strokeStyle = '#2b2b2b'; g.lineWidth = 9; g.beginPath(); g.moveTo(cx, cy + 10); g.lineTo(cx, cy + 26); g.stroke();
+  } else {
+    g.beginPath(); g.moveTo(cx, cy + 20);
+    g.bezierCurveTo(cx - 30, cy, cx - 18, cy - 24, cx, cy - 10); g.bezierCurveTo(cx + 18, cy - 24, cx + 30, cy, cx, cy + 20);
+    g.fillStyle = '#c42424'; g.fill(); g.lineWidth = 3; g.strokeStyle = '#3a0c0c'; g.stroke();
+  }
+  g.restore();
+}
+function drawOnlineOver(g, o) {
+  g.save();
+  // the cost medallion
+  const cx = 88, cy = 88, ring = g.createLinearGradient(cx - 56, cy - 56, cx + 56, cy + 56);
+  ring.addColorStop(0, '#e9c48a'); ring.addColorStop(.5, '#8a5a2a'); ring.addColorStop(1, '#4a2c12');
+  g.beginPath(); g.arc(cx, cy, 54, 0, Math.PI * 2); g.fillStyle = ring; g.fill();
+  const face = g.createRadialGradient(cx - 12, cy - 14, 6, cx, cy, 44); face.addColorStop(0, '#fffaf0'); face.addColorStop(1, '#ddc9a2');
+  g.beginPath(); g.arc(cx, cy, 44, 0, Math.PI * 2); g.fillStyle = face; g.fill();
+  onlinePill(g, 150, 34, 568, 54); onlinePill(g, 150, 92, 568, 46);
+  // rules box with a faint emblem in the card's colour
+  g.beginPath(); g.roundRect(32, 664, 686, 292, 26); g.fillStyle = '#7a4c22'; g.fill();
+  g.beginPath(); g.roundRect(38, 670, 674, 280, 22); const pg = g.createLinearGradient(0, 670, 0, 950); pg.addColorStop(0, '#f6eedc'); pg.addColorStop(1, '#e6d8ba'); g.fillStyle = pg; g.fill();
+  g.save(); g.globalAlpha = .12; g.strokeStyle = g.fillStyle = idFill(g, o, TINT, 265, 0, 485, 0); g.lineWidth = 10;
+  g.beginPath(); g.arc(375, 810, 110, 0, Math.PI * 2); g.stroke();
+  for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; g.beginPath(); g.moveTo(375 + Math.cos(a) * 30, 824 + Math.sin(a) * 30); g.lineTo(375 + Math.cos(a + .2) * 95, 824 + Math.sin(a + .2) * 95); g.lineTo(375 + Math.cos(a - .2) * 95, 824 + Math.sin(a - .2) * 95); g.fill(); }
+  g.restore();
+  if (hasPT(o)) { onlineTab(g, 230, 'blade'); onlineTab(g, 316, 'heart'); }
+  else if (hasOne(o)) onlineTab(g, 316, 'heart');
+  g.restore();
+}
+// The four-number card: a brushed metal frame (gold for rare and mythic, silver otherwise) round a
+// two-tone backdrop, the art standing in front of it, and four numbers in a diamond at the top left.
+const FOUR_BACK = { W: ['#f7e7c6', '#e7a7b9'], U: ['#c9d3e6', '#4f6fb3'], B: ['#c9c2d6', '#57507a'], R: ['#f3c4cf', '#e0557e'], G: ['#d5e8c8', '#5f9a6a'], M: ['#f6dcae', '#d28aa6'], A: ['#dfe3e8', '#8b97a8'], L: ['#ecdcc0', '#b28c64'], C: ['#e6e6ea', '#9aa0ab'] };
+const fourGold = o => /^[RM]$/.test(o.rarity || '');
+function drawFourFrame(g, o) {
+  const gold = fourGold(o), [a, b] = FOUR_BACK[cardColor(o)] || FOUR_BACK.C;
+  g.save();
+  const m = g.createLinearGradient(-40, -40, 790, 1090);
+  if (gold) { m.addColorStop(0, '#f6dc7a'); m.addColorStop(.35, '#d9a92c'); m.addColorStop(.6, '#f2cf5c'); m.addColorStop(1, '#b8861c'); }
+  else { m.addColorStop(0, '#eeeff1'); m.addColorStop(.35, '#b9bcc2'); m.addColorStop(.6, '#dfe1e4'); m.addColorStop(1, '#9ea2a9'); }
+  g.fillStyle = m; g.fillRect(-40, -40, 830, 1130);
+  const R = rng(gold ? 77 : 78); g.globalAlpha = .18; // brushing
+  for (let i = 0; i < 260; i++) { g.fillStyle = R() < .5 ? '#ffffff' : (gold ? '#7a5408' : '#5a5e66'); g.fillRect(-40 + R() * 830, -40 + R() * 1130, 30 + R() * 160, 1.5); }
+  g.globalAlpha = 1;
+  const cs = arenaColors(o).filter(c => FOUR_BACK[c]), bk = g.createLinearGradient(0, 64, 0, 1000);
+  if (cs.length > 1) cs.forEach((c, i) => bk.addColorStop(i / (cs.length - 1), mixHex(FOUR_BACK[c][1], '#ffffff', .35)));
+  else { bk.addColorStop(0, a); bk.addColorStop(1, b); }
+  g.beginPath(); g.roundRect(46, 64, 658, 936, 6); g.fillStyle = bk; g.fill();
+  g.lineWidth = 2; g.strokeStyle = gold ? '#8a6410' : '#6d7179'; g.stroke();
+  // corner notches, as on the printed cards
+  g.fillStyle = '#f08a3c';
+  polyPath(g, [[50, 68], [86, 68], [50, 104]]); g.fill();
+  polyPath(g, [[700, 68], [664, 68], [700, 104]]); g.fill();
+  g.restore();
+}
+function drawFourOver(g, o) {
+  const gold = fourGold(o), cs = arenaColors(o).filter(c => FOUR_BACK[c]), b = cs.length > 1 ? FOUR_BACK[cs[cs.length - 1]][1] : (FOUR_BACK[cardColor(o)] || FOUR_BACK.C)[1];
+  g.save();
+  const w = g.createLinearGradient(0, 420, 0, 932); w.addColorStop(0, hexA(b, 0)); w.addColorStop(1, hexA(b, .6)); // the backdrop's colour washing up over the art
+  g.fillStyle = w; g.fillRect(46, 420, 658, 458);
+  // rules panel: frosted white over the lower backdrop, the name strip under it in the frame's metal
+  g.beginPath(); g.roundRect(60, 640, 630, 226, 10); g.fillStyle = 'rgba(255,255,255,.78)'; g.fill();
+  g.lineWidth = 2; g.strokeStyle = gold ? '#8a6410' : '#6d7179'; g.stroke();
+  g.beginPath(); g.roundRect(46, 878, 658, 68, 4);
+  const s = g.createLinearGradient(0, 878, 0, 946); s.addColorStop(0, '#fbfbfb'); s.addColorStop(1, '#dcdde0');
+  g.fillStyle = s; g.fill(); g.lineWidth = 2; g.strokeStyle = gold ? '#8a6410' : '#6d7179'; g.stroke();
   g.restore();
 }
 function drawDragonFrame(g, col) {
@@ -7546,6 +7836,10 @@ const STYLES = [
   { id: 'pack', name: 'Vintage pack', preset: 'pack', f: { layout: 'custom', border: 'none', pipStyle: 'outline', pipColor: '#1d1d1d' } },
   { id: 'playtest', name: 'Playtest', preset: 'playtest', f: { layout: 'custom', border: '#efeadc', pipStyle: 'glyph', pipColor: '#1b1d26', artFx: 'copy', fxAmt: '0.5', misprint: 'light' } },
   { id: 'misprint', name: 'Playtest misprint', preset: 'playtest', f: { layout: 'custom', border: '#efeadc', pipStyle: 'glyph', pipColor: '#1b1d26', artFx: 'copy', fxAmt: '0.5', misprint: 'off' } },
+  { id: 'galaxydice', name: 'Galaxy dice (2004)', preset: 'galaxydice', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
+  { id: 'galaxyunit', name: 'Galaxy unit', preset: 'galaxyunit', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
+  { id: 'galaxyonline', name: 'Galaxy online (2008)', preset: 'galaxyonline', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
+  { id: 'fourcard', name: 'Four-number card', preset: 'fourcard', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
   { id: 'wrist', name: 'Wrist computer', f: { layout: 'wrist', border: '#0b0b0c', pipStyle: 'classic', pipColor: '#ffffff' } },
   { id: 'console', name: 'Starship console', f: { layout: 'console', border: '#0b0b0c', pipStyle: 'flat', pipColor: '#ffffff' } },
   { id: 'oil', name: 'Oil painting', f: { layout: 'framed', border: '#0b0b0c', titleFont: 'Cormorant SC', shade: '0.78', pipStyle: 'classic', pipColor: '#ffffff', artFx: 'paint', fxAmt: '0.45' } },
@@ -7567,9 +7861,10 @@ const STYLE_CAT = {
   arena: 'games', retrogame: 'games', pixglow: 'games', collector: 'games', desktop: 'games', menublue: 'games', menuslate: 'games', menuround: 'games', menubluefull: 'games', menuslatefull: 'games', menuroundfull: 'games', rpgitem: 'games', boardgame: 'games', sports: 'games', monster: 'games', monsterbw: 'games', modern: 'games', vhs: 'games', pixel: 'games', pack: 'games',
   pxconsole: 'scifi', risoposter: 'print', showdown: 'comics', popart: 'comics', bronze: 'comics', pulp: 'comics', comic: 'comics', poster: 'comics', strips: 'comics', manga: 'comics', zine: 'comics',
   titlecard: 'comics', monitor: 'scifi', alert: 'scifi', console: 'scifi', wrist: 'scifi', neon: 'scifi', macro: 'memes', demotiv: 'memes', fried: 'memes', blueprint: 'scifi', synth: 'scifi',
+  galaxydice: 'space', galaxyunit: 'space', galaxyonline: 'space', fourcard: 'games',
   riso: 'print', splatter: 'print', glowline: 'print', retroposter: 'print', xray: 'print', album: 'print', altered: 'print', linocut: 'print', handdrawn: 'print', paperback: 'print', playtest: 'print', misprint: 'print', irezumi: 'print', yakisugi: 'print', kintsugi: 'print', woodblock: 'print', vignette: 'print', sketch: 'print', polaroid: 'print',
 };
-const STYLE_TABS = [['all', 'All'], ['classic', 'Classic'], ['fantasy', 'Fantasy'], ['games', 'Retro & games'], ['comics', 'Comics & pulp'], ['scifi', 'Sci-fi'], ['print', 'Print & paper'], ['memes', 'Memes'], ['mine', 'My styles']];
+const STYLE_TABS = [['all', 'All'], ['classic', 'Classic'], ['fantasy', 'Fantasy'], ['games', 'Retro & games'], ['comics', 'Comics & pulp'], ['scifi', 'Sci-fi'], ['space', 'Space opera'], ['print', 'Print & paper'], ['memes', 'Memes'], ['mine', 'My styles']];
 const styleLayers = sty => sty.preset ? PRESETS[sty.preset]().map((l, i) => ({ ...LDEF, ...l, id: 'p' + i }))
   : sty.layers ? sty.layers.map((l, i) => ({ ...LDEF, ...l, id: 'u' + i })) : [];
 let activeStyle = null;
