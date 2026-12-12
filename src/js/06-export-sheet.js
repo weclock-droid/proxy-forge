@@ -146,6 +146,14 @@ function cardPng(o, art, dpi, bleed) {
   }
   return c;
 }
+function mpcCanvas(o, art) {
+  const trim = cardPng(o, art, 300, false), c = document.createElement('canvas');
+  c.width = 816; c.height = 1110;
+  const g = c.getContext('2d');
+  g.fillStyle = '#120721'; g.fillRect(0, 0, c.width, c.height);
+  g.drawImage(trim, 33, 30, 750, 1050);
+  return c;
+}
 // How different the bleed is from the card just inside the cut line, for each side [top, bottom, left, right]
 // (0 = continues seamlessly).
 function bleedSeam(c, M) {
@@ -173,6 +181,15 @@ async function exportPng(printShop) {
   const blob = await new Promise(r => c.toBlob(r, 'image/png'));
   const filename = fileBase(o.name) + (bleed ? ' (bleed)' : '') + ` ${dpi}dpi.png`;
   await saveBlob(blob, filename, $('status'));
+  if ($('status').textContent.startsWith('Saved')) $('status').textContent += ` · ${c.width} × ${c.height} px`;
+}
+async function exportMpcPng() {
+  const o = readForm();
+  if (!creditOk(o)) { $('artist').focus(); return; }
+  await fontsReadyFor(o);
+  const c = mpcCanvas(o, { img: st.img, zoom: st.zoom, ox: st.ox, oy: st.oy });
+  const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+  await saveBlob(blob, fileBase(o.name) + ' (MPC 816x1110).png', $('status'));
   if ($('status').textContent.startsWith('Saved')) $('status').textContent += ` · ${c.width} × ${c.height} px`;
 }
 async function saveBlob(blob, filename, status) {
@@ -443,6 +460,7 @@ $('bdFile').onchange = async e => {
 };
 $('resetArt').onclick = () => { st.zoom = 1; st.ox = 0; st.oy = 0; $('zoom').value = 1; draw(); };
 $('save').onclick = () => exportPng(false);
+$('saveMpc').onclick = () => exportMpcPng();
 $('setCode').addEventListener('input', () => { $('setCodeHint').textContent = 'Uses the symbol from Scryfall instead of your own. Clear it to use your own symbol.'; });
 const syncAi = () => { $('aiModel').disabled = !$('aiArt').checked; };
 $('aiArt').addEventListener('input', syncAi); syncAi();

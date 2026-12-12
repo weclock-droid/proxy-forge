@@ -414,18 +414,24 @@ describe('safety margin guide', () => {
         misprint: 'none', gloss: false, aiArt: false, aiModel: '', setCode: '', label: 'design', layers: [],
       };
       const out = {};
+      const neonCoast = __pf.styles().find(style => style.id === 'neoncoast');
+      const variants = [
+        ...['fade', 'panel', 'framed', 'console', 'wrist'].map(layout => ({ id: layout, form: { layout } })),
+        { id: 'neoncoast', form: { ...neonCoast.f, layers: neonCoast.layers } },
+      ];
       try {
-        for (const layout of ['fade', 'panel', 'framed', 'console', 'wrist']) {
+        for (const { id, form: styleForm } of variants) {
           drawn.length = 0; watching = true;
-          __pf.cardCanvas({ kind: 'made', form: { ...form, layout }, img, zoom: 1, ox: 0, oy: 0 }, 1);
+          __pf.cardCanvas({ kind: 'made', form: { ...form, ...styleForm }, img, zoom: 1, ox: 0, oy: 0 }, 1);
           watching = false;
           // The collector and artist line is deliberately allowed nearer the cut than the margin, and the
           // layouts sprinkle small id numbers and labels (WRIST-COMP, PWR, PNL 12345) around their chrome.
           // Both are excluded by what the string is, not by where it happened to land.
           // Console uppercases its text, so match without case.
           const GUARDED = /^(A Very Long|Legendary Creature|Flying,|Some debts|3\/3)$/i;
-          const guarded = drawn.filter(d => d.s === '[pip]' || GUARDED.test(d.s));
-          out[layout] = {
+          const NEON_WORDS = /^(A|VERY|LONG|LEGENDARY|CREATURE|FLYING,|SOME|DEBTS|3\/3)$/i;
+          const guarded = drawn.filter(d => d.s === '[pip]' || GUARDED.test(d.s) || (id === 'neoncoast' && NEON_WORDS.test(d.s)));
+          out[id] = {
             worst: Math.min(...guarded.map(d => Math.min(d.l, 750 - d.r, d.t, 1050 - d.b))),
             found: guarded.length, total: drawn.length,
           };
@@ -509,21 +515,27 @@ describe('safety margin guide', () => {
       // Anything on the card counts here: unlike the test above this is a cross-check on *every* string,
       // so a font that pushes some piece of chrome slightly wide is a failure too, not something to filter.
       const out = [];
+      const neonCoast = __pf.styles().find(style => style.id === 'neoncoast');
+      const variants = [
+        ...['fade', 'panel', 'framed', 'console', 'wrist'].map(layout => ({ id: layout, form: { layout } })),
+        { id: 'neoncoast', form: { ...neonCoast.f, layers: neonCoast.layers } },
+      ];
       try {
         for (const c of cases) {
           const f = { ...form, ...c.form };
-          for (const layout of ['fade', 'panel', 'framed', 'console', 'wrist']) {
+          for (const { id, form: styleForm } of variants) {
             drawn.length = 0; watching = true;
-            __pf.cardCanvas({ kind: 'made', form: { ...f, layout }, img, zoom: 1, ox: 0, oy: 0 }, 1);
+            __pf.cardCanvas({ kind: 'made', form: { ...f, ...styleForm }, img, zoom: 1, ox: 0, oy: 0 }, 1);
             watching = false;
             // Chrome is allowed in the bleed strip; only the strings that have to survive the cut are
             // judged, which is the same set the README promises and the other test checks.
             const GUARDED = /^(A Very Long|Èowyn|Legendary Creature|Flying,|Some debts|3\/3|1234567890)/i;
-            const guarded = drawn.filter(d => d.s === '[pip]' || GUARDED.test(d.s));
+            const NEON_WORDS = /^(NC|NEON COAST|A|VERY|LONG|ÈOWYN|ÑAMELESS|LEGENDARY|CREATURE|FLYING,|SOME|DEBTS|3\/3|1234567890)$/i;
+            const guarded = drawn.filter(d => d.s === '[pip]' || GUARDED.test(d.s) || (id === 'neoncoast' && NEON_WORDS.test(d.s)));
             const worst = guarded.length
               ? guarded.reduce((a, d) => Math.min(a, d.l, 750 - d.r, d.t, 1050 - d.b), Infinity)
               : NaN;
-            out.push({ why: c.why, layout, worst, found: guarded.length, total: drawn.length });
+            out.push({ why: c.why, layout: id, worst, found: guarded.length, total: drawn.length });
           }
         }
       } finally { restore(); }
@@ -615,7 +627,7 @@ describe('playtest footer note', () => {
       }
       return { styleCount: __pf.styles().length, failures: empty };
     });
-    assert.equal(result.styleCount, 80);
+    assert.equal(result.styleCount, 82);
     assert.deepEqual(result.failures, []);
     await context.close();
   });
@@ -789,6 +801,30 @@ describe('print sheet and export', () => {
     await context.close();
   });
 
+  test('MPC export uses the specified canvas and trim offsets', async () => {
+    const { page, context } = await newPage();
+    const pixels = await page.evaluate(async () => {
+      const art = document.createElement('canvas'); art.width = 750; art.height = 1050;
+      const g = art.getContext('2d'); g.fillStyle = '#ff0000'; g.fillRect(0, 0, 750, 1050);
+      const img = new Image(); img.src = art.toDataURL(); await img.decode();
+      const c = __pf.mpcCanvas({}, { img, finished: true, hasBleed: false });
+      const px = (x, y) => [...c.getContext('2d').getImageData(x, y, 1, 1).data];
+      return { size: [c.width, c.height], outer: px(0, 0), beforeTrim: px(32, 30), trim: px(33, 30), lastTrim: px(782, 1079), afterTrim: px(783, 1080) };
+    });
+    assert.deepEqual(pixels.size, [816, 1110]);
+    assert.deepEqual(pixels.outer, [18, 7, 33, 255]);
+    assert.deepEqual(pixels.beforeTrim, [18, 7, 33, 255]);
+    assert.deepEqual(pixels.trim, [255, 0, 0, 255]);
+    assert.deepEqual(pixels.lastTrim, [255, 0, 0, 255]);
+    assert.deepEqual(pixels.afterTrim, [18, 7, 33, 255]);
+    await page.fill('#name', 'MPC Test');
+    await page.fill('#artist', 'A. Painter');
+    const download = page.waitForEvent('download');
+    await page.click('#saveMpc');
+    assert.equal((await download).suggestedFilename(), 'MPC Test (MPC 816x1110).png');
+    await context.close();
+  });
+
   test('an image with a bleed is trimmed to the card when saved without one', async () => {
     const { page, context } = await newPage();
     // A print-shop render at 800 dpi: 2200x3000 is 2.75 x 3.75 in, so the bleed is 100px all round
@@ -936,12 +972,97 @@ describe('art library and style coverage', () => {
           }
         }
       }
-      return { styleCount: styles.length, rendered, failures };
+      return { styleCount: styles.length, rendered, failures, neonCoast: styles.some(style => style.id === 'neoncoast' && style.preset === 'neoncoast') };
     }, picks);
 
     assert.equal(res.failures.length, 0, `style render failures: ${JSON.stringify(res.failures)}`);
+    assert.ok(res.neonCoast, 'Neon Coast should be a selectable preset style');
     assert.equal(res.rendered, res.styleCount * picks.length);
     assert.equal(pageErrors.length, 0, `unexpected page errors: ${pageErrors.join('; ')}`);
+    await context.close();
+  });
+
+  test('Neon Coast keeps replaceable art visible through the sample frame and rules panel', async () => {
+    const { page, context } = await newPage();
+    const pixels = await page.evaluate(async () => {
+      const style = __pf.styles().find(item => item.id === 'neoncoast');
+      const art = document.createElement('canvas'); art.width = 750; art.height = 1050;
+      const ag = art.getContext('2d'); ag.fillStyle = '#00ff00'; ag.fillRect(0, 0, 750, 1050);
+      const img = new Image(); img.src = art.toDataURL('image/png'); await img.decode();
+      const drawn = [], proto = CanvasRenderingContext2D.prototype, fillText = proto.fillText;
+      proto.fillText = function (text, x, y, ...rest) {
+        if (this.canvas.width === 750 && this.canvas.height === 1050 && String(text).trim()) {
+          const t = this.getTransform(), size = parseFloat((/(\d+(?:\.\d+)?)px/.exec(this.font) || [0, 0])[1]);
+          drawn.push({ text: String(text), y: t.b * x + t.d * y + t.f, size });
+        }
+        return fillText.call(this, text, x, y, ...rest);
+      };
+      const form = {
+        name: 'Mara Velez, Night Runner', realName: 'Laurine, the Diversion',
+        cost: '{2}', type: 'Creature — Human', rules: 'Haste',
+        flavor: 'A quiet night in Leonida.', pt: '2/2', artist: 'A. Painter', info: '001 · TST · EN', note: '',
+        layout: 'custom', border: '#140c1f', ...style.f, artFx: 'none', layers: style.layers,
+      };
+      let canvas;
+      try { canvas = __pf.cardCanvas({ kind: 'made', form, img, zoom: 1, ox: 0, oy: 0 }, 1); }
+      finally { proto.fillText = fillText; }
+      const ctx = canvas.getContext('2d');
+      const rgb = (x, y) => [...ctx.getImageData(x, y, 1, 1).data].slice(0, 3);
+      return {
+        art: rgb(300, 300), frame: rgb(40, 300), panel: rgb(650, 750),
+        title: drawn.filter(d => /MARA|VELEZ|NIGHT|RUNNER/i.test(d.text)),
+        actualName: drawn.filter(d => /LAURINE|DIVERSION/i.test(d.text)),
+        nameplate: drawn.filter(d => d.text === 'MARA' && d.y > 900),
+        rules: drawn.find(d => /Haste/i.test(d.text)),
+      };
+    });
+
+    assert.ok(pixels.art[1] > 200, `art window should show replacement art: ${pixels.art}`);
+    assert.ok(pixels.frame[1] < 80, `frame should cover art outside the angled opening: ${pixels.frame}`);
+    assert.ok(pixels.panel[1] > pixels.frame[1] + 8, `rules panel should reveal faint art below its tint: ${pixels.panel}`);
+    assert.ok(pixels.title.length && pixels.actualName.length, 'both the custom character title and actual card name should render');
+    assert.ok(Math.min(...pixels.actualName.map(d => d.y)) > Math.min(...pixels.title.map(d => d.y)) + 20,
+      'the actual card name belongs in the second, lower name bar');
+    assert.ok(pixels.nameplate.some(d => d.y >= 960 && d.y <= 980),
+      'the gold nameplate should keep the character name on the plate, clear of the footer');
+    assert.ok(pixels.rules && pixels.rules.size >= 24, `rules text should meet its 24px floor: ${pixels.rules?.size}`);
+    await context.close();
+  });
+
+  test('Vice City MPC template follows normalized zones and layer order', async () => {
+    const { page, context } = await newPage();
+    const spec = await page.evaluate(() => {
+      const style = __pf.styles().find(item => item.id === 'vicecitympc');
+      const layer = (src, part) => style.layers.find(item => item.src === src && item.part === part);
+      const name = layer('name', undefined), cost = layer('cost', undefined);
+      const subtitle = layer('realname', undefined), type = layer('type', undefined);
+      const rules = layer('rulesflavor', undefined), pt = layer('pt', undefined);
+      return {
+        preset: style.preset,
+        backgrounds: style.layers.filter(item => item.bg?.startsWith('mpc')).map(item => item.bg),
+        title: { x: name.x, y: name.y, w: name.w, h: name.h, size: name.size, rot: name.rot },
+        costRotation: cost.rot,
+        subtitleAlignment: subtitle.align,
+        subtitleRotation: subtitle.rot,
+        type: { x: type.x, y: type.y, w: type.w, h: type.h },
+        rules: { x: rules.x, y: rules.y, w: rules.w, h: rules.h, minSize: rules.minSize },
+        pt: { x: pt.x, y: pt.y, w: pt.w, h: pt.h },
+        textAfterFrame: style.layers.findIndex(item => item.src === 'name') > style.layers.findIndex(item => item.bg === 'mpcgold'),
+      };
+    });
+    assert.equal(spec.preset, 'vicecitympc');
+    assert.deepEqual(spec.backgrounds, ['mpcframe', 'mpcsubtitle', 'mpcstar', 'mpcpt', 'mpcgold']);
+    assert.ok(Math.abs(spec.title.x - 206.25) < .01 && Math.abs(spec.title.y - 75.6) < .01);
+    assert.ok(Math.abs(spec.title.w - 360) < .01 && Math.abs(spec.title.h - 58.8) < .01);
+    assert.equal(spec.title.size, 44);
+    assert.equal(spec.title.rot, -4.2);
+    assert.equal(spec.subtitleAlignment, 'left');
+    assert.equal(spec.costRotation, -4.2);
+    assert.equal(spec.subtitleRotation, -4.2);
+    assert.ok(Math.abs(spec.type.x - 71.25) < .01 && Math.abs(spec.type.y - 614.25) < .01);
+    assert.ok(Math.abs(spec.rules.x - 78.75) < .01 && spec.rules.minSize >= 24);
+    assert.ok(Math.abs(spec.pt.x - 562.5) < .01 && Math.abs(spec.pt.y - 934.5) < .01);
+    assert.ok(spec.textAfterFrame, 'dynamic card text should draw above the frame overlays');
     await context.close();
   });
 });

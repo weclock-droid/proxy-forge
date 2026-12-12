@@ -17,7 +17,7 @@ another agent's branch.
 | Agent | Folder | Branch |
 |---|---|---|
 | Maintainer | `C:\Users\iansc\proxyforge` | `main` |
-| Copilot | `C:\Users\iansc\proxyforge-copilot` | `ci/pages-after-verify` |
+| Copilot | `C:\Users\iansc\proxyforge-copilot` | `copilot/gta-inspired-frame` |
 | Gemini | `C:\Users\iansc\proxyforge-gemini` | `shield-for-loyalty-defense-pt` |
 | Nemo | `C:\Users\iansc\proxyforge-nemo` | `nemo/flaky-tests` |
 
@@ -74,6 +74,7 @@ custom-layout drawing code in `proxy-forge.html`, so they go to the same agent, 
 | 7 | Battles printed sideways | Claude | 3, 8 | L | Done (PR #11) |
 | 8 | "Playtest card — not for sale" on every style | Gemini | 3 | M | Done (PR #3) |
 | 9 | Fantasy album shows no P/T, loyalty or defense | Gemini | 3 | XS | Done (PR #7) |
+| 10 | Neon-coast art-frame style inspired by GTA VI | Copilot | — | M | In review (PR #31) |
 | H1 | Purge the old leaked commit from GitHub | Maintainer | — | — | Open |
 | H2 | Protect the `main` branch | Maintainer | 1 | — | Done |
 
@@ -315,6 +316,31 @@ name band and the credit, inside the safety line). Task 3's shield then applies 
 **Done when.** Album prints a creature's P/T and Jace's loyalty shield, and the three checks pass.
 
 **Status:** Done (PR #7)
+
+---
+
+## 10. Neon-coast art-frame style inspired by GTA VI — Copilot
+
+**Goal.** Add a selectable custom card style that closely follows
+`001_Lucia_Caminos_Laurine_GTA6.jpg`, with editable replacement art and card text. Keep all card
+information and the playtest note legible and within the existing safety rules.
+
+**Do.** Use the supplied SVG template geometry and layer order to recreate the sample's angled art
+frame, overlapping name bars, type strip, rules panel, stats plate, gold nameplate, and footer. Put the
+custom character/card title in the first name bar and the underlying Magic card name in the second.
+Use `gta6_frame_spec.json` for layer order, normalized text zones, and the -4.2° title angle. Add an
+816 × 1110 MPC export with the specified 33 × 30 px bleed. Reserve the upper-left mark as a replaceable
+slot; do not add or reproduce the Drive's GTA/Rockstar logo or source artwork.
+
+**Files.** `src/index.html`, `src/js/05-custom-layout.js`, `src/js/06-export-sheet.js`,
+`src/js/08-styles-library.js`, `src/js/09-boot.js`, generated `proxy-forge.html`, and focused tests.
+
+**Done when.** The new style is selectable and renders the art, name, cost, type, rules, stats, artist
+credit and playtest note legibly; PNG and print-shop exports still work; the usual verification checks
+pass; and rendered examples are visually reviewed.
+
+**Status:** Draft (PR #31); upper-left logo replacement is pending. The supplied prep script found no
+`frame_*.png` or `ui_*.png` inputs, so it generated no overlay PNGs.
 
 ---
 

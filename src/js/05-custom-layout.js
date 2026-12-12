@@ -80,6 +80,24 @@ const LDEF = {
   pip: 'inherit', pipColor: '#ffffff', kw: 'none', kwColor: '#f5e663'
 };
 // Starting designs, in card units (750 × 1050). Later layers draw on top.
+const MPC_TEXT_ZONES = {
+  title: { x: .275, y: .072, w: .48, h: .056 },
+  mana_cost: { x: .745, y: .058, w: .165, h: .048 },
+  subtitle_nickname: { x: .275, y: .136, w: .51, h: .032 },
+  typeline: { x: .095, y: .585, w: .735, h: .038 },
+  rules_text: { x: .105, y: .655, w: .79, h: .255 },
+  power_toughness: { x: .75, y: .89, w: .155, h: .048 },
+  gold_nameplate_text: { x: .36, y: .916, w: .28, h: .036 },
+};
+const MPC_OVERLAY_ZONES = {
+  subtitle: { x: .25, y: .132, w: .56, h: .042 },
+  star: { x: .845, y: .58, w: .068, h: .046 },
+  pt: { x: .72, y: .876, w: .215, h: .072 },
+  gold: { x: .34, y: .908, w: .32, h: .052 },
+};
+const mpcZone = zone => ({
+  x: zone.x * W, y: zone.y * H, w: zone.w * W, h: zone.h * H,
+});
 const PRESETS = {
   modern: () => [
     { src: 'custom', text: ' ', x: 0, y: 0, w: 750, h: 74, size: 20, bg: 'box', bgColor: '#1f5fd1', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
@@ -495,6 +513,46 @@ const PRESETS = {
     { src: 'credit', x: 452, y: 470, w: 500, size: 15, font: 'plex', upper: true, color: '#f5e663', ls: 1, rot: 90, effect: 'shadow' },
     { src: 'custom', text: 'NC·077', x: 34, y: 1000, w: 110, size: 15, font: 'oswald', color: '#05060a', align: 'center', ls: 2, bg: 'chamfer', bgColor: '#f5e663', bgOp: 1, pad: 5, rad: 8, effect: 'none' },
   ],
+  neoncoast: () => [
+    { src: 'art', x: 0, y: 0, w: 750, h: 1050, bg: 'box', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, bg: 'viceframe', bgOp: 1, pad: 0, effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, bg: 'vicerules', bgOp: 1, pad: 0, effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, bg: 'vicetype', bgOp: 1, pad: 0, effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, bg: 'vicestar', bgOp: 1, pad: 0, effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, bg: 'vicetitle', bgOp: 1, pad: 0, effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, bg: 'vicenickname', bgOp: 1, pad: 0, effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, bg: 'vicept', bgOp: 1, pad: 0, effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, bg: 'vicegold', bgOp: 1, pad: 0, effect: 'none' },
+    { src: 'custom', text: '', x: 42, y: 40, w: 112, h: 76, size: 60, font: 'anton', color: '#ff5eae', align: 'center', upper: true, effect: 'outline', effColor: '#1a0e2b', effSize: 2 },
+    { src: 'custom', text: '', x: 160, y: 54, w: 190, h: 38, size: 21, font: 'oswald', color: '#fff0df', align: 'left', upper: true, ls: 2, effect: 'shadow' },
+    { src: 'name', x: 40, y: 104, w: 500, h: 56, size: 40, font: 'oswald', upper: true, color: '#f5c99d', align: 'center', fit: true, rot: -5.45, ls: 1, pad: 0, effect: 'shadow' },
+    { src: 'realname', x: 58, y: 175, w: 242, h: 36, size: 22, minSize: 20, font: 'plex', color: '#ffffff', align: 'left', fit: true, rot: -5.45, pad: 0, effect: 'shadow' },
+    { src: 'cost', x: 545, y: 63, w: 80, size: 34, color: '#ffffff', pip: 'classic', effect: 'none' },
+    { src: 'rarity', x: 652, y: 58, w: 56, size: 48, effect: 'none' },
+    { src: 'type', x: 50, y: 620, w: 590, h: 40, size: 26, font: 'oswald', upper: true, color: '#fff3e8', align: 'center', fit: true, pad: 0, effect: 'none' },
+    { src: 'rulesflavor', x: 62, y: 696, w: 560, h: 226, size: 28, font: 'plex', color: '#fff7f2', lh: 1.1, pip: 'classic', effect: 'none' },
+    { src: 'pt', x: 572, y: 934, w: 136, h: 48, size: 36, font: 'antonio', color: '#ffffff', align: 'center', fit: true, pad: 0, effect: 'none' },
+    { src: 'name', part: 'head', x: 302, y: 985, w: 142, h: 34, size: 22, font: 'caveat', color: '#120a1e', align: 'center', upper: true, fit: true, keep: true, effect: 'none' },
+    { src: 'credit', x: 46, y: 1002, w: 658, size: 13, font: 'plex', color: '#e8dfea', noteBottom: 1034, effect: 'none' },
+  ],
+  vicecitympc: () => {
+    const overlay = (bg, zone) => ({ src: 'custom', text: '\u00a0', ...mpcZone(zone), bg, pad: 0, effect: 'none' });
+    return [
+      overlay('mpcframe', { x: 0, y: 0, w: 1, h: 1 }),
+      overlay('mpcsubtitle', MPC_OVERLAY_ZONES.subtitle),
+      overlay('mpcstar', MPC_OVERLAY_ZONES.star),
+      overlay('mpcpt', MPC_OVERLAY_ZONES.pt),
+      overlay('mpcgold', MPC_OVERLAY_ZONES.gold),
+      { src: 'name', ...mpcZone(MPC_TEXT_ZONES.title), size: 44, minSize: 26, font: 'oswald', italic: true, upper: true, color: '#ffffff', align: 'left', fit: true, rot: -4.2, effect: 'shadow', effColor: '#ff2e93', effSize: 1 },
+      { src: 'cost', ...mpcZone(MPC_TEXT_ZONES.mana_cost), size: 32, align: 'right', rot: -4.2, pip: 'classic', color: '#ffffff', effect: 'none' },
+      { src: 'realname', ...mpcZone(MPC_TEXT_ZONES.subtitle_nickname), size: 22, minSize: 20, font: 'plex', italic: true, color: '#e8d5ff', align: 'left', fit: true, rot: -4.2, effect: 'shadow' },
+      { src: 'type', ...mpcZone(MPC_TEXT_ZONES.typeline), size: 26, font: 'plex', upper: true, color: '#ffffff', align: 'left', fit: true, effect: 'none' },
+      { src: 'rulesflavor', ...mpcZone(MPC_TEXT_ZONES.rules_text), size: 28, minSize: 24, font: 'plex', color: '#f5f2ff', lh: 1.1, pip: 'classic', effect: 'none' },
+      { src: 'pt', ...mpcZone(MPC_TEXT_ZONES.power_toughness), size: 36, font: 'oswald', color: '#ffffff', align: 'center', fit: true, effect: 'none' },
+      { src: 'name', part: 'head', ...mpcZone(MPC_TEXT_ZONES.gold_nameplate_text), size: 24, font: 'oswald', upper: true, color: '#1a0a2a', align: 'center', fit: true, vmid: true, keep: true, effect: 'none' },
+      { src: 'credit', x: 46, y: 1002, w: 658, size: 13, font: 'plex', color: '#e8dfea', noteBottom: 1034, effect: 'none' },
+    ];
+  },
   macro: () => [
     { src: 'name', x: 20, y: 22, w: 710, size: 96, font: 'anton', upper: true, color: '#ffffff', align: 'center', fit: true, lh: .95, effect: 'outline', effColor: '#000000', effSize: 1.5 },
     { src: 'cost', x: 540, y: 140, w: 190, size: 36, align: 'right', pip: 'classic', effect: 'none' },
@@ -1117,6 +1175,143 @@ function tintOf(o, kind) {
   if (kind === 'paperInk') return lum(STRIP_PAPER[col] || STRIP_PAPER.C) > .55 ? '#1b1714' : '#efe6d2'; // dark words on a pale strip, cream on a dark one
   return kind === 'pale' ? mix(.62, [232, 228, 218]) : kind === 'deep' ? mix(.45, [16, 14, 12]) : c;
 }
+function drawNeonCoastTemplate(g, kind) {
+  const polygon = points => {
+    g.beginPath();
+    points.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y));
+    g.closePath();
+  };
+  const gradient = (stops, x0, y0, x1, y1) => {
+    const grad = g.createLinearGradient(x0, y0, x1, y1);
+    for (const [at, color] of stops) grad.addColorStop(at, color);
+    return grad;
+  };
+  const redVice = [[0, '#ff2a85'], [.5, '#ff6b4a'], [1, '#ffb84d']];
+
+  g.save();
+  if (kind === 'viceframe') {
+    g.beginPath();
+    g.rect(0, 0, W, 615);
+    g.moveTo(66, 118); g.lineTo(692, 88); g.lineTo(648, 615); g.lineTo(40, 615); g.closePath();
+    g.fillStyle = '#140c1f'; g.fill('evenodd');
+    polygon([[66, 118], [692, 88], [648, 615], [40, 615]]);
+    g.lineWidth = 8; g.strokeStyle = gradient(redVice, 0, 0, W, H); g.shadowColor = '#ff4f9a'; g.shadowBlur = 8; g.stroke();
+    g.shadowBlur = 0; g.globalAlpha = .22; g.fillStyle = gradient(redVice, 0, 0, W, H);
+    polygon([[0, 0], [750, 0], [750, 24], [0, 44]]); g.fill();
+    g.globalAlpha = .85;
+    polygon([[718, 22], [734, 20], [714, 615], [698, 615]]); g.fill();
+    g.globalAlpha = .75; g.fillStyle = '#ff2a85';
+    polygon([[18, 125], [32, 124], [22, 615], [8, 615]]); g.fill();
+    g.globalAlpha = .6; g.fillStyle = '#140c1f'; g.fillRect(0, 615, 38, 383); g.fillRect(712, 615, 38, 383);
+    g.globalAlpha = 1; g.lineWidth = 5; g.strokeStyle = gradient([[0, '#ff2a85'], [.5, '#a63bb3'], [1, '#00f0ff']], 0, 615, W, 998);
+    g.beginPath(); g.moveTo(42, 668); g.lineTo(46, 950); g.lineTo(48, 964); g.stroke();
+    g.beginPath(); g.moveTo(708, 668); g.lineTo(704, 950); g.lineTo(702, 964); g.stroke();
+    g.globalAlpha = .92; g.fillStyle = '#0d0815'; g.fillRect(0, 998, 750, 52);
+    g.globalAlpha = 1; g.strokeStyle = gradient(redVice, 0, 0, W, H); g.lineWidth = 3;
+    g.beginPath(); g.moveTo(0, 998); g.lineTo(750, 998); g.stroke();
+  } else if (kind === 'vicetitle') {
+    const title = [[44, 126], [558, 76], [544, 142], [30, 192]];
+    polygon(title); g.fillStyle = '#120a1e'; g.fill();
+    g.lineWidth = 5; g.strokeStyle = gradient([[0, '#ff2a85'], [.5, '#ff7b00'], [1, '#00f0ff']], 0, 0, W, 0); g.stroke();
+    polygon([[48, 130], [552, 81], [540, 138], [36, 187]]);
+    g.lineWidth = 1.5; g.strokeStyle = 'rgba(255,255,255,.25)'; g.stroke();
+  } else if (kind === 'vicenickname') {
+    polygon([[48, 191], [312, 165], [302, 202], [38, 228]]); g.fillStyle = '#1a102b'; g.fill();
+    g.lineWidth = 3.5; g.strokeStyle = gradient([[0, '#00f0ff'], [1, '#ff2a85']], 0, 0, W, 0); g.stroke();
+  } else if (kind === 'vicetype') {
+    const type = [[36, 612], [716, 612], [698, 668], [18, 668]];
+    polygon(type); g.fillStyle = '#120a1e'; g.fill();
+    g.lineWidth = 5; g.strokeStyle = gradient([[0, '#ff2a85'], [.6, '#7b2cbf'], [1, '#00f0ff']], 0, 0, W, 0); g.stroke();
+    polygon([[40, 616], [710, 616], [694, 664], [24, 664]]);
+    g.lineWidth = 1; g.strokeStyle = 'rgba(255,255,255,.2)'; g.stroke();
+  } else if (kind === 'vicerules') {
+    const rules = [[38, 674], [700, 674], [686, 964], [48, 964]];
+    polygon(rules); g.fillStyle = 'rgba(16,9,28,.82)'; g.fill();
+    g.lineWidth = 4.5; g.strokeStyle = gradient([[0, '#00f0ff'], [.5, '#ff2a85'], [1, '#ff9e00']], 0, 0, W, H); g.stroke();
+    g.lineWidth = 3;
+    g.strokeStyle = '#00f0ff'; g.beginPath(); g.moveTo(54, 705); g.lineTo(54, 686); g.lineTo(76, 686); g.stroke();
+    g.strokeStyle = '#ff2a85'; g.beginPath(); g.moveTo(684, 705); g.lineTo(684, 686); g.lineTo(662, 686); g.stroke();
+    g.beginPath(); g.moveTo(62, 934); g.lineTo(62, 952); g.lineTo(84, 952); g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,.2)'; g.lineWidth = 1.25;
+    g.beginPath(); g.moveTo(82, 944); g.lineTo(568, 944); g.stroke();
+  } else if (kind === 'vicept') {
+    const pt = [[582, 928], [712, 928], [698, 988], [568, 988]];
+    polygon(pt); g.fillStyle = '#180e29'; g.fill();
+    g.lineWidth = 4.5; g.strokeStyle = gradient([[0, '#00f0ff'], [1, '#ff2a85']], 0, 0, W, H); g.stroke();
+    polygon([[586, 932], [706, 932], [694, 984], [574, 984]]);
+    g.lineWidth = 1; g.strokeStyle = 'rgba(255,255,255,.25)'; g.stroke();
+  } else if (kind === 'vicestar') {
+    polygon([[670, 623], [675, 636], [689, 636], [678, 644], [682, 657], [670, 649], [658, 657], [662, 644], [651, 636], [665, 636]]);
+    g.fillStyle = '#120a1e'; g.fill();
+    g.lineWidth = 3.2; g.lineJoin = 'round';
+    g.strokeStyle = gradient([[0, '#00f0ff'], [.5, '#ff2a85'], [1, '#ffb84d']], 0, 0, W, H); g.stroke();
+  } else if (kind === 'vicegold') {
+    polygon([[315, 946], [445, 946], [432, 994], [302, 994]]);
+    g.fillStyle = gradient([[0, '#ffe066'], [.5, '#f4a261'], [1, '#e76f51']], 0, 0, W, H); g.fill();
+    g.lineWidth = 3.5; g.strokeStyle = '#120a1e'; g.stroke();
+    polygon([[319, 950], [440, 950], [429, 990], [308, 990]]);
+    g.lineWidth = 1.2; g.strokeStyle = 'rgba(255,255,255,.45)'; g.stroke();
+  }
+  g.restore();
+}
+
+function drawMpcTemplate(g, kind, L) {
+  const polygon = points => {
+    g.beginPath();
+    points.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y));
+    g.closePath();
+  };
+  const stroke = (color0 = '#ff2e93', color1 = '#00e7f2') => {
+    const grad = g.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, color0); grad.addColorStop(1, color1);
+    return grad;
+  };
+  const rect = zone => mpcZone(zone);
+  g.save();
+  g.lineJoin = 'round';
+  if (kind === 'mpcframe') {
+    const title = rect(MPC_TEXT_ZONES.title), type = rect(MPC_TEXT_ZONES.typeline), rules = rect(MPC_TEXT_ZONES.rules_text);
+    g.lineWidth = 12; g.strokeStyle = '#120721'; g.strokeRect(12, 12, W - 24, H - 24);
+    g.lineWidth = 3; g.strokeStyle = stroke(); g.strokeRect(20, 20, W - 40, H - 40);
+    g.globalAlpha = .85; g.lineWidth = 5; g.strokeStyle = stroke();
+    g.beginPath(); g.moveTo(20, 165); g.lineTo(20, type.y - 12); g.moveTo(W - 20, 165); g.lineTo(W - 20, type.y - 12); g.stroke();
+    g.beginPath(); g.moveTo(36, type.y + type.h + 12); g.lineTo(36, rules.y + rules.h - 18); g.moveTo(W - 36, type.y + type.h + 12); g.lineTo(W - 36, rules.y + rules.h - 18); g.stroke();
+    const titleBand = [[title.x - 24, title.y - 23], [title.x + title.w + 38, title.y - 43], [title.x + title.w + 22, title.y + title.h + 21], [title.x - 30, title.y + title.h + 30]];
+    polygon(titleBand); g.fillStyle = '#170d2a'; g.fill(); g.lineWidth = 5; g.strokeStyle = stroke(); g.stroke();
+    const typeBand = [[type.x - 20, type.y - 9], [type.x + type.w + 19, type.y - 9], [type.x + type.w + 6, type.y + type.h + 11], [type.x - 30, type.y + type.h + 11]];
+    polygon(typeBand); g.fillStyle = '#170d2a'; g.fill(); g.lineWidth = 4; g.strokeStyle = stroke(); g.stroke();
+    const rulesPanel = [[rules.x - 17, rules.y - 12], [rules.x + rules.w + 18, rules.y - 12], [rules.x + rules.w - 3, rules.y + rules.h + 12], [rules.x - 9, rules.y + rules.h + 12]];
+    polygon(rulesPanel); g.fillStyle = 'rgba(18,7,33,.88)'; g.fill(); g.lineWidth = 3.5; g.strokeStyle = stroke(); g.stroke();
+    g.globalAlpha = 1; g.fillStyle = 'rgba(18,7,33,.94)'; g.fillRect(0, 996, W, 54);
+    g.lineWidth = 3; g.strokeStyle = stroke(); g.beginPath(); g.moveTo(0, 998); g.lineTo(W, 998); g.stroke();
+  } else if (kind === 'mpcsubtitle') {
+    const { x, y, w, h } = mpcZone(MPC_OVERLAY_ZONES.subtitle);
+    polygon([[x - 6, y + h * .22], [x + w + 9, y - h * .23], [x + w, y + h * 1.15], [x - 12, y + h * 1.36]]);
+    g.fillStyle = '#211333'; g.fill(); g.lineWidth = 3; g.strokeStyle = stroke('#00e7f2', '#ff2e93'); g.stroke();
+  } else if (kind === 'mpcstar') {
+    const { x, y, w, h } = L, cx = x + w / 2, cy = y + h / 2, outer = Math.min(w, h) * .44, inner = outer * .48;
+    g.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? inner : outer;
+      g[i ? 'lineTo' : 'moveTo'](cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+    }
+    g.closePath(); g.fillStyle = '#170d2a'; g.fill(); g.lineWidth = 3; g.strokeStyle = stroke(); g.stroke();
+  } else if (kind === 'mpcpt') {
+    const { x, y, w, h } = L;
+    polygon([[x + 8, y], [x + w, y], [x + w - 9, y + h], [x, y + h]]);
+    g.fillStyle = '#170d2a'; g.fill(); g.lineWidth = 4; g.strokeStyle = stroke('#00e7f2', '#ff2e93'); g.stroke();
+  } else if (kind === 'mpcgold') {
+    const { x, y, w, h } = L;
+    polygon([[x + 10, y], [x + w, y], [x + w - 11, y + h], [x, y + h]]);
+    const gold = g.createLinearGradient(x, y, x + w, y + h);
+    gold.addColorStop(0, '#f8c56a'); gold.addColorStop(.52, '#ef9861'); gold.addColorStop(1, '#d96b57');
+    g.fillStyle = gold; g.fill(); g.lineWidth = 3; g.strokeStyle = '#211333'; g.stroke();
+    g.beginPath(); g.moveTo(x + 12, y + 5); g.lineTo(x + w - 7, y + 5); g.lineTo(x + w - 16, y + h - 5); g.lineTo(x + 7, y + h - 5); g.closePath();
+    g.lineWidth = 1.2; g.strokeStyle = 'rgba(255,255,255,.55)'; g.stroke();
+  }
+  g.restore();
+}
+
 function drawLayer(g, L, o, measure) { // measure: only report how much taller a text box must get
   if (L.tintBg || L.tintInk || L.tintBd || L.tintKw || L.tintPip || L.tintEff) { L = { ...L }; if (L.tintEff) L.effColor = tintOf(o, L.tintEff); if (L.tintPip) { L.pipColor = tintOf(o, L.tintPip); if (L.pip === 'inherit') L.pip = 'glyph'; } if (L.tintBg) L.bgColor = tintOf(o, L.tintBg); if (L.tintInk) L.color = tintOf(o, L.tintInk); if (L.tintBd) L.bdColor = tintOf(o, L.tintBd); if (L.tintKw) L.kwColor = tintOf(o, L.tintKw); }
   // A planeswalker's loyalty and a battle's defense are printed in a shield, never as a bare number. The
@@ -1177,7 +1372,7 @@ function drawLayer(g, L, o, measure) { // measure: only report how much taller a
   let size = Math.max(4, +L.size || 30);
   // Smallest readable size for each kind of text (card units: 300 per inch, so 24 is about 6 pt, 20 about 5 pt),
   // like the smallest type on printed cards. Text that won't fit at this size gets a taller box or is narrowed.
-  const minSize = TEXT_FLOOR[L.src] || 16;
+  const minSize = Math.max(TEXT_FLOOR[L.src] || 16, +L.minSize || 0);
   size = Math.max(size, minSize);
   let grow = 0, squeeze = 1;
   const prev = { fam: curFam, lh: curLH, pip: curPip };
@@ -1355,7 +1550,9 @@ function drawLayer(g, L, o, measure) { // measure: only report how much taller a
     if (+L.bgOp > 0) { g.fillStyle = hexA(L.bgColor, +L.bgOp); g.fill(); }
     if (+L.bdW > 0) { g.lineWidth = +L.bdW; g.strokeStyle = L.bdColor; g.stroke(); }
   };
-  if (L.bg === 'strips' && kind === 'rich') {
+  if (typeof L.bg === 'string' && L.bg.startsWith('mpc')) drawMpcTemplate(g, L.bg, L);
+  else if (['viceframe', 'vicetitle', 'vicenickname', 'vicetype', 'vicerules', 'vicept', 'vicestar', 'vicegold'].includes(L.bg)) drawNeonCoastTemplate(g, L.bg);
+  else if (L.bg === 'strips' && kind === 'rich') {
     const boxes = [];
     drawRich(g, lay, size, bx + pad, by + pad, L.color, { align: L.align, w: avail, boxes, dry: true });
     boxes.forEach((b, i) => {
@@ -2652,7 +2849,7 @@ function reflowLayers(g, o) {
     if (C.src === 'credit' || C.src === 'illus') footerBoxes.push({ left: x0, right: x1, top: t, bottom: t + th });
     const top = +C.y - 6, bottom = +C.y + sz * 1.3 + pad * 2;
     for (const A of layers) {
-      if (A === C || FOOT_SRC.includes(A.src) || A.src === 'art' || +A.rot || A.vert) continue;
+      if (A === C || A.keep || FOOT_SRC.includes(A.src) || A.src === 'art' || +A.rot || A.vert) continue;
       if (A.src === 'custom' && (!String(A.text || '').trim() || +A.h >= 80)) continue; // backgrounds and frames
       const ah = +A.h > 0 ? +A.h : (+A.size || 30) * 1.3 + (+A.pad || 0) * 2;
       const aTop = +A.y, aBot = aTop + ah;

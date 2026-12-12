@@ -128,7 +128,7 @@ if (refDocs.length) { $('ref').hidden = false; refRender(); } else $('refCount')
 // it sits here, after every helper it names, so nothing is touched before it's initialised.
 window.__pf = {
   W, H, BLEED, SAFE,
-  fileBase, sfCacheable, refRanges, idb, cardCanvas, bleedSeam,
+  fileBase, sfCacheable, refRanges, idb, cardCanvas, bleedSeam, mpcCanvas,
   styles: () => STYLES.map(sty => ({ id: sty.id, preset: sty.preset || null, f: sty.f || {}, layers: styleLayers(sty) })),
   refDocs: () => refDocs,
   parseDeck: (...a) => parseDeck(...a),

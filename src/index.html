@@ -422,6 +422,7 @@
         <legend>Export</legend>
         <input type="checkbox" id="bleed" checked hidden>
         <span class="hint"><b>Save PNG</b> saves the card as it looks, cut to size. <b>Print-shop PNG</b> adds the ⅛″ bleed (art and backgrounds carried past the cut line, square corners) that print shops ask for.</span>
+        <span class="hint"><b>MPC PNG</b> exports an 816 × 1110 image with the 750 × 1050 card centered in the specified 33 × 30 px bleed.</span>
         <label class="inline"><input type="checkbox" id="round" checked> Round corners (preview and Save PNG)</label>
         <p class="hint" style="margin:0">Saves a 1500 × 2100 PNG: 2.5″ × 3.5″ at 600 dpi (1650 × 2250 with bleed). Load it into your print tool like any card image.</p>
       </fieldset>
@@ -461,6 +462,7 @@
         <button type="button" id="addNew" hidden>Add as a new card</button>
         <button type="button" id="save" title="Saves the card as it looks, cut to size, at the size you pick">Save PNG</button>
         <button type="button" id="saveBleed" title="800 dpi with ⅛″ of extra art around every edge and square corners: what online print shops ask for">Print-shop PNG (800 dpi + bleed)</button>
+        <button type="button" id="saveMpc" title="Exports an 816 × 1110 px PNG with the card centered in the MPC bleed canvas">MPC PNG (816 × 1110)</button>
         <button type="button" id="pickBleed2" title="Pick a card PNG you already saved and get the same image back with a ⅛″ bleed edge added">Add bleed to a saved PNG…</button>
         <label class="inline" for="exportDpi">Size
           <select id="exportDpi">
