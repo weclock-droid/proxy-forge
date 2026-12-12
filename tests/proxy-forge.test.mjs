@@ -1042,6 +1042,7 @@ describe('art library and style coverage', () => {
         backgrounds: style.layers.filter(item => item.bg?.startsWith('mpc')).map(item => item.bg),
         title: { x: name.x, y: name.y, w: name.w, h: name.h, size: name.size, rot: name.rot },
         costRotation: cost.rot,
+        subtitleAlignment: subtitle.align,
         subtitleRotation: subtitle.rot,
         type: { x: type.x, y: type.y, w: type.w, h: type.h },
         rules: { x: rules.x, y: rules.y, w: rules.w, h: rules.h, minSize: rules.minSize },
@@ -1055,6 +1056,7 @@ describe('art library and style coverage', () => {
     assert.ok(Math.abs(spec.title.w - 360) < .01 && Math.abs(spec.title.h - 58.8) < .01);
     assert.equal(spec.title.size, 44);
     assert.equal(spec.title.rot, -4.2);
+    assert.equal(spec.subtitleAlignment, 'left');
     assert.equal(spec.costRotation, -4.2);
     assert.equal(spec.subtitleRotation, -4.2);
     assert.ok(Math.abs(spec.type.x - 71.25) < .01 && Math.abs(spec.type.y - 614.25) < .01);
