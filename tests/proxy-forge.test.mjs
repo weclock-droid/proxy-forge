@@ -1040,7 +1040,7 @@ describe('art library and style coverage', () => {
       return {
         preset: style.preset,
         backgrounds: style.layers.filter(item => item.bg?.startsWith('mpc')).map(item => item.bg),
-        title: { x: name.x, y: name.y, w: name.w, h: name.h, rot: name.rot },
+        title: { x: name.x, y: name.y, w: name.w, h: name.h, size: name.size, rot: name.rot },
         costRotation: cost.rot,
         subtitleRotation: subtitle.rot,
         type: { x: type.x, y: type.y, w: type.w, h: type.h },
@@ -1053,6 +1053,7 @@ describe('art library and style coverage', () => {
     assert.deepEqual(spec.backgrounds, ['mpcframe', 'mpcsubtitle', 'mpcstar', 'mpcpt', 'mpcgold']);
     assert.ok(Math.abs(spec.title.x - 206.25) < .01 && Math.abs(spec.title.y - 75.6) < .01);
     assert.ok(Math.abs(spec.title.w - 360) < .01 && Math.abs(spec.title.h - 58.8) < .01);
+    assert.equal(spec.title.size, 44);
     assert.equal(spec.title.rot, -4.2);
     assert.equal(spec.costRotation, -4.2);
     assert.equal(spec.subtitleRotation, -4.2);

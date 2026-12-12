@@ -543,7 +543,7 @@ const PRESETS = {
       overlay('mpcstar', MPC_OVERLAY_ZONES.star),
       overlay('mpcpt', MPC_OVERLAY_ZONES.pt),
       overlay('mpcgold', MPC_OVERLAY_ZONES.gold),
-      { src: 'name', ...mpcZone(MPC_TEXT_ZONES.title), size: 32, minSize: 26, font: 'oswald', italic: true, upper: true, color: '#ffffff', align: 'left', fit: true, rot: -4.2, effect: 'shadow', effColor: '#ff2e93', effSize: 1 },
+      { src: 'name', ...mpcZone(MPC_TEXT_ZONES.title), size: 44, minSize: 26, font: 'oswald', italic: true, upper: true, color: '#ffffff', align: 'left', fit: true, rot: -4.2, effect: 'shadow', effColor: '#ff2e93', effSize: 1 },
       { src: 'cost', ...mpcZone(MPC_TEXT_ZONES.mana_cost), size: 32, align: 'right', rot: -4.2, pip: 'classic', color: '#ffffff', effect: 'none' },
       { src: 'realname', ...mpcZone(MPC_TEXT_ZONES.subtitle_nickname), size: 22, minSize: 20, font: 'plex', italic: true, color: '#e8d5ff', align: 'center', fit: true, rot: -4.2, effect: 'shadow' },
       { src: 'type', ...mpcZone(MPC_TEXT_ZONES.typeline), size: 26, font: 'plex', upper: true, color: '#ffffff', align: 'left', fit: true, effect: 'none' },
