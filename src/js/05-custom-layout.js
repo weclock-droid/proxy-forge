@@ -950,7 +950,7 @@ const PRESETS = {
     { src: 'type', x: 56, y: 664, w: 518, h: 50, pad: 0, keep: true, size: 25, font: 'oswald', upper: true, color: '#ffffff', align: 'left', vmid: true, fit: true, ls: 1.5, effect: 'shadow', effColor: '#000000', effSize: 1 },
     // 5. Rules box + text
     { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'vice-post-rules', effect: 'none' },
-    { src: 'rulesflavor', x: 62, y: 736, w: 626, h: 202, size: 25, font: 'plex', color: '#ffffff', lh: 1.25, bg: 'none', pad: 8, pip: 'classic', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
+    { src: 'rulesflavor', x: 62, y: 736, w: 626, h: 202, size: 30, font: 'plex', color: '#ffffff', lh: 1.25, bg: 'none', pad: 8, vmid: true, pip: 'classic', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
     // 6. Conditional P/T hexagon + text
     { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'vice-post-pt', effect: 'none' },
     { src: 'pt', x: 578, y: 922, w: 126, h: 60, pad: 0, size: 36, font: 'plex', color: '#ffffff', align: 'center', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.5 },
@@ -1897,7 +1897,7 @@ function drawViceCityTemplate(g, kind, L, o) {
     }
 
   } else if (kind === 'pt') {
-    if (!o || !String(o.pt || '').trim()) { g.restore(); return; }
+    if (!o || !String(o.pt || '').trim() || numberKind(o) !== 'pt') { g.restore(); return; }
     poly(d.points); g.fillStyle = d.fill; g.fill();
     g.strokeStyle = hGrad(578, 712, pal.ptStroke);
     g.lineWidth = d.bd; g.stroke();
@@ -2060,7 +2060,7 @@ function drawViceCityTemplate(g, kind, L, o) {
     }
 
   } else if (kind === 'wide-pt' || kind === 'post-pt') {
-    if (!o || !String(o.pt || '').trim()) { g.restore(); return; }
+    if (!o || !String(o.pt || '').trim() || numberKind(o) !== 'pt') { g.restore(); return; }
     const ppts = [[586, 922], [696, 922], [708, 952], [696, 982], [586, 982], [574, 952]];
     poly(ppts);
     g.fillStyle = '#160a24';
@@ -2141,21 +2141,43 @@ function drawViceCityTemplate(g, kind, L, o) {
         g.beginPath(); g.arc(stX, y, 2.2, 0, Math.PI * 2); g.fill();
         g.beginPath(); g.arc(stX + stW, y, 2.2, 0, Math.PI * 2); g.fill();
       }
-      // Inner sunset stamp artwork
-      const sg = g.createLinearGradient(0, stY + 7, 0, stY + stH - 7);
-      sg.addColorStop(0, pal.frameFill[0]);
-      sg.addColorStop(1, '#ffb84d');
-      g.fillStyle = sg;
+      // Inner stamp fill colored by card color identity (gradient for 2+ colors)
+      const STAMP_COL = { W: '#f3e5c0', U: '#1e88e5', B: '#4a2566', R: '#e53935', G: '#2e9e5b', C: '#8b95a8' };
+      const idSet = new Set();
+      if (o) {
+        for (const m of (o.cost || '').matchAll(/\{([^}]+)\}/g)) {
+          for (const p of m[1].toUpperCase().split('/')) if (/^[WUBRG]$/.test(p)) idSet.add(p);
+        }
+        const BASIC = { Plains: 'W', Island: 'U', Swamp: 'B', Mountain: 'R', Forest: 'G' };
+        for (const [t, c] of Object.entries(BASIC)) if ((o.type || '').split(/[^A-Za-z]+/).includes(t)) idSet.add(c);
+        for (const m of (o.rules || '').matchAll(/\{([^}]+)\}/g)) {
+          for (const p of m[1].toUpperCase().split('/')) if (/^[WUBRG]$/.test(p)) idSet.add(p);
+        }
+      }
+      let cols = ['W', 'U', 'B', 'R', 'G'].filter(c => idSet.has(c));
+      if (!cols.length && o && /any color/i.test(o.rules || '')) cols = ['W', 'U', 'B', 'R', 'G'];
+      if (!cols.length && o && /^[WUBRG]$/.test(o.color || '')) cols = [o.color];
+      if (!cols.length && o && (o.color || '') === 'M') cols = ['W', 'U', 'B', 'R', 'G'];
+      if (cols.length >= 2) {
+        const sg = g.createLinearGradient(stX + 7, stY + 7, stX + stW - 7, stY + stH - 7);
+        cols.forEach((c, i) => sg.addColorStop(i / (cols.length - 1), STAMP_COL[c]));
+        g.fillStyle = sg;
+      } else {
+        g.fillStyle = STAMP_COL[cols[0] || 'C'];
+      }
       g.fillRect(stX + 7, stY + 7, stW - 14, stH - 14);
-      // Tiny sun + "VI" inside stamp
-      g.fillStyle = '#fff8e8';
-      g.beginPath(); g.arc(stX + stW / 2, stY + 34, 10, 0, Math.PI * 2); g.fill();
+      // Bold centered "VI" inside stamp
       const sFam = (FONTS.oswald && FONTS.oswald.f) || 'sans-serif';
-      g.font = `700 13px ${sFam}`;
-      g.fillStyle = '#1a0c2e';
+      ensureFont(FONTS.oswald || { f: sFam, wt: 700 }, 'VI');
+      g.font = `700 36px ${sFam}`;
       g.textAlign = 'center';
       g.textBaseline = 'middle';
-      g.fillText('VI', stX + stW / 2, stY + 58);
+      g.lineJoin = 'round';
+      g.lineWidth = 4.5;
+      g.strokeStyle = '#1a0c2e';
+      g.strokeText('VI', stX + stW / 2, stY + stH / 2 + 1);
+      g.fillStyle = '#fff8e8';
+      g.fillText('VI', stX + stW / 2, stY + stH / 2 + 1);
       g.restore();
     }
 
