@@ -3951,6 +3951,98 @@ const PRESETS = {
     { src: 'pt', x: 590, y: 880, w: 120, size: 60, font: 'marker', color: '#ffffff', align: 'center', effect: 'shadow' },
     { src: 'credit', x: 40, y: 978, w: 600, size: 16, font: 'caveat', color: '#ffffff', effect: 'shadow' },
   ],
+  vicecity: () => [
+    // 1. Full-bleed art (drawn by renderCustom before layers)
+    // 2. Vice City frame (outer dark frame + crossed double borders + VI / GTA / R* logos)
+    { src: 'custom', text: ' ', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'vice-frame', effect: 'none' },
+    // 3. Rules box (semi-transparent, neon gradient border, side cyber accents)
+    { src: 'custom', text: ' ', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'vice-rules', effect: 'none' },
+    // 4. Type line bar (horizontal with slanted ends, neon gradient border)
+    { src: 'custom', text: ' ', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'vice-type', effect: 'none' },
+    // 5. Wanted star (right side of type line)
+    { src: 'custom', text: ' ', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'vice-star', effect: 'none' },
+    // 6. Title and conditional nickname bars (-8.0° slant)
+    { src: 'custom', text: ' ', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'vice-title', effect: 'none' },
+    { src: 'custom', text: ' ', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'vice-nick', effect: 'none' },
+    { src: 'name', x: 56, y: 128, w: 468, size: 36, font: 'oswald', upper: true, italic: false, color: '#ffe8be', align: 'left', rot: -8.0, fit: true, ls: 1, effect: 'shadow', effColor: '#000000', effSize: 1.5 },
+    // 7. Nickname text (-8.0° slant)
+    { src: 'realname', x: 58, y: 204, w: 222, size: 22, font: 'plex', upper: false, italic: true, color: '#ffffff', align: 'left', rot: -8.0, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1 },
+    // 8. Mana cost (top-right, classic pips)
+    { src: 'cost', x: 540, y: 58, w: 158, size: 36, align: 'right', pip: 'classic', effect: 'none' },
+    // 9. P/T box (bottom-right 6-sided hexagon, conditional on pt)
+    { src: 'custom', text: ' ', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'vice-pt', effect: 'none' },
+    { src: 'pt', x: 582, y: 941, w: 126, h: 60, size: 36, font: 'plex', color: '#ffffff', align: 'center', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.5 },
+    // 10. Gold badge (nameplate, bottom-center)
+    { src: 'custom', text: ' ', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'vice-gold', effect: 'none' },
+    // 11. Rules text (transparent, directly inside rules box)
+    { src: 'rulesflavor', x: 68, y: 692, w: 616, h: 264, size: 24, font: 'plex', color: '#ffffff', lh: 1.12, bg: 'none', pad: 2, pip: 'classic', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
+    // 12. Type text (on type bar, clear of 5-star Wanted meter, pinned with keep: true)
+    { src: 'type', x: 68, y: 615, w: 516, h: 57, pad: 0, keep: true, size: 28, font: 'oswald', upper: true, color: '#ffffff', align: 'left', vmid: true, fit: true, ls: 1.5, effect: 'shadow', effColor: '#000000', effSize: 1 },
+    // 13. Credit line (bottom-left)
+    { src: 'credit', x: 56, y: 986, w: 235, size: 13, font: 'plex', color: '#ffffff', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
+  ],
+  'vicecity-fullart': () => [
+    // Full-bleed character art — the art IS the card (character select screen style)
+    // Subtle vignette to ground text (drawn by renderCustom before layers)
+    { src: 'custom', text: ' ', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'vice-vignette', effect: 'none' },
+    // Character name — top center, large, clean white with strong shadow
+    { src: 'name', x: 60, y: 60, w: 630, size: 56, font: 'anton', upper: true, color: '#ffffff', align: 'center', fit: true, ls: 1.5, effect: 'shadow', effColor: '#000000', effSize: 3 },
+    // Mana cost — top right, small, neon pink outline
+    { src: 'cost', x: 580, y: 28, w: 140, size: 30, align: 'right', pip: 'outline', pipColor: '#ff2a85', effect: 'shadow', effColor: '#000000', effSize: 1.2 },
+    // Subtype / role — bottom left, smaller, cyan glow
+    { src: 'subtype', x: 60, y: 930, w: 350, size: 28, font: 'oswald', upper: true, color: '#00f0ff', align: 'left', fit: true, ls: 2, effect: 'shadow', effColor: '#000000', effSize: 2 },
+    // Type (before dash) — bottom left above subtype, orange
+    { src: 'typeleft', x: 60, y: 886, w: 400, size: 22, font: 'oswald', upper: true, color: '#ffb84d', align: 'left', fit: true, ls: 1.5, effect: 'shadow', effColor: '#000000', effSize: 1.5 },
+    // P/T — bottom right, compact, neon gradient box
+    { src: 'custom', text: ' ', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'vice-pt-fullart', effect: 'none' },
+    { src: 'pt', x: 590, y: 890, w: 120, h: 60, size: 42, font: 'anton', color: '#ffffff', align: 'center', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 2 },
+    // Credit — bottom left, tiny, gold
+    { src: 'credit', x: 40, y: 1010, w: 500, size: 12, font: 'plex', color: '#ffd84a', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
+  ],
+  'vicecity-wide': () => [
+    // 1. Matte backdrop + chamfered outer border + title & conditional nickname bars
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'vice-wide-bg', effect: 'none' },
+    // 2. 16:9 widescreen art window (670x377) + neon pinstripe frame
+    { src: 'art', x: 40, y: 146, w: 670, h: 377, bg: 'box', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'vice-wide-artframe', effect: 'none' },
+    // 3. Title, conditional nickname, and mana cost
+    { src: 'name', x: 58, y: 42, w: 484, h: 62, pad: 0, size: 36, font: 'oswald', upper: true, color: '#ffe8be', align: 'left', vmid: true, fit: true, ls: 1, effect: 'shadow', effColor: '#000000', effSize: 1.5 },
+    { src: 'realname', x: 60, y: 104, w: 320, h: 32, pad: 0, size: 18, font: 'plex', upper: false, italic: true, color: '#ffffff', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1 },
+    { src: 'cost', x: 546, y: 56, w: 150, pad: 0, size: 34, align: 'right', pip: 'classic', effect: 'none' },
+    // 4. Type bar + 5-star Wanted meter
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'vice-wide-type', effect: 'none' },
+    { src: 'type', x: 58, y: 540, w: 516, h: 54, pad: 0, keep: true, size: 27, font: 'oswald', upper: true, color: '#ffffff', align: 'left', vmid: true, fit: true, ls: 1.5, effect: 'shadow', effColor: '#000000', effSize: 1 },
+    // 5. Rules box + text
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'vice-wide-rules', effect: 'none' },
+    { src: 'rulesflavor', x: 64, y: 620, w: 622, h: 314, size: 25, font: 'plex', color: '#ffffff', lh: 1.25, bg: 'none', pad: 8, pip: 'classic', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
+    // 6. Conditional P/T hexagon + text
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'vice-wide-pt', effect: 'none' },
+    { src: 'pt', x: 578, y: 922, w: 126, h: 60, pad: 0, size: 36, font: 'plex', color: '#ffffff', align: 'center', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.5 },
+    // 7. Credit line
+    { src: 'credit', x: 48, y: 978, w: 480, size: 13, font: 'plex', color: '#ffffff', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
+  ],
+  'vicecity-postcard': () => [
+    // 1. Twilight backdrop + VISIT LEONIDA eyebrow + postage stamp + white postcard mat
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'vice-post-bg', effect: 'none' },
+    // 2. Photo inside white postcard mat (50, 170, 650, 470) + hairline & airmail stripes
+    { src: 'art', x: 50, y: 170, w: 650, h: 470, bg: 'box', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'vice-post-artframe', effect: 'none' },
+    // 3. Script title, conditional nickname pill, and mana cost
+    { src: 'name', x: 50, y: 52, w: 510, h: 72, pad: 0, size: 50, font: 'pacifico', upper: false, color: '#fff8e8', align: 'left', vmid: true, fit: true, effect: 'outline', effColor: '#1a0c2e', effSize: 1.6 },
+    { src: 'realname', x: 56, y: 126, w: 280, h: 26, pad: 0, size: 15, font: 'oswald', upper: true, color: '#f2dc9b', align: 'left', vmid: true, fit: true, ls: 1, effect: 'none' },
+    { src: 'cost', x: 546, y: 66, w: 150, pad: 0, size: 32, align: 'right', pip: 'classic', effect: 'none' },
+    // 4. Type bar + 5-star Wanted meter
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'vice-post-type', effect: 'none' },
+    { src: 'type', x: 56, y: 664, w: 518, h: 50, pad: 0, keep: true, size: 25, font: 'oswald', upper: true, color: '#ffffff', align: 'left', vmid: true, fit: true, ls: 1.5, effect: 'shadow', effColor: '#000000', effSize: 1 },
+    // 5. Rules box + text
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'vice-post-rules', effect: 'none' },
+    { src: 'rulesflavor', x: 62, y: 736, w: 626, h: 202, size: 25, font: 'plex', color: '#ffffff', lh: 1.25, bg: 'none', pad: 8, pip: 'classic', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
+    // 6. Conditional P/T hexagon + text
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'vice-post-pt', effect: 'none' },
+    { src: 'pt', x: 578, y: 922, w: 126, h: 60, pad: 0, size: 36, font: 'plex', color: '#ffffff', align: 'center', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.5 },
+    // 7. Credit line
+    { src: 'credit', x: 48, y: 978, w: 480, size: 13, font: 'plex', color: '#ffffff', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
+  ],
 };
 const newLid = () => 'l' + Math.random().toString(36).slice(2, 9);
 const hexA = (hex, a) => { const n = parseInt((hex || '#000000').slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; };
@@ -4202,6 +4294,666 @@ function tintOf(o, kind) {
   if (kind === 'paper') return STRIP_PAPER[col] || STRIP_PAPER.C;
   if (kind === 'paperInk') return lum(STRIP_PAPER[col] || STRIP_PAPER.C) > .55 ? '#1b1714' : '#efe6d2'; // dark words on a pale strip, cream on a dark one
   return kind === 'pale' ? mix(.62, [232, 228, 218]) : kind === 'deep' ? mix(.45, [16, 14, 12]) : c;
+}
+
+const VICE_CITY = {
+  // Normalized to 750x1050 matching 001_Lucia_Caminos_Laurine_GTA6.jpg
+  frame: { points: [[38, 148], [722, 24], [690, 615], [46, 615]], glow: '#ff3e8a', color: '#160e26' },
+  artWindow: { points: [[178, 28], [690, 130], [646, 616], [108, 616]] },
+  artCutout: { points: [[178, 28], [690, 130], [646, 800], [100, 780]] },
+  title: { points: [[46, 159], [544, 89], [532, 152], [34, 222]], grad: ['#ff3e8a', '#e8488a'], bd: 5, fill: '#160a24' },
+  nick: { points: [[46, 222], [292, 187], [282, 222], [44, 256]], grad: ['#d14b8f', '#d14b8f'], bd: 3, fill: '#1a0d2b' },
+  type: { points: [[54, 615], [714, 615], [696, 672], [36, 672]], grad: ['#ff3b9a', '#8b3dff', '#35e0ff'], bd: 5, fill: '#140922' },
+  rules: { points: [[52, 672], [696, 672], [690, 942], [590, 942], [578, 971], [52, 971]], grad: ['#ff3b9a', '#a838ff', '#35e0ff'], bd: 4.5, fill: '#140b24', op: 0.86 },
+  pt: { points: [[590, 942], [700, 942], [712, 971], [700, 1000], [590, 1000], [578, 971]], grad: ['#ff3b9a', '#35e0ff'], bd: 4.5, fill: '#160a24' },
+  gold: { points: [[322, 954], [444, 954], [431, 998], [309, 998]], grad: ['#f8df7c', '#d8a63c', '#b88222'], bd: 3.5, stroke: '#120820' },
+  star: {
+    points: (() => {
+      const cx = 668, cy = 643, ro = 17, ri = 7, pts = [];
+      for (let i = 0; i < 10; i++) {
+        const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 === 0 ? ro : ri;
+        pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+      }
+      return pts;
+    })(),
+    grad: ['#ff3b9a', '#35e0ff'], bd: 3, fill: '#140922',
+  },
+};
+
+const VICE_PALETTES = {
+  R: {
+    frameFill: ['#a83b74', '#713270', '#3b2d62', '#2b1e4a'],
+    frameStroke: ['#ff3e8a', '#d9387e'],
+    artStroke: '#f2dc9b',
+    titleStroke: ['#ff3e8a', '#e8488a'],
+    nickStroke: '#d14b8f',
+    typeStroke: ['#ff3b9a', '#8b3dff', '#35e0ff'],
+    rulesStroke: ['#ff3b9a', '#a838ff', '#35e0ff'],
+    leftAccent: '#ff3b9a',
+    rightAccent: '#35e0ff',
+    ptStroke: ['#ff3b9a', '#35e0ff'],
+  },
+  B: {
+    frameFill: ['#7a3366', '#3d285c', '#22385c', '#182442'],
+    frameStroke: ['#ff8c42', '#e8488a', '#35e0ff'],
+    artStroke: ['#7be8dc', '#f2dc9b'],
+    titleStroke: ['#35e0ff', '#ff8c42'],
+    nickStroke: '#35e0ff',
+    typeStroke: ['#35e0ff', '#7b5cff', '#ff8c42'],
+    rulesStroke: ['#35e0ff', '#a838ff', '#ff8c42'],
+    leftAccent: '#35e0ff',
+    rightAccent: '#ff8c42',
+    ptStroke: ['#35e0ff', '#ff8c42'],
+  },
+  M: {
+    frameFill: ['#324a78', '#5c2d78', '#8c2e6b', '#4d1f47'],
+    frameStroke: ['#ff3e8a', '#ff9e3b', '#35e0ff'],
+    artStroke: ['#ffd27d', '#7be8dc'],
+    titleStroke: ['#ff3e8a', '#ff9e3b', '#35e0ff'],
+    nickStroke: '#ff9e3b',
+    typeStroke: ['#ff3e8a', '#ff9e3b', '#35e0ff'],
+    rulesStroke: ['#ff3e8a', '#ff9e3b', '#35e0ff'],
+    leftAccent: '#ff3e8a',
+    rightAccent: '#35e0ff',
+    ptStroke: ['#ff9e3b', '#35e0ff'],
+  },
+  A: {
+    frameFill: ['#8f5b28', '#5e3c2c', '#293e4c', '#1b2638'],
+    frameStroke: ['#ffd25a', '#f59e3b', '#2ee6d6'],
+    artStroke: '#f8df7c',
+    titleStroke: ['#ffd25a', '#f59e3b'],
+    nickStroke: '#e8b84a',
+    typeStroke: ['#ffd25a', '#f59e3b', '#2ee6d6'],
+    rulesStroke: ['#ffd25a', '#e88b35', '#2ee6d6'],
+    leftAccent: '#ffd25a',
+    rightAccent: '#2ee6d6',
+    ptStroke: ['#ffd25a', '#2ee6d6'],
+  },
+  W: {
+    frameFill: ['#b8875a', '#8c5a7a', '#523c6e', '#32244a'],
+    frameStroke: ['#fff0b3', '#ff7eb6', '#66e6ff'],
+    artStroke: '#fff3c4',
+    titleStroke: ['#fff0b3', '#ff7eb6'],
+    nickStroke: '#f5d487',
+    typeStroke: ['#fff0b3', '#ff7eb6', '#66e6ff'],
+    rulesStroke: ['#fff0b3', '#ff7eb6', '#66e6ff'],
+    leftAccent: '#fff0b3',
+    rightAccent: '#66e6ff',
+    ptStroke: ['#fff0b3', '#66e6ff'],
+  },
+  U: {
+    frameFill: ['#2563a8', '#1e4280', '#1c2b66', '#141c47'],
+    frameStroke: ['#00e5ff', '#3b82f6', '#a855f7'],
+    artStroke: '#9beeff',
+    titleStroke: ['#00e5ff', '#60a5fa'],
+    nickStroke: '#38bdf8',
+    typeStroke: ['#00e5ff', '#3b82f6', '#a855f7'],
+    rulesStroke: ['#00e5ff', '#3b82f6', '#a855f7'],
+    leftAccent: '#00e5ff',
+    rightAccent: '#a855f7',
+    ptStroke: ['#00e5ff', '#a855f7'],
+  },
+  G: {
+    frameFill: ['#1e6b5a', '#1d4f54', '#1a384c', '#132638'],
+    frameStroke: ['#2bff88', '#00e5c3', '#ffb84d'],
+    artStroke: '#b7f7c9',
+    titleStroke: ['#2bff88', '#ffb84d'],
+    nickStroke: '#2bff88',
+    typeStroke: ['#2bff88', '#00e5c3', '#ffb84d'],
+    rulesStroke: ['#2bff88', '#00e5c3', '#ffb84d'],
+    leftAccent: '#2bff88',
+    rightAccent: '#ffb84d',
+    ptStroke: ['#2bff88', '#ffb84d'],
+  },
+};
+VICE_PALETTES.L = VICE_PALETTES.A;
+VICE_PALETTES.C = VICE_PALETTES.A;
+const vicePalette = o => VICE_PALETTES[o ? cardColor(o) : 'R'] || VICE_PALETTES.R;
+
+function drawViceWantedStars(g, o, cy) {
+  const r = String((o && o.rarity) || '').toUpperCase();
+  const litCount = r === 'M' ? 5 : r === 'R' ? 3 : r === 'U' ? 2 : r === 'C' ? 1 : 0;
+  const xs = [602, 622, 642, 662, 682];
+  const ro = 9.5, ri = 4.2;
+  const starPath = (cx) => {
+    g.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const a = -Math.PI / 2 + i * Math.PI / 5, rad = i % 2 === 0 ? ro : ri;
+      if (i === 0) g.moveTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
+      else g.lineTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
+    }
+    g.closePath();
+  };
+  const litGrad = g.createLinearGradient(0, cy - ro, 0, cy + ro);
+  litGrad.addColorStop(0, '#fff099');
+  litGrad.addColorStop(0.5, '#f5b727');
+  litGrad.addColorStop(1, '#d98218');
+  const glowColor = r === 'M' ? '#ff3b9a' : '#35e0ff';
+
+  xs.forEach((cx, idx) => {
+    const lit = idx < litCount;
+    if (lit) {
+      g.save();
+      g.shadowColor = glowColor;
+      g.shadowBlur = 7;
+      starPath(cx);
+      g.fillStyle = litGrad;
+      g.fill();
+      g.restore();
+      starPath(cx);
+      g.strokeStyle = '#140922';
+      g.lineWidth = 1.8;
+      g.lineJoin = 'round';
+      g.stroke();
+    } else {
+      starPath(cx);
+      g.fillStyle = 'rgba(20, 9, 34, 0.65)';
+      g.fill();
+      g.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+      g.lineWidth = 1.4;
+      g.lineJoin = 'round';
+      g.stroke();
+    }
+  });
+}
+
+function drawViceCityTemplate(g, kind, L, o) {
+  const d = VICE_CITY[kind]; if (!d && !kind.startsWith('wide-') && !kind.startsWith('post-')) return;
+  const pal = vicePalette(o);
+  const poly = (pts) => { g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]); g.closePath(); };
+  const applyGrad = (pts, colors, stops) => {
+    const xmin = Math.min(...pts.map(p => p[0])), ymin = Math.min(...pts.map(p => p[1]));
+    const xmax = Math.max(...pts.map(p => p[0])), ymax = Math.max(...pts.map(p => p[1]));
+    const gr = g.createLinearGradient(xmin, ymin, xmax, ymax);
+    const offsets = stops ?? colors.map((_, i) => i / (colors.length - 1));
+    colors.forEach((c, i) => gr.addColorStop(offsets[i], c));
+    return gr;
+  };
+  const hGrad = (x0, x1, colors, stops) => {
+    const gr = g.createLinearGradient(x0, 0, x1, 0);
+    const offsets = stops ?? colors.map((_, i) => i / (colors.length - 1));
+    colors.forEach((c, i) => gr.addColorStop(offsets[i], c));
+    return gr;
+  };
+
+  g.save();
+
+  if (kind === 'vignette') {
+    const grad = g.createRadialGradient(W/2, H/2, 0, W/2, H/2, Math.max(W, H)*0.7);
+    grad.addColorStop(0, 'rgba(0,0,0,0)');
+    grad.addColorStop(0.55, 'rgba(0,0,0,0)');
+    grad.addColorStop(1, 'rgba(0,0,0,0.45)');
+    g.fillStyle = grad; g.fillRect(0, 0, W, H);
+    const bot = g.createLinearGradient(0, H*0.7, 0, H);
+    bot.addColorStop(0, 'rgba(0,0,0,0)');
+    bot.addColorStop(1, 'rgba(0,0,0,0.35)');
+    g.fillStyle = bot; g.fillRect(0, H*0.7, W, H*0.3);
+  } else if (kind === 'frame-minimal') {
+    g.strokeStyle = applyGrad(d.points, ['#ff2a85', '#ff6b4a', '#ffb84d', '#00f0ff']);
+    g.lineWidth = 4; g.shadowColor = d.glow; g.shadowBlur = 16;
+    poly(d.points); g.stroke();
+    g.globalAlpha = 0.6; g.lineWidth = 2; g.shadowBlur = 0;
+    g.strokeStyle = '#ff2a85'; g.beginPath(); g.moveTo(20, 20); g.lineTo(60, 20); g.moveTo(20, 20); g.lineTo(20, 60); g.stroke();
+    g.strokeStyle = '#00f0ff'; g.beginPath(); g.moveTo(730, 20); g.lineTo(690, 20); g.moveTo(730, 20); g.lineTo(730, 60); g.stroke();
+    g.strokeStyle = '#ffb84d'; g.beginPath(); g.moveTo(20, 1030); g.lineTo(60, 1030); g.moveTo(20, 1030); g.lineTo(20, 990); g.stroke();
+    g.strokeStyle = '#ff6b4a'; g.beginPath(); g.moveTo(730, 1030); g.lineTo(690, 1030); g.moveTo(730, 1030); g.lineTo(730, 990); g.stroke();
+    g.globalAlpha = 1;
+  } else if (kind === 'frame') {
+    // 1. Full-bleed dark outer frame with central art cutout (extends into top of translucent rules box)
+    g.fillStyle = '#160e26';
+    g.beginPath();
+    g.rect(-BLEED, -BLEED, W + BLEED * 2, H + BLEED * 2);
+    const cut = VICE_CITY.artCutout.points;
+    g.moveTo(cut[0][0], cut[0][1]);
+    for (let i = 1; i < cut.length; i++) g.lineTo(cut[i][0], cut[i][1]);
+    g.closePath();
+    g.fill('evenodd');
+
+    // 2. Full outer-frame twilight purple-to-magenta gradient (left wedge, top-right header, right strip)
+    const aw = VICE_CITY.artWindow.points;
+    g.beginPath();
+    g.moveTo(d.points[0][0], d.points[0][1]);
+    for (let i = 1; i < d.points.length; i++) g.lineTo(d.points[i][0], d.points[i][1]);
+    g.closePath();
+    g.moveTo(aw[0][0], aw[0][1]);
+    for (let i = 1; i < aw.length; i++) g.lineTo(aw[i][0], aw[i][1]);
+    g.closePath();
+    const frameFillGrad = g.createLinearGradient(722, 24, 46, 615);
+    [0, 0.38, 0.70, 1].forEach((stop, i) => frameFillGrad.addColorStop(stop, pal.frameFill[i]));
+    g.fillStyle = frameFillGrad;
+    g.fill('evenodd');
+
+    // 3. Outer up-right neon frame polygon
+    poly(d.points);
+    g.strokeStyle = applyGrad(d.points, pal.frameStroke);
+    g.lineWidth = 5;
+    g.lineJoin = 'miter';
+    g.stroke();
+
+    // 4. Inner down-right art-window border + faint lower continuation behind rules box
+    const artStroke = Array.isArray(pal.artStroke) ? hGrad(108, 690, pal.artStroke) : pal.artStroke;
+    g.save();
+    g.globalAlpha = 0.25;
+    g.strokeStyle = artStroke;
+    g.lineWidth = 4;
+    g.beginPath();
+    g.moveTo(aw[2][0], aw[2][1]);
+    g.lineTo(634, 792);
+    g.lineTo(96, 772);
+    g.lineTo(aw[3][0], aw[3][1]);
+    g.stroke();
+    g.restore();
+
+    poly(aw);
+    g.strokeStyle = artStroke;
+    g.lineWidth = 5;
+    g.lineJoin = 'miter';
+    g.stroke();
+
+    // 5. Top-left VI emblem (x: 38..140, y: 34..108)
+    g.save();
+    const viGrad = g.createLinearGradient(0, 34, 0, 108);
+    viGrad.addColorStop(0, '#c837ab');
+    viGrad.addColorStop(0.5, '#ff5e7e');
+    viGrad.addColorStop(1, '#ffb347');
+    g.fillStyle = viGrad;
+    g.strokeStyle = '#f3d9a4';
+    g.lineWidth = 1.6;
+    g.lineJoin = 'round';
+    // Geometric V
+    g.beginPath();
+    g.moveTo(38, 34); g.lineTo(64, 34); g.lineTo(80, 80); g.lineTo(96, 34); g.lineTo(122, 34);
+    g.lineTo(91, 108); g.lineTo(69, 108); g.closePath();
+    g.fill(); g.stroke();
+    // Geometric I
+    g.beginPath();
+    g.moveTo(124, 34); g.lineTo(142, 34); g.lineTo(142, 108); g.lineTo(124, 108); g.closePath();
+    g.fill(); g.stroke();
+    g.restore();
+
+  } else if (kind === 'title') {
+    g.save();
+    g.shadowColor = 'rgba(0, 0, 0, 0.55)';
+    g.shadowBlur = 12;
+    g.shadowOffsetY = 4;
+    poly(d.points); g.fillStyle = d.fill; g.fill();
+    g.restore();
+    poly(d.points);
+    g.strokeStyle = applyGrad(d.points, pal.titleStroke);
+    g.lineWidth = d.bd;
+    g.stroke();
+
+  } else if (kind === 'nick') {
+    if (!o || !(o.realName || '').trim()) { g.restore(); return; }
+    poly(d.points); g.fillStyle = d.fill; g.fill();
+    g.strokeStyle = pal.nickStroke; g.lineWidth = d.bd; g.stroke();
+
+  } else if (kind === 'type') {
+    poly(d.points); g.fillStyle = d.fill; g.fill();
+    g.strokeStyle = hGrad(36, 714, pal.typeStroke, [0, 0.55, 1]);
+    g.lineWidth = d.bd; g.stroke();
+
+  } else if (kind === 'rules') {
+    // Main semi-transparent rules box (notched for P/T hexagon only when pt is present)
+    const hasPt = !!(o && String(o.pt || '').trim());
+    const rulesPts = hasPt ? d.points : [[52, 672], [696, 672], [690, 971], [52, 971]];
+    poly(rulesPts);
+    g.fillStyle = 'rgba(20, 11, 36, 0.86)';
+    g.fill();
+    g.strokeStyle = hGrad(52, 696, pal.rulesStroke, [0, 0.5, 1]);
+    g.lineWidth = d.bd;
+    g.stroke();
+
+    // Left outside accent fin + two diagonal slash bars
+    g.fillStyle = pal.leftAccent;
+    poly([[36, 706], [50, 686], [50, 766], [36, 746]]);
+    g.fill();
+    poly([[36, 776], [50, 782], [50, 796], [36, 790]]);
+    g.fill();
+    poly([[36, 800], [50, 806], [50, 820], [36, 814]]);
+    g.fill();
+
+    // Right outside speed-louvers (4 stacked angled bars)
+    g.fillStyle = pal.rightAccent;
+    for (let i = 0; i < 4; i++) {
+      const y0 = 812 + i * 32;
+      poly([[696, y0], [712, y0 - 8], [712, y0 + 10], [696, y0 + 18]]);
+      g.fill();
+    }
+
+  } else if (kind === 'pt') {
+    if (!o || !String(o.pt || '').trim()) { g.restore(); return; }
+    poly(d.points); g.fillStyle = d.fill; g.fill();
+    g.strokeStyle = hGrad(578, 712, pal.ptStroke);
+    g.lineWidth = d.bd; g.stroke();
+
+  } else if (kind === 'gold') {
+    poly(d.points);
+    g.fillStyle = applyGrad(d.points, d.grad, [0, 0.5, 1]);
+    g.fill();
+    g.strokeStyle = d.stroke;
+    g.lineWidth = d.bd;
+    g.stroke();
+
+    // Thin white inner top bevel
+    g.save();
+    g.globalAlpha = 0.45;
+    g.strokeStyle = '#ffffff';
+    g.lineWidth = 1.2;
+    g.beginPath();
+    g.moveTo(324, 958);
+    g.lineTo(439, 958);
+    g.stroke();
+    g.restore();
+
+    // Short uppercase character name centered inside the gold nameplate
+    const plateName = ((o && o.name) || '').trim().split(/[\s,]+/)[0].toUpperCase();
+    if (plateName) {
+      g.save();
+      const plateFam = (FONTS.oswald && FONTS.oswald.f) || (FONTS.anton && FONTS.anton.f) || 'sans-serif';
+      ensureFont(FONTS.oswald || { f: plateFam, wt: 600 }, plateName);
+      let fs = 24;
+      g.font = `italic 700 ${fs}px ${plateFam}`;
+      while (fs > 12 && g.measureText(plateName).width > 104) {
+        fs -= 1;
+        g.font = `italic 700 ${fs}px ${plateFam}`;
+      }
+      g.fillStyle = '#1a0d26';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText(plateName, 376, 976);
+      g.restore();
+    }
+
+  } else if (kind === 'star') {
+    drawViceWantedStars(g, o, 643);
+
+  } else if (kind === 'wide-bg') {
+    // Full-bleed dark gradient backdrop
+    const bg = g.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#1a0f2e');
+    bg.addColorStop(0.5, '#120920');
+    bg.addColorStop(1, '#170c29');
+    g.fillStyle = bg;
+    g.fillRect(-BLEED, -BLEED, W + BLEED * 2, H + BLEED * 2);
+
+    // Subtle diagonal twilight panel fill + faint synthwave scanlines
+    g.save();
+    g.globalAlpha = 0.28;
+    const pan = g.createLinearGradient(726, 24, 24, 1026);
+    [0, 0.38, 0.70, 1].forEach((stop, i) => pan.addColorStop(stop, pal.frameFill[i]));
+    g.fillStyle = pan;
+    g.fillRect(24, 24, 702, 1002);
+    g.restore();
+
+    g.save();
+    g.fillStyle = 'rgba(255, 255, 255, 0.03)';
+    for (let y = 26; y < 1026; y += 6) g.fillRect(24, y, 702, 1);
+    g.restore();
+
+    // Sleek chamfered outer border
+    const outer = [[40, 24], [710, 24], [726, 40], [726, 1010], [710, 1026], [40, 1026], [24, 1010], [24, 40]];
+    poly(outer);
+    g.strokeStyle = applyGrad(outer, pal.frameStroke);
+    g.lineWidth = 3;
+    g.stroke();
+
+    // Header title bar
+    const hdr = [[48, 42], [710, 42], [702, 104], [40, 104]];
+    poly(hdr);
+    g.fillStyle = '#140922';
+    g.fill();
+    g.strokeStyle = hGrad(40, 710, pal.titleStroke);
+    g.lineWidth = 3.5;
+    g.stroke();
+
+    // Conditional nickname bar directly underneath
+    if (o && (o.realName || '').trim()) {
+      const nbar = [[52, 104], [396, 104], [388, 136], [46, 136]];
+      poly(nbar);
+      g.fillStyle = '#1a0d2b';
+      g.fill();
+      g.strokeStyle = pal.nickStroke;
+      g.lineWidth = 2.5;
+      g.stroke();
+    }
+
+  } else if (kind === 'wide-artframe') {
+    // 16:9 widescreen art frame (40, 146, 670, 377)
+    g.save();
+    g.shadowColor = pal.leftAccent;
+    g.shadowBlur = 10;
+    g.strokeStyle = hGrad(40, 710, pal.frameStroke);
+    g.lineWidth = 4;
+    g.strokeRect(40, 146, 670, 377);
+    g.restore();
+
+    // Thin inner pinstripe
+    const artStroke = Array.isArray(pal.artStroke) ? hGrad(44, 706, pal.artStroke) : pal.artStroke;
+    g.strokeStyle = artStroke;
+    g.lineWidth = 1.5;
+    g.strokeRect(44, 150, 662, 369);
+
+    // Corner accent ticks
+    const tick = 16;
+    g.lineWidth = 3;
+    g.strokeStyle = pal.leftAccent;
+    g.beginPath();
+    g.moveTo(35, 141 + tick); g.lineTo(35, 141); g.lineTo(35 + tick, 141);
+    g.moveTo(35, 528 - tick); g.lineTo(35, 528); g.lineTo(35 + tick, 528);
+    g.stroke();
+    g.strokeStyle = pal.rightAccent;
+    g.beginPath();
+    g.moveTo(715 - tick, 141); g.lineTo(715, 141); g.lineTo(715, 141 + tick);
+    g.moveTo(715 - tick, 528); g.lineTo(715, 528); g.lineTo(715, 528 - tick);
+    g.stroke();
+
+  } else if (kind === 'wide-type') {
+    const tbar = [[48, 540], [710, 540], [702, 594], [40, 594]];
+    poly(tbar);
+    g.fillStyle = '#140922';
+    g.fill();
+    g.strokeStyle = hGrad(40, 710, pal.typeStroke, [0, 0.55, 1]);
+    g.lineWidth = 4;
+    g.stroke();
+    drawViceWantedStars(g, o, 567);
+
+  } else if (kind === 'wide-rules') {
+    const hasPt = !!(o && String(o.pt || '').trim());
+    const rpts = hasPt
+      ? [[46, 602], [704, 602], [704, 922], [586, 922], [574, 954], [46, 954]]
+      : [[46, 602], [704, 602], [704, 954], [46, 954]];
+    poly(rpts);
+    g.fillStyle = 'rgba(20, 11, 36, 0.90)';
+    g.fill();
+    g.strokeStyle = hGrad(46, 704, pal.rulesStroke, [0, 0.5, 1]);
+    g.lineWidth = 3.5;
+    g.stroke();
+
+    // Left & right speed-slash accents
+    g.fillStyle = pal.leftAccent;
+    for (let i = 0; i < 3; i++) {
+      const y0 = 640 + i * 26;
+      poly([[34, y0], [44, y0 - 6], [44, y0 + 10], [34, y0 + 16]]);
+      g.fill();
+    }
+    g.fillStyle = pal.rightAccent;
+    for (let i = 0; i < 3; i++) {
+      const y0 = 810 + i * 26;
+      poly([[706, y0], [716, y0 - 6], [716, y0 + 10], [706, y0 + 16]]);
+      g.fill();
+    }
+
+  } else if (kind === 'wide-pt' || kind === 'post-pt') {
+    if (!o || !String(o.pt || '').trim()) { g.restore(); return; }
+    const ppts = [[586, 922], [696, 922], [708, 952], [696, 982], [586, 982], [574, 952]];
+    poly(ppts);
+    g.fillStyle = '#160a24';
+    g.fill();
+    g.strokeStyle = hGrad(574, 708, pal.ptStroke);
+    g.lineWidth = 4;
+    g.stroke();
+
+  } else if (kind === 'post-bg') {
+    // Twilight / sunset backdrop
+    const bg = g.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#1c1030');
+    bg.addColorStop(0.55, '#140b24');
+    bg.addColorStop(1, '#190e2b');
+    g.fillStyle = bg;
+    g.fillRect(-BLEED, -BLEED, W + BLEED * 2, H + BLEED * 2);
+
+    g.save();
+    g.globalAlpha = 0.42;
+    const wash = g.createLinearGradient(726, 24, 24, 1026);
+    [0, 0.38, 0.70, 1].forEach((stop, i) => wash.addColorStop(stop, pal.frameFill[i]));
+    g.fillStyle = wash;
+    g.fillRect(24, 24, 702, 1002);
+    g.restore();
+
+    // Outer neon border
+    g.beginPath();
+    g.roundRect(24, 24, 702, 1002, 12);
+    g.strokeStyle = hGrad(24, 726, pal.frameStroke);
+    g.lineWidth = 3;
+    g.stroke();
+
+    // Top-left "VISIT LEONIDA" eyebrow + 8-ray sunburst
+    g.save();
+    g.strokeStyle = '#f2dc9b';
+    g.fillStyle = '#f2dc9b';
+    g.lineWidth = 1.6;
+    const sx = 54, sy = 44;
+    g.beginPath(); g.arc(sx, sy, 3.2, 0, Math.PI * 2); g.fill();
+    for (let i = 0; i < 8; i++) {
+      const a = i * Math.PI / 4;
+      g.beginPath();
+      g.moveTo(sx + Math.cos(a) * 5, sy + Math.sin(a) * 5);
+      g.lineTo(sx + Math.cos(a) * 8.2, sy + Math.sin(a) * 8.2);
+      g.stroke();
+    }
+    const ebFam = (FONTS.oswald && FONTS.oswald.f) || 'sans-serif';
+    ensureFont(FONTS.oswald || { f: ebFam, wt: 600 }, 'VISIT LEONIDA');
+    g.font = `700 13px ${ebFam}`;
+    g.textAlign = 'left';
+    g.textBaseline = 'middle';
+    g.fillText('VISIT  LEONIDA', 68, 44);
+    g.restore();
+
+    // Top-right vintage perforated postage stamp + wavy postmark (only when mana cost is empty)
+    if (!o || !(o.cost || '').trim()) {
+      g.save();
+      const stX = 626, stY = 36, stW = 78, stH = 82;
+      // Wavy postmark cancellation lines extending left
+      g.strokeStyle = 'rgba(242, 220, 155, 0.45)';
+      g.lineWidth = 1.6;
+      for (let i = 0; i < 3; i++) {
+        const wy = 56 + i * 16;
+        g.beginPath();
+        g.moveTo(564, wy);
+        g.bezierCurveTo(582, wy - 6, 598, wy + 6, 622, wy);
+        g.stroke();
+      }
+      // Stamp cream body + scalloped/perforated edge dots
+      g.fillStyle = '#faf5ea';
+      g.fillRect(stX, stY, stW, stH);
+      g.fillStyle = '#1c1030';
+      for (let x = stX + 4; x < stX + stW; x += 8) {
+        g.beginPath(); g.arc(x, stY, 2.2, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.arc(x, stY + stH, 2.2, 0, Math.PI * 2); g.fill();
+      }
+      for (let y = stY + 4; y < stY + stH; y += 8) {
+        g.beginPath(); g.arc(stX, y, 2.2, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.arc(stX + stW, y, 2.2, 0, Math.PI * 2); g.fill();
+      }
+      // Inner sunset stamp artwork
+      const sg = g.createLinearGradient(0, stY + 7, 0, stY + stH - 7);
+      sg.addColorStop(0, pal.frameFill[0]);
+      sg.addColorStop(1, '#ffb84d');
+      g.fillStyle = sg;
+      g.fillRect(stX + 7, stY + 7, stW - 14, stH - 14);
+      // Tiny sun + "VI" inside stamp
+      g.fillStyle = '#fff8e8';
+      g.beginPath(); g.arc(stX + stW / 2, stY + 34, 10, 0, Math.PI * 2); g.fill();
+      const sFam = (FONTS.oswald && FONTS.oswald.f) || 'sans-serif';
+      g.font = `700 13px ${sFam}`;
+      g.fillStyle = '#1a0c2e';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText('VI', stX + stW / 2, stY + 58);
+      g.restore();
+    }
+
+    // Conditional Godzilla nickname pill
+    if (o && (o.realName || '').trim()) {
+      const nbar = [[52, 126], [344, 126], [338, 152], [46, 152]];
+      poly(nbar);
+      g.fillStyle = '#1a0d2b';
+      g.fill();
+      g.strokeStyle = pal.nickStroke;
+      g.lineWidth = 2;
+      g.stroke();
+    }
+
+    // Crisp white vintage postcard mat
+    g.save();
+    g.shadowColor = 'rgba(0, 0, 0, 0.45)';
+    g.shadowBlur = 14;
+    g.shadowOffsetY = 5;
+    g.fillStyle = '#faf5ea';
+    g.fillRect(38, 158, 674, 494);
+    g.restore();
+
+  } else if (kind === 'post-artframe') {
+    g.strokeStyle = 'rgba(20, 11, 36, 0.25)';
+    g.lineWidth = 1.5;
+    g.strokeRect(50, 170, 650, 470);
+
+    // Vintage airmail stripe accents along bottom-right corner of white mat
+    for (let i = 0; i < 6; i++) {
+      const sx = 564 + i * 22;
+      g.fillStyle = i % 2 === 0 ? pal.leftAccent : pal.rightAccent;
+      poly([[sx, 643], [sx + 12, 643], [sx + 7, 649], [sx - 5, 649]]);
+      g.fill();
+    }
+
+  } else if (kind === 'post-type') {
+    const tbar = [[46, 664], [708, 664], [700, 714], [38, 714]];
+    poly(tbar);
+    g.fillStyle = '#140922';
+    g.fill();
+    g.strokeStyle = hGrad(38, 708, pal.typeStroke, [0, 0.55, 1]);
+    g.lineWidth = 3.5;
+    g.stroke();
+    drawViceWantedStars(g, o, 689);
+
+  } else if (kind === 'post-rules') {
+    const hasPt = !!(o && String(o.pt || '').trim());
+    const rpts = hasPt
+      ? [[46, 722], [704, 722], [704, 922], [586, 922], [574, 954], [46, 954]]
+      : [[46, 722], [704, 722], [704, 954], [46, 954]];
+    poly(rpts);
+    g.fillStyle = 'rgba(20, 11, 36, 0.88)';
+    g.fill();
+    g.strokeStyle = hGrad(46, 704, pal.rulesStroke, [0, 0.5, 1]);
+    g.lineWidth = 3;
+    g.stroke();
+
+  } else if (kind === 'star-minimal') {
+    g.strokeStyle = applyGrad(d.points, ['#00f0ff', '#ff2a85', '#ffb84d'], [0, 0.5, 1]);
+    g.lineWidth = d.bd; g.lineJoin = 'round'; g.shadowColor = '#ff2a85'; g.shadowBlur = 8;
+    poly(d.points); g.stroke();
+
+  } else if (kind === 'pt-fullart') {
+    poly(d.points); g.fillStyle = applyGrad(d.points, ['#00f0ff', '#ff2a85']); g.fill();
+    g.strokeStyle = '#ff2a85'; g.lineWidth = d.bd; g.stroke();
+    g.globalAlpha = 0.3; g.strokeStyle = '#ffffff'; g.lineWidth = 1;
+    const inner = d.points.map(([x, y]) => [x + 2, y + 2]);
+    poly(inner); g.stroke();
+    g.globalAlpha = 1;
+  }
+
+  g.restore();
 }
 function drawLayer(g, L, o, measure) { // measure: only report how much taller a text box must get
   if (L.tintBg || L.tintInk || L.tintBd || L.tintKw || L.tintPip || L.tintEff) { L = { ...L }; if (L.tintEff) L.effColor = tintOf(o, L.tintEff); if (L.tintPip) { L.pipColor = tintOf(o, L.tintPip); if (L.pip === 'inherit') L.pip = 'glyph'; } if (L.tintBg) L.bgColor = tintOf(o, L.tintBg); if (L.tintInk) L.color = tintOf(o, L.tintInk); if (L.tintBd) L.bdColor = tintOf(o, L.tintBd); if (L.tintKw) L.kwColor = tintOf(o, L.tintKw); }
@@ -4553,8 +5305,7 @@ function drawLayer(g, L, o, measure) { // measure: only report how much taller a
     const edge = (a, b, t) => { g.fillStyle = a; g.fillRect(bx, by, bw, t); g.fillRect(bx, by, t, bh); g.fillStyle = b; g.fillRect(bx, by + bh - t, bw, t); g.fillRect(bx + bw - t, by, t, bh); };
     edge(a0, a1, w0); g.save(); g.translate(w0, w0); bw -= 2 * w0; bh -= 2 * w0; edge(b0, b1, w0); bw += 2 * w0; bh += 2 * w0; g.restore();
     g.restore();
-  }
-  else if (L.bg === 'titlebar') { // a window title bar: system menu box, title, minimise/maximise/close
+  } else if (L.bg === 'titlebar') { // a window title bar: system menu box, title, minimise/maximise/close
     g.save(); const gr = g.createLinearGradient(bx, 0, bx + bw, 0); gr.addColorStop(0, '#000080'); gr.addColorStop(1, '#1084d0');
     g.fillStyle = gr; g.fillRect(bx, by, bw, bh);
     const s0 = bh - 14, y0 = by + 7;
@@ -4582,8 +5333,10 @@ function drawLayer(g, L, o, measure) { // measure: only report how much taller a
     });
     g.restore();
   }
+  else if (L.bg && L.bg.startsWith('vice-')) drawViceCityTemplate(g, L.bg.slice(5), L, o);
   else if (L.bg === 'winbtn') { // a Windows push button: black outline around the same two-step bevel
     const t = Math.max(2, +L.bdW || 3);
+
     g.save(); g.fillStyle = '#000000'; g.fillRect(bx, by, bw, bh);
     const x0 = bx + t, y0 = by + t, w0 = bw - 2 * t, h0 = bh - 2 * t;
     g.fillStyle = hexA(L.bgColor || '#c0c0c0', +L.bgOp || 1); g.fillRect(x0, y0, w0, h0);
@@ -7561,11 +8314,15 @@ const STYLES = [
   { id: 'strips', name: 'Torn strips', preset: 'strips', f: { layout: 'custom', border: 'none', pipStyle: 'outline', pipColor: '#111111' } },
   { id: 'manga', name: 'Vertical', preset: 'vertical', f: { layout: 'custom', border: 'none', pipStyle: 'glyph', pipColor: '#ffffff' } },
   { id: 'zine', name: 'Handwritten', preset: 'scrawl', f: { layout: 'custom', border: '#f3f1ec', pipStyle: 'outline', pipColor: '#111111' } },
+  { id: 'vicecity', name: 'Vice City (GTA VI)', preset: 'vicecity', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
+  { id: 'vicecity-wide', name: 'Vice City Widescreen', preset: 'vicecity-wide', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
+  { id: 'vicecity-postcard', name: 'Visit Leonida Postcard', preset: 'vicecity-postcard', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
+  { id: 'vicecity-fullart', name: 'Vice City Full Art', preset: 'vicecity-fullart', f: { layout: 'custom', border: 'none', pipStyle: 'outline', pipColor: '#ff2a85' } },
 ];
 const STYLE_CAT = {
   classic: 'classic', retro: 'classic', gilded: 'classic', fullart: 'classic', borderless: 'classic', showcase: 'classic', noir: 'classic', oil: 'classic', minimal: 'classic',
   kanji: 'fantasy', storybook: 'fantasy', scales: 'fantasy', fantasypb: 'fantasy', glass: 'fantasy', tarot: 'fantasy', manuscript: 'fantasy', edict: 'fantasy', atlas: 'fantasy', token: 'classic',
-  arena: 'games', retrogame: 'games', pixglow: 'games', collector: 'games', desktop: 'games', menublue: 'games', menuslate: 'games', menuround: 'games', menubluefull: 'games', menuslatefull: 'games', menuroundfull: 'games', rpgitem: 'games', boardgame: 'games', sports: 'games', monster: 'games', monsterbw: 'games', modern: 'games', vhs: 'games', pixel: 'games', pack: 'games',
+  arena: 'games', retrogame: 'games', pixglow: 'games', collector: 'games', desktop: 'games', menublue: 'games', menuslate: 'games', menuround: 'games', menubluefull: 'games', menuslatefull: 'games', menuroundfull: 'games', rpgitem: 'games', boardgame: 'games', sports: 'games', monster: 'games', monsterbw: 'games', modern: 'games', vhs: 'games', pixel: 'games', pack: 'games', vicecity: 'games', 'vicecity-wide': 'games', 'vicecity-postcard': 'games', 'vicecity-fullart': 'games',
   pxconsole: 'scifi', risoposter: 'print', showdown: 'comics', popart: 'comics', bronze: 'comics', pulp: 'comics', comic: 'comics', poster: 'comics', strips: 'comics', manga: 'comics', zine: 'comics',
   titlecard: 'comics', monitor: 'scifi', alert: 'scifi', console: 'scifi', wrist: 'scifi', neon: 'scifi', macro: 'memes', demotiv: 'memes', fried: 'memes', blueprint: 'scifi', synth: 'scifi',
   riso: 'print', splatter: 'print', glowline: 'print', retroposter: 'print', xray: 'print', album: 'print', altered: 'print', linocut: 'print', handdrawn: 'print', paperback: 'print', playtest: 'print', misprint: 'print', irezumi: 'print', yakisugi: 'print', kintsugi: 'print', woodblock: 'print', vignette: 'print', sketch: 'print', polaroid: 'print',
