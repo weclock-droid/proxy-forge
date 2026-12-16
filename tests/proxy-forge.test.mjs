@@ -615,7 +615,7 @@ describe('playtest footer note', () => {
       }
       return { styleCount: __pf.styles().length, failures: empty };
     });
-    assert.equal(result.styleCount, 80);
+    assert.equal(result.styleCount, 84);
     assert.deepEqual(result.failures, []);
     await context.close();
   });
@@ -892,6 +892,29 @@ describe('art library and style coverage', () => {
     const items = await page.evaluate(async () => (await __pf.idb.artAll()).map(x => x.id));
     assert.ok(items.some(id => id.includes('hero.png')), 'uploaded art should be saved in IndexedDB');
     assert.equal(await page.locator('#libGrid .item').count(), 1, 'internal __back/__folder entries must not appear in the library grid');
+    await context.close();
+  });
+
+  test('Vice City styles define complete title, nickname, P/T and full-art P/T frames', async () => {
+    const { page, context } = await newPage();
+    const result = await page.evaluate(() => {
+      const styles = __pf.styles();
+      const vice = styles.find(item => item.id === 'vicecity');
+      const fullArt = styles.find(item => item.id === 'vicecity-fullart');
+      const backgrounds = style => style.layers.filter(item => item.src === 'custom').map(item => item.bg);
+      return {
+        vice: backgrounds(vice),
+        fullArt: backgrounds(fullArt),
+        vicePt: vice.layers.find(item => item.src === 'pt'),
+        fullArtPt: fullArt.layers.find(item => item.src === 'pt'),
+      };
+    });
+    assert.ok(result.vice.includes('vice-title'), 'the regular style should draw a title plate');
+    assert.ok(result.vice.includes('vice-nick'), 'the regular style should draw a nickname plate');
+    assert.ok(result.vice.includes('vice-pt'), 'the regular style should draw a P/T plate');
+    assert.ok(result.fullArt.includes('vice-pt-fullart'), 'the full-art style should draw a P/T plate');
+    assert.ok(result.vicePt.h >= 60, 'the regular P/T text box should fit its plate');
+    assert.ok(result.fullArtPt.h >= 60, 'the full-art P/T text box should fit its plate');
     await context.close();
   });
 
