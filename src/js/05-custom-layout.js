@@ -865,6 +865,46 @@ const PRESETS = {
     { src: 'pt', x: 590, y: 880, w: 120, size: 60, font: 'marker', color: '#ffffff', align: 'center', effect: 'shadow' },
     { src: 'credit', x: 40, y: 978, w: 600, size: 16, font: 'caveat', color: '#ffffff', effect: 'shadow' },
   ],
+  'sailormoon-ccg': () => [
+    // 1. White outer margin + saturated color-responsive frame + pastel vertical-sheen body
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'sailor-ccg-bg', effect: 'none' },
+    // 2. Art window with crisp black frame
+    { src: 'art', x: 56, y: 152, w: 638, h: 422, bg: 'box', bdW: 3, bdColor: '#141018', effect: 'none' },
+    // 3. Header Title + Type line + Mana cost
+    { src: 'name', x: 58, y: 48, w: 432, h: 64, pad: 0, size: 46, font: 'uncial', color: '#141018', align: 'left', vmid: true, fit: true, effect: 'none' },
+    { src: 'type', x: 60, y: 110, w: 460, h: 32, pad: 0, keep: true, size: 22, font: 'plex', upper: true, color: '#141018', align: 'left', vmid: true, fit: true, ls: 0.8, effect: 'none' },
+    { src: 'cost', x: 496, y: 62, w: 196, pad: 0, size: 36, align: 'right', pip: 'classic', effect: 'none' },
+    // 4. Rules table panel + optional realname + rarity + rules text + conditional P/T
+    { src: 'custom', text: '\u00a0', x: 56, y: 588, w: 638, h: 280, size: 20, bg: 'sailor-ccg-rules', effect: 'none' },
+    { src: 'realname', x: 68, y: 588, w: 490, h: 36, pad: 0, size: 19, font: 'plex', italic: true, color: '#2a1c30', align: 'left', vmid: true, fit: true, effect: 'none' },
+    { src: 'rarity', x: 642, y: 594, w: 42, pad: 0, size: 24, align: 'right', effect: 'none' },
+    { src: 'rules', x: 86, y: 630, w: 594, h: 230, size: 25, font: 'plex', color: '#141018', lh: 1.2, bg: 'none', pad: 4, pip: 'classic', effect: 'none' },
+    { src: 'pt', x: 584, y: 810, w: 108, h: 56, pad: 0, size: 34, font: 'plex', color: '#141018', align: 'center', vmid: true, fit: true, effect: 'none' },
+    // 5. Dedicated Flavor / Quote box (only drawn when flavor text is non-empty)
+    { src: 'flavor', x: 56, y: 880, w: 638, h: 74, size: 22, font: 'plex', italic: true, color: '#1a1220', align: 'center', vmid: true, bg: 'sailor-ccg-flavor', pad: 10, effect: 'none' },
+    // 6. Credit line on white bottom margin
+    { src: 'credit', x: 56, y: 978, w: 460, size: 16, font: 'plex', color: '#262028', effect: 'none' },
+  ],
+  'sailormoon-prism': () => [
+    // 1. Full-bleed prism holo sheen + ornate sweeping Art Nouveau frame + crescent medallion + sparkles
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'sailor-prism-bg', effect: 'none' },
+    // 2. Title + optional nickname + glossy mana pill
+    { src: 'name', x: 118, y: 42, w: 416, h: 62, pad: 0, size: 42, font: 'playfair', color: '#ffffff', align: 'left', vmid: true, fit: true, effect: 'outline', effColor: '#2d0c3a', effSize: 1.5 },
+    { src: 'realname', x: 120, y: 102, w: 340, h: 26, pad: 0, size: 18, font: 'plex', italic: true, color: '#fff3d6', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#1a0624', effSize: 1.2 },
+    { src: 'cost', x: 538, y: 54, w: 166, pad: 6, size: 34, align: 'right', pip: 'classic', bg: 'sailor-prism-pill', effect: 'none' },
+    // 3. Glossy Type Ribbon bar + type text + set symbol
+    { src: 'custom', text: '\u00a0', x: 46, y: 644, w: 658, h: 50, size: 20, bg: 'sailor-prism-type', effect: 'none' },
+    { src: 'type', x: 68, y: 641, w: 556, h: 48, pad: 0, keep: true, size: 25, font: 'plex', upper: true, color: '#ffffff', align: 'left', vmid: true, fit: true, ls: 1.2, effect: 'shadow', effColor: '#1a0624', effSize: 1.2 },
+    { src: 'rarity', x: 642, y: 655, w: 44, pad: 0, size: 28, align: 'right', effect: 'none' },
+    // 4. Translucent frosted prism rules box + rules & flavor text
+    { src: 'custom', text: '\u00a0', x: 48, y: 702, w: 654, h: 238, size: 20, bg: 'sailor-prism-rules', effect: 'none' },
+    { src: 'rulesflavor', x: 68, y: 714, w: 614, h: 214, size: 25, font: 'plex', color: '#ffffff', lh: 1.2, bg: 'none', pad: 6, pip: 'classic', effect: 'shadow', effColor: '#12051c', effSize: 0.9 },
+    // 5. Conditional P/T faceted prism crest + P/T text
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'sailor-prism-pt', effect: 'none' },
+    { src: 'pt', x: 580, y: 911, w: 120, h: 58, pad: 0, size: 36, font: 'playfair', color: '#ffffff', align: 'center', vmid: true, fit: true, effect: 'shadow', effColor: '#1a0624', effSize: 1.4 },
+    // 6. Credit line
+    { src: 'credit', x: 52, y: 974, w: 490, size: 15, noteBottom: 1014, font: 'plex', color: '#fff8fb', effect: 'shadow', effColor: '#1a0624', effSize: 1 },
+  ],
 };
 const newLid = () => 'l' + Math.random().toString(36).slice(2, 9);
 const hexA = (hex, a) => { const n = parseInt((hex || '#000000').slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; };
@@ -1116,6 +1156,328 @@ function tintOf(o, kind) {
   if (kind === 'paper') return STRIP_PAPER[col] || STRIP_PAPER.C;
   if (kind === 'paperInk') return lum(STRIP_PAPER[col] || STRIP_PAPER.C) > .55 ? '#1b1714' : '#efe6d2'; // dark words on a pale strip, cream on a dark one
   return kind === 'pale' ? mix(.62, [232, 228, 218]) : kind === 'deep' ? mix(.45, [16, 14, 12]) : c;
+}
+
+const SAILOR_CCG_PALETTES = {
+  W: { border: '#d82d7e', body: ['#f7d0e2', '#fcecf4'], table: '#fae8f1', header: '#f2c6dc', flavor: '#f2bdd6', accent: '#e8a838' },
+  U: { border: '#1b75bc', body: ['#cfe9fa', '#ebf6fe'], table: '#e3f2fc', header: '#bddff7', flavor: '#b8dcf5', accent: '#4ac0f0' },
+  B: { border: '#4d194d', body: ['#d9c7e2', '#efe7f4'], table: '#e5d8ec', header: '#cbb3d8', flavor: '#c6add4', accent: '#8c4aa8' },
+  R: { border: '#c81d45', body: ['#f9ced8', '#fdebf0'], table: '#fce3e9', header: '#f4bac8', flavor: '#f2b4c4', accent: '#f0a030' },
+  G: { border: '#1c7c54', body: ['#ccecd9', '#eaf8f0'], table: '#e0f4e8', header: '#b7e2c8', flavor: '#b4e0c6', accent: '#e8b838' },
+  M: { border: ['#ff3b9a', '#ffaa2b', '#4ce0a0', '#38b6ff', '#a855f7'], body: ['#f5d6e8', '#eef1fb'], table: '#f5e8f4', header: '#ebd0ea', flavor: '#ecc6df', accent: '#f0b830' },
+  A: { border: '#6d7a94', body: ['#e1e6f0', '#f3f5fa'], table: '#ebeff6', header: '#d2dae8', flavor: '#cfd7e6', accent: '#a8b8d8' },
+  L: { border: '#b88628', body: ['#f5e8cc', '#fbf6e9'], table: '#f8f0dc', header: '#ecdbb2', flavor: '#ebd7ad', accent: '#d49a2a' },
+};
+SAILOR_CCG_PALETTES.C = SAILOR_CCG_PALETTES.A;
+
+const SAILOR_PRISM_PALETTES = {
+  W: { frame: ['#ff4da6', '#ff85c2', '#ffd26a'], ribbon: ['#e0247a', '#ff66b2'], accent: '#ffe47a', glow: '#ff66b2', glass: 'rgba(54, 14, 48, 0.72)' },
+  U: { frame: ['#1d4ed8', '#22b8cf', '#a5f3fc'], ribbon: ['#1e40af', '#06b6d4'], accent: '#bae6fd', glow: '#38bdf8', glass: 'rgba(12, 24, 58, 0.74)' },
+  B: { frame: ['#581c87', '#a21caf', '#f472b6'], ribbon: ['#4c1d95', '#be185d'], accent: '#f0abfc', glow: '#d946ef', glass: 'rgba(24, 8, 38, 0.78)' },
+  R: { frame: ['#be123c', '#f43f5e', '#fbbf24'], ribbon: ['#9f1239', '#e11d48'], accent: '#fde047', glow: '#fb7185', glass: 'rgba(46, 10, 22, 0.74)' },
+  G: { frame: ['#047857', '#10b981', '#f472b6'], ribbon: ['#065f46', '#10b981'], accent: '#fbcfe8', glow: '#34d399', glass: 'rgba(10, 38, 28, 0.74)' },
+  M: { frame: ['#ec4899', '#f59e0b', '#10b981', '#3b82f6', '#a855f7'], ribbon: ['#db2777', '#7c3aed', '#0ea5e9'], accent: '#fef08a', glow: '#f472b6', glass: 'rgba(28, 12, 48, 0.75)' },
+  A: { frame: ['#64748b', '#94a3b8', '#e2e8f0'], ribbon: ['#475569', '#64748b'], accent: '#f8fafc', glow: '#cbd5e1', glass: 'rgba(24, 30, 42, 0.75)' },
+  L: { frame: ['#b45309', '#f59e0b', '#fde68a'], ribbon: ['#92400e', '#d97706'], accent: '#fef3c7', glow: '#fbbf24', glass: 'rgba(42, 26, 12, 0.74)' },
+};
+SAILOR_PRISM_PALETTES.C = SAILOR_PRISM_PALETTES.A;
+
+function drawCrescent(g, cx, cy, r, fill, stroke) {
+  g.save();
+  g.beginPath();
+  g.arc(cx, cy, r, 0.45 * Math.PI, 1.55 * Math.PI, false);
+  g.arc(cx + r * 0.42, cy, r * 0.8, 1.42 * Math.PI, 0.58 * Math.PI, true);
+  g.closePath();
+  if (fill) { g.fillStyle = fill; g.fill(); }
+  if (stroke) { g.strokeStyle = stroke; g.lineWidth = Math.max(1.5, r * 0.12); g.stroke(); }
+  g.restore();
+}
+
+function drawSparkle4(g, cx, cy, r, fill) {
+  g.save();
+  g.beginPath();
+  const ri = r * 0.24;
+  for (let i = 0; i < 8; i++) {
+    const a = (i * Math.PI) / 4;
+    const rad = i % 2 === 0 ? r : ri;
+    if (i === 0) g.moveTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
+    else g.lineTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
+  }
+  g.closePath();
+  g.fillStyle = fill;
+  g.fill();
+  g.restore();
+}
+
+function drawSailorMoonTemplate(g, kind, L, o, bx, by, bw, bh) {
+  const col = o ? cardColor(o) : 'W';
+  const ccg = SAILOR_CCG_PALETTES[col] || SAILOR_CCG_PALETTES.W;
+  const prism = SAILOR_PRISM_PALETTES[col] || SAILOR_PRISM_PALETTES.W;
+  const makeGrad = (x0, y0, x1, y1, stops) => {
+    const gr = g.createLinearGradient(x0, y0, x1, y1);
+    const arr = Array.isArray(stops) ? stops : [stops, stops];
+    arr.forEach((c, i) => gr.addColorStop(i / Math.max(1, arr.length - 1), c));
+    return gr;
+  };
+
+  g.save();
+  if (kind === 'ccg-bg') {
+    // Crisp white outer card stock extending into bleed
+    g.fillStyle = '#ffffff';
+    g.fillRect(-BLEED, -BLEED, W + BLEED * 2, H + BLEED * 2);
+
+    // Outer saturated colored border (top, left, right, down to footer margin)
+    const fx = 28, fy = 26, fw = W - 56, fh = 942;
+    g.fillStyle = Array.isArray(ccg.border) ? makeGrad(fx, fy, fx + fw, fy + fh, ccg.border) : ccg.border;
+    g.fillRect(fx, fy, fw, fh);
+
+    // Inner pastel body with subtle vertical foil sheen
+    const ix = 44, iy = 42, iw = W - 88, ih = 918;
+    const bodyGrad = g.createLinearGradient(ix, iy, ix + iw, iy + ih);
+    bodyGrad.addColorStop(0, ccg.body[0]);
+    bodyGrad.addColorStop(0.5, ccg.body[1]);
+    bodyGrad.addColorStop(1, ccg.body[0]);
+    g.fillStyle = bodyGrad;
+    g.fillRect(ix, iy, iw, ih);
+
+    // Soft glossy diagonal sheen across the card face (reminiscent of the CCG foil/card stock)
+    const sheen = g.createLinearGradient(ix, iy, ix + iw, iy + ih * 0.7);
+    sheen.addColorStop(0, 'rgba(255,255,255,0)');
+    sheen.addColorStop(0.42, 'rgba(255,255,255,0)');
+    sheen.addColorStop(0.5, 'rgba(255,255,255,0.34)');
+    sheen.addColorStop(0.58, 'rgba(255,255,255,0)');
+    sheen.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = sheen;
+    g.fillRect(ix, iy, iw, ih);
+
+    // Subtle hairline inner rule separating header from art
+    g.strokeStyle = 'rgba(20,16,24,0.22)';
+    g.lineWidth = 1.5;
+    g.beginPath();
+    g.moveTo(56, 146);
+    g.lineTo(W - 56, 146);
+    g.stroke();
+
+    // Small decorative crescent & sparkle right-aligned under the mana cost, clear of the type line
+    drawCrescent(g, W - 76, 126, 9, ccg.accent, '#141018');
+    drawSparkle4(g, W - 60, 120, 6, '#ffffff');
+  } else if (kind === 'ccg-rules') {
+    const x = bx ?? 56, y = by ?? 588, w = bw ?? 638, h = bh ?? 280;
+    // Table fill with vertical highlight sheen
+    const tg = g.createLinearGradient(x, y, x + w, y);
+    tg.addColorStop(0, ccg.table);
+    tg.addColorStop(0.62, '#ffffff');
+    tg.addColorStop(1, ccg.table);
+    g.fillStyle = tg;
+    g.fillRect(x, y, w, h);
+
+    // Top header strip of the ability table
+    const hh = 36;
+    g.fillStyle = ccg.header;
+    g.fillRect(x, y, w, hh);
+
+    // Subtle left vertical column rule (classic CCG cost/icon column)
+    g.strokeStyle = '#141018';
+    g.lineWidth = 1.5;
+    g.beginPath();
+    g.moveTo(x + 24, y + hh);
+    g.lineTo(x + 24, y + h);
+    g.stroke();
+
+    // Tiny crescent emblem in the left column
+    drawCrescent(g, x + 12, y + hh + 18, 6.5, ccg.accent, '#141018');
+
+    // Horizontal divider under the header strip
+    g.beginPath();
+    g.moveTo(x, y + hh);
+    g.lineTo(x + w, y + hh);
+    g.stroke();
+
+    // Conditional P/T tabular cell at bottom-right
+    if (o && String(o.pt || '').trim() && numberKind(o) === 'pt') {
+      const pw = 114, ph = 56;
+      const px = x + w - pw, py = y + h - ph;
+      g.fillStyle = ccg.header;
+      g.fillRect(px, py, pw, ph);
+      g.strokeStyle = '#141018';
+      g.lineWidth = 2;
+      g.strokeRect(px, py, pw, ph);
+    }
+
+    // Crisp outer 2.5px black table border
+    g.strokeStyle = '#141018';
+    g.lineWidth = 2.5;
+    g.strokeRect(x, y, w, h);
+  } else if (kind === 'ccg-flavor') {
+    const x = bx ?? 56, y = by ?? 880, w = bw ?? 638, h = bh ?? 74;
+    const fg = g.createLinearGradient(x, y, x + w, y);
+    fg.addColorStop(0, ccg.flavor);
+    fg.addColorStop(0.55, mixHex(ccg.flavor, '#ffffff', 0.35));
+    fg.addColorStop(1, ccg.flavor);
+    g.fillStyle = fg;
+    g.fillRect(x, y, w, h);
+    g.strokeStyle = '#141018';
+    g.lineWidth = 2.5;
+    g.strokeRect(x, y, w, h);
+  } else if (kind === 'prism-bg') {
+    // Subtle iridescent prism wash around the edges over full-bleed art
+    const holo = g.createLinearGradient(0, 0, W, H);
+    holo.addColorStop(0, 'rgba(255, 110, 199, 0.16)');
+    holo.addColorStop(0.28, 'rgba(120, 220, 255, 0.12)');
+    holo.addColorStop(0.55, 'rgba(255, 240, 140, 0.10)');
+    holo.addColorStop(0.82, 'rgba(168, 85, 247, 0.16)');
+    holo.addColorStop(1, 'rgba(255, 110, 199, 0.18)');
+    g.fillStyle = holo;
+    g.fillRect(-BLEED, -BLEED, W + BLEED * 2, H + BLEED * 2);
+
+    // Bottom dark gradient for credit & lower UI legibility
+    const bot = g.createLinearGradient(0, H * 0.62, 0, H);
+    bot.addColorStop(0, 'rgba(18, 6, 32, 0)');
+    bot.addColorStop(1, 'rgba(18, 6, 32, 0.58)');
+    g.fillStyle = bot;
+    g.fillRect(0, H * 0.62, W, H * 0.38);
+
+    // Sweeping Art Nouveau outer border frame
+    const r = 34;
+    g.beginPath();
+    g.roundRect(18, 18, W - 36, H - 36, r);
+    g.strokeStyle = makeGrad(18, 18, W - 18, H - 18, prism.frame);
+    g.lineWidth = 10;
+    g.stroke();
+
+    // Inner white pearl pinstripe
+    g.beginPath();
+    g.roundRect(28, 28, W - 56, H - 56, r - 6);
+    g.strokeStyle = 'rgba(255, 255, 255, 0.82)';
+    g.lineWidth = 2;
+    g.stroke();
+
+    // Top header curved banner behind title (taller when realName subtitle is present)
+    const hasNick = !!(o && (o.realName || '').trim());
+    const hdrBot = hasNick ? 132 : 116;
+    const hdrCtrl = hasNick ? 144 : 134;
+    g.save();
+    g.beginPath();
+    g.moveTo(28, 36);
+    g.lineTo(W - 28, 36);
+    g.lineTo(W - 28, hdrBot);
+    g.quadraticCurveTo(W * 0.55, hdrCtrl, 28, hdrBot + 2);
+    g.closePath();
+    const hdr = g.createLinearGradient(28, 36, W - 28, hdrBot + 2);
+    hdr.addColorStop(0, 'rgba(30, 10, 48, 0.68)');
+    hdr.addColorStop(0.6, 'rgba(30, 10, 48, 0.36)');
+    hdr.addColorStop(1, 'rgba(30, 10, 48, 0.14)');
+    g.fillStyle = hdr;
+    g.fill();
+    g.restore();
+
+    // Top-left Crescent Moon & Star medallion
+    g.save();
+    g.shadowColor = prism.glow;
+    g.shadowBlur = 14;
+    g.beginPath();
+    g.arc(70, 78, 32, 0, Math.PI * 2);
+    g.fillStyle = makeGrad(38, 46, 102, 110, prism.ribbon);
+    g.fill();
+    g.lineWidth = 3;
+    g.strokeStyle = '#ffffff';
+    g.stroke();
+    g.restore();
+    drawCrescent(g, 68, 78, 18, prism.accent, '#ffffff');
+    drawSparkle4(g, 83, 66, 7, '#ffffff');
+
+    // Decorative 4-point anime sparkles
+    drawSparkle4(g, W - 56, 148, 12, '#ffffff');
+    drawSparkle4(g, 52, 588, 10, prism.accent);
+    drawSparkle4(g, W - 48, 560, 8, '#ffffff');
+  } else if (kind === 'prism-pill') {
+    const x = bx ?? 538, y = by ?? 54, w = bw ?? 166, h = bh ?? 46;
+    g.save();
+    g.shadowColor = 'rgba(0,0,0,0.45)';
+    g.shadowBlur = 8;
+    g.beginPath();
+    g.roundRect(x, y, w, h, h / 2);
+    g.fillStyle = 'rgba(20, 8, 36, 0.72)';
+    g.fill();
+    g.lineWidth = 2.5;
+    g.strokeStyle = makeGrad(x, y, x + w, y + h, prism.frame);
+    g.stroke();
+    g.restore();
+  } else if (kind === 'prism-type') {
+    const x = bx ?? 46, y = by ?? 644, w = bw ?? 658, h = bh ?? 50;
+    g.save();
+    g.shadowColor = 'rgba(0, 0, 0, 0.45)';
+    g.shadowBlur = 10;
+    g.shadowOffsetY = 3;
+    g.beginPath();
+    g.roundRect(x, y, w, h, 25);
+    g.fillStyle = makeGrad(x, y, x + w, y, prism.ribbon);
+    g.fill();
+    g.restore();
+
+    // Glossy top highlight & white border
+    g.save();
+    g.beginPath();
+    g.roundRect(x + 2, y + 2, w - 4, h * 0.48, 22);
+    g.fillStyle = 'rgba(255, 255, 255, 0.22)';
+    g.fill();
+    g.beginPath();
+    g.roundRect(x, y, w, h, 25);
+    g.lineWidth = 2.5;
+    g.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+    g.stroke();
+    g.restore();
+  } else if (kind === 'prism-rules') {
+    const x = bx ?? 48, y = by ?? 702, w = bw ?? 654, h = bh ?? 238;
+    g.save();
+    g.shadowColor = 'rgba(0, 0, 0, 0.5)';
+    g.shadowBlur = 14;
+    g.beginPath();
+    g.roundRect(x, y, w, h, 18);
+    g.fillStyle = prism.glass;
+    g.fill();
+    g.restore();
+
+    g.beginPath();
+    g.roundRect(x, y, w, h, 18);
+    g.lineWidth = 3;
+    g.strokeStyle = makeGrad(x, y, x + w, y + h, prism.frame);
+    g.stroke();
+
+    // Inner hairline accent
+    g.beginPath();
+    g.roundRect(x + 5, y + 5, w - 10, h - 10, 14);
+    g.lineWidth = 1;
+    g.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+    g.stroke();
+  } else if (kind === 'prism-pt') {
+    if (!o || !String(o.pt || '').trim() || numberKind(o) !== 'pt') {
+      g.restore();
+      return;
+    }
+    const cx = 640, cy = 945, pw = 128, ph = 58;
+    const pts = [
+      [cx - pw * 0.42, cy - ph / 2],
+      [cx + pw * 0.42, cy - ph / 2],
+      [cx + pw * 0.5, cy],
+      [cx + pw * 0.42, cy + ph / 2],
+      [cx - pw * 0.42, cy + ph / 2],
+      [cx - pw * 0.5, cy],
+    ];
+    g.save();
+    g.shadowColor = prism.glow;
+    g.shadowBlur = 12;
+    g.beginPath();
+    pts.forEach(([px, py], i) => (i === 0 ? g.moveTo(px, py) : g.lineTo(px, py)));
+    g.closePath();
+    g.fillStyle = makeGrad(cx - pw / 2, cy - ph / 2, cx + pw / 2, cy + ph / 2, prism.ribbon);
+    g.fill();
+    g.lineWidth = 3;
+    g.strokeStyle = '#ffffff';
+    g.stroke();
+    g.restore();
+  }
+  g.restore();
 }
 function drawLayer(g, L, o, measure) { // measure: only report how much taller a text box must get
   if (L.tintBg || L.tintInk || L.tintBd || L.tintKw || L.tintPip || L.tintEff) { L = { ...L }; if (L.tintEff) L.effColor = tintOf(o, L.tintEff); if (L.tintPip) { L.pipColor = tintOf(o, L.tintPip); if (L.pip === 'inherit') L.pip = 'glyph'; } if (L.tintBg) L.bgColor = tintOf(o, L.tintBg); if (L.tintInk) L.color = tintOf(o, L.tintInk); if (L.tintBd) L.bdColor = tintOf(o, L.tintBd); if (L.tintKw) L.kwColor = tintOf(o, L.tintKw); }
@@ -1496,6 +1858,7 @@ function drawLayer(g, L, o, measure) { // measure: only report how much taller a
     });
     g.restore();
   }
+  else if (L.bg && L.bg.startsWith('sailor-')) drawSailorMoonTemplate(g, L.bg.slice(7), L, o, bx, by, bw, bh);
   else if (L.bg === 'winbtn') { // a Windows push button: black outline around the same two-step bevel
     const t = Math.max(2, +L.bdW || 3);
     g.save(); g.fillStyle = '#000000'; g.fillRect(bx, by, bw, bh);
