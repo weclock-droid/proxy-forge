@@ -427,7 +427,7 @@ function parseRules(o, text, italic) {
 function measureChunk(g, chunk, size) {
   let w = 0;
   for (const s of chunk) {
-    if (s.t === 'sym') w += size * .8 + size * .06;
+    if (s.t === 'sym') w += size * .96 + size * .08;
     else if (s.kw && curKw) { g.font = bodyFont(size, false); w += g.measureText(s.s.toUpperCase()).width + (curKw.mode === 'chip' ? size * .36 : 0); }
     else { g.font = bodyFont(size, s.it); w += g.measureText(s.s).width; }
   }
@@ -622,9 +622,9 @@ function drawRich(g, lay, size, x, y, color, opt = {}) { // y = top
         if (idx) cx += lay.space;
         for (const s of item.ch) {
           if (s.t === 'sym') {
-            const d = size * .8;
-            drawSym(g, s.s, cx + size * .03, base - d * .86, d, true);
-            cx += d + size * .06;
+            const d = size * .96;
+            drawSym(g, s.s, cx + size * .04, base - d * .82, d, true);
+            cx += d + size * .08;
           } else if (s.kw && curKw) {
             const t = s.s.toUpperCase(); g.font = bodyFont(size, false); const tw = g.measureText(t).width;
             if (curKw.mode === 'chip') {
