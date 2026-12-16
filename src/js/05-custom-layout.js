@@ -889,9 +889,9 @@ const PRESETS = {
     // 10. Gold badge (nameplate, bottom-center)
     { src: 'custom', text: ' ', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'vice-gold', effect: 'none' },
     // 11. Rules text (transparent, directly inside rules box)
-    { src: 'rulesflavor', x: 74, y: 694, w: 594, h: 256, size: 25, font: 'plex', color: '#ffffff', lh: 1.25, bg: 'none', pad: 8, pip: 'classic', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
-    // 12. Type text (on type bar, clear of 5-star Wanted meter)
-    { src: 'type', x: 68, y: 627, w: 516, size: 28, font: 'oswald', upper: true, color: '#ffffff', align: 'left', fit: true, ls: 1.5, effect: 'shadow', effColor: '#000000', effSize: 1 },
+    { src: 'rulesflavor', x: 68, y: 684, w: 610, h: 266, size: 24, font: 'plex', color: '#ffffff', lh: 1.16, bg: 'none', pad: 4, pip: 'classic', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
+    // 12. Type text (on type bar, clear of 5-star Wanted meter, pinned with keep: true)
+    { src: 'type', x: 68, y: 615, w: 516, h: 57, pad: 0, keep: true, size: 28, font: 'oswald', upper: true, color: '#ffffff', align: 'left', vmid: true, fit: true, ls: 1.5, effect: 'shadow', effColor: '#000000', effSize: 1 },
     // 13. Credit line (bottom-left)
     { src: 'credit', x: 56, y: 986, w: 235, size: 13, font: 'plex', color: '#ffffff', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
   ],
@@ -925,7 +925,7 @@ const PRESETS = {
     { src: 'cost', x: 546, y: 56, w: 150, pad: 0, size: 34, align: 'right', pip: 'classic', effect: 'none' },
     // 4. Type bar + 5-star Wanted meter
     { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'vice-wide-type', effect: 'none' },
-    { src: 'type', x: 58, y: 540, w: 516, h: 54, pad: 0, size: 27, font: 'oswald', upper: true, color: '#ffffff', align: 'left', vmid: true, fit: true, ls: 1.5, effect: 'shadow', effColor: '#000000', effSize: 1 },
+    { src: 'type', x: 58, y: 540, w: 516, h: 54, pad: 0, keep: true, size: 27, font: 'oswald', upper: true, color: '#ffffff', align: 'left', vmid: true, fit: true, ls: 1.5, effect: 'shadow', effColor: '#000000', effSize: 1 },
     // 5. Rules box + text
     { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'vice-wide-rules', effect: 'none' },
     { src: 'rulesflavor', x: 64, y: 620, w: 622, h: 314, size: 25, font: 'plex', color: '#ffffff', lh: 1.25, bg: 'none', pad: 8, pip: 'classic', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
@@ -947,7 +947,7 @@ const PRESETS = {
     { src: 'cost', x: 546, y: 66, w: 150, pad: 0, size: 32, align: 'right', pip: 'classic', effect: 'none' },
     // 4. Type bar + 5-star Wanted meter
     { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'vice-post-type', effect: 'none' },
-    { src: 'type', x: 56, y: 664, w: 518, h: 50, pad: 0, size: 25, font: 'oswald', upper: true, color: '#ffffff', align: 'left', vmid: true, fit: true, ls: 1.5, effect: 'shadow', effColor: '#000000', effSize: 1 },
+    { src: 'type', x: 56, y: 664, w: 518, h: 50, pad: 0, keep: true, size: 25, font: 'oswald', upper: true, color: '#ffffff', align: 'left', vmid: true, fit: true, ls: 1.5, effect: 'shadow', effColor: '#000000', effSize: 1 },
     // 5. Rules box + text
     { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'vice-post-rules', effect: 'none' },
     { src: 'rulesflavor', x: 62, y: 736, w: 626, h: 202, size: 25, font: 'plex', color: '#ffffff', lh: 1.25, bg: 'none', pad: 8, pip: 'classic', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
