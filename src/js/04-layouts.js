@@ -343,19 +343,24 @@ function drawMisprint(g, o, bleed) {
       let cx = 0, cy = 0;
       if (lv === 3) { const k = 10 * u * (.6 + R() * .8); if (R() < .5) cx = Math.round((R() < .5 ? -1 : 1) * k); else cy = Math.round((R() < .5 ? -1 : 1) * k); }
       const [kx, ky] = off().map(v => Math.round(v * .4)), [ccx, ccy] = off(), [mmx, mmy] = off(), [yyx, yyy] = off();
-      // bands where the black plate came out in a color ink: 0 black, 1 magenta, 2 cyan, 3 yellow
+      // bands where the black plate came out in magenta (1) or cyan (2) — never yellow, so text stays readable
       const rowInk = new Uint8Array(rh), rowShift = new Int16Array(rh);
-      const bands = lv === 2 ? 2 + (R() * 2 | 0) : 4 + (R() * 3 | 0);
-      for (let b = 0; b < bands; b++) {
-        const y0 = R() * rh | 0, hh = (30 + R() * 110) * u | 0, ink = R() < .5 ? 1 : R() < .8 ? 2 : 3, sh = Math.round((R() - .5) * 6 * u);
-        for (let y = y0; y < Math.min(rh, y0 + hh); y++) { rowInk[y] = ink; rowShift[y] = sh; }
+      const putBand = (y0, hh, ink, sh) => {
+        for (let y = Math.max(0, y0 | 0); y < Math.min(rh, (y0 + hh) | 0); y++) { rowInk[y] = ink; rowShift[y] = sh; }
+      };
+      // Signature MSCHF misprint: magenta across lower title & mid-art, plus cyan/magenta accent in lower rules
+      putBand((52 + R() * 24) * u, (32 + R() * 26) * u, 1, Math.round((R() - .5) * 4 * u));
+      putBand((310 + R() * 140) * u, (95 + R() * 90) * u, 1, Math.round((R() - .5) * 6 * u));
+      putBand((720 + R() * 140) * u, (42 + R() * 54) * u, R() < .55 ? 2 : 1, Math.round((R() - .5) * 5 * u));
+      if (lv >= 3) {
+        for (let b = 0; b < 2; b++) putBand(R() * rh, (40 + R() * 90) * u, R() < .5 ? 1 : 2, Math.round((R() - .5) * 8 * u));
       }
       // a yellow ghost of everything, printed lower down
-      const gy = Math.round((70 + R() * 90) * u), gx = Math.round((R() - .5) * 8 * u), gA = .5 + R() * .3;
+      const gy = Math.round((70 + R() * 90) * u), gx = Math.round((R() - .5) * 8 * u), gA = .36 + R() * .22;
       const g0 = R() * rh * .5 | 0, g1 = Math.min(rh, g0 + (rh * (.35 + R() * .45) | 0));
       const at = (A, x, y) => (x < 0 || y < 0 || x >= rw || y >= rh) ? 0 : A[y * rw + x];
       const out = g.createImageData(rw, rh), o2 = out.data;
-      const MIX = [[1, 1, 1], [.06, .95, .4], [.95, .32, .06], [.03, .1, .95]]; // how much of R, G, B each ink takes away
+      const MIX = [[1, 1, 1], [.08, .92, .42], [.92, .28, .08]]; // how much of R, G, B each ink takes away
       for (let y = 0; y < rh; y++) {
         const ink = MIX[rowInk[y]], sh = rowShift[y], ghost = y >= g0 && y < g1;
         for (let x = 0; x < rw; x++) {
@@ -389,14 +394,21 @@ function drawMisprint(g, o, bleed) {
       for (let k = 0; k < hh / 9; k++) if (R() < .5) g.fillRect(x0, y + R() * hh, w, .6 + R() * 1.4);
       g.globalCompositeOperation = 'multiply';
     };
-    if (R() < .7) { bar(y0, 10 + R() * 14, '#35b6dc', .9); bar(y0 + 26 + R() * 8, 3, '#e8357d', .9); }
-    const n = lv === 2 ? 1 + (R() * 2 | 0) : 3 + (R() * 2 | 0);
-    for (let k = 0; k < n; k++) {
-      const y = 120 + R() * (H - 200);
-      bar(y, 24 + R() * 40, '#ffe41a', .85);
-      if (R() < .6) bar(y + 50 + R() * 40, 3 + R() * 6, R() < .5 ? '#e8357d' : '#35b6dc', .85);
+    bar(y0 + 10 + R() * 10, 7 + R() * 7, '#ffe41a', .85);
+    bar(y0 + 22 + R() * 10, 3 + R() * 4, R() < .5 ? '#e8357d' : '#28b4dc', .85);
+    const midY = 340 + R() * 140;
+    bar(midY, 28 + R() * 32, '#ffe41a', .82);
+    bar(midY + 46 + R() * 24, 6 + R() * 8, R() < .55 ? '#28b4dc' : '#e8357d', .85);
+    const lowY = 675 + R() * 65;
+    bar(lowY, 6 + R() * 8, '#e8357d', .88);
+    bar(lowY + 10, 4 + R() * 4, '#28b4dc', .82);
+    bar(lowY + 18, 12 + R() * 14, '#ffe41a', .8);
+    const footY = 968 + R() * 14;
+    bar(footY, 3, '#28b4dc', .75);
+    bar(footY + 5, 4, '#ffe41a', .7);
+    if (lv >= 3) {
+      bar(170 + R() * 110, 14 + R() * 18, '#28b4dc', .8);
     }
-    if (R() < .6) { const y = H - 150 - R() * 120; bar(y, 4, '#e8357d', .85); bar(y + 7, 5, '#ffe41a', .85); bar(y + 13, 3, '#35b6dc', .7); }
   }
   // uneven toner: soft lighter streaks
   g.globalCompositeOperation = 'screen';
