@@ -2025,7 +2025,7 @@ function wristGrow(o) {
 }
 function renderWrist(g, o) {
   const HUD = FONTS.terminal, SANS = FONTS.plex;
-  ensureFont(HUD, 'STATINVDATAMAPRADIOHPAPRADLVL0123456789/WRIST-COMP 3000');
+  ensureFont(HUD, 'STATINVDATAMAPRADIOHPAPRADLVL0123456789/WRIST-COMP');
   ensureFont(SANS, (o.name || '') + (o.type || '') + (o.rules || '') + (o.flavor || ''));
   const syms = parseCost(o.cost), cols = [...new Set((syms.join('').match(/[WUBRG]/g) || []))];
   const fb = /^[WUBRG]$/.test(o.color) ? o.color : 'C';
@@ -2095,8 +2095,8 @@ function renderWrist(g, o) {
   for (let k = 0; k < 6; k++) piece(box(76 + k * 15, 940, 8, 22, 3), '#1b1d15', { shadow: 0, hi: 0, lo: 0, line: 2 });
 
   // Stamped model plate & recessed title bar
-  piece(box(48, 12 + hdr, 168, 26, 5), '#3e4131', { shadow: 3, hi: .28, lo: .35, line: 2.5 });
-  g.font = `400 18px ${HUD.f}`; g.fillStyle = '#d6dcba'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('WRIST-COMP 3000', 132, 26 + hdr);
+  piece(box(48, 12 + hdr, 124, 26, 5), '#3e4131', { shadow: 3, hi: .28, lo: .35, line: 2.5 });
+  g.font = `400 20px ${HUD.f}`; g.fillStyle = '#d6dcba'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('WRIST-COMP', 110, 26 + hdr);
   piece(box(40, 38 + hdr, W - 80, 78, 12), dark, { hi: .14, lo: .55 });
   rr(45, 43 + hdr, W - 90, 68, 9); g.lineWidth = 1.5; g.strokeStyle = 'rgba(92,255,125,.28)'; g.stroke();
   const costPip = fitCostD(syms.length, 42, costRoomBeside(g, o.name || '', `600 ${TEXT_FLOOR.name}px ${SANS.f}`, W - 56 - 64 - 18, syms.length));
