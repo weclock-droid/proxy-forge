@@ -172,8 +172,8 @@ const PRESETS = {
   ],
   paperback: () => [
     { src: 'custom', text: ' ', x: 30, y: 30, w: 690, h: 72, size: 20, bg: 'box', bgColor: '#141414', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
-    { src: 'name', x: 30, y: 100, w: 690, h: 150, size: 108, font: 'anton', upper: true, color: '#ece6da', align: 'center', fit: true, lh: .9, bg: 'box', bgColor: '#141414', bgOp: 1, pad: 22, rad: 0, effect: 'outline', effColor: '#111111' },
-    { src: 'rulesflavor', x: 30, y: 790, w: 690, h: 196, size: 30, font: 'oswald', color: '#ece6da', align: 'center', bg: 'box', bgColor: '#141414', bgOp: 1, pad: 24, rad: 0, effect: 'none', pip: 'glyph', pipColor: '#ece6da' },
+    { src: 'name', x: 40, y: 100, w: 670, h: 150, size: 108, font: 'anton', upper: true, color: '#ece6da', align: 'center', fit: true, lh: .9, bg: 'box', bgColor: '#141414', bgOp: 1, pad: 22, rad: 0, effect: 'outline', effColor: '#111111' },
+    { src: 'rulesflavor', x: 40, y: 790, w: 670, h: 196, size: 30, font: 'oswald', color: '#ece6da', align: 'center', bg: 'box', bgColor: '#141414', bgOp: 1, pad: 24, rad: 0, effect: 'none', pip: 'glyph', pipColor: '#ece6da' },
     { src: 'type', x: 104, y: 44, w: 190, size: 20, font: 'plex', color: '#151515', bg: 'barcode', bgColor: '#efe9dc', bgOp: 1, pad: 8, rad: 3, rot: -1.5, fit: true, effect: 'none' },
     { src: 'cost', x: 300, y: 42, w: 130, size: 26, align: 'center', bg: 'sticker', bgColor: '#efe9dc', bgOp: 1, pad: 8, rad: 3, rot: -1.5, pip: 'outline', pipColor: '#151515', effect: 'none' },
     { src: 'pt', x: 606, y: 712, w: 100, size: 36, font: 'oswald', color: '#151515', align: 'center', bg: 'sticker', bgColor: '#efe9dc', bgOp: 1, pad: 10, rad: 6, rot: 3, effect: 'none' },
@@ -181,7 +181,7 @@ const PRESETS = {
   ],
   pulp: () => {
     const L = PRESETS.comic(), i = L.findIndex(l => l.src === 'cost'), [cost] = L.splice(i, 1);
-    Object.assign(cost, { x: 520, y: 210, w: 170, bg: 'price', bgColor: '#f6c64a', rot: 5, rad: 2, pad: 10, bdW: 0 });
+    Object.assign(cost, { x: 520, y: 236, w: 170, bg: 'price', bgColor: '#f6c64a', rot: 5, rad: 2, pad: 10, bdW: 0 });
     Object.assign(L.find(l => l.src === 'pt'), { bg: 'sticker', bdW: 0 });
     L.push(cost, { src: 'custom', text: 'PROXY\nCOMICS', x: 44, y: 44, w: 170, size: 30, font: 'bungee', color: '#151515', align: 'center', lh: 1, bg: 'sticker', bgColor: '#f4f1e8', bgOp: 1, pad: 10, rad: 2, effect: 'none' });
     return L;
@@ -211,7 +211,7 @@ const PRESETS = {
     { src: 'art', x: 215, y: 540, w: 320, h: 300, bdW: 8, bdColor: '#f4efe2', effect: 'none' },
     { src: 'custom', text: 'FINE QUALITY  ·  EST. 1993', x: 60, y: 44, w: 630, size: 20, font: 'oswald', color: '#8a6a3a', align: 'center', ls: 6, effect: 'none' },
     { src: 'name', x: 40, y: 104, w: 670, size: 160, font: 'anton', upper: true, color: '#1d1d1d', align: 'center', fit: true, lh: .92, effect: 'none' },
-    { src: 'type', x: 60, y: 318, w: 630, size: 30, font: 'oswald', upper: true, tintInk: 'main', color: '#2f6b5a', align: 'center', fit: true, ls: 8, effect: 'none' },
+    { src: 'type', x: 60, y: 318, w: 630, size: 30, font: 'oswald', upper: true, tintInk: 'deep', color: '#2f6b5a', align: 'center', fit: true, ls: 8, effect: 'none' },
     { src: 'cost', x: 40, y: 384, w: 670, size: 40, align: 'center', effect: 'none' },
     { src: 'rulesflavor', x: 60, y: 868, w: 630, h: 110, size: 24, font: 'oswald', color: '#f4efe2', align: 'center', bg: 'box', tintBg: 'deep', bgColor: '#2f6b5a', bgOp: .9, pad: 12, rad: 4, pip: 'outline', pipColor: '#f4efe2', effect: 'none' },
     { src: 'pt', x: 610, y: 960, w: 100, size: 34, font: 'anton', color: '#1d1d1d', align: 'center', bg: 'box', bgColor: '#f4efe2', bgOp: 1, pad: 8, rad: 4, effect: 'none' },
@@ -242,7 +242,7 @@ const PRESETS = {
     { src: 'type', x: 46, y: 688, w: 658, size: 26, font: 'oranienbaum', upper: true, ls: 1, color: '#ffffff', fit: true, effect: 'none' },
     { src: 'custom', text: ' ', x: 46, y: 728, w: 658, h: 1, bg: 'box', bgColor: '#ffffff', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
     { src: 'rulesflavor', x: 46, y: 742, w: 658, h: 200, size: 30, font: 'spectral', color: '#ffffff', lh: 1.2, pip: 'classic', effect: 'none' },
-    { src: 'pt', x: 560, y: 944, w: 144, size: 56, font: 'oranienbaum', color: '#ffffff', align: 'right', effect: 'none' },
+    { src: 'pt', x: 560, y: 936, w: 144, size: 50, font: 'oranienbaum', color: '#ffffff', align: 'right', effect: 'none' },
     { src: 'credit', x: 48, y: 966, w: 480, size: 14, font: 'oswald', upper: true, ls: 2, color: '#a8a8a8', effect: 'none' },
   ],
   monitor: () => [ // Monitor: a command-room screen; amber readouts, octagon rings, a blue-edged readout panel
@@ -287,7 +287,7 @@ const PRESETS = {
     { src: 'realname', x: 158, y: 852, w: 540, size: 24, font: 'plex', color: '#111111', fit: true, bg: 'box', bgColor: '#f4f4f4', bgOp: 1, pad: 10, rad: 6, bdW: 2, bdColor: '#555555', effect: 'none' },
     { src: 'maintype', x: 290, y: 902, w: 170, size: 21, font: 'rubik', upper: true, color: '#ffffff', align: 'center', fit: true, bg: 'arenatab', pad: 5, effect: 'none' },
     { src: 'custom', text: ' ', x: 466, y: 926, w: 236, h: 84, bg: 'arenaorbs', pad: 0, effect: 'none' },
-    { src: 'pt', x: 52, y: 936, w: 220, size: 62, font: 'rubik', color: '#ffffff', align: 'left', effect: 'outline', effColor: '#000000', effSize: 1.1 },
+    { src: 'pt', x: 52, y: 930, w: 220, size: 54, font: 'rubik', color: '#ffffff', align: 'left', effect: 'outline', effColor: '#000000', effSize: 1.1 },
     { src: 'credit', x: 54, y: 1008, w: 400, size: 13, font: 'plex', color: '#ffffff', effect: 'shadow', effColor: '#000000', effSize: 1 },
   ],
   scales: () => [ // a dragon-scale showcase frame: pale fire for the name, scaled bodies down both sides, parchment for the rules
@@ -297,21 +297,21 @@ const PRESETS = {
     { src: 'custom', text: ' ', x: -40, y: -40, w: 830, h: 1130, bg: 'dragonframe', tintBg: 'pale', bgColor: '#d6d0c0', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
     { src: 'custom', text: ' ', x: -40, y: 930, w: 830, h: 160, bg: 'shade', bgColor: '#0e0904', bgOp: 1, pad: 0, effect: 'none' },
     { src: 'custom', text: ' ', x: 1, y: 1, w: 748, h: 190, bg: 'dragonfire', tintBg: 'pale', bgColor: '#ebe6da', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
-    { src: 'name', x: 84, y: 34, w: 420, size: 44, font: 'spectral', color: '#2a2118', fit: true, effect: 'none' },
-    { src: 'cost', x: 480, y: 36, w: 214, size: 34, align: 'right', pip: 'classic', effect: 'none' },
+    { src: 'name', x: 84, y: 40, w: 420, size: 44, font: 'spectral', color: '#2a2118', fit: true, effect: 'none' },
+    { src: 'cost', x: 480, y: 40, w: 214, size: 34, align: 'right', pip: 'classic', effect: 'none' },
     { src: 'rulesflavor', x: 104, y: 662, w: 542, h: 266, size: 31, font: 'crimson', color: '#2a2118', vmid: true, pad: 14, effect: 'none', pip: 'classic' },
     { src: 'type', x: 50, y: 588, w: 650, size: 30, font: 'spectral', color: '#f3ead6', align: 'center', fit: true, bg: 'regalplaque', bgColor: '#3a2f25', bgOp: 1, pad: 12, bdColor: '#d8c9a2', effect: 'none' },
     { src: 'pt', x: 608, y: 962, w: 104, size: 32, font: 'spectral', color: '#f3ead6', align: 'center', bg: 'regalplaque', bgColor: '#3a2f25', bgOp: 1, pad: 8, bdColor: '#d8c9a2', effect: 'none' },
-    { src: 'credit', x: 86, y: 1012, w: 500, size: 13, font: 'plex', color: '#f1e9d8', effect: 'shadow', effColor: '#000000', effSize: 1 },
+    { src: 'credit', x: 86, y: 988, w: 380, size: 13, font: 'plex', color: '#f5efe0', effect: 'outline', effColor: '#120c06', effSize: 1 },
   ],
   pixel: () => [
     { src: 'custom', text: ' ', x: 26, y: 26, w: 698, h: 92, bg: 'pixel', bgColor: '#000000', bgOp: .92, pad: 0, bdW: 4, bdColor: '#2e9bd6', effect: 'none' },
     { src: 'name', x: 52, y: 54, w: 400, size: 26, font: 'pixel', upper: true, color: '#ffffff', fit: true, lh: 1.2, effect: 'none' },
     { src: 'cost', x: 452, y: 50, w: 250, size: 38, align: 'right', pip: 'pixel', effect: 'none' },
     { src: 'art', x: 30, y: 122, w: 690, h: 500, bg: 'box', effect: 'none' },
-    { src: 'type', x: 26, y: 620, w: 698, size: 20, font: 'pixel', upper: true, color: '#ffffff', fit: true, bg: 'pixel', bgColor: '#000000', bgOp: .92, pad: 24, bdW: 4, bdColor: '#2e9bd6', effect: 'none' },
-    { src: 'rulesflavor', x: 26, y: 692, w: 698, h: 252, size: 34, font: 'terminal', color: '#ffffff', lh: 1.05, bg: 'pixel', bgColor: '#000000', bgOp: .92, pad: 26, bdW: 4, bdColor: '#2e9bd6', pip: 'pixel', effect: 'none' },
-    { src: 'pt', x: 584, y: 950, w: 140, size: 26, font: 'pixel', color: '#ffffff', align: 'center', bg: 'pixel', bgColor: '#000000', bgOp: 1, pad: 18, bdW: 4, bdColor: '#2e9bd6', effect: 'none' },
+    { src: 'type', x: 40, y: 620, w: 670, size: 20, font: 'pixel', upper: true, color: '#ffffff', fit: true, bg: 'pixel', bgColor: '#000000', bgOp: .92, pad: 24, bdW: 4, bdColor: '#2e9bd6', effect: 'none' },
+    { src: 'rulesflavor', x: 40, y: 692, w: 670, h: 252, size: 34, font: 'terminal', color: '#ffffff', lh: 1.05, bg: 'pixel', bgColor: '#000000', bgOp: .92, pad: 26, bdW: 4, bdColor: '#2e9bd6', pip: 'pixel', effect: 'none' },
+    { src: 'pt', x: 570, y: 950, w: 140, size: 26, font: 'pixel', color: '#ffffff', align: 'center', bg: 'pixel', bgColor: '#000000', bgOp: 1, pad: 18, bdW: 4, bdColor: '#2e9bd6', effect: 'none' },
     { src: 'credit', x: 40, y: 964, w: 520, size: 20, font: 'plex', color: '#ffffff', effect: 'shadow' },
   ],
   bronze: () => [
@@ -330,9 +330,9 @@ const PRESETS = {
     { src: 'art', x: 34, y: 34, w: 682, h: 680, bg: 'arch', bdW: 10, bdColor: '#171512', effect: 'none' },
     { src: 'name', x: 70, y: 40, w: 470, size: 46, font: 'cinzel', color: '#f0d58a', fit: true, bg: 'box', bgColor: '#171512', bgOp: .92, pad: 14, rad: 30, bdW: 3, bdColor: '#c9a54e', effect: 'none' },
     { src: 'cost', x: 500, y: 44, w: 200, size: 36, align: 'right', bg: 'box', bgColor: '#171512', bgOp: .92, pad: 10, rad: 30, bdW: 3, bdColor: '#c9a54e', pip: 'classic', effect: 'none' },
-    { src: 'type', x: 34, y: 724, w: 682, size: 30, font: 'cinzel', color: '#f0d58a', align: 'center', fit: true, bg: 'box', bgColor: '#171512', bgOp: 1, pad: 12, rad: 0, bdW: 3, bdColor: '#c9a54e', effect: 'none' },
-    { src: 'rulesflavor', x: 34, y: 786, w: 682, h: 196, size: 27, font: 'crimson', color: '#1d1a14', align: 'center', vmid: true, bg: 'box', bgColor: '#efe4c8', bgOp: 1, pad: 22, rad: 0, bdW: 8, bdColor: '#171512', pip: 'classic', effect: 'none' },
-    { src: 'pt', x: 604, y: 950, w: 112, size: 34, font: 'cinzel', color: '#f0d58a', align: 'center', bg: 'box', bgColor: '#171512', bgOp: 1, pad: 8, rad: 22, bdW: 3, bdColor: '#c9a54e', effect: 'none' },
+    { src: 'type', x: 40, y: 724, w: 670, size: 30, font: 'cinzel', color: '#f0d58a', align: 'center', fit: true, bg: 'box', bgColor: '#171512', bgOp: 1, pad: 12, rad: 0, bdW: 3, bdColor: '#c9a54e', effect: 'none' },
+    { src: 'rulesflavor', x: 40, y: 786, w: 670, h: 196, size: 27, font: 'crimson', color: '#1d1a14', align: 'center', vmid: true, bg: 'box', bgColor: '#efe4c8', bgOp: 1, pad: 22, rad: 0, bdW: 8, bdColor: '#171512', pip: 'classic', effect: 'none' },
+    { src: 'pt', x: 598, y: 950, w: 112, size: 34, font: 'cinzel', color: '#f0d58a', align: 'center', bg: 'box', bgColor: '#171512', bgOp: 1, pad: 8, rad: 22, bdW: 3, bdColor: '#c9a54e', effect: 'none' },
     { src: 'credit', x: 40, y: 1004, w: 540, size: 13, font: 'plex', color: '#d9cfb8', effect: 'none' },
   ],
   tarot: () => [
@@ -413,9 +413,9 @@ const PRESETS = {
     { src: 'cost', x: 516, y: 52, w: 180, size: 40, align: 'right', pip: 'classic', effect: 'none' },
     { src: 'art', x: 44, y: 136, w: 662, h: 456, bg: 'box', rad: 18, bdW: 6, bdColor: '#d4a637', effect: 'none' },
     { src: 'custom', text: ' ', x: 44, y: 136, w: 662, h: 456, bg: 'kintsugicross', bgOp: 1, pad: 0, effect: 'none' },
-    { src: 'type', x: 34, y: 608, w: 682, size: 26, font: 'spectral', color: '#1d2230', fit: true, bg: 'box', bgColor: '#f5f1e8', bgOp: .96, pad: 12, rad: 10, bdW: 4, bdColor: '#d4a637', effect: 'none' },
-    { src: 'rulesflavor', x: 34, y: 678, w: 682, h: 244, size: 31, font: 'crimson', color: '#1a1c22', lh: 1.18, bg: 'box', bgColor: '#f5f1e8', bgOp: .96, pad: 24, rad: 12, bdW: 4, bdColor: '#d4a637', pip: 'classic', effect: 'none' },
-    { src: 'pt', x: 580, y: 932, w: 136, size: 34, font: 'spectral', color: '#1d2230', align: 'center', bg: 'box', bgColor: '#f5f1e8', bgOp: .96, pad: 10, rad: 10, bdW: 4, bdColor: '#d4a637', effect: 'none' },
+    { src: 'type', x: 40, y: 608, w: 670, size: 26, font: 'spectral', color: '#1d2230', fit: true, bg: 'box', bgColor: '#f5f1e8', bgOp: .96, pad: 12, rad: 10, bdW: 4, bdColor: '#d4a637', effect: 'none' },
+    { src: 'rulesflavor', x: 40, y: 678, w: 670, h: 244, size: 31, font: 'crimson', color: '#1a1c22', lh: 1.18, bg: 'box', bgColor: '#f5f1e8', bgOp: .96, pad: 24, rad: 12, bdW: 4, bdColor: '#d4a637', pip: 'classic', effect: 'none' },
+    { src: 'pt', x: 574, y: 932, w: 136, size: 34, font: 'spectral', color: '#1d2230', align: 'center', bg: 'box', bgColor: '#f5f1e8', bgOp: .96, pad: 10, rad: 10, bdW: 4, bdColor: '#d4a637', effect: 'none' },
     { src: 'credit', x: 44, y: 990, w: 520, size: 13, font: 'plex', color: '#f5f1e8', effect: 'shadow', effColor: '#000000', effSize: 1 },
   ],
   yakisugi: () => [ // Japanese charred wood: alligator-cracked black boards, with brushed burnt planks stained in the card's colour
@@ -424,7 +424,7 @@ const PRESETS = {
     { src: 'name', x: 56, y: 46, w: 456, size: 44, font: 'notojp', color: '#f4e6c8', fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.2 },
     { src: 'cost', x: 516, y: 52, w: 180, size: 40, align: 'right', pip: 'classic', effect: 'none' },
     { src: 'art', x: 44, y: 136, w: 662, h: 456, bg: 'box', rad: 2, bdW: 6, bdColor: '#060607', effect: 'none' },
-    { src: 'type', x: 30, y: 608, w: 690, size: 26, font: 'notojp', color: '#f4e6c8', fit: true, bg: 'burntplank', tintBg: 'main', bgColor: '#7a4a2a', bgOp: 1, pad: 14, effect: 'shadow', effColor: '#000000', effSize: 1.2 },
+    { src: 'type', x: 40, y: 608, w: 670, size: 26, font: 'notojp', color: '#f4e6c8', fit: true, bg: 'burntplank', tintBg: 'main', bgColor: '#7a4a2a', bgOp: 1, pad: 14, effect: 'shadow', effColor: '#000000', effSize: 1.2 },
     { src: 'rulesflavor', x: 44, y: 682, w: 662, h: 238, size: 31, font: 'crimson', color: '#140d07', lh: 1.18, bg: 'burntplank', bgColor: '#e6d2ab', grain: .2, bgOp: 1, pad: 24, pip: 'classic', effect: 'none' },
     { src: 'pt', x: 580, y: 932, w: 130, size: 34, font: 'notojp', color: '#f4e6c8', align: 'center', bg: 'burntplank', tintBg: 'main', bgColor: '#7a4a2a', bgOp: 1, pad: 12, effect: 'shadow', effColor: '#000000', effSize: 1.2 },
     { src: 'credit', x: 44, y: 990, w: 520, size: 13, font: 'plex', color: '#f4e6c8', effect: 'shadow', effColor: '#000000', effSize: 1 },
@@ -464,7 +464,7 @@ const PRESETS = {
     { src: 'custom', text: '試作', x: 486, y: 600, w: 92, size: 24, font: 'dela', color: '#f6efe0', align: 'center', lh: 1, rot: -4, bg: 'box', bgColor: '#b3261e', bgOp: .92, pad: 10, rad: 4, effect: 'none' },
     { src: 'type', x: 44, y: 712, w: 662, size: 28, font: 'plex', upper: true, color: '#1a1410', fit: true, ls: 3, effect: 'none' },
     { src: 'rulesflavor', x: 44, y: 756, w: 662, h: 236, size: 27, font: 'crimson', color: '#1a1410', vmid: true, bg: 'box', bgColor: '#f3ead6', bgOp: 1, pad: 20, rad: 0, bdW: 3, bdColor: '#1a1410', pip: 'outline', pipColor: '#1a1410', effect: 'none' },
-    { src: 'pt', x: 608, y: 946, w: 98, size: 32, font: 'dela', color: '#f6efe0', align: 'center', bg: 'box', tintBg: 'main', bgColor: '#b3261e', bgOp: 1, pad: 8, rad: 0, effect: 'none' },
+    { src: 'pt', x: 608, y: 946, w: 98, size: 32, font: 'dela', color: '#f6efe0', align: 'center', bg: 'box', tintBg: 'deep', bgColor: '#b3261e', bgOp: 1, pad: 8, rad: 0, effect: 'none' },
     { src: 'credit', x: 44, y: 1006, w: 540, size: 13, font: 'plex', color: '#3a2f25', effect: 'none' },
   ],
   blueprint: () => [
@@ -480,7 +480,7 @@ const PRESETS = {
   synth: () => [
     { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, bg: 'synth', bgColor: '#000000', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
     { src: 'art', x: 70, y: 184, w: 610, h: 436, rad: 10, bdW: 4, bdColor: '#29e3ff', effect: 'none' },
-    { src: 'name', x: 40, y: 36, w: 670, size: 64, font: 'audiowide', upper: true, color: '#ffffff', align: 'center', fit: true, effect: 'shadow', effColor: '#ff3fd2', effSize: 3 },
+    { src: 'name', x: 40, y: 40, w: 670, size: 64, font: 'audiowide', upper: true, color: '#ffffff', align: 'center', fit: true, effect: 'shadow', effColor: '#ff3fd2', effSize: 3 },
     { src: 'cost', x: 40, y: 112, w: 670, size: 30, align: 'center', pip: 'outline', pipColor: '#29e3ff', effect: 'none' },
     { src: 'type', x: 70, y: 640, w: 610, size: 26, font: 'audiowide', upper: true, color: '#29e3ff', align: 'center', fit: true, effect: 'shadow', effColor: '#29e3ff', effSize: 1.6 },
     { src: 'rulesflavor', x: 70, y: 690, w: 610, h: 250, size: 26, font: 'plex', color: '#ffffff', vmid: true, bg: 'box', bgColor: '#12002b', bgOp: .75, pad: 20, rad: 10, bdW: 2, bdColor: '#ff3fd2', pip: 'classic', effect: 'none' },
@@ -490,7 +490,7 @@ const PRESETS = {
   sketch: () => [
     { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, bg: 'parchment', bgColor: '#f4f1ea', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
     { src: 'art', x: 50, y: 130, w: 650, h: 560, effect: 'none' },
-    { src: 'name', x: 50, y: 34, w: 470, size: 74, font: 'caveat', color: '#2f2f33', fit: true, effect: 'none' },
+    { src: 'name', x: 50, y: 40, w: 470, size: 74, font: 'caveat', color: '#2f2f33', fit: true, effect: 'none' },
     { src: 'cost', x: 500, y: 52, w: 200, size: 36, align: 'right', pip: 'outline', pipColor: '#2f2f33', effect: 'none' },
     { src: 'type', x: 50, y: 704, w: 650, size: 34, font: 'shadows', color: '#3b3b40', fit: true, effect: 'none' },
     { src: 'rulesflavor', x: 50, y: 760, w: 540, h: 220, size: 30, font: 'shadows', color: '#2f2f33', lh: 1.1, pip: 'outline', pipColor: '#2f2f33', effect: 'none' },
@@ -525,24 +525,24 @@ const PRESETS = {
     { src: 'credit', x: 52, y: 986, w: 540, size: 12, font: 'plex', color: '#6b6b6b', effect: 'none' },
   ],
   token: () => [
-    { src: 'name', x: 40, y: 30, w: 470, size: 52, font: 'cinzel', upper: true, color: '#1b1b1b', align: 'center', fit: true, bg: 'box', bgColor: '#f3efe4', bgOp: .95, pad: 14, rad: 40, bdW: 3, bdColor: '#1b1b1b', effect: 'none' },
+    { src: 'name', x: 40, y: 40, w: 470, size: 52, font: 'cinzel', upper: true, color: '#1b1b1b', align: 'center', fit: true, bg: 'box', bgColor: '#f3efe4', bgOp: .95, pad: 14, rad: 40, bdW: 3, bdColor: '#1b1b1b', effect: 'none' },
     // A cost row in the top-right, where a printed card puts it. The name plate gave up 40 units of width
     // to make room for it.
     { src: 'cost', x: 520, y: 46, w: 190, size: 34, align: 'right', pip: 'classic', effect: 'none' },
     { src: 'type', x: 40, y: 836, w: 670, size: 30, font: 'spectral', color: '#1b1b1b', align: 'center', fit: true, bg: 'box', bgColor: '#f3efe4', bgOp: .95, pad: 12, rad: 8, bdW: 3, bdColor: '#1b1b1b', effect: 'none' },
     { src: 'rulesflavor', x: 70, y: 900, w: 500, h: 100, size: 24, font: 'crimson', color: '#1b1b1b', align: 'center', vmid: true, bg: 'box', bgColor: '#f3efe4', bgOp: .85, pad: 12, rad: 8, pip: 'classic', effect: 'none' },
-    { src: 'ptline', x: 590, y: 920, w: 130, size: 38, font: 'spectral', color: '#1b1b1b', align: 'center', bg: 'box', bgColor: '#f3efe4', bgOp: 1, pad: 10, rad: 8, bdW: 3, bdColor: '#1b1b1b', effect: 'none' },
+    { src: 'ptline', x: 580, y: 920, w: 130, size: 38, font: 'spectral', color: '#1b1b1b', align: 'center', bg: 'box', bgColor: '#f3efe4', bgOp: 1, pad: 10, rad: 8, bdW: 3, bdColor: '#1b1b1b', effect: 'none' },
     { src: 'credit', x: 40, y: 1010, w: 540, size: 13, font: 'plex', color: '#ffffff', effect: 'shadow' },
   ],
   neon: () => [
     { src: 'custom', text: '\u00a0', x: 0, y: 540, w: 750, h: 510, bg: 'shade', bgColor: '#05060a', bgOp: .94, pad: 0, rad: 0, effect: 'none' },
     { src: 'custom', text: '\u00a0', x: 14, y: 14, w: 722, h: 1022, bg: 'chamfer', bgColor: '#000000', bgOp: 0, pad: 0, rad: 34, bdW: 3, tintBd: 'neon', bdColor: '#29c6ff', effect: 'none' },
-    { src: 'cost', x: 34, y: 34, w: 300, size: 40, align: 'left', bg: 'chamfer', bgColor: '#0a0d14', bgOp: .92, pad: 16, rad: 18, bdW: 3, tintBd: 'neon', bdColor: '#29c6ff', pip: 'classic', effect: 'none' },
+    { src: 'cost', x: 40, y: 40, w: 300, size: 40, align: 'left', bg: 'chamfer', bgColor: '#0a0d14', bgOp: .92, pad: 16, rad: 18, bdW: 3, tintBd: 'neon', bdColor: '#29c6ff', pip: 'classic', effect: 'none' },
     { src: 'custom', text: 'PLAYTEST', x: 540, y: 40, w: 170, size: 22, font: 'oswald', upper: true, color: '#05060a', align: 'center', ls: 3, bg: 'chamfer', tintBg: 'neon', bgColor: '#29c6ff', bgOp: 1, pad: 8, rad: 12, effect: 'none' },
     { src: 'name', x: 40, y: 676, w: 660, size: 84, font: 'antonio', upper: true, color: '#ffffff', fit: true, lh: .95, effect: 'shadow', effColor: '#000000', effSize: 1.2 },
     { src: 'type', x: 42, y: 768, w: 640, size: 26, font: 'plex', upper: true, color: '#d5dbe6', fit: true, ls: 2, effect: 'shadow' },
     { src: 'rulesflavor', x: 40, y: 816, w: 540, h: 180, size: 25, font: 'plex', color: '#ffffff', lh: 1.22, pip: 'classic', kw: 'chip', tintKw: 'neon', kwColor: '#f5e663', effect: 'shadow', effColor: '#000000', effSize: .8 },
-    { src: 'pt', x: 596, y: 916, w: 122, size: 54, font: 'antonio', color: '#ffffff', align: 'center', bg: 'chamfer', bgColor: '#0a0d14', bgOp: .92, pad: 8, rad: 16, bdW: 3, tintBd: 'neon', bdColor: '#29c6ff', effect: 'none' },
+    { src: 'pt', x: 588, y: 916, w: 122, size: 54, font: 'antonio', color: '#ffffff', align: 'center', bg: 'chamfer', bgColor: '#0a0d14', bgOp: .92, pad: 8, rad: 16, bdW: 3, tintBd: 'neon', bdColor: '#29c6ff', effect: 'none' },
     { src: 'credit', x: 452, y: 470, w: 500, size: 15, font: 'plex', upper: true, color: '#f5e663', ls: 1, rot: 90, effect: 'shadow' },
     { src: 'custom', text: 'NC·077', x: 34, y: 1000, w: 110, size: 15, font: 'oswald', color: '#05060a', align: 'center', ls: 2, bg: 'chamfer', bgColor: '#f5e663', bgOp: 1, pad: 5, rad: 8, effect: 'none' },
   ],
@@ -596,9 +596,9 @@ const PRESETS = {
     { src: 'typeleft', x: 40, y: 44, w: 160, size: 22, font: 'plex', upper: true, italic: true, color: '#26282c', fit: true, align: 'center', bg: 'box', bgColor: '#c9ccd2', bgOp: 1, pad: 8, rad: 18, bdW: 2, bdColor: '#8d939b', effect: 'none' },
     { src: 'name', x: 214, y: 38, w: 330, size: 46, font: 'rubik', color: '#16171a', fit: true, effect: 'none' },
     { src: 'subtype', x: 52, y: 934, w: 470, size: 24, font: 'plex', italic: true, color: '#3a3d42', fit: true, effect: 'none' },
-    { src: 'cost', x: 540, y: 44, w: 176, size: 40, align: 'right', pip: 'classic', effect: 'none' },
+    { src: 'cost', x: 534, y: 44, w: 176, size: 40, align: 'right', pip: 'classic', effect: 'none' },
     { src: 'rulesflavor', x: 52, y: 720, w: 646, h: 190, size: 27, font: 'plex', color: '#16171a', lh: 1.15, vmid: true, pip: 'classic', kw: 'color', kwColor: '#16171a', effect: 'none' },
-    { src: 'pt', x: 540, y: 922, w: 180, size: 34, font: 'rubik', color: '#16171a', align: 'center', bg: 'box', bgColor: '#d9dce1', bgOp: 1, pad: 8, rad: 22, bdW: 2, bdColor: '#8d939b', effect: 'none' },
+    { src: 'pt', x: 530, y: 922, w: 180, size: 34, font: 'rubik', color: '#16171a', align: 'center', bg: 'box', bgColor: '#d9dce1', bgOp: 1, pad: 8, rad: 22, bdW: 2, bdColor: '#8d939b', effect: 'none' },
     { src: 'credit', x: 44, y: 984, w: 470, size: 20, font: 'plex', italic: true, color: '#3a3d42', effect: 'none' },
   ],
   desktop: () => [
@@ -625,7 +625,7 @@ const PRESETS = {
     { src: 'type', x: 72, y: 906, w: 420, h: 46, size: 26, font: 'win95', color: '#111111', fit: true, vmid: true, effect: 'none' },
     { src: 'custom', text: '\u00a0', x: 516, y: 906, w: 174, h: 46, bg: 'sunken', bgColor: '#c0c0c0', bgOp: 1, bdW: 3, pad: 0, effect: 'none' },
     { src: 'pt', x: 524, y: 906, w: 158, h: 46, size: 40, font: 'win95', color: '#111111', align: 'center', vmid: true, pad: 0, effect: 'none' },
-    { src: 'credit', x: 48, y: 978, w: 654, size: 20, font: 'win95', color: '#e8f6f6', effect: 'none' },
+    { src: 'credit', x: 48, y: 978, w: 654, size: 20, font: 'win95', color: '#ffffff', effect: 'none' },
   ],
   rpgitem: () => [
     // Every layer that carries the card s words sits inside the panel s inner border (x36-714, y484-928),
@@ -666,12 +666,12 @@ const PRESETS = {
     // P/T moves up with them and the art shrinks to stay above it.
     { src: 'art', x: 100, y: 250, w: 570, h: 410, bdW: 3, bdColor: '#333338', effect: 'none' },
     { src: 'pt', x: 584, y: 672, w: 86, h: 52, size: 28, font: 'plex', color: '#333338', align: 'center', bg: 'box', bgColor: '#bdeeee', bgOp: 1, pad: 6, rad: 10, bdW: 2, bdColor: '#333338', effect: 'none' },
-    { src: 'maintype', x: 100, y: 22, w: 510, size: 128, font: 'antonio', upper: true, color: '#3c3c40', fit: true, lh: .88, effect: 'extrude', effColor: '#a8a8ac', effSize: 1.2 },
+    { src: 'maintype', x: 100, y: 40, w: 510, size: 118, font: 'antonio', upper: true, color: '#3c3c40', fit: true, lh: .88, effect: 'extrude', effColor: '#a8a8ac', effSize: 1.2 },
     { src: 'illus', x: 100, y: 206, w: 340, size: 22, font: 'plex', upper: true, color: '#333338', align: 'left', fit: true, effect: 'none' },
     { src: 'landmana', x: 540, y: 50, w: 210, h: 210, size: 200, align: 'center', vmid: true, pip: 'glyph', tintPip: 'main', pipColor: '#3a7bd5', effect: 'none' },
     // The big symbol above says what colour the card is; this says what it costs. Without it a gold card
     // printed no cost at all, because the colour symbol for a multicolour card is empty.
-    { src: 'cost', x: 440, y: 198, w: 280, size: 36, align: 'right', pip: 'glyph', tintPip: 'main', pipColor: '#3a7bd5', effect: 'none' },
+    { src: 'cost', x: 430, y: 198, w: 280, size: 36, align: 'right', pip: 'glyph', tintPip: 'main', pipColor: '#3a7bd5', effect: 'none' },
     { src: 'rulesflavor', x: 100, y: 734, w: 570, h: 146, size: 26, font: 'plex', color: '#333338', align: 'center', vmid: true, pad: 6, pip: 'classic', effect: 'none' },
     { src: 'custom', text: '\u00a0', x: 100, y: 890, w: 570, h: 8, bg: 'box', tintBg: 'main', bgColor: '#3a7bd5', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
     { src: 'name', x: 100, y: 902, w: 570, size: 76, font: 'plex', upper: true, tintInk: 'deep', color: '#2a3a6a', align: 'center', fit: true, ls: 18, effect: 'none' },
@@ -699,7 +699,7 @@ const PRESETS = {
   altered: () => [
     { src: 'custom', text: '\u00a0', x: 26, y: 26, w: 698, h: 998, bg: 'box', bgColor: '#4a4b50', bgOp: 1, pad: 0, rad: 10, bdW: 3, bdColor: '#1a1a1c', effect: 'none' },
     { src: 'art', x: 66, y: 76, w: 618, h: 540, bdW: 6, bdColor: '#141416', effect: 'none' },
-    { src: 'cost', x: 500, y: 26, w: 200, size: 52, align: 'right', pip: 'classic', effect: 'none' },
+    { src: 'cost', x: 500, y: 40, w: 200, size: 46, align: 'right', pip: 'classic', effect: 'none' },
     { src: 'name', x: 60, y: 82, w: 630, size: 104, font: 'fraktur', color: '#f490b8', align: 'center', fit: true, lh: .92, effect: 'outline', effColor: '#26101c', effSize: 1.4 },
     { src: 'custom', text: '\u00a0', x: 66, y: 638, w: 618, h: 342, bg: 'box', bgColor: '#141416', bgOp: 1, pad: 0, rad: 12, bdW: 5, bdColor: '#66676c', effect: 'none' },
     { src: 'rules', x: 90, y: 654, w: 570, h: 236, size: 30, font: 'marker', upper: true, color: '#f6f6f2', lh: 1.12, vmid: true, pip: 'classic', effect: 'none' },
@@ -725,8 +725,8 @@ const PRESETS = {
     { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, bg: 'box', bgColor: '#f6f5f0', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
     // the frame, rules and P/T circle are drawn in the card's colour (a marker per colour); the words stay graphite
     { src: 'custom', text: '\u00a0', x: 10, y: 10, w: 730, h: 1030, bg: 'box', bgColor: '#000000', bgOp: 0, pad: 0, rad: 46, bdW: 10, tintBd: 'main', bdColor: '#151515', effect: 'none' },
-    { src: 'name', x: 40, y: 34, w: 540, size: 64, font: 'shadows', upper: true, color: '#3a3a3c', align: 'center', fit: true, effect: 'none' },
-    { src: 'cost', x: 552, y: 34, w: 172, size: 42, align: 'right', pip: 'inked', pipColor: '#3a3a3c', effect: 'none' },
+    { src: 'name', x: 40, y: 40, w: 540, size: 64, font: 'shadows', upper: true, color: '#3a3a3c', align: 'center', fit: true, effect: 'none' },
+    { src: 'cost', x: 538, y: 40, w: 172, size: 42, align: 'right', pip: 'inked', pipColor: '#3a3a3c', effect: 'none' },
     { src: 'custom', text: '\u00a0', x: 26, y: 128, w: 698, h: 3, bg: 'box', tintBg: 'main', bgColor: '#2a2a2c', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
     { src: 'art', x: 26, y: 132, w: 698, h: 560, bg: 'box', effect: 'none' },
     { src: 'custom', text: '\u00a0', x: 26, y: 692, w: 698, h: 3, bg: 'box', tintBg: 'main', bgColor: '#2a2a2c', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
@@ -734,8 +734,8 @@ const PRESETS = {
     { src: 'custom', text: '\u00a0', x: 26, y: 890, w: 698, h: 3, bg: 'box', tintBg: 'main', bgColor: '#2a2a2c', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
     { src: 'type', x: 50, y: 902, w: 470, h: 84, size: 32, font: 'shadows', upper: true, color: '#2a2a2c', lh: 1.2, vmid: true, effect: 'none' },
     { src: 'custom', text: '\u00a0', x: 540, y: 870, w: 260, h: 260, bg: 'box', bgColor: '#000000', bgOp: 0, pad: 0, rad: 130, bdW: 3, tintBd: 'main', bdColor: '#2a2a2c', effect: 'none' },
-    { src: 'pt', x: 580, y: 930, w: 140, size: 66, font: 'shadows', color: '#2a2a2c', align: 'center', effect: 'none' },
-    { src: 'credit', x: 50, y: 990, w: 480, size: 20, font: 'plex', color: '#55555a', effect: 'none' },
+    { src: 'pt', x: 572, y: 928, w: 136, size: 56, font: 'shadows', color: '#2a2a2c', align: 'center', effect: 'none' },
+    { src: 'credit', x: 50, y: 984, w: 480, size: 20, font: 'plex', color: '#55555a', effect: 'none' },
   ],
   splatter: () => [
     { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, bg: 'box', bgColor: '#0e0e12', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
@@ -760,7 +760,7 @@ const PRESETS = {
     { src: 'type', x: 60, y: 704, w: 630, size: 24, font: 'pixel', color: '#9d8fb0', align: 'center', fit: true, effect: 'none' },
     { src: 'rulesx', x: 70, y: 746, w: 610, h: 186, size: 28, font: 'terminal', color: '#d8cfe6', align: 'center', vmid: true, lh: 1.05, pip: 'pixel', effect: 'none' },
     { src: 'pt', x: 560, y: 946, w: 130, size: 30, font: 'pixel', color: '#f6c9a4', align: 'right', effect: 'none' },
-    { src: 'credit', x: 40, y: 1018, w: 670, size: 20, font: 'plex', color: '#8a80a0', align: 'center', effect: 'none' },
+    { src: 'credit', x: 56, y: 982, w: 460, size: 15, font: 'plex', color: '#a89ec0', align: 'left', effect: 'none' },
   ],
   glowline: () => [
     { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, bg: 'box', bgColor: '#050506', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
@@ -797,7 +797,7 @@ const PRESETS = {
     { src: 'credit', x: 176, y: 966, w: 320, size: 13, font: 'typewriter', upper: true, color: '#e4e0f4', align: 'left', effect: 'shadow', effColor: '#000000', effSize: .8 },
   ],
   clean: () => [
-    { src: 'name', x: 50, y: 50, w: 420, size: 42, fit: true },
+    { src: 'name', x: 50, y: 50, w: 420, size: 42, fit: true, effect: 'outline', effColor: '#111111', effSize: 1 },
     { src: 'cost', x: 430, y: 56, w: 272, size: 38, align: 'right' },
     { src: 'type', x: 44, y: 646, w: 662, size: 30, fit: true, bg: 'box', bgOp: .78, pad: 14, rad: 12, effect: 'none' },
     { src: 'rarity', x: 600, y: 660, w: 92, size: 34, align: 'right', effect: 'none' },
@@ -811,7 +811,7 @@ const PRESETS = {
     { src: 'name', x: 50, y: 120, w: 650, size: 104, font: 'bangers', upper: true, color: '#f4f1e8', align: 'center', lh: .92, rot: -3, effect: 'extrude', effColor: '#2f63b8' },
     { src: 'type', x: 60, y: 716, w: 630, size: 30, font: 'bangers', upper: true, color: '#1a1a1a', ls: 1, fit: true, bg: 'box', bgColor: '#f2c230', bgOp: 1, pad: 8, rad: 0, bdW: 3, bdColor: '#111111', effect: 'none' },
     { src: 'rulesflavor', x: 60, y: 768, w: 630, h: 176, size: 26, font: 'comic', upper: true, color: '#111111', bg: 'box', bgColor: '#bfe3f2', bgOp: 1, pad: 14, rad: 0, bdW: 3, bdColor: '#111111', effect: 'none', pip: 'outline', pipColor: '#111111' },
-    { src: 'pt', x: 630, y: 924, w: 96, size: 38, font: 'bangers', color: '#1a1a1a', align: 'center', bg: 'box', bgColor: '#f08a2c', bgOp: 1, pad: 18, rad: 60, bdW: 3, bdColor: '#111111', effect: 'none' },
+    { src: 'pt', x: 614, y: 924, w: 96, size: 38, font: 'bangers', color: '#1a1a1a', align: 'center', bg: 'box', bgColor: '#f08a2c', bgOp: 1, pad: 18, rad: 60, bdW: 3, bdColor: '#111111', effect: 'none' },
     { src: 'credit', x: 60, y: 980, w: 560, size: 15, font: 'plex', color: '#f2c230', align: 'center', ls: 1.5, upper: true, effect: 'none' },
   ],
   strips: () => [
@@ -824,11 +824,11 @@ const PRESETS = {
   ],
   poster: () => [
     { src: 'cost', x: 646, y: 52, w: 60, size: 46, vert: true, ls: 8, pip: 'outline', pipColor: '#ffffff', effect: 'none' },
-    { src: 'rulesflavor', x: 440, y: 150, w: 210, h: 330, size: 22, font: 'oswald', upper: true, color: '#ffffff', align: 'center', effect: 'shadow' },
-    { src: 'name', x: 36, y: 560, w: 678, size: 118, font: 'anton', upper: true, color: '#b04acb', align: 'center', lh: .9, effect: 'extrude', effColor: '#ffffff' },
-    { src: 'type', x: 40, y: 806, w: 500, size: 40, font: 'bebas', color: '#ffffff', ls: 2, fit: true, effect: 'shadow' },
-    { src: 'pt', x: 560, y: 880, w: 150, size: 64, font: 'anton', color: '#ffffff', align: 'center', bg: 'box', bgOp: 0, pad: 8, rad: 4, bdW: 3, bdColor: '#ffffff', effect: 'outline', effColor: '#b04acb' },
-    { src: 'credit', x: 50, y: 980, w: 500, size: 15, font: 'plex', color: '#ffffff', upper: true, effect: 'none' },
+    { src: 'rulesflavor', x: 440, y: 150, w: 210, h: 330, size: 22, font: 'oswald', upper: true, color: '#ffffff', align: 'center', effect: 'outline', effColor: '#111111', effSize: 1.2 },
+    { src: 'name', x: 40, y: 560, w: 670, size: 118, font: 'anton', upper: true, color: '#9129ad', align: 'center', lh: .9, effect: 'extrude', effColor: '#ffffff' },
+    { src: 'type', x: 40, y: 806, w: 500, size: 40, font: 'bebas', color: '#ffffff', ls: 2, fit: true, effect: 'outline', effColor: '#111111', effSize: 1.2 },
+    { src: 'pt', x: 560, y: 880, w: 150, size: 64, font: 'anton', color: '#ffffff', align: 'center', bg: 'box', bgOp: 0, pad: 8, rad: 4, bdW: 3, bdColor: '#2a0e36', effect: 'outline', effColor: '#2a0e36', effSize: 1.4 },
+    { src: 'credit', x: 50, y: 980, w: 500, size: 15, font: 'plex', color: '#ffffff', upper: true, effect: 'outline', effColor: '#111111', effSize: 1 },
   ],
   // Showdown: full art in a white frame, a two-tier outlined name (the part before the comma huge, the rest
   // under it), the type on two lines in a black plate, rules over a dark fade, and the P/T large and centred,
@@ -952,19 +952,19 @@ const PRESETS = {
     // Full-bleed character art — the art IS the card (character select screen style)
     // Subtle vignette to ground text (drawn by renderCustom before layers)
     { src: 'custom', text: ' ', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'vice-vignette', effect: 'none' },
-    // Character name — top center, large, clean white with strong shadow
-    { src: 'name', x: 60, y: 60, w: 630, size: 56, font: 'anton', upper: true, color: '#ffffff', align: 'center', fit: true, ls: 1.5, effect: 'shadow', effColor: '#000000', effSize: 3 },
+    // Character name — top center, large, clean white with strong outline
+    { src: 'name', x: 60, y: 60, w: 630, size: 56, font: 'anton', upper: true, color: '#ffffff', align: 'center', fit: true, ls: 1.5, effect: 'outline', effColor: '#0a0612', effSize: 1.5 },
     // Mana cost — top right, small, neon pink outline
-    { src: 'cost', x: 580, y: 28, w: 140, size: 30, align: 'right', pip: 'outline', pipColor: '#ff2a85', effect: 'shadow', effColor: '#000000', effSize: 1.2 },
+    { src: 'cost', x: 570, y: 40, w: 140, size: 30, align: 'right', pip: 'outline', pipColor: '#ff2a85', effect: 'shadow', effColor: '#000000', effSize: 1.2 },
     // Subtype / role — bottom left, smaller, cyan glow
-    { src: 'subtype', x: 60, y: 930, w: 350, size: 28, font: 'oswald', upper: true, color: '#00f0ff', align: 'left', fit: true, ls: 2, effect: 'shadow', effColor: '#000000', effSize: 2 },
+    { src: 'subtype', x: 60, y: 930, w: 350, size: 28, font: 'oswald', upper: true, color: '#00f0ff', align: 'left', fit: true, ls: 2, effect: 'outline', effColor: '#0a0612', effSize: 1.4 },
     // Type (before dash) — bottom left above subtype, orange
-    { src: 'typeleft', x: 60, y: 886, w: 400, size: 22, font: 'oswald', upper: true, color: '#ffb84d', align: 'left', fit: true, ls: 1.5, effect: 'shadow', effColor: '#000000', effSize: 1.5 },
+    { src: 'typeleft', x: 60, y: 886, w: 400, size: 22, font: 'oswald', upper: true, color: '#ffb84d', align: 'left', fit: true, ls: 1.5, effect: 'outline', effColor: '#0a0612', effSize: 1.4 },
     // P/T — bottom right, compact, neon gradient box
     { src: 'custom', text: ' ', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'vice-pt-fullart', effect: 'none' },
-    { src: 'pt', x: 590, y: 890, w: 120, h: 60, size: 42, font: 'anton', color: '#ffffff', align: 'center', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 2 },
+    { src: 'pt', x: 590, y: 890, w: 120, h: 60, size: 42, font: 'anton', color: '#ffffff', align: 'center', vmid: true, fit: true, effect: 'outline', effColor: '#0a0612', effSize: 1.4 },
     // Credit — bottom left, tiny, gold
-    { src: 'credit', x: 40, y: 1010, w: 500, size: 12, font: 'plex', color: '#ffd84a', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
+    { src: 'credit', x: 40, y: 990, w: 500, size: 12, font: 'plex', color: '#ffd84a', effect: 'outline', effColor: '#0a0612', effSize: 1.2 },
   ],
   'vicecity-wide': () => [
     // 1. Matte backdrop + chamfered outer border + title & conditional nickname bars
