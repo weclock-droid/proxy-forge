@@ -3167,29 +3167,75 @@ const LDEF = {
 };
 // Starting designs, in card units (750 × 1050). Later layers draw on top.
 const PRESETS = {
+  classic: () => [
+    { src: 'custom', text: '\u00a0', x: 28, y: 28, w: 694, h: 994, bg: 'classic-frame', bgOp: 1, pad: 0, rad: 4, effect: 'none' },
+    { src: 'name', x: 64, y: 40, w: 438, size: 42, font: 'spectral', color: '#f3f1ea', tintInk: 'classicInk', align: 'left', fit: true, effect: 'shadow', effColor: '#000000', tintEff: 'classicEff', effSize: 1.5 },
+    { src: 'cost', x: 486, y: 44, w: 200, size: 36, align: 'right', pip: 'classic', effect: 'shadow', effColor: '#000000', effSize: 1.1 },
+    { src: 'art', x: 70, y: 98, w: 610, h: 468, rad: 1, bg: 'classic-artbevel', effect: 'none' },
+    { src: 'type', x: 64, y: 580, w: 540, size: 32, font: 'spectral', color: '#f3f1ea', tintInk: 'classicInk', align: 'left', fit: true, effect: 'shadow', effColor: '#000000', tintEff: 'classicEff', effSize: 1.5 },
+    { src: 'rarity', x: 614, y: 580, w: 70, size: 34, align: 'right', effect: 'shadow', effColor: '#000000', effSize: 1.0 },
+    { src: 'rulesflavor', x: 74, y: 628, w: 602, h: 302, size: 30, font: 'crimson', color: '#161310', lh: 1.15, pad: 24, bg: 'classic-textbox', bgOp: 1, pip: 'classic', effect: 'none' },
+    { src: 'pt', x: 556, y: 938, w: 130, size: 42, font: 'spectral', color: '#f3f1ea', tintInk: 'classicInk', align: 'right', effect: 'shadow', effColor: '#000000', tintEff: 'classicEff', effSize: 1.6 },
+    { src: 'credit', x: 64, y: 946, w: 472, size: 18, font: 'spectral', color: '#ebe7de', tintInk: 'classicCredit', align: 'left', effect: 'shadow', effColor: '#000000', tintEff: 'classicEff', effSize: 1.4 },
+  ],
+  oldschool: () => PRESETS.classic().map(l => (l.src === 'name' || l.src === 'type' || l.src === 'pt') ? { ...l, font: 'fell' } : { ...l }),
+  gilded: () => [
+    { src: 'custom', text: '\u00a0', x: 28, y: 28, w: 694, h: 994, bg: 'gilded-frame', bgOp: 1, pad: 0, rad: 8, effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 52, y: 42, w: 646, h: 58, bg: 'gilded-bar', bgOp: 1, pad: 0, rad: 6, effect: 'none' },
+    { src: 'name', x: 68, y: 48, w: 430, size: 36, font: 'cinzel', color: '#f7e7b8', align: 'left', fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.2 },
+    { src: 'cost', x: 488, y: 53, w: 198, size: 34, align: 'right', pip: 'flat', effect: 'none' },
+    { src: 'art', x: 64, y: 110, w: 622, h: 454, rad: 1, bg: 'gilded-artframe', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 52, y: 574, w: 646, h: 52, bg: 'gilded-bar', bgOp: 1, pad: 0, rad: 6, effect: 'none' },
+    { src: 'type', x: 68, y: 583, w: 520, size: 28, font: 'cinzel', color: '#f7e7b8', align: 'left', fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.2 },
+    { src: 'rarity', x: 610, y: 583, w: 74, size: 32, align: 'right', effect: 'none' },
+    { src: 'rulesflavor', x: 64, y: 636, w: 622, h: 294, size: 29, font: 'crimson', color: '#17130f', lh: 1.15, pad: 22, bg: 'gilded-textbox', bgOp: 1, pip: 'flat', effect: 'none' },
+    { src: 'pt', x: 560, y: 938, w: 132, h: 52, size: 34, font: 'cinzel', color: '#f7e7b8', align: 'center', vmid: true, bg: 'gilded-pt', bgOp: 1, pad: 6, effect: 'none' },
+    { src: 'credit', x: 58, y: 952, w: 484, size: 18, font: 'spectral', color: '#f2e8cc', tintInk: 'classicCredit', align: 'left', effect: 'shadow', effColor: '#000000', tintEff: 'classicEff', effSize: 1.2 },
+  ],
+  borderless: () => [
+    { src: 'custom', text: '\u00a0', x: 42, y: 42, w: 666, h: 62, bg: 'bless-bar', bgOp: 1, pad: 0, rad: 10, effect: 'none' },
+    { src: 'name', x: 58, y: 47, w: 420, size: 40, font: 'cormorant', color: '#f7f4ec', align: 'left', fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.3 },
+    { src: 'cost', x: 482, y: 54, w: 210, size: 36, align: 'right', pip: 'classic', effect: 'shadow', effColor: '#000000', effSize: 1.1 },
+    { src: 'custom', text: '\u00a0', x: 42, y: 632, w: 666, h: 50, bg: 'bless-type', bgOp: 1, pad: 0, rad: 10, effect: 'none' },
+    { src: 'type', x: 58, y: 639, w: 540, size: 30, font: 'cormorant', color: '#f7f4ec', align: 'left', fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.2 },
+    { src: 'rarity', x: 614, y: 641, w: 78, size: 32, align: 'right', effect: 'none' },
+    { src: 'rulesflavor', x: 42, y: 690, w: 666, h: 254, size: 30, font: 'crimson', color: '#f4f1ea', lh: 1.15, pad: 20, bg: 'bless-rules', bgOp: 1, pip: 'classic', effect: 'shadow', effColor: '#000000', effSize: 1.0 },
+    { src: 'pt', x: 576, y: 944, w: 124, h: 48, size: 36, font: 'cormorant', color: '#f7f4ec', align: 'center', vmid: true, bg: 'bless-pt', bgOp: 1, pad: 4, effect: 'none' },
+    { src: 'credit', x: 48, y: 992, w: 460, size: 18, font: 'plex', color: '#f2efe8', align: 'left', effect: 'shadow', effColor: '#000000', effSize: 1.4 },
+  ],
+  riso: () => [
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, bg: 'riso-paper', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
+    { src: 'name', x: 56, y: 42, w: 446, size: 52, font: 'anton', upper: true, color: '#16377d', align: 'left', fit: true, effect: 'shadow', effColor: '#ff4fa3', effSize: 1.0 },
+    { src: 'cost', x: 500, y: 50, w: 196, size: 36, align: 'right', pip: 'outline', pipColor: '#16377d', effect: 'none' },
+    { src: 'art', x: 64, y: 124, w: 622, h: 438, rad: 1, bg: 'riso-artframe', effect: 'none' },
+    { src: 'type', x: 56, y: 576, w: 540, size: 30, font: 'anton', upper: true, color: '#16377d', align: 'left', fit: true, bg: 'riso-type', bgOp: 1, pad: 8, effect: 'none' },
+    { src: 'rarity', x: 616, y: 583, w: 76, size: 32, align: 'right', effect: 'none' },
+    { src: 'rulesflavor', x: 56, y: 636, w: 638, h: 292, size: 28, font: 'plex', color: '#142b5e', lh: 1.16, pad: 22, bg: 'riso-textbox', bgOp: 1, pip: 'outline', pipColor: '#142b5e', effect: 'none' },
+    { src: 'pt', x: 566, y: 936, w: 128, h: 52, size: 38, font: 'anton', color: '#142b5e', align: 'center', vmid: true, bg: 'riso-pt', bgColor: '#f6f0df', bgOp: 1, pad: 4, effect: 'none' },
+    { src: 'credit', x: 56, y: 952, w: 486, size: 18, font: 'plex', color: '#16377d', align: 'left', effect: 'none' },
+  ],
   modern: () => [
-    { src: 'custom', text: ' ', x: 0, y: 0, w: 750, h: 74, size: 20, bg: 'box', bgColor: '#1f5fd1', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
-    { src: 'custom', text: 'PLAYTEST  ✦  CARD EDITION', x: 40, y: 22, w: 420, size: 24, font: 'oswald', upper: true, color: '#ffffff', ls: 3, effect: 'none' },
-    { src: 'cost', x: 430, y: 17, w: 280, size: 38, align: 'right', effect: 'none' },
-    { src: 'name', x: 36, y: 548, w: 678, size: 104, font: 'bebas', upper: true, color: '#ffffff', align: 'center', fit: true, lh: .9, ls: 2, effect: 'shadow', effColor: '#000000', effSize: 1.6 },
-    { src: 'type', x: 60, y: 664, w: 630, size: 24, font: 'oswald', upper: true, color: '#e6ecff', align: 'center', fit: true, ls: 4, effect: 'shadow' },
-    { src: 'rulesflavor', x: 40, y: 742, w: 670, h: 184, size: 23, font: 'plex', color: '#f2f4f8', bg: 'box', bgColor: '#0b0e14', bgOp: .74, pad: 18, rad: 14, effect: 'none' },
-    { src: 'ptline', x: 40, y: 944, w: 180, size: 32, font: 'oswald', color: '#111111', align: 'left', bg: 'box', bgColor: '#ffffff', bgOp: 1, pad: 9, rad: 4, bdW: 3, bdColor: '#111111', effect: 'none' },
-    { src: 'credit', x: 150, y: 984, w: 560, size: 13, font: 'plex', color: '#e6ecff', align: 'right', effect: 'shadow' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 98, bg: 'modern-hdr', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
+    { src: 'custom', text: 'PLAYTEST  ✦  CARD EDITION', x: 56, y: 44, w: 420, size: 24, font: 'oswald', upper: true, color: '#11141c', ls: 3, effect: 'none' },
+    { src: 'cost', x: 472, y: 41, w: 234, size: 36, align: 'right', pip: 'flat', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 470, w: 750, h: 580, bg: 'shade', bgColor: '#070a12', bgOp: .86, pad: 0, rad: 0, effect: 'none' },
+    { src: 'name', x: 42, y: 544, w: 666, size: 102, font: 'bebas', upper: true, color: '#ffffff', align: 'center', fit: true, lh: .9, ls: 2, effect: 'shadow', effColor: '#000000', effSize: 1.6 },
+    { src: 'type', x: 54, y: 660, w: 642, size: 24, font: 'oswald', upper: true, color: '#dbe7ff', align: 'center', fit: true, ls: 4, effect: 'shadow', effColor: '#000000', effSize: 1.2 },
+    { src: 'rulesflavor', x: 42, y: 716, w: 666, h: 204, size: 24, font: 'plex', color: '#f2f4f8', bg: 'box', bgColor: '#0b0f1a', bgOp: .78, pad: 18, rad: 12, bdW: 1.5, bdColor: '#3b82f6', effect: 'none' },
+    { src: 'ptline', x: 42, y: 936, w: 116, size: 34, font: 'oswald', color: '#111111', align: 'center', bg: 'box', bgColor: '#ffffff', bgOp: 1, pad: 8, rad: 4, bdW: 3, bdColor: '#111111', effect: 'none' },
+    { src: 'credit', x: 176, y: 960, w: 530, size: 16, font: 'plex', color: '#e6ecff', align: 'right', effect: 'shadow', effColor: '#000000', effSize: 1.2 },
   ],
   vhs: () => [
-    { src: 'custom', text: '\u00a0', x: 30, y: 30, w: 690, h: 200, size: 20, bg: 'box', bgColor: '#0d0d0d', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
-    { src: 'custom', text: '\u00a0', x: 30, y: 30, w: 690, h: 44, size: 20, bg: 'bands', bgColor: '#ff7a1a', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
-    { src: 'name', x: 44, y: 84, w: 662, size: 92, font: 'bangers', upper: true, color: '#f4f1e8', align: 'center', fit: true, lh: .92, ls: 2, effect: 'extrude', effColor: '#ff7a1a' },
-    { src: 'cost', x: 406, y: 184, w: 300, size: 30, align: 'right', bg: 'box', bgColor: '#0d0d0d', bgOp: 1, pad: 7, rad: 30, bdW: 3, bdColor: '#f4f1e8', effect: 'none' },
-    { src: 'custom', text: 'BE KIND\nREWIND', x: 566, y: 640, w: 130, size: 24, font: 'oswald', upper: true, color: '#151515', align: 'center', lh: 1, rot: 9, bg: 'sticker', bgColor: '#ffd84a', bgOp: 1, pad: 9, rad: 6, effect: 'none' },
-    { src: 'custom', text: '\u00a0', x: 30, y: 772, w: 690, h: 248, size: 20, bg: 'box', bgColor: '#0d0d0d', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
-    { src: 'type', x: 44, y: 786, w: 520, size: 28, font: 'oswald', upper: true, color: '#ff7a1a', fit: true, ls: 1, effect: 'none' },
-    { src: 'rulesflavor', x: 44, y: 828, w: 528, h: 132, size: 21, font: 'oswald', color: '#f4f1e8', effect: 'none' },
-    { src: 'pt', x: 594, y: 826, w: 112, size: 40, font: 'russo', color: '#f4f1e8', align: 'center', bg: 'box', bgColor: '#0d0d0d', bgOp: 1, pad: 10, rad: 6, bdW: 3, bdColor: '#f4f1e8', effect: 'none' },
-    { src: 'custom', text: 'HI-FI · STEREO\nCOLOR · SP', x: 588, y: 912, w: 124, size: 13, font: 'plex', upper: true, color: '#f4f1e8', align: 'center', lh: 1.25, ls: 1, effect: 'none' },
-    { src: 'credit', x: 44, y: 962, w: 528, size: 13, font: 'plex', color: '#bdb7ad', effect: 'none' },
-    { src: 'custom', text: '\u00a0', x: 30, y: 986, w: 690, h: 34, size: 20, bg: 'bands', bgColor: '#ff7a1a', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, bg: 'vhs-sleeve', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
+    { src: 'name', x: 46, y: 72, w: 464, size: 54, font: 'rubik', upper: true, color: '#ffffff', tintInk: 'vhsInk', align: 'left', fit: true, effect: 'none' },
+    { src: 'cost', x: 514, y: 78, w: 190, size: 36, align: 'right', pip: 'classic', effect: 'none' },
+    { src: 'art', x: 46, y: 146, w: 618, h: 428, rad: 1, bg: 'vhs-artframe', effect: 'none' },
+    { src: 'realname', x: 404, y: 492, w: 248, size: 30, font: 'caveat', color: '#1a1a1c', align: 'center', fit: true, rot: -6, bg: 'sticker', bgColor: '#ffdc4a', bgOp: 1, pad: 12, rad: 3, effect: 'none' },
+    { src: 'type', x: 46, y: 586, w: 540, size: 28, font: 'oswald', upper: true, color: '#ffffff', tintInk: 'vhsInk', align: 'left', fit: true, effect: 'none' },
+    { src: 'rarity', x: 604, y: 586, w: 60, size: 30, align: 'right', effect: 'none' },
+    { src: 'rulesflavor', x: 46, y: 632, w: 622, h: 292, size: 27, font: 'plex', color: '#161618', lh: 1.15, pad: 20, bg: 'vhs-label', bgOp: 1, pip: 'classic', effect: 'none' },
+    { src: 'pt', x: 562, y: 932, w: 136, h: 50, size: 34, font: 'oswald', color: '#141418', align: 'center', vmid: true, bg: 'vhs-pt', bgColor: '#ffffff', bgOp: 1, pad: 4, effect: 'none' },
+    { src: 'credit', x: 142, y: 960, w: 404, size: 17, font: 'plex', color: '#ffffff', tintInk: 'vhsInk', align: 'left', effect: 'none' },
   ],
   saga: () => [
     { src: 'name', x: 40, y: 40, w: 670, size: 40, fit: true, bg: 'box', bgOp: .85, pad: 12, rad: 10, effect: 'none' },
@@ -3582,23 +3628,23 @@ const PRESETS = {
     { src: 'custom', text: 'NC·077', x: 34, y: 1000, w: 110, size: 15, font: 'oswald', color: '#05060a', align: 'center', ls: 2, bg: 'chamfer', bgColor: '#f5e663', bgOp: 1, pad: 5, rad: 8, effect: 'none' },
   ],
   macro: () => [
-    { src: 'name', x: 20, y: 22, w: 710, size: 96, font: 'anton', upper: true, color: '#ffffff', align: 'center', fit: true, lh: .95, effect: 'outline', effColor: '#000000', effSize: 1.5 },
-    { src: 'cost', x: 540, y: 140, w: 190, size: 36, align: 'right', pip: 'classic', effect: 'none' },
-    { src: 'pt', x: 24, y: 136, w: 160, size: 52, font: 'anton', color: '#ffffff', effect: 'outline', effColor: '#000000', effSize: 1.3 },
-    { src: 'type', x: 30, y: 770, w: 690, size: 28, font: 'anton', upper: true, color: '#ffffff', align: 'center', fit: true, effect: 'outline', effColor: '#000000', effSize: 1 },
-    { src: 'rulesflavor', x: 20, y: 812, w: 710, h: 196, size: 42, font: 'anton', upper: true, color: '#ffffff', align: 'center', vmid: true, lh: 1.02, pip: 'classic', effect: 'outline', effColor: '#000000', effSize: 1.3 },
-    { src: 'credit', x: 30, y: 1014, w: 690, size: 12, font: 'plex', color: '#ffffff', align: 'center', effect: 'shadow' },
+    { src: 'name', x: 42, y: 42, w: 666, size: 92, font: 'anton', upper: true, color: '#ffffff', align: 'center', fit: true, lh: .95, effect: 'outline', effColor: '#000000', effSize: 1.5 },
+    { src: 'cost', x: 518, y: 148, w: 190, size: 36, align: 'right', pip: 'classic', effect: 'none' },
+    { src: 'type', x: 42, y: 744, w: 666, size: 28, font: 'anton', upper: true, color: '#ffffff', align: 'center', fit: true, effect: 'outline', effColor: '#000000', effSize: 1 },
+    { src: 'rulesflavor', x: 42, y: 780, w: 666, h: 174, size: 38, font: 'anton', upper: true, color: '#ffffff', align: 'center', vmid: true, lh: 1.02, pip: 'classic', effect: 'outline', effColor: '#000000', effSize: 1.3 },
+    { src: 'pt', x: 568, y: 956, w: 140, size: 44, font: 'anton', color: '#ffffff', align: 'right', effect: 'outline', effColor: '#000000', effSize: 1.3 },
+    { src: 'credit', x: 42, y: 990, w: 510, size: 12, font: 'plex', color: '#ffffff', align: 'left', effect: 'shadow' },
   ],
   demotiv: () => [
     { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, bg: 'box', bgColor: '#000000', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
     { src: 'custom', text: '\u00a0', x: 84, y: 84, w: 582, h: 522, bg: 'box', bgColor: '#000000', bgOp: 0, pad: 0, rad: 0, bdW: 3, bdColor: '#ffffff', effect: 'none' },
     { src: 'art', x: 96, y: 96, w: 558, h: 498, effect: 'none' },
-    { src: 'cost', x: 520, y: 30, w: 200, size: 32, align: 'right', pip: 'classic', effect: 'none' },
+    { src: 'cost', x: 508, y: 40, w: 200, size: 32, align: 'right', pip: 'classic', effect: 'none' },
     { src: 'name', x: 40, y: 636, w: 670, size: 74, font: 'spectral', upper: true, color: '#ffffff', align: 'center', fit: true, ls: 8, effect: 'none' },
     { src: 'type', x: 40, y: 732, w: 670, size: 20, font: 'plex', upper: true, color: '#9a9a9a', align: 'center', fit: true, ls: 4, effect: 'none' },
     { src: 'rulesflavor', x: 70, y: 774, w: 610, h: 180, size: 27, font: 'crimson', color: '#ffffff', align: 'center', vmid: true, pip: 'classic', effect: 'none' },
-    { src: 'pt', x: 600, y: 960, w: 110, size: 32, font: 'spectral', color: '#ffffff', align: 'center', effect: 'none' },
-    { src: 'credit', x: 40, y: 1010, w: 540, size: 12, font: 'plex', color: '#8a8a8a', effect: 'none' },
+    { src: 'pt', x: 598, y: 952, w: 110, size: 32, font: 'spectral', color: '#ffffff', align: 'center', effect: 'none' },
+    { src: 'credit', x: 42, y: 990, w: 540, size: 12, font: 'plex', color: '#8a8a8a', effect: 'none' },
   ],
   kanji: () => [
     { src: 'custom', text: '\u00a0', x: 0, y: 900, w: 750, h: 150, bg: 'shade', bgColor: '#000000', bgOp: .6, pad: 0, rad: 0, effect: 'none' },
@@ -3840,7 +3886,7 @@ const PRESETS = {
     { src: 'credit', x: 50, y: 978, w: 650, size: 15, font: 'plex', color: '#e8e4de', effect: 'none' },
   ],
   comic: () => [
-    { src: 'custom', text: 'HORROR!  SUSPENSE!', x: 250, y: 50, w: 450, size: 42, font: 'bangers', color: '#f2c230', align: 'right', ls: 2, effect: 'none' },
+    { src: 'custom', text: 'HORROR!  SUSPENSE!', x: 250, y: 50, w: 450, size: 42, font: 'bangers', color: '#f2c230', align: 'right', ls: 2, effect: 'outline', effColor: '#111111', effSize: 1.2 },
     { src: 'cost', x: 56, y: 52, w: 160, size: 34, align: 'center', bg: 'box', bgColor: '#f2c230', bgOp: 1, pad: 8, rad: 3, rot: -4, pip: 'outline', pipColor: '#111111', effect: 'none' },
     { src: 'name', x: 50, y: 120, w: 650, size: 104, font: 'bangers', upper: true, color: '#f4f1e8', align: 'center', lh: .92, rot: -3, effect: 'extrude', effColor: '#2f63b8' },
     { src: 'type', x: 60, y: 716, w: 630, size: 30, font: 'bangers', upper: true, color: '#1a1a1a', ls: 1, fit: true, bg: 'box', bgColor: '#f2c230', bgOp: 1, pad: 8, rad: 0, bdW: 3, bdColor: '#111111', effect: 'none' },
@@ -4333,6 +4379,10 @@ function tintOf(o, kind) {
   if (kind === 'pastel') return PASTEL[col] || PASTEL.C;
   if (kind === 'paper') return STRIP_PAPER[col] || STRIP_PAPER.C;
   if (kind === 'paperInk') return lum(STRIP_PAPER[col] || STRIP_PAPER.C) > .55 ? '#1b1714' : '#efe6d2'; // dark words on a pale strip, cream on a dark one
+  if (kind === 'classicInk') return col === 'W' ? '#1b1814' : '#f3f1ea';
+  if (kind === 'classicCredit') return col === 'W' ? '#26211b' : '#ebe7de';
+  if (kind === 'classicEff') return col === 'W' ? '#f5f0e2' : '#000000';
+  if (kind === 'vhsInk') return col === 'W' ? '#141418' : '#ffffff';
   return kind === 'pale' ? mix(.62, [232, 228, 218]) : kind === 'deep' ? mix(.45, [16, 14, 12]) : c;
 }
 
@@ -5338,6 +5388,535 @@ function drawViceCityTemplate(g, kind, L, o) {
 
   g.restore();
 }
+// ---------- 1993-97 old-border Classic frame ----------
+const CLASSIC_PAL = {
+  B: { base: '#1a201f', mid: '#26302e', hi: '#4a5a57', lo: '#0b0e0e', kind: 'swamp', paper: ['#dfc096', '#cfb084', '#b48a5b'] },
+  W: { base: '#cfc4ae', mid: '#dfd6c4', hi: '#f2ece0', lo: '#9b8e76', kind: 'marble', paper: ['#efe6d2', '#e4d8be', '#cbb999'] },
+  U: { base: '#1b558a', mid: '#276da8', hi: '#6ca9db', lo: '#0d2e4d', kind: 'water', paper: ['#d5e0e6', '#c1d1dc', '#9fb6c7'] },
+  R: { base: '#9e3b2a', mid: '#b94e3b', hi: '#d97a5e', lo: '#571c12', kind: 'clay', paper: ['#e7ccb8', '#d8b49b', '#b88b6e'] },
+  G: { base: '#215432', mid: '#2e6c42', hi: '#5a9967', lo: '#112e1b', kind: 'bark', paper: ['#d7e0c8', '#c3d0b0', '#9fb089'] },
+  M: { base: '#976f22', mid: '#b08632', hi: '#e6c56e', lo: '#54390b', kind: 'gold', paper: ['#ebd8ac', '#dcc38c', '#ba9b5c'] },
+  A: { base: '#76573f', mid: '#8c694d', hi: '#b59172', lo: '#422e1f', kind: 'bronze', paper: ['#dfd4c4', '#cbbda8', '#a6967f'] },
+  L: { base: '#82694f', mid: '#9a7e60', hi: '#bfa484', lo: '#4a3927', kind: 'stone', paper: ['#e3d4bc', '#d1bea0', '#ae9775'] },
+  C: { base: '#63686f', mid: '#787e86', hi: '#a9b0b8', lo: '#363a40', kind: 'stone', paper: ['#dcdde0', '#c7c9ce', '#a2a5ad'] },
+};
+const classicFrameCache = new Map();
+function classicFrameCanvas(colKey) {
+  const key = CLASSIC_PAL[colKey] ? colKey : 'B';
+  if (classicFrameCache.has(key)) return classicFrameCache.get(key);
+  const p = CLASSIC_PAL[key], w = 694, h = 994;
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d'), R = rng(1995 + key.charCodeAt(0) * 131);
+  g.fillStyle = p.base; g.fillRect(0, 0, w, h);
+
+  // Soft mottled base clouds
+  for (let i = 0; i < 160; i++) {
+    const x = R() * w, y = R() * h, rad = 32 + R() * 95;
+    const gr = g.createRadialGradient(x, y, 0, x, y, rad);
+    const tone = R() < .5 ? p.mid : p.lo;
+    gr.addColorStop(0, hexA(tone, .28 + R() * .25));
+    gr.addColorStop(1, hexA(tone, 0));
+    g.fillStyle = gr; g.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+  }
+
+  if (p.kind === 'swamp') {
+    // Pitted/bubbly dark tar-stone craters (like Ihsan's Shade)
+    for (let i = 0; i < 380; i++) {
+      const x = R() * w, y = R() * h, r = 2 + R() * R() * 14;
+      g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2);
+      g.fillStyle = hexA(p.lo, .38 + R() * .35); g.fill();
+      if (r > 3.5) {
+        g.beginPath(); g.arc(x - r * .16, y - r * .16, r * .88, Math.PI * .9, Math.PI * 1.65);
+        g.strokeStyle = hexA(p.hi, .22 + R() * .22); g.lineWidth = Math.max(.8, r * .22); g.stroke();
+      }
+    }
+  } else if (p.kind === 'water') {
+    // Layered wavy ocean ripples
+    for (let k = 0; k < 110; k++) {
+      const y0 = R() * h, amp = 4 + R() * 10, fr = .012 + R() * .02, ph = R() * 6;
+      g.beginPath();
+      for (let x = 0; x <= w; x += 14) {
+        const y = y0 + Math.sin(x * fr + ph) * amp + Math.sin(x * fr * 2.3 + ph) * amp * .4;
+        x === 0 ? g.moveTo(x, y) : g.lineTo(x, y);
+      }
+      g.strokeStyle = hexA(R() < .45 ? p.hi : p.lo, .18 + R() * .2);
+      g.lineWidth = 1.5 + R() * 4.5; g.stroke();
+    }
+  } else if (p.kind === 'marble') {
+    // Soft stone veins
+    for (let k = 0; k < 34; k++) {
+      let x = R() * w, y = R() * h, ang = R() * Math.PI * 2;
+      g.beginPath(); g.moveTo(x, y);
+      for (let s = 0; s < 16; s++) {
+        ang += (R() - .5) * .9; x += Math.cos(ang) * (10 + R() * 18); y += Math.sin(ang) * (10 + R() * 18);
+        g.lineTo(x, y);
+      }
+      g.strokeStyle = hexA(R() < .5 ? p.hi : p.lo, .16 + R() * .18);
+      g.lineWidth = 1 + R() * 2.6; g.stroke();
+    }
+  } else if (p.kind === 'bronze') {
+    // Classic 93-97 brown artifact horizontal grain
+    for (let k = 0; k < 220; k++) {
+      const y = R() * h, x = R() * w, len = 30 + R() * 180;
+      g.strokeStyle = hexA(R() < .4 ? p.hi : p.lo, .14 + R() * .18);
+      g.lineWidth = .8 + R() * 2;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + len, y + (R() - .5) * 4); g.stroke();
+    }
+  } else if (p.kind === 'gold') {
+    const sh = g.createLinearGradient(0, 0, w, h);
+    sh.addColorStop(0, hexA(p.hi, .3)); sh.addColorStop(.4, hexA(p.mid, 0));
+    sh.addColorStop(.7, hexA(p.lo, .25)); sh.addColorStop(1, hexA(p.hi, .22));
+    g.fillStyle = sh; g.fillRect(0, 0, w, h);
+  } else {
+    // Clay / bark / stone organic flecks & fissures
+    for (let i = 0; i < 220; i++) {
+      const x = R() * w, y = R() * h, rx = 3 + R() * 14, ry = 2 + R() * 8;
+      g.beginPath(); g.ellipse(x, y, rx, ry, R() * Math.PI, 0, Math.PI * 2);
+      g.fillStyle = hexA(R() < .45 ? p.hi : p.lo, .16 + R() * .2); g.fill();
+    }
+  }
+
+  // Fine mineral grain across all colors
+  for (let i = 0; i < 2600; i++) {
+    g.fillStyle = R() < .5 ? hexA(p.hi, .12) : hexA(p.lo, .18);
+    g.fillRect(R() * w, R() * h, 1.4, 1.4);
+  }
+
+  // Subtle dark edge vignette around the frame so white text has strong contrast (especially on White)
+  const edge = g.createRadialGradient(w / 2, h / 2, w * .34, w / 2, h / 2, h * .68);
+  edge.addColorStop(0, 'rgba(0,0,0,0)');
+  edge.addColorStop(1, key === 'W' ? 'rgba(65,52,32,.36)' : 'rgba(0,0,0,.32)');
+  g.fillStyle = edge; g.fillRect(0, 0, w, h);
+
+  classicFrameCache.set(key, c);
+  return c;
+}
+
+function drawClassicArtBevel(g, bx, by, bw, bh, col = 'B') {
+  const k = 5;
+  const x1 = bx + bw, y1 = by + bh;
+  const warm = /^[WMARL]$/.test(col);
+  const hiL = warm ? 'rgba(242,232,210,.30)' : 'rgba(218,225,222,.30)';
+  const hiB = warm ? 'rgba(242,232,210,.38)' : 'rgba(218,225,222,.38)';
+  const face = (pts, color) => {
+    g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y));
+    g.closePath(); g.fillStyle = color; g.fill();
+  };
+  g.save();
+  // Recessed picture-frame bevel outside the art window
+  face([[bx - k, by - k], [x1 + k, by - k], [x1, by], [bx, by]], 'rgba(0,0,0,.62)');
+  face([[x1 + k, by - k], [x1 + k, y1 + k], [x1, y1], [x1, by]], 'rgba(0,0,0,.48)');
+  face([[bx - k, by - k], [bx, by], [bx, y1], [bx - k, y1 + k]], hiL);
+  face([[bx - k, y1 + k], [bx, y1], [x1, y1], [x1 + k, y1 + k]], hiB);
+  g.lineWidth = 1.6; g.strokeStyle = 'rgba(0,0,0,.85)';
+  g.strokeRect(bx, by, bw, bh);
+  g.lineWidth = 1.2; g.strokeStyle = 'rgba(0,0,0,.55)';
+  g.strokeRect(bx - k, by - k, bw + k * 2, bh + k * 2);
+  g.restore();
+}
+
+function drawClassicTemplate(g, kind, L, o, bx, by, bw, bh) {
+  const col = cardColor(o), p = CLASSIC_PAL[col] || CLASSIC_PAL.B;
+  if (kind === 'frame') {
+    const tex = classicFrameCanvas(col);
+    g.save();
+    g.beginPath(); g.roundRect(bx, by, bw, bh, +L.rad || 4); g.clip();
+    g.drawImage(tex, bx, by, bw, bh);
+    // Raised 3D outer frame bevel
+    g.lineWidth = 5;
+    g.strokeStyle = 'rgba(255,255,255,.2)';
+    g.beginPath(); g.moveTo(bx, by + bh); g.lineTo(bx, by); g.lineTo(bx + bw, by); g.stroke();
+    g.strokeStyle = 'rgba(0,0,0,.6)';
+    g.beginPath(); g.moveTo(bx + bw, by); g.lineTo(bx + bw, by + bh); g.lineTo(bx, by + bh); g.stroke();
+    g.restore();
+    // Crisp hairline around frame
+    g.save();
+    g.beginPath(); g.roundRect(bx, by, bw, bh, +L.rad || 4);
+    g.lineWidth = 1.5; g.strokeStyle = 'rgba(0,0,0,.7)'; g.stroke();
+    g.restore();
+  } else if (kind === 'textbox') {
+    const [pLight, pMid, pEdge] = p.paper;
+    const x0 = bx + 4, y0 = by + 4, w0 = bw - 8, h0 = bh - 8;
+    const R = rng(Math.round(bx * 7 + by * 13 + bw * 3 + bh));
+    const trace = () => {
+      const pts = [], step = 22;
+      const jit = () => (R() - .5) * 4.5;
+      for (let x = x0 + 8; x <= x0 + w0 - 8; x += step) pts.push([x, y0 + jit()]);
+      for (let y = y0 + 8; y <= y0 + h0 - 8; y += step) pts.push([x0 + w0 + jit(), y]);
+      for (let x = x0 + w0 - 8; x >= x0 + 8; x -= step) pts.push([x, y0 + h0 + jit()]);
+      for (let y = y0 + h0 - 8; y >= y0 + 8; y -= step) pts.push([x0 + jit(), y]);
+      g.beginPath();
+      for (let i = 0; i < pts.length; i++) {
+        const cur = pts[i], nxt = pts[(i + 1) % pts.length];
+        const mx = (cur[0] + nxt[0]) / 2, my = (cur[1] + nxt[1]) / 2;
+        if (i === 0) g.moveTo(mx, my);
+        else g.quadraticCurveTo(cur[0], cur[1], mx, my);
+      }
+      g.closePath();
+    };
+    g.save();
+    // Softly feathered dark recess into the textured frame
+    g.shadowColor = 'rgba(0,0,0,.8)'; g.shadowBlur = 16;
+    trace();
+    const fill = g.createRadialGradient(x0 + w0 / 2, y0 + h0 / 2, w0 * .15, x0 + w0 / 2, y0 + h0 / 2, Math.max(w0, h0) * .68);
+    fill.addColorStop(0, pLight); fill.addColorStop(.65, pMid); fill.addColorStop(1, pEdge);
+    g.fillStyle = fill; g.fill();
+    g.shadowBlur = 0;
+    // Parchment mottling & paper grain inside the box
+    g.save(); g.clip();
+    for (let i = 0; i < 42; i++) {
+      const px = x0 + R() * w0, py = y0 + R() * h0, rad = 28 + R() * 80;
+      const gr = g.createRadialGradient(px, py, 0, px, py, rad);
+      gr.addColorStop(0, hexA(R() < .5 ? pLight : pEdge, .22 + R() * .2));
+      gr.addColorStop(1, hexA(pMid, 0));
+      g.fillStyle = gr; g.fillRect(px - rad, py - rad, rad * 2, rad * 2);
+    }
+    for (let i = 0; i < 900; i++) {
+      g.fillStyle = R() < .5 ? 'rgba(255,250,240,.14)' : 'rgba(60,38,16,.09)';
+      g.fillRect(x0 + R() * w0, y0 + R() * h0, 1.3, 1.3);
+    }
+    // Soft inward aged-edge darkening
+    trace();
+    g.lineWidth = 18; g.strokeStyle = 'rgba(38,22,8,.28)'; g.stroke();
+    g.lineWidth = 8; g.strokeStyle = 'rgba(24,14,4,.36)'; g.stroke();
+    g.restore();
+    g.restore();
+  }
+}
+
+// ---------- Ornate Gilded frame ----------
+const GILDED_PAL = {
+  W: { hi: '#e6decb', mid: '#d2c5aa', lo: '#a69676' },
+  U: { hi: '#1b477e', mid: '#123159', lo: '#091930' },
+  B: { hi: '#271e2d', mid: '#1a131f', lo: '#0b080e' },
+  R: { hi: '#731d1d', mid: '#521212', lo: '#290707' },
+  G: { hi: '#1a4f32', mid: '#113823', lo: '#071c11' },
+  M: { hi: '#5e4316', mid: '#45300e', lo: '#221706' },
+  A: { hi: '#41444a', mid: '#2f3237', lo: '#17191c' },
+  L: { hi: '#4d3b26', mid: '#382a1b', lo: '#1c140c' },
+  C: { hi: '#3a3f47', mid: '#2a2e34', lo: '#15171b' },
+};
+function goldGrad(g, x0, y0, x1, y1) {
+  const gr = g.createLinearGradient(x0, y0, x1, y1);
+  gr.addColorStop(0, '#fff2bc'); gr.addColorStop(.28, '#e3bd5e'); gr.addColorStop(.55, '#9c7222');
+  gr.addColorStop(.78, '#f0d178'); gr.addColorStop(1, '#8c6419');
+  return gr;
+}
+function goldDiamond(g, cx, cy, r, fill) {
+  g.save(); g.beginPath();
+  g.moveTo(cx, cy - r); g.lineTo(cx + r, cy); g.lineTo(cx, cy + r); g.lineTo(cx - r, cy);
+  g.closePath(); g.fillStyle = fill; g.fill();
+  g.lineWidth = 1.2; g.strokeStyle = 'rgba(20,14,4,.85)'; g.stroke();
+  g.restore();
+}
+function drawGildedArtFrame(g, bx, by, bw, bh) {
+  g.save();
+  const gg = goldGrad(g, bx, by, bx + bw, by + bh);
+  g.strokeStyle = '#120d05'; g.lineWidth = 7; g.strokeRect(bx - 1, by - 1, bw + 2, bh + 2);
+  g.strokeStyle = gg; g.lineWidth = 3.5; g.strokeRect(bx - 1, by - 1, bw + 2, bh + 2);
+  g.strokeStyle = 'rgba(255,244,200,.45)'; g.lineWidth = 1.2; g.strokeRect(bx - 6, by - 6, bw + 12, bh + 12);
+  for (const [cx, cy] of [[bx - 1, by - 1], [bx + bw + 1, by - 1], [bx - 1, by + bh + 1], [bx + bw + 1, by + bh + 1]]) {
+    goldDiamond(g, cx, cy, 5.5, gg);
+  }
+  g.restore();
+}
+function drawGildedTemplate(g, kind, L, o, bx, by, bw, bh) {
+  const col = cardColor(o), p = GILDED_PAL[col] || GILDED_PAL.M;
+  const gg = goldGrad(g, bx, by, bx + bw, by + bh);
+  if (kind === 'frame') {
+    g.save();
+    g.beginPath(); g.roundRect(bx, by, bw, bh, +L.rad || 8); g.clip();
+    const bg = g.createRadialGradient(bx + bw / 2, by + bh * .35, bw * .1, bx + bw / 2, by + bh / 2, bh * .72);
+    bg.addColorStop(0, p.hi); bg.addColorStop(.55, p.mid); bg.addColorStop(1, p.lo);
+    g.fillStyle = bg; g.fillRect(bx, by, bw, bh);
+    // Subtle engraved filigree lattice
+    g.strokeStyle = 'rgba(240,210,130,.07)'; g.lineWidth = 1.2;
+    for (let y = by - 20; y < by + bh + 40; y += 36) {
+      g.beginPath(); g.moveTo(bx, y); g.lineTo(bx + bw, y + 60); g.stroke();
+      g.beginPath(); g.moveTo(bx + bw, y); g.lineTo(bx, y + 60); g.stroke();
+    }
+    g.restore();
+    // Double gold perimeter trim + corner diamonds
+    g.save();
+    g.beginPath(); g.roundRect(bx + 2, by + 2, bw - 4, bh - 4, Math.max(2, (+L.rad || 8) - 2));
+    g.lineWidth = 3.5; g.strokeStyle = gg; g.stroke();
+    g.beginPath(); g.roundRect(bx + 8, by + 8, bw - 16, bh - 16, Math.max(2, (+L.rad || 8) - 5));
+    g.lineWidth = 1.2; g.strokeStyle = 'rgba(248,225,150,.55)'; g.stroke();
+    for (const [cx, cy] of [[bx + 12, by + 12], [bx + bw - 12, by + 12], [bx + 12, by + bh - 12], [bx + bw - 12, by + bh - 12]]) {
+      goldDiamond(g, cx, cy, 5, gg);
+    }
+    g.restore();
+  } else if (kind === 'bar' || kind === 'pt') {
+    const r = kind === 'pt' ? 8 : 6;
+    g.save();
+    g.shadowColor = 'rgba(0,0,0,.65)'; g.shadowBlur = 8; g.shadowOffsetY = 3;
+    g.beginPath(); g.roundRect(bx, by, bw, bh, r);
+    g.fillStyle = '#15110d'; g.fill();
+    g.shadowBlur = 0; g.shadowOffsetY = 0;
+    g.lineWidth = 2.6; g.strokeStyle = gg; g.stroke();
+    g.beginPath(); g.roundRect(bx + 4, by + 4, bw - 8, bh - 8, Math.max(2, r - 3));
+    g.lineWidth = 1; g.strokeStyle = 'rgba(248,225,150,.4)'; g.stroke();
+    if (kind === 'bar') {
+      goldDiamond(g, bx + 2, by + bh / 2, 4.5, gg);
+      goldDiamond(g, bx + bw - 2, by + bh / 2, 4.5, gg);
+    }
+    g.restore();
+  } else if (kind === 'textbox') {
+    g.save();
+    g.shadowColor = 'rgba(0,0,0,.65)'; g.shadowBlur = 10; g.shadowOffsetY = 3;
+    g.beginPath(); g.roundRect(bx, by, bw, bh, 6);
+    const fill = g.createLinearGradient(bx, by, bx, by + bh);
+    fill.addColorStop(0, '#f7f0df'); fill.addColorStop(.6, '#efe3c8'); fill.addColorStop(1, '#dfd0ae');
+    g.fillStyle = fill; g.fill();
+    g.shadowBlur = 0; g.shadowOffsetY = 0;
+    g.save(); g.clip();
+    const R = rng(1999);
+    for (let i = 0; i < 650; i++) {
+      g.fillStyle = R() < .5 ? 'rgba(255,255,245,.18)' : 'rgba(90,65,25,.06)';
+      g.fillRect(bx + R() * bw, by + R() * bh, 1.4, 1.4);
+    }
+    g.restore();
+    g.lineWidth = 3; g.strokeStyle = gg; g.stroke();
+    g.beginPath(); g.roundRect(bx + 5, by + 5, bw - 10, bh - 10, 3);
+    g.lineWidth = 1.1; g.strokeStyle = 'rgba(140,100,28,.55)'; g.stroke();
+    for (const [cx, cy] of [[bx + 4, by + 4], [bx + bw - 4, by + 4], [bx + 4, by + bh - 4], [bx + bw - 4, by + bh - 4]]) {
+      goldDiamond(g, cx, cy, 4.5, gg);
+    }
+    g.restore();
+  }
+}
+
+// ---------- Borderless smoked-glass + pinline panels ----------
+const BLESS_PIN = {
+  W: ['#f5eedb', '#cbbda0'], U: ['#66b2ff', '#2864a8'], B: ['#9b7ec4', '#4d3b66'],
+  R: ['#ff7b5c', '#a83420'], G: ['#64c481', '#226639'], M: ['#f0c869', '#997220'],
+  A: ['#c9d2db', '#6e7882'], L: ['#d4b28a', '#7a5c3c'], C: ['#b8bec7', '#5f656e'],
+};
+function drawBorderlessPanel(g, kind, L, o, bx, by, bw, bh) {
+  const col = cardColor(o), [hi, lo] = BLESS_PIN[col] || BLESS_PIN.C;
+  const r = kind === 'rules' ? 12 : 10;
+  const pin = g.createLinearGradient(bx, by, bx + bw, by + bh);
+  pin.addColorStop(0, hi); pin.addColorStop(.5, lo); pin.addColorStop(1, hi);
+  g.save();
+  g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 10; g.shadowOffsetY = 3;
+  g.beginPath(); g.roundRect(bx, by, bw, bh, r);
+  g.fillStyle = kind === 'rules' ? 'rgba(12,11,14,.78)' : 'rgba(12,11,14,.72)';
+  g.fill();
+  g.shadowBlur = 0; g.shadowOffsetY = 0;
+  g.lineWidth = 2.2; g.strokeStyle = pin; g.stroke();
+  g.beginPath(); g.roundRect(bx + 3.5, by + 3.5, bw - 7, bh - 7, Math.max(2, r - 3));
+  g.lineWidth = 0.8; g.strokeStyle = 'rgba(255,255,255,.14)'; g.stroke();
+  g.restore();
+}
+
+// ---------- 2-ink Risograph print ----------
+function drawRisoArtFrame(g, bx, by, bw, bh) {
+  g.save();
+  g.globalCompositeOperation = 'multiply';
+  g.strokeStyle = 'rgba(255,79,163,.78)'; g.lineWidth = 4;
+  g.strokeRect(bx + 4, by + 4, bw, bh);
+  g.strokeStyle = '#1f4ca6'; g.lineWidth = 3.5;
+  g.strokeRect(bx, by, bw, bh);
+  g.restore();
+}
+function drawRisoTemplate(g, kind, L, o, bx, by, bw, bh) {
+  const R = rng(1986);
+  if (kind === 'paper') {
+    g.save();
+    g.fillStyle = '#f4eedb';
+    g.fillRect(-BLEED, -BLEED, W + BLEED * 2, H + BLEED * 2);
+    g.globalCompositeOperation = 'multiply';
+    const strips = [
+      [34, -20, 175, 590, -0.025, 0.55],
+      [535, 190, 185, 840, 0.02, 0.58],
+      [255, 620, 190, 440, -0.015, 0.38],
+    ];
+    for (const [sx, sy, sw, sh, rot, op] of strips) {
+      g.save();
+      g.translate(sx + sw / 2, sy + sh / 2); g.rotate(rot);
+      const gr = g.createLinearGradient(-sw / 2, -sh / 2, sw / 2, sh / 2);
+      gr.addColorStop(0, 'rgba(255,79,163,' + op + ')');
+      gr.addColorStop(.55, 'rgba(255,95,172,' + (op * .82) + ')');
+      gr.addColorStop(1, 'rgba(255,79,163,' + (op * .95) + ')');
+      g.fillStyle = gr;
+      g.fillRect(-sw / 2, -sh / 2, sw, sh);
+      for (let i = 0; i < 650; i++) {
+        g.fillStyle = R() < .55 ? 'rgba(255,255,255,.22)' : 'rgba(235,30,130,.14)';
+        g.fillRect(-sw / 2 + R() * sw, -sh / 2 + R() * sh, 1.5 + R() * 1.5, 1.5);
+      }
+      g.restore();
+    }
+    g.globalCompositeOperation = 'source-over';
+    for (let i = 0; i < 2200; i++) {
+      g.fillStyle = R() < .5 ? 'rgba(30,65,140,.05)' : 'rgba(255,252,240,.22)';
+      g.fillRect(R() * W, R() * H, 1.4, 1.4);
+    }
+    g.strokeStyle = 'rgba(31,76,166,.45)'; g.lineWidth = 1.2;
+    for (const [cx, cy] of [[22, 22], [W - 22, 22], [22, H - 22], [W - 22, H - 22]]) {
+      g.beginPath(); g.arc(cx, cy, 5, 0, Math.PI * 2);
+      g.moveTo(cx - 8, cy); g.lineTo(cx + 8, cy);
+      g.moveTo(cx, cy - 8); g.lineTo(cx, cy + 8);
+      g.stroke();
+    }
+    g.restore();
+  } else if (kind === 'type' || kind === 'textbox' || kind === 'pt') {
+    const r = kind === 'textbox' ? 4 : 3;
+    g.save();
+    g.globalCompositeOperation = 'multiply';
+    g.fillStyle = 'rgba(255,79,163,.68)';
+    g.beginPath(); g.roundRect(bx + 4, by + 4, bw, bh, r); g.fill();
+    g.globalCompositeOperation = 'source-over';
+    g.fillStyle = '#f6f0df';
+    g.beginPath(); g.roundRect(bx, by, bw, bh, r); g.fill();
+    g.save(); g.clip();
+    for (let i = 0; i < (kind === 'textbox' ? 500 : 120); i++) {
+      g.fillStyle = R() < .5 ? 'rgba(30,65,140,.05)' : 'rgba(255,250,238,.25)';
+      g.fillRect(bx + R() * bw, by + R() * bh, 1.4, 1.4);
+    }
+    g.restore();
+    g.lineWidth = kind === 'textbox' ? 3 : 2.5;
+    g.strokeStyle = '#1f4ca6';
+    g.beginPath(); g.roundRect(bx, by, bw, bh, r); g.stroke();
+    g.restore();
+  }
+}
+
+function drawModernHeader(g, bx, by, bw, bh) {
+  const x0 = bx <= .5 ? -BLEED : bx, y0 = by <= .5 ? -BLEED : by;
+  const x1 = bx + bw >= W - .5 ? W + BLEED : bx + bw, y1 = by + bh;
+  g.save();
+  g.shadowColor = 'rgba(0,18,64,.45)'; g.shadowBlur = 12; g.shadowOffsetY = 4;
+  g.fillStyle = '#f6f7fa';
+  g.fillRect(x0, y0, x1 - x0, y1 - y0 - 10);
+  g.shadowBlur = 0; g.shadowOffsetY = 0;
+  // Iconic blue console stripe along the bottom of the white header
+  const blue = g.createLinearGradient(0, y1 - 10, W, y1);
+  blue.addColorStop(0, '#003791'); blue.addColorStop(.5, '#0070d1'); blue.addColorStop(1, '#003d9e');
+  g.fillStyle = blue;
+  g.fillRect(x0, y1 - 10, x1 - x0, 10);
+  // Subtle geometric console accent bar at left
+  g.fillStyle = '#0057c2';
+  g.fillRect(42, 46, 5, 24);
+  g.restore();
+}
+
+// ---------- Blank VHS Slipcase (Maxell / Polaroid / Sony) ----------
+const VHS_PAL = {
+  W: { bg: '#ede7d8', bg2: '#ddd4be', ink: '#141418', acc: '#ec2a7b', rainbow: true },
+  U: { bg: '#1548a8', bg2: '#0c2c6e', ink: '#ffffff', acc: '#ffd426', waves: true },
+  B: { bg: '#141518', bg2: '#09090b', ink: '#ffffff', acc: '#d92128', vmark: true },
+  R: { bg: '#b81c22', bg2: '#780e13', ink: '#ffffff', acc: '#f29c24', waves: true },
+  G: { bg: '#136236', bg2: '#09381d', ink: '#ffffff', acc: '#ffd426', waves: true },
+  M: { bg: '#1d2e8a', bg2: '#101a52', ink: '#ffffff', acc: '#ffd426', rainbow: true },
+  A: { bg: '#2e5b78', bg2: '#183345', ink: '#ffffff', acc: '#9be0ff', waves: true },
+  L: { bg: '#5e4326', bg2: '#332211', ink: '#ffffff', acc: '#f2c14e', waves: true },
+  C: { bg: '#484e56', bg2: '#23272c', ink: '#ffffff', acc: '#d0d7de', waves: true },
+};
+function drawVhsArtFrame(g, bx, by, bw, bh, col = 'B') {
+  const p = VHS_PAL[col] || VHS_PAL.B;
+  g.save();
+  g.strokeStyle = p.ink === '#141418' ? '#141418' : 'rgba(255,255,255,.88)';
+  g.lineWidth = 3; g.strokeRect(bx, by, bw, bh);
+  g.strokeStyle = p.acc; g.lineWidth = 1.5;
+  g.strokeRect(bx - 5, by - 5, bw + 10, bh + 10);
+  g.restore();
+}
+function drawVhsTemplate(g, kind, L, o, bx, by, bw, bh) {
+  const col = cardColor(o), p = VHS_PAL[col] || VHS_PAL.B;
+  const lightInk = p.ink === '#ffffff';
+  if (kind === 'sleeve') {
+    g.save();
+    const gr = g.createLinearGradient(0, -BLEED, 0, H + BLEED);
+    gr.addColorStop(0, p.bg); gr.addColorStop(1, p.bg2);
+    g.fillStyle = gr;
+    g.fillRect(-BLEED, -BLEED, W + BLEED * 2, H + BLEED * 2);
+    if (p.waves) {
+      g.strokeStyle = 'rgba(255,255,255,.07)'; g.lineWidth = 14;
+      for (let k = 0; k < 5; k++) {
+        const y0 = 180 + k * 145;
+        g.beginPath(); g.moveTo(-40, y0);
+        g.bezierCurveTo(220, y0 - 70, 480, y0 + 70, W + 40, y0 - 20);
+        g.stroke();
+      }
+    }
+    if (p.rainbow) {
+      ['#1ea7e1', '#72bf44', '#f7d417', '#f58220', '#ec2a7b'].forEach((c, i) => {
+        g.fillStyle = c; g.fillRect(468 + i * 32, -BLEED, 32, H + BLEED * 2);
+      });
+      g.fillStyle = p.bg; g.fillRect(-BLEED, -BLEED, W + BLEED * 2, 136 + BLEED);
+    }
+    if (p.vmark) {
+      g.fillStyle = 'rgba(217,33,40,.88)';
+      g.beginPath(); g.moveTo(80, 520); g.lineTo(240, 520); g.lineTo(360, 860);
+      g.lineTo(480, 520); g.lineTo(640, 520); g.lineTo(400, 960); g.lineTo(320, 960);
+      g.closePath(); g.fill();
+    }
+    // Right-edge thumb-notch cutout revealing the black plastic VHS cassette shell
+    const ny0 = 330, ny1 = 540, nx = 682;
+    g.save();
+    g.beginPath();
+    g.moveTo(W + BLEED, ny0 - 24);
+    g.lineTo(nx + 28, ny0 + 10);
+    g.quadraticCurveTo(nx, ny0 + 24, nx, ny0 + 48);
+    g.lineTo(nx, ny1 - 48);
+    g.quadraticCurveTo(nx, ny1 - 24, nx + 28, ny1 - 10);
+    g.lineTo(W + BLEED, ny1 + 24);
+    g.closePath();
+    g.fillStyle = '#111215'; g.fill(); g.clip();
+    for (let y = ny0; y < ny1; y += 11) {
+      g.fillStyle = 'rgba(255,255,255,.08)'; g.fillRect(nx, y, 110, 3);
+      g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(nx, y + 3, 110, 4);
+    }
+    g.restore();
+    g.strokeStyle = 'rgba(0,0,0,.65)'; g.lineWidth = 3;
+    g.beginPath();
+    g.moveTo(W + BLEED, ny0 - 24); g.lineTo(nx + 28, ny0 + 10);
+    g.quadraticCurveTo(nx, ny0 + 24, nx, ny0 + 48); g.lineTo(nx, ny1 - 48);
+    g.quadraticCurveTo(nx, ny1 - 24, nx + 28, ny1 - 10); g.lineTo(W + BLEED, ny1 + 24);
+    g.stroke();
+    // Top technical eyebrow & hairline rule
+    g.fillStyle = lightInk ? 'rgba(255,255,255,.85)' : 'rgba(20,20,24,.82)';
+    g.font = '700 14px "Oswald", sans-serif';
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    g.fillText('VIDEOCASSETTE  ·  HIGH GRADE  ·  T-120', 46, 54);
+    g.fillStyle = p.acc; g.fillRect(46, 62, 658, 3);
+    // Bottom-left boxed VHS logo + recording speed specs
+    g.strokeStyle = lightInk ? '#ffffff' : '#141418'; g.lineWidth = 2.5;
+    g.strokeRect(46, 938, 84, 36);
+    g.font = '800 23px "Rubik", sans-serif'; g.fillStyle = lightInk ? '#ffffff' : '#141418';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('VHS', 88, 957);
+    g.font = '600 12px "IBM Plex Sans", sans-serif'; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    g.fillStyle = lightInk ? 'rgba(255,255,255,.85)' : 'rgba(20,20,24,.8)';
+    g.fillText('HI-FI STEREO · SP/LP/EP', 142, 952);
+    g.restore();
+  } else if (kind === 'label') {
+    // Warm cream ruled index-card label so a yellow realname Post-it pops off it
+    g.save();
+    g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 8; g.shadowOffsetY = 3;
+    g.beginPath(); g.roundRect(bx, by, bw, bh, 4);
+    const gr = g.createLinearGradient(bx, by, bx, by + bh);
+    gr.addColorStop(0, '#f7f3e6'); gr.addColorStop(1, '#eae3cc');
+    g.fillStyle = gr; g.fill();
+    g.shadowBlur = 0; g.shadowOffsetY = 0;
+    g.save(); g.clip();
+    g.strokeStyle = 'rgba(80,90,120,.2)'; g.lineWidth = 1;
+    for (let y = by + 34; y < by + bh - 12; y += 30) {
+      g.beginPath(); g.moveTo(bx + 14, y); g.lineTo(bx + bw - 14, y); g.stroke();
+    }
+    g.restore();
+    g.lineWidth = 2; g.strokeStyle = '#141418';
+    g.beginPath(); g.roundRect(bx, by, bw, bh, 4); g.stroke();
+    g.restore();
+  } else if (kind === 'pt') {
+    g.save();
+    g.fillStyle = '#ffffff';
+    g.beginPath(); g.roundRect(bx, by, bw, bh, 4); g.fill();
+    g.lineWidth = 2.5; g.strokeStyle = '#141418'; g.stroke();
+    g.restore();
+  }
+}
+
 function drawLayer(g, L, o, measure) { // measure: only report how much taller a text box must get
   if (L.tintBg || L.tintInk || L.tintBd || L.tintKw || L.tintPip || L.tintEff) { L = { ...L }; if (L.tintEff) L.effColor = tintOf(o, L.tintEff); if (L.tintPip) { L.pipColor = tintOf(o, L.tintPip); if (L.pip === 'inherit') L.pip = 'glyph'; } if (L.tintBg) L.bgColor = tintOf(o, L.tintBg); if (L.tintInk) L.color = tintOf(o, L.tintInk); if (L.tintBd) L.bdColor = tintOf(o, L.tintBd); if (L.tintKw) L.kwColor = tintOf(o, L.tintKw); }
   // A planeswalker's loyalty and a battle's defense are printed in a shield, never as a bare number. The
@@ -5377,7 +5956,11 @@ function drawLayer(g, L, o, measure) { // measure: only report how much taller a
   }
   if (L.src === 'art') { // the art is drawn under every layer by renderCustom; this only adds an optional frame
     const bx = +L.x, by = +L.y, bw = +L.w, bh = +L.h || 400;
-    if (+L.bdW > 0) {
+    if (L.bg === 'classic-artbevel') drawClassicArtBevel(g, bx, by, bw, bh, cardColor(o));
+    else if (L.bg === 'gilded-artframe') drawGildedArtFrame(g, bx, by, bw, bh);
+    else if (L.bg === 'riso-artframe') drawRisoArtFrame(g, bx, by, bw, bh);
+    else if (L.bg === 'vhs-artframe') drawVhsArtFrame(g, bx, by, bw, bh, cardColor(o));
+    else if (+L.bdW > 0) {
       g.save(); g.lineWidth = +L.bdW; g.strokeStyle = L.bdColor;
       if (L.bg === 'arch' || L.bg === 'crt' || +L.rad > 0) { artShape(g, bx, by, bw, bh, L.bg === 'arch', +L.rad || 0, L.bg === 'crt'); g.stroke(); } else g.strokeRect(bx, by, bw, bh);
       g.restore();
@@ -5718,6 +6301,12 @@ function drawLayer(g, L, o, measure) { // measure: only report how much taller a
   }
   else if (L.bg && L.bg.startsWith('vice-')) drawViceCityTemplate(g, L.bg.slice(5), L, o);
   else if (L.bg && L.bg.startsWith('sailor-')) drawSailorMoonTemplate(g, L.bg.slice(7), L, o, bx, by, bw, bh);
+  else if (L.bg && L.bg.startsWith('classic-')) drawClassicTemplate(g, L.bg.slice(8), L, o, bx, by, bw, bh);
+  else if (L.bg && L.bg.startsWith('gilded-')) drawGildedTemplate(g, L.bg.slice(7), L, o, bx, by, bw, bh);
+  else if (L.bg && L.bg.startsWith('bless-')) drawBorderlessPanel(g, L.bg.slice(6), L, o, bx, by, bw, bh);
+  else if (L.bg && L.bg.startsWith('riso-')) drawRisoTemplate(g, L.bg.slice(5), L, o, bx, by, bw, bh);
+  else if (L.bg === 'modern-hdr') drawModernHeader(g, bx, by, bw, bh);
+  else if (L.bg && L.bg.startsWith('vhs-')) drawVhsTemplate(g, L.bg.slice(4), L, o, bx, by, bw, bh);
   else if (L.bg === 'winbtn') { // a Windows push button: black outline around the same two-step bevel
     const t = Math.max(2, +L.bdW || 3);
 
@@ -8618,18 +9207,18 @@ updateFxUI();
 // ---------- one-click styles ----------
 // Each style sets the look fields (and a custom-layout design where it uses one); text, art and frame color stay.
 const STYLES = [
-  { id: 'classic', name: 'Classic', f: { layout: 'framed', border: '#0b0b0c', titleFont: 'Spectral', shade: '0.78', pipStyle: 'classic', pipColor: '#ffffff' } },
-  { id: 'retro', name: 'Old school', f: { layout: 'framed', border: '#f3f1ec', titleFont: 'IM Fell English SC', shade: '0.78', pipStyle: 'classic', pipColor: '#ffffff' } },
-  { id: 'gilded', name: 'Gilded', f: { layout: 'framed', border: '#b8964c', titleFont: 'Cinzel', shade: '0.78', pipStyle: 'flat', pipColor: '#ffffff' } },
+  { id: 'classic', name: 'Classic', preset: 'classic', f: { layout: 'custom', border: '#0b0b0c', pipStyle: 'classic', pipColor: '#ffffff' } },
+  { id: 'retro', name: 'Old school', preset: 'oldschool', f: { layout: 'custom', border: '#f3f1ec', pipStyle: 'classic', pipColor: '#ffffff' } },
+  { id: 'gilded', name: 'Gilded', preset: 'gilded', f: { layout: 'custom', border: 'gilt', pipStyle: 'flat', pipColor: '#ffffff' } },
   { id: 'fullart', name: 'Full art', f: { layout: 'fade', border: 'none', titleFont: 'Spectral', shade: '0.78', pipStyle: 'classic', pipColor: '#ffffff' } },
-  { id: 'borderless', name: 'Borderless', f: { layout: 'fade', border: 'none', titleFont: 'Cormorant SC', shade: '0.85', pipStyle: 'classic', pipColor: '#ffffff' } },
+  { id: 'borderless', name: 'Borderless', preset: 'borderless', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
   { id: 'showcase', name: 'Showcase', f: { layout: 'panel', border: '#a9abae', titleFont: 'Cinzel', shade: '0.8', pipStyle: 'flat', pipColor: '#ffffff' } },
   { id: 'noir', name: 'Noir', f: { layout: 'fade', border: 'none', titleFont: 'Playfair Display', shade: '0.85', pipStyle: 'glyph', pipColor: '#ffffff', artFx: 'bw', fxAmt: '0.7' } },
   { id: 'popart', name: 'Pop art', preset: 'comic', f: { layout: 'custom', border: '#0b0b0c', pipStyle: 'outline', pipColor: '#ffffff', artFx: 'pop', fxAmt: '0.45' } },
-  { id: 'riso', name: 'Risograph', f: { layout: 'panel', border: '#f3f1ec', titleFont: 'Righteous', shade: '0.8', pipStyle: 'flat', artFx: 'duotone', fxDark: '#0b2545', fxLight: '#ff8fd8', fxAmt: '0.55' } },
+  { id: 'riso', name: 'Risograph', preset: 'riso', f: { layout: 'custom', border: '#f4eedb', pipStyle: 'outline', pipColor: '#16377d', artFx: 'duotone', fxDark: '#1c448f', fxLight: '#ff70b8', fxAmt: '0.62' } },
   { id: 'retrogame', name: 'Retro game', preset: 'retro', f: { layout: 'custom', border: '#0b0b0c', pipStyle: 'classic', pipColor: '#ffffff', wear: 'light' } },
   { id: 'modern', name: 'Modern game', preset: 'modern', f: { layout: 'custom', border: 'none', pipStyle: 'flat', pipColor: '#ffffff', gloss: true } },
-  { id: 'vhs', name: 'VHS tape', preset: 'vhs', f: { layout: 'custom', border: '#0b0b0c', pipStyle: 'classic', pipColor: '#ffffff', wear: 'worn', gloss: true } },
+  { id: 'vhs', name: 'VHS tape', preset: 'vhs', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff', wear: 'light', gloss: true } },
   { id: 'macro', name: 'Image macro', preset: 'macro', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
   { id: 'demotiv', name: 'Demotivational', preset: 'demotiv', f: { layout: 'custom', border: '#0b0b0c', pipStyle: 'classic', pipColor: '#ffffff' } },
   { id: 'fried', name: 'Deep fried', preset: 'macro', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff', artFx: 'fried', fxAmt: '0.6', misprint: 'light' } },
