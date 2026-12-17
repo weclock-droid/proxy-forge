@@ -669,7 +669,7 @@ function editEntry(id) {
   Object.assign(st, { img: e.img, blob: e.blob, zoom: e.zoom, ox: e.ox, oy: e.oy, sample: false, editingId: id });
   $('zoom').value = e.zoom; saveDraft(); updateSheetButtons(); renderSheet(); draw();
   sheetStatus().textContent = `Editing “${e.form.name || 'Untitled'}”. Press Update card on sheet when you're done.`;
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
 function removeEntry(id) {
   const i = sheet.findIndex(x => x.id === id); if (i < 0) return;
