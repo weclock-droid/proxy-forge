@@ -1,13 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <title>Proxy Forge</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Oranienbaum&family=Bangers&family=Bebas+Neue&family=Bungee&family=Caveat:wght@700&family=Cinzel:wght@700&family=Comic+Neue:ital,wght@0,700;1,700&family=Cormorant+SC:wght@700&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IM+Fell+English+SC&family=Noto+Sans+JP:wght@700&family=Oswald:wght@600&family=Pacifico&family=Permanent+Marker&family=Pirata+One&family=Rubik:wght@800&family=Special+Elite&family=Spectral:wght@600;700;800&family=Yellowtail&family=Uncial+Antiqua&family=Metal+Mania&family=MedievalSharp&family=Almendra:wght@700&family=Cinzel+Decorative:wght@700&family=Eagle+Lake&family=UnifrakturMaguntia&family=Grenze+Gotisch:wght@700&family=New+Rocker&family=Creepster&family=Nosifer&family=Orbitron:wght@800&family=Audiowide&family=Russo+One&family=Monoton&family=Press+Start+2P&family=VT323&family=Playfair+Display:ital,wght@0,800;1,800&family=Abril+Fatface&family=Righteous&family=Dela+Gothic+One&family=Rock+Salt&family=Shadows+Into+Light&family=Antonio:wght@400;600;700&family=Nunito:ital,wght@0,700;1,700&family=Barlow+Semi+Condensed:ital,wght@0,500;1,500&family=M+PLUS+Rounded+1c:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Oranienbaum&family=Bangers&family=Bebas+Neue&family=Bungee&family=Caveat:wght@700&family=Cinzel:wght@700&family=Comic+Neue:ital,wght@0,700;1,700&family=Cormorant+SC:wght@700&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=IM+Fell+English+SC&family=Noto+Sans+JP:wght@700&family=Oswald:wght@600&family=Pacifico&family=Permanent+Marker&family=Pirata+One&family=Rubik:wght@800&family=Special+Elite&family=Spectral:wght@600;700;800&family=Yellowtail&family=Uncial+Antiqua&family=Metal+Mania&family=MedievalSharp&family=Almendra:wght@700&family=Cinzel+Decorative:wght@700&family=Eagle+Lake&family=UnifrakturMaguntia&family=Grenze+Gotisch:wght@700&family=New+Rocker&family=Creepster&family=Nosifer&family=Orbitron:wght@800&family=Audiowide&family=Russo+One&family=Monoton&family=Press+Start+2P&family=VT323&family=Playfair+Display:ital,wght@0,800;1,800&family=Abril+Fatface&family=Righteous&family=Dela+Gothic+One&family=Rock+Salt&family=Shadows+Into+Light&family=Antonio:wght@400;600;700&family=Nunito:ital,wght@0,700;1,700&family=Barlow+Semi+Condensed:ital,wght@0,500;1,500&family=M+PLUS+Rounded+1c:wght@500;700&display=swap">
 <style>
 <!-- app:css -->
 </style>
+</head>
+<body>
 
 <div class="wrap">
   <header>
@@ -18,9 +23,9 @@
   <div class="grid">
     <div class="controls">
       <div class="notice intro" id="randomNote" role="status" hidden>
-        <p><b>Welcome!</b> This page makes custom versions of <i>Magic</i> cards for casual play and testing decks. The card on the right is a random example: a real card's text with an old public-domain painting and a random style. Change anything on the left, press <b>Remix</b> for another idea, or <a href="#help">read how it works</a>.</p>
+        <p><b>Welcome!</b> This page makes custom versions of <i>Magic</i> cards for casual play and testing decks. The card on the right is a random example: a real card’s text with an old public-domain painting and a random style. Change anything on the left, press <b>Remix</b> for another idea, or <a href="#help">read how it works</a>.</p>
         <div class="actions">
-          <button type="button" class="primary" id="shuffle">Remix again</button>
+          <button type="button" id="shuffle">Remix again</button>
           <button type="button" id="useDefault">Use the default card</button>
         </div>
       </div>
@@ -39,7 +44,7 @@
             <button type="button" id="exportStyles">Export my styles</button>
             <button type="button" id="importStyles">Import styles…</button>
             <input type="file" id="importStylesFile" accept=".json,application/json" hidden>
-            <span class="hint">Your styles keep the frame, fonts, filters, effects and every layer, but not the card text or art. They're saved in this browser. Export them to back them up or share them, and import a file someone sent you.</span>
+            <span class="hint">Your styles keep the frame, fonts, filters, effects and every layer, but not the card text or art. They’re saved in this browser. Export them to back them up or share them, and import a file someone sent you.</span>
           </div>
         </div>
       </fieldset>
@@ -47,7 +52,7 @@
       <fieldset>
         <legend>Art</legend>
         <div class="drop" id="drop">
-          <button type="button" class="primary" id="pick">Choose image…</button>
+          <button type="button" id="pick">Choose image…</button>
           <span class="hint mouse">or drag a file here, or paste one with Ctrl+V.<br>Drag the card to move the art; scroll on it to zoom.</span>
           <span class="hint touch">Pick a photo or a saved image.<br>Drag the card to move the art; pinch it to zoom.</span>
           <input type="file" id="file" accept="image/*" hidden>
@@ -121,7 +126,7 @@
           <div class="actions" style="align-self:end"><button type="button" id="cutBg">Remove plain background</button>
             <button type="button" id="bdPick">Add backdrop picture</button><input type="file" id="bdFile" accept="image/*" hidden></div>
         </div>
-        <span class="hint" style="margin-top:-6px">“Whole picture” shows all of a picture that doesn't match the art area's shape. “Remove plain background” cuts a character out of a white, light grey or checkerboard background; the card's color shows behind it. “Add backdrop picture” puts a second picture (a scene, a sky, a texture) behind a cut-out or a transparent PNG instead.</span>
+        <span class="hint" style="margin-top:-6px">“Whole picture” shows all of a picture that doesn’t match the art area’s shape. “Remove plain background” cuts a character out of a white, light grey or checkerboard background; the card’s color shows behind it. “Add backdrop picture” puts a second picture (a scene, a sky, a texture) behind a cut-out or a transparent PNG instead.</span>
         <div class="row">
           <label for="artFx">Art filter
             <select id="artFx">
@@ -431,7 +436,7 @@
       <div class="mat" id="mat"><canvas id="card" width="1500" height="2100" aria-label="Card preview"></canvas>
         <button type="button" class="matSize" id="matSize" aria-pressed="false">Bigger</button></div>
       <div class="remix" role="group" aria-label="Remix">
-        <button type="button" class="primary" id="remixAll" title="Roll everything that isn't locked">Remix</button>
+        <button type="button" id="remixAll" title="Roll everything that isn't locked">Remix</button>
         <span class="part"><button type="button" id="roll-text" title="A random real card from Scryfall">Text</button><button type="button" class="lock" id="lock-text" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7.5" rx="1.5" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></span>
         <span class="part"><button type="button" id="roll-art" title="Public-domain art from Wikimedia Commons, picked to match the card">Art</button><button type="button" class="lock" id="lock-art" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7.5" rx="1.5" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></span>
         <span class="part"><button type="button" id="roll-look" title="A random layout, border, fonts and symbol style">Look</button><button type="button" class="lock" id="lock-look" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7.5" rx="1.5" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></span>
@@ -597,7 +602,7 @@
       </div>
       <div class="meta">
         <span id="refWhere">Showing every section.</span>
-        <label class="inline" for="refSet" style="margin-left:auto">Sections
+        <label class="inline" for="refSet" style="margin-inline-start:auto">Sections
           <select id="refSet">
             <option value="all">Everything</option>
             <option value="guidelines">Posting guidelines</option>
@@ -623,7 +628,7 @@
     </ol>
     <div class="faq">
       <details><summary>Just want to play around?</summary><p>Press <b>Remix</b> to get a random card, art and look. Lock the parts you like with the padlocks, or open <b>✦ Your card</b> and enter your birthday to get “your” card for the day.</p></details>
-      <details><summary>Is this allowed?</summary><p>Proxies are widely used for casual play and playtesting. They aren't allowed in official tournaments, and you shouldn't sell them. Proxy Forge is an unofficial fan tool, not made by or connected to Wizards of the Coast.</p></details>
+      <details><summary>Is this allowed?</summary><p>Proxies are widely used for casual play and playtesting. They aren’t allowed in official tournaments, and you shouldn’t sell them. Proxy Forge is an unofficial fan tool, not made by or connected to Wizards of the Coast.</p></details>
       <details><summary>Where do the card details and art come from?</summary><p>Card text comes from <a href="https://scryfall.com" target="_blank" rel="noopener">Scryfall</a>, a free card database. Search art comes from museums and archives (Wikimedia Commons, the Wellcome Collection, the Rijksmuseum, NASA) and is public domain or free to use; each pick is credited under the art controls. You can also use your own pictures.</p></details>
       <details><summary>Is anything uploaded?</summary><p>No. Your pictures, cards and print sheet stay in your browser on this device. Only card names (to Scryfall) and the words you search for art (to the source you picked) are sent anywhere.</p></details>
       <details><summary>How do I get them the right size?</summary><p>The PDF puts nine cards on a page at real card size (2.5 × 3.5 inches). In the print dialog choose 100% or “Actual size”, not “Fit to page”. Card stock or regular paper slipped into a sleeve both work.</p></details>
@@ -643,3 +648,5 @@
 <!-- app:js -->
 })();
 </script>
+</body>
+</html>

@@ -53,7 +53,7 @@ function refLoadCard(sec) {
     artist: c.artist || '', info: c.info || '', note: '', layout: 'fade', border: 'none', round: true, rarity: '', setCode: '' });
   saveDraft(); draw();
   $('status').textContent = c.iko ? `Loaded ${name}. It plays as ${c.iko}.` : `Loaded ${name}.`;
-  $('name').scrollIntoView({ block: 'center', behavior: 'smooth' });
+  $('name').scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
 function refRender() {
   const list = $('refList'), q = $('refQ').value.trim(), set = $('refSet').value;
