@@ -24,7 +24,7 @@ function wristGrow(o) {
 }
 function renderWrist(g, o) {
   const HUD = FONTS.terminal, SANS = FONTS.plex;
-  ensureFont(HUD, 'STATUSDATAMAPITEMSRADIOLVLHPAPRAD0123456789/');
+  ensureFont(HUD, 'STATINVDATAMAPRADIOHPAPRADLVL0123456789/WRIST-COMP 3000');
   ensureFont(SANS, (o.name || '') + (o.type || '') + (o.rules || '') + (o.flavor || ''));
   const syms = parseCost(o.cost), cols = [...new Set((syms.join('').match(/[WUBRG]/g) || []))];
   const fb = /^[WUBRG]$/.test(o.color) ? o.color : 'C';
@@ -33,19 +33,19 @@ function renderWrist(g, o) {
   const n = (k, m) => Math.abs((hsh >>> k) % m);
   const R = rng(hsh);
   const rr = (x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
-  const dark = '#1b1c17', edge = '#2b2b1d';
+  const dark = '#121611';
   g.save();
-  g.fillStyle = '#0c0c0b'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#0c0e0b'; g.fillRect(0, 0, W, H);
   // Every part is a separate piece laid on the one below: a flat fill, a light edge along its top,
   // a darker edge along its bottom, a crisp dark outline and a hard shadow underneath.
-  const INK = '#0b0c08';
+  const INK = '#0a0c08';
   const piece = (path, fill, o2 = {}) => {
-    const { shadow = 6, hi = .26, lo = .32, line = 3.5 } = o2;
-    if (shadow) { g.save(); g.translate(shadow * .4, shadow); path(); g.fillStyle = 'rgba(0,0,0,.55)'; g.fill(); g.restore(); }
+    const { shadow = 6, hi = .24, lo = .36, line = 3.5 } = o2;
+    if (shadow) { g.save(); g.translate(shadow * .4, shadow); path(); g.fillStyle = 'rgba(0,0,0,.58)'; g.fill(); g.restore(); }
     path(); g.fillStyle = fill; g.fill();
     g.save(); path(); g.clip();
-    if (o2.grain) { // fine, even texture
-      for (let i = 0; i < o2.grain; i++) { g.fillStyle = R() < .5 ? 'rgba(255,255,230,.05)' : 'rgba(0,0,0,.07)'; g.fillRect(o2.box[0] + R() * o2.box[2], o2.box[1] + R() * o2.box[3], 1.5, 1.5); }
+    if (o2.grain) { // weathered cast-metal texture
+      for (let i = 0; i < o2.grain; i++) { g.fillStyle = R() < .5 ? 'rgba(255,255,230,.045)' : 'rgba(0,0,0,.085)'; g.fillRect(o2.box[0] + R() * o2.box[2], o2.box[1] + R() * o2.box[3], 1.6, 1.6); }
     }
     g.lineWidth = 4;
     if (hi) { g.save(); g.translate(0, 3); path(); g.strokeStyle = `rgba(255,255,235,${hi})`; g.stroke(); g.restore(); }
@@ -55,80 +55,131 @@ function renderWrist(g, o) {
   };
   const box = (x, y, w, h, r) => () => rr(x, y, w, h, r);
   const hdr = 0; // the original header already clears the ⅛″ safety line
-  // side rails: stacked colored segments, like the grips of a handheld device
-  for (const [x, c] of [[18, accL], [W - 48, accR]]) {
-    piece(box(x, 64 + hdr, 30, 890 - hdr, 8), mixHex(c, '#000000', .45), { shadow: 4, hi: .15 });
-    for (let y = 80 + hdr; y < 930; y += 46) piece(box(x + 4, y, 22, 38, 5), c, { shadow: 0, hi: .35, lo: .35, line: 2.5 });
+  // Ribbed wrist-cuff clamps & recessed color-coded inserts along both sides
+  for (const [x, c] of [[16, accL], [W - 46, accR]]) {
+    piece(box(x, 64 + hdr, 30, 890 - hdr, 8), '#26281f', { shadow: 4, hi: .16 });
+    const cuffC = mixHex(c, '#2d3024', .38);
+    for (let y = 82 + hdr; y < 928; y += 46) {
+      piece(box(x + 4, y, 22, 36, 4), cuffC, { shadow: 0, hi: .25, lo: .4, line: 2.5 });
+      g.fillStyle = 'rgba(0,0,0,.28)'; g.fillRect(x + 6, y + 17, 18, 2.2);
+    }
   }
-  // the casing: upper and lower halves
-  const olive = '#5f5e3d';
+  // Weathered Pip-Boy 3000 cast-metal chassis (upper and lower halves)
   const wl = wristLayout(g, o), G = wl.grow; // the rules' extra height, taken from the screen
-  piece(box(34, 96 + hdr, W - 68, 552 - hdr - G, 26), olive, { grain: 900, box: [34, 96 + hdr, W - 68, 552 - hdr - G] });
-  piece(box(40, 652 - G, W - 80, 304 + G, 20), olive, { grain: 600, box: [40, 652 - G, W - 80, 304 + G] });
-  // a seam line across each half
-  g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 2; g.beginPath(); g.moveTo(50, 640 - G); g.lineTo(W - 50, 640 - G); g.stroke();
-  const screw = (x, y, r0 = 6.5) => {
-    piece(() => { g.beginPath(); g.arc(x, y, r0, 0, 7); }, '#a8a58a', { shadow: 2.5, hi: .5, lo: .4, line: 2 });
-    const a2 = (x * 7 + y * 3) % 6 / 6 * Math.PI; g.strokeStyle = INK; g.lineWidth = 1.8;
-    for (const b2 of [a2, a2 + Math.PI / 2]) { g.beginPath(); g.moveTo(x + Math.cos(b2) * r0 * .6, y + Math.sin(b2) * r0 * .6); g.lineTo(x - Math.cos(b2) * r0 * .6, y - Math.sin(b2) * r0 * .6); g.stroke(); }
+  const metalTop = g.createLinearGradient(0, 96, 0, 648 - G);
+  metalTop.addColorStop(0, '#555844'); metalTop.addColorStop(.55, '#464938'); metalTop.addColorStop(1, '#373a2c');
+  piece(box(34, 96 + hdr, W - 68, 552 - hdr - G, 26), metalTop, { grain: 1000, box: [34, 96 + hdr, W - 68, 552 - hdr - G] });
+  const metalBot = g.createLinearGradient(0, 652 - G, 0, 956);
+  metalBot.addColorStop(0, '#4c4f3d'); metalBot.addColorStop(.6, '#3e4132'); metalBot.addColorStop(1, '#323528');
+  piece(box(40, 652 - G, W - 80, 304 + G, 20), metalBot, { grain: 700, box: [40, 652 - G, W - 80, 304 + G] });
+  // Recessed chassis seam channel across the hinge
+  g.strokeStyle = 'rgba(0,0,0,.55)'; g.lineWidth = 3; g.beginPath(); g.moveTo(46, 642 - G); g.lineTo(W - 46, 642 - G); g.stroke();
+  g.strokeStyle = 'rgba(255,255,230,.12)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(46, 645 - G); g.lineTo(W - 46, 645 - G); g.stroke();
+  // Chunky hex-head chassis bolts
+  const hexBolt = (x, y, r0 = 8) => {
+    const hexPath = () => {
+      g.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const a = Math.PI / 6 + i * Math.PI / 3;
+        if (i === 0) g.moveTo(x + Math.cos(a) * r0, y + Math.sin(a) * r0);
+        else g.lineTo(x + Math.cos(a) * r0, y + Math.sin(a) * r0);
+      }
+      g.closePath();
+    };
+    piece(hexPath, '#8b8a76', { shadow: 2.5, hi: .45, lo: .45, line: 2 });
+    g.beginPath(); g.arc(x, y, r0 * .42, 0, 7); g.fillStyle = '#25261e'; g.fill();
   };
-  for (const [x, y] of [[56, 118 + hdr], [W - 56, 118 + hdr], [58, 676 - G], [W - 58, 676 - G], [58, 932], [W - 58, 932]]) screw(x, y);
-  // a vent grille on the lower casing
-  for (let k = 0; k < 6; k++) piece(box(70 + k * 16, 940, 8, 24, 4), '#24251a', { shadow: 0, hi: 0, lo: 0, line: 2 });
+  for (const [x, y] of [[56, 118 + hdr], [W - 56, 118 + hdr], [58, 676 - G], [W - 58, 676 - G], [58, 932], [W - 58, 932]]) hexBolt(x, y);
+  // Slotted speaker grille on the lower chassis
+  for (let k = 0; k < 6; k++) piece(box(76 + k * 15, 940, 8, 22, 3), '#1b1d15', { shadow: 0, hi: 0, lo: 0, line: 2 });
 
-  // title bar. The WRIST-COMP tag rides along with the header; the name and cost get their own band
-  // below the safety line, so the tag is allowed to sit outside the margin with the rest of the chrome.
-  piece(box(48, 12 + hdr, 124, 26, 5), '#4b4a31', { shadow: 3, hi: .3, lo: .3, line: 2.5 });
-  g.font = `400 20px ${HUD.f}`; g.fillStyle = '#d8d5ae'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('WRIST-COMP', 110, 26 + hdr);
-  piece(box(40, 38 + hdr, W - 80, 78, 14), dark, { hi: .16, lo: .5 });
-  // The cost row is right-aligned at W-56 and the name starts at x64, so the two share the band between
-  // them; the pips shrink rather than the name being pushed off the left of it.
+  // Stamped model plate & recessed title bar
+  piece(box(48, 12 + hdr, 168, 26, 5), '#3e4131', { shadow: 3, hi: .28, lo: .35, line: 2.5 });
+  g.font = `400 18px ${HUD.f}`; g.fillStyle = '#d6dcba'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('WRIST-COMP 3000', 132, 26 + hdr);
+  piece(box(40, 38 + hdr, W - 80, 78, 12), dark, { hi: .14, lo: .55 });
+  rr(45, 43 + hdr, W - 90, 68, 9); g.lineWidth = 1.5; g.strokeStyle = 'rgba(92,255,125,.28)'; g.stroke();
   const costPip = fitCostD(syms.length, 42, costRoomBeside(g, o.name || '', `600 ${TEXT_FLOOR.name}px ${SANS.f}`, W - 56 - 64 - 18, syms.length));
   const costLeft = syms.length ? drawCostRight(g, syms, W - 56, 77, costPip) : W - 56;
-  g.fillStyle = '#f2f2ea'; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  g.fillStyle = '#e8ffe8'; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
   g.fillText(fitText(g, o.name || '', px => `600 ${px}px ${SANS.f}`, 44, TEXT_FLOOR.name, costLeft - 64 - 18), 64, 92);
 
-  // the screen
-  piece(box(88, 124 + hdr, W - 176, 432 - hdr - G, 38), '#1a1b15', { hi: .2, lo: .5 });
-  rr(100, 134 + hdr, W - 200, 412 - hdr - G, 32); g.lineWidth = 2; g.strokeStyle = 'rgba(255,255,230,.12)'; g.stroke();
+  // Heavy curved CRT visor housing & phosphor-green screen
+  piece(box(86, 122 + hdr, W - 172, 436 - hdr - G, 38), '#181b14', { hi: .2, lo: .55 });
+  rr(98, 132 + hdr, W - 196, 416 - hdr - G, 32); g.lineWidth = 2.5; g.strokeStyle = 'rgba(130,255,130,.14)'; g.stroke();
   const ar = artRect(o);
   g.save(); rr(ar.x, ar.y, ar.w, ar.h, 28); g.clip();
   drawArt(g, ar, (curArt || st).img);
-  g.globalCompositeOperation = 'soft-light'; g.fillStyle = 'rgba(70,255,120,.45)'; g.fillRect(ar.x, ar.y, ar.w, ar.h);
+  g.globalCompositeOperation = 'soft-light'; g.fillStyle = 'rgba(45,255,105,.44)'; g.fillRect(ar.x, ar.y, ar.w, ar.h);
+  g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgba(14,56,22,.22)'; g.fillRect(ar.x, ar.y, ar.w, ar.h);
   g.globalCompositeOperation = 'source-over';
-  g.fillStyle = 'rgba(0,0,0,.34)'; for (let y = ar.y; y < ar.y + ar.h; y += 3) g.fillRect(ar.x, y, ar.w, 1.3);
-  g.fillStyle = 'rgba(0,0,0,.06)'; for (let x = ar.x; x < ar.x + ar.w; x += 3) g.fillRect(x, ar.y, 1, ar.h);
+  g.fillStyle = 'rgba(0,0,0,.36)'; for (let y = ar.y; y < ar.y + ar.h; y += 3) g.fillRect(ar.x, y, ar.w, 1.3);
+  g.fillStyle = 'rgba(0,0,0,.07)'; for (let x = ar.x; x < ar.x + ar.w; x += 3) g.fillRect(x, ar.y, 1, ar.h);
   const roll = ar.y + ar.h * (.25 + R() * .5), rb = g.createLinearGradient(0, roll - 30, 0, roll + 30);
-  rb.addColorStop(0, 'rgba(190,255,200,0)'); rb.addColorStop(.5, 'rgba(190,255,200,.1)'); rb.addColorStop(1, 'rgba(190,255,200,0)');
+  rb.addColorStop(0, 'rgba(150,255,175,0)'); rb.addColorStop(.5, 'rgba(150,255,175,.12)'); rb.addColorStop(1, 'rgba(150,255,175,0)');
   g.fillStyle = rb; g.fillRect(ar.x, roll - 30, ar.w, 60);
-  const vg = g.createRadialGradient(W / 2, ar.y + ar.h / 2, ar.h * .35, W / 2, ar.y + ar.h / 2, ar.w * .62);
-  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.55)'); g.fillStyle = vg; g.fillRect(ar.x, ar.y, ar.w, ar.h);
-  const gl = g.createLinearGradient(ar.x, ar.y, ar.x + ar.w * .5, ar.y + ar.h * .6);
-  gl.addColorStop(0, 'rgba(255,255,255,.14)'); gl.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gl; g.fillRect(ar.x, ar.y, ar.w, ar.h);
-  // green readout across the top and tabs along the bottom, on a dim band so it reads over bright art
-  for (const [y0, y1] of [[ar.y, ar.y + 70], [ar.y + ar.h, ar.y + ar.h - 70]]) {
-    const sh = g.createLinearGradient(0, y0, 0, y1); sh.addColorStop(0, 'rgba(0,12,0,.6)'); sh.addColorStop(1, 'rgba(0,12,0,0)');
+  const vg = g.createRadialGradient(W / 2, ar.y + ar.h / 2, ar.h * .32, W / 2, ar.y + ar.h / 2, ar.w * .62);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.62)'); g.fillStyle = vg; g.fillRect(ar.x, ar.y, ar.w, ar.h);
+  const gl = g.createLinearGradient(ar.x, ar.y, ar.x + ar.w * .5, ar.y + ar.h * .55);
+  gl.addColorStop(0, 'rgba(255,255,255,.15)'); gl.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gl; g.fillRect(ar.x, ar.y, ar.w, ar.h);
+  // Top Pip-Boy tab bar (STAT | INV | DATA | MAP | RADIO) & bottom segmented status bars
+  for (const [y0, y1] of [[ar.y, ar.y + 66], [ar.y + ar.h, ar.y + ar.h - 68]]) {
+    const sh = g.createLinearGradient(0, y0, 0, y1); sh.addColorStop(0, 'rgba(0,14,2,.72)'); sh.addColorStop(1, 'rgba(0,14,2,0)');
     g.fillStyle = sh; g.fillRect(ar.x, Math.min(y0, y1), ar.w, 70);
   }
-  const green = 'rgba(141,255,133,.9)';
-  g.strokeStyle = green; g.fillStyle = green; g.lineWidth = 2.5; g.font = `400 23px ${HUD.f}`; g.textBaseline = 'alphabetic';
-  const top = ['SYS', `LVL ${String(n(3, 40) + 1).padStart(2, '0')}`, `HP ${n(5, 300) + 100}/${400}`, `RAD ${n(13, 99)}`];
-  const x0 = ar.x + 24, x1 = ar.x + ar.w - 24, seg = (x1 - x0) / top.length;
-  top.forEach((t, i) => {
-    const a = x0 + seg * i, b = a + seg - 10;
-    g.beginPath(); if (i === 0) { g.moveTo(a, ar.y + 34); g.lineTo(a, ar.y + 20); } else g.moveTo(a, ar.y + 20); g.lineTo(b, ar.y + 20); g.lineTo(b, ar.y + 28); g.stroke();
-    g.textAlign = i ? 'right' : 'left'; g.fillText(t, i ? b - 4 : a + 10, ar.y + 44);
-  });
-  const tabs = ['STATUS', 'DATA', 'MAP', 'ITEMS', 'RADIO'], ty = ar.y + ar.h - 20, tseg = (x1 - x0) / tabs.length;
-  g.beginPath(); g.moveTo(x0, ty - 34); g.lineTo(x0, ty - 18); g.lineTo(x1, ty - 18); g.lineTo(x1, ty - 34); g.stroke();
+  const green = 'rgba(130,255,130,.94)';
+  g.strokeStyle = green; g.fillStyle = green; g.lineWidth = 2.2; g.font = `400 22px ${HUD.f}`; g.textBaseline = 'alphabetic';
+  const x0 = ar.x + 22, x1 = ar.x + ar.w - 22;
+  const tabs = ['STAT', 'INV', 'DATA', 'MAP', 'RADIO'], tseg = (x1 - x0) / tabs.length;
+  g.beginPath(); g.moveTo(x0, ar.y + 42); g.lineTo(x0, ar.y + 48); g.lineTo(x1, ar.y + 48); g.lineTo(x1, ar.y + 42); g.stroke();
   g.textAlign = 'center';
   tabs.forEach((t, i) => {
     const cx = x0 + tseg * (i + .5);
-    if (i === 0) { const tw = g.measureText(t).width + 16; g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(cx - tw / 2, ty - 26, tw, 30); g.fillStyle = green; g.strokeRect(cx - tw / 2, ty - 26, tw, 30); }
-    g.fillText(t, cx, ty);
+    if (i === 0) {
+      const tw = g.measureText(t).width + 18;
+      g.fillStyle = 'rgba(20,90,32,.75)'; g.fillRect(cx - tw / 2, ar.y + 14, tw, 28);
+      g.strokeRect(cx - tw / 2, ar.y + 14, tw, 28);
+      g.fillStyle = '#dfffdf';
+    } else g.fillStyle = green;
+    g.fillText(t, cx, ar.y + 36);
+  });
+  // Bottom Pip-Boy segmented HP / AP / RAD readout
+  const hpVal = n(5, 280) + 120, radVal = n(13, 95);
+  const stats = [
+    ['HP', `${hpVal}/400`, hpVal / 400],
+    ['AP', '90/90', 1],
+    ['RAD', String(radVal).padStart(3, '0'), radVal / 100],
+  ];
+  const by0 = ar.y + ar.h - 18, sseg = (x1 - x0) / stats.length;
+  g.font = `400 20px ${HUD.f}`;
+  stats.forEach(([lbl, val, pct], i) => {
+    const sx = x0 + sseg * i + 6, sw = sseg - 14;
+    g.fillStyle = green; g.textAlign = 'left'; g.fillText(lbl, sx, by0 - 14);
+    g.textAlign = 'right'; g.fillText(val, sx + sw, by0 - 14);
+    g.strokeStyle = 'rgba(130,255,130,.55)'; g.lineWidth = 1.5; g.strokeRect(sx, by0 - 10, sw, 8);
+    g.fillStyle = 'rgba(92,255,125,.85)'; g.fillRect(sx + 2, by0 - 8, Math.max(4, (sw - 4) * pct), 4);
   });
   g.restore();
-  // power lamp and dial
+
+  // Left bezel: analog RAD/PWR needle gauge, rotary selector dial, and PWR vacuum bulb
+  const gauge = (gx, gy, gr) => {
+    piece(() => { g.beginPath(); g.arc(gx, gy, gr + 4, 0, 7); }, '#7c785c', { shadow: 3, hi: .4, lo: .4, line: 2.5 });
+    g.beginPath(); g.arc(gx, gy, gr, 0, 7); g.fillStyle = '#151812'; g.fill();
+    g.beginPath(); g.arc(gx, gy, gr * .82, Math.PI * .8, Math.PI * 1.55); g.strokeStyle = '#3dff6e'; g.lineWidth = 2.5; g.stroke();
+    g.beginPath(); g.arc(gx, gy, gr * .82, Math.PI * 1.55, Math.PI * 2.2); g.strokeStyle = '#ff9a2e'; g.lineWidth = 2.5; g.stroke();
+    const ang = Math.PI * (0.95 + (n(9, 100) / 100) * 1.1);
+    g.beginPath(); g.moveTo(gx, gy); g.lineTo(gx + Math.cos(ang) * gr * .75, gy + Math.sin(ang) * gr * .75);
+    g.strokeStyle = '#ff5436'; g.lineWidth = 2; g.stroke();
+    g.beginPath(); g.arc(gx, gy, 3, 0, 7); g.fillStyle = '#c9c4a4'; g.fill();
+  };
+  gauge(62, 186, 17);
+  // Rotary selector dial
+  const dx = 62, dy = 268, dr = 17;
+  piece(() => { g.beginPath(); g.arc(dx, dy, dr, 0, 7); }, '#2e3026', { shadow: 3, hi: .3, lo: .45, line: 2.5 });
+  piece(() => { g.beginPath(); g.arc(dx, dy, dr * .68, 0, 7); }, '#636552', { shadow: 0, hi: .35, lo: .35, line: 2 });
+  const da = -Math.PI * .35 + (n(11, 5) - 2) * .35;
+  g.beginPath(); g.moveTo(dx, dy); g.lineTo(dx + Math.cos(da) * dr * .62, dy + Math.sin(da) * dr * .62);
+  g.strokeStyle = '#ff9a2e'; g.lineWidth = 2.5; g.stroke();
+
   const bulb = (x, y, r0, col, on = true) => { // a glass bulb in a metal rim: glow, dome, filament, glare
     const [cr, cg, cb] = hex(col);
     if (on) { const halo = g.createRadialGradient(x, y, r0 * .5, x, y, r0 * 3.2); halo.addColorStop(0, `rgba(${cr},${cg},${cb},.55)`); halo.addColorStop(1, `rgba(${cr},${cg},${cb},0)`); g.fillStyle = halo; g.fillRect(x - r0 * 3.2, y - r0 * 3.2, r0 * 6.4, r0 * 6.4); }
@@ -145,46 +196,49 @@ function renderWrist(g, o) {
     g.beginPath(); g.arc(x, y, r0 * 1.3, 0, 7); g.lineWidth = 2.5; g.strokeStyle = INK; g.stroke();
     g.beginPath(); g.arc(x, y, r0, 0, 7); g.lineWidth = 1.5; g.stroke();
   };
-  bulb(64, 520 - G, 13, '#ff9a2e');
-  g.font = `400 16px ${HUD.f}`; g.fillStyle = 'rgba(230,226,190,.75)'; g.textAlign = 'center'; g.fillText('PWR', 64, 549 - G); g.textAlign = 'left';
-  bulb(W - 63, 168, 10, '#3dff6e'); bulb(W - 63, 206, 10, '#ffc93d', n(17, 2) === 0); bulb(W - 63, 244, 10, '#ff3b2f', n(19, 3) === 0);
-  piece(box(W - 50, 404, 28, 92, 7), '#3a3b2c', { shadow: 4, hi: .3, lo: .4, line: 3 });
-  g.fillStyle = INK; for (let y = 414; y < 488; y += 9) g.fillRect(W - 46, y, 20, 2.5);
+  bulb(64, 512 - G, 12, '#ff9a2e');
+  g.font = `400 16px ${HUD.f}`; g.fillStyle = 'rgba(230,226,190,.8)'; g.textAlign = 'center'; g.fillText('PWR', 64, 542 - G); g.textAlign = 'left';
+  // Right bezel: 3 status LEDs + knurled tuning thumbwheel
+  bulb(W - 63, 166, 9.5, '#3dff6e'); bulb(W - 63, 202, 9.5, '#ffc93d', n(17, 2) === 0); bulb(W - 63, 238, 9.5, '#ff3b2f', n(19, 3) === 0);
+  piece(box(W - 50, 274, 28, 92, 7), '#323426', { shadow: 4, hi: .28, lo: .45, line: 3 });
+  g.fillStyle = INK; for (let y = 284; y < 358; y += 9) g.fillRect(W - 46, y, 20, 2.5);
 
-  // type bar
-  piece(box(42, 566 - G, W - 84, 62, 10), dark, { hi: .16, lo: .5 });
+  // Recessed terminal type bar
+  piece(box(42, 566 - G, W - 84, 62, 10), '#101711', { hi: .14, lo: .55 });
+  rr(47, 571 - G, W - 94, 52, 7); g.lineWidth = 1.5; g.strokeStyle = 'rgba(92,255,125,.32)'; g.stroke();
   const rw = drawRarity(g, o, W - 60, 597 - G, 32);
-  g.fillStyle = '#f2f2ea'; g.textAlign = 'left';
+  g.fillStyle = '#e4ffe4'; g.textAlign = 'left';
   g.fillText(fitText(g, o.type || '', px => `500 ${px}px ${SANS.f}`, 32, 14, W - 84 - 40 - (rw ? rw + 14 : 0)), 62, 609 - G);
 
-  // rules panel: two worn inset plates with the text over them
+  // Unified recessed phosphor-green CRT terminal rules screen
   const { paras, lay, fs } = wl, room = 236, growAmt = G;
   const panelY = 670 - growAmt, panelH = 262 + growAmt;
-  for (const [x, w] of [[70, 298], [382, 298]]) { // recessed plates: shadow inside along the top
-    rr(x, panelY, w, panelH, 8); g.fillStyle = '#56553a'; g.fill();
-    g.save(); rr(x, panelY, w, panelH, 8); g.clip();
-    for (let i = 0; i < 500; i++) { g.fillStyle = R() < .5 ? 'rgba(255,255,230,.05)' : 'rgba(0,0,0,.08)'; g.fillRect(x + R() * w, panelY + R() * panelH, 1.5, 1.5); }
-    g.lineWidth = 6; rr(x, panelY - 3, w, panelH, 8); g.strokeStyle = 'rgba(0,0,0,.4)'; g.stroke();
-    rr(x, panelY + 3, w, panelH, 8); g.strokeStyle = 'rgba(255,255,230,.12)'; g.stroke();
-    g.restore();
-    rr(x, panelY, w, panelH, 8); g.lineWidth = 2.5; g.strokeStyle = INK; g.stroke();
-  }
+  piece(box(58, panelY - 6, W - 116, panelH + 12, 12), '#1c2019', { shadow: 3, hi: .12, lo: .4, line: 3 });
+  rr(64, panelY, W - 128, panelH, 8); g.fillStyle = '#0b140c'; g.fill();
+  g.save(); rr(64, panelY, W - 128, panelH, 8); g.clip();
+  g.fillStyle = 'rgba(80,255,110,.04)'; for (let y = panelY; y < panelY + panelH; y += 4) g.fillRect(64, y, W - 128, 1.5);
+  const pg = g.createRadialGradient(W / 2, panelY + panelH / 2, 40, W / 2, panelY + panelH / 2, W * .48);
+  pg.addColorStop(0, 'rgba(30,90,40,.14)'); pg.addColorStop(1, 'rgba(0,0,0,.35)');
+  g.fillStyle = pg; g.fillRect(64, panelY, W - 128, panelH);
+  g.restore();
+  rr(64, panelY, W - 128, panelH, 8); g.lineWidth = 2; g.strokeStyle = 'rgba(92,255,125,.48)'; g.stroke();
   if (paras.length) {
     curFam = SANS; curLH = 1.14;
-    g.save(); g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 3; g.shadowOffsetY = 1;
-    drawRich(g, lay, fs, 84, panelY + 12 + Math.max(0, (room + growAmt - (o.pt ? 10 : 0) - lay.h) / 2), '#f4f3ea');
+    g.save(); g.shadowColor = 'rgba(60,255,100,.35)'; g.shadowBlur = 4;
+    drawRich(g, lay, fs, 84, panelY + 12 + Math.max(0, (room + growAmt - (o.pt ? 10 : 0) - lay.h) / 2), '#dcffdc');
     g.restore();
     curFam = { f: BODY, wt: 400 }; curLH = 1.16;
   }
-  // bottom notch with a brass arrow
+  // Bottom hinge latch with brass indicator
   piece(() => { g.beginPath(); g.moveTo(W / 2 - 50, 940); g.lineTo(W / 2 + 50, 940); g.lineTo(W / 2 + 38, 974); g.lineTo(W / 2 - 38, 974); g.closePath(); }, dark, { shadow: 4, hi: .15, lo: .5, line: 3 });
   piece(() => { g.beginPath(); g.moveTo(W / 2 - 18, 950); g.lineTo(W / 2 + 18, 950); g.lineTo(W / 2, 966); g.closePath(); }, '#c9b27a', { shadow: 0, hi: .5, lo: .3, line: 2 });
-  // power / toughness, or the shield a loyalty or a defense is printed in
+  // Power / toughness or loyalty/defense CRT readout module
   const numKind = numberKind(o);
   if (o.pt && numKind === 'pt') {
-    piece(box(W - 172, 922, 128, 68, 8), '#e9e6d6', { shadow: 5, hi: .5, lo: .3, line: 3.5 });
-    piece(box(W - 165, 929, 114, 54, 5), dark, { shadow: 0, hi: .15, lo: .4, line: 2 });
-    g.fillStyle = '#f2f2ea'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    piece(box(W - 172, 922, 128, 68, 8), '#5f614d', { shadow: 5, hi: .4, lo: .35, line: 3.5 });
+    piece(box(W - 165, 929, 114, 54, 5), '#0b140c', { shadow: 0, hi: .15, lo: .4, line: 2 });
+    rr(W - 163, 931, 110, 50, 4); g.lineWidth = 1.5; g.strokeStyle = 'rgba(92,255,125,.45)'; g.stroke();
+    g.fillStyle = '#8dff85'; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.fillText(fitText(g, o.pt, px => `400 ${px}px ${HUD.f}`, 56, 20, 108), W - 108, 958);
     g.textBaseline = 'alphabetic';
   } else if (o.pt) {
@@ -193,8 +247,8 @@ function renderWrist(g, o) {
     g.textBaseline = 'alphabetic'; g.textAlign = 'left';
     const h = 64, font = px => `400 ${px}px ${HUD.f}`;
     const plateW = shieldW(h) + 24;
-    piece(box(W - 60 - plateW, 922, plateW, h, 6), dark, { shadow: 5, hi: .18, lo: .45, line: 3 });
-    drawNumberShield(g, o, numKind, W - 72, 922, h, '#1e2a1e', '#8dff85', font);
+    piece(box(W - 60 - plateW, 922, plateW, h, 6), '#0b140c', { shadow: 5, hi: .18, lo: .45, line: 3 });
+    drawNumberShield(g, o, numKind, W - 72, 922, h, '#142616', '#8dff85', font);
     g.textBaseline = 'alphabetic';
   }
   const info = [o.info, o.artist ? '✎ ' + o.artist : ''].filter(Boolean).join('   ');

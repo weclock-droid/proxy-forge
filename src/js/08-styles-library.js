@@ -73,7 +73,7 @@ const STYLES = [
   { id: 'paperback', name: 'Worn paperback', preset: 'paperback', f: { layout: 'custom', border: '#0b0b0c', pipStyle: 'glyph', pipColor: '#ece6da', wear: 'worn' } },
   { id: 'pulp', name: 'Pulp comic', preset: 'pulp', f: { layout: 'custom', border: 'none', pipStyle: 'outline', pipColor: '#ffffff', wear: 'worn' } },
   { id: 'minimal', name: 'Minimal', preset: 'clean', f: { layout: 'custom', border: 'none', pipStyle: 'glyph', pipColor: '#ffffff' } },
-  { id: 'comic', name: 'Comic', preset: 'comic', f: { layout: 'custom', border: 'none', pipStyle: 'outline', pipColor: '#ffffff' } },
+  { id: 'comic', name: 'Comic', preset: 'shehulk', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
   { id: 'poster', name: 'Poster', preset: 'poster', f: { layout: 'custom', border: '#0b0b0c', pipStyle: 'solid', pipColor: '#f2c14e' } },
   { id: 'risoposter', name: 'Riso poster', preset: 'risoposter', f: { layout: 'custom', border: 'none', pipStyle: 'glyph', pipColor: '#9a0d12', artFx: 'risotone', fxAmt: '1', wear: 'light' } },
   { id: 'pxconsole', name: 'Pixel console', preset: 'pxconsole', f: { layout: 'custom', border: 'none', pipStyle: 'pixel', pipColor: '#ffffff', artFx: 'pixel', fxAmt: '0.1' } },
