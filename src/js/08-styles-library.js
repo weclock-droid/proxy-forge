@@ -87,10 +87,16 @@ const STYLES = [
   { id: 'vicecity-fullart', name: 'Vice City Full Art', preset: 'vicecity-fullart', f: { layout: 'custom', border: 'none', pipStyle: 'outline', pipColor: '#ff2a85' } },
   { id: 'sailormoon-ccg', name: 'Sailor Moon CCG', preset: 'sailormoon-ccg', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
   { id: 'sailormoon-prism', name: 'Sailor Moon Prism', preset: 'sailormoon-prism', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
+  { id: 'hyrule-fullart', name: 'Hyrule Full Art', preset: 'hyrule-fullart', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
+  { id: 'hyrule-uncommon', name: 'Hyrule Ornate', preset: 'hyrule-uncommon', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
+  { id: 'hyrule-common', name: 'Hyrule Dungeon', preset: 'hyrule-common', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
+  { id: 'hyrule-land', name: 'Hyrule Atlas Land', preset: 'hyrule-land', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
+  { id: 'hyrule-basic', name: 'Hyrule Basic Land', preset: 'hyrule-basic', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
+  { id: 'hyrule-token', name: 'Hyrule Token', preset: 'hyrule-token', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
 ];
 const STYLE_CAT = {
   classic: 'classic', retro: 'classic', gilded: 'classic', fullart: 'classic', borderless: 'classic', showcase: 'classic', noir: 'classic', oil: 'classic', minimal: 'classic',
-  kanji: 'fantasy', storybook: 'fantasy', scales: 'fantasy', fantasypb: 'fantasy', glass: 'fantasy', tarot: 'fantasy', manuscript: 'fantasy', edict: 'fantasy', atlas: 'fantasy', token: 'classic',
+  kanji: 'fantasy', storybook: 'fantasy', scales: 'fantasy', fantasypb: 'fantasy', glass: 'fantasy', tarot: 'fantasy', manuscript: 'fantasy', edict: 'fantasy', atlas: 'fantasy', 'hyrule-fullart': 'fantasy', 'hyrule-uncommon': 'fantasy', 'hyrule-common': 'fantasy', 'hyrule-land': 'fantasy', 'hyrule-basic': 'fantasy', 'hyrule-token': 'fantasy', token: 'classic',
   arena: 'games', retrogame: 'games', pixglow: 'games', collector: 'games', desktop: 'games', menublue: 'games', menuslate: 'games', menuround: 'games', menubluefull: 'games', menuslatefull: 'games', menuroundfull: 'games', rpgitem: 'games', boardgame: 'games', sports: 'games', monster: 'games', monsterbw: 'games', modern: 'games', vhs: 'games', pixel: 'games', pack: 'games', vicecity: 'games', 'vicecity-wide': 'games', 'vicecity-postcard': 'games', 'vicecity-fullart': 'games', 'sailormoon-ccg': 'games', 'sailormoon-prism': 'games',
   pxconsole: 'scifi', risoposter: 'print', showdown: 'comics', popart: 'comics', bronze: 'comics', pulp: 'comics', comic: 'comics', poster: 'comics', strips: 'comics', manga: 'comics', zine: 'comics',
   titlecard: 'comics', monitor: 'scifi', alert: 'scifi', console: 'scifi', wrist: 'scifi', neon: 'scifi', macro: 'memes', demotiv: 'memes', fried: 'memes', blueprint: 'scifi', synth: 'scifi',
