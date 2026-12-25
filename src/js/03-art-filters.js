@@ -160,6 +160,24 @@ function fxImage(img, o) {
     g.putImageData(id, 0, 0);
     if (m.size > 6) m.delete(m.keys().next().value); m.set(key, c); return c;
   }
+  if (fx === 'lowres') { // blurry zoomed cryptid/UFO sighting photo: downscale, smooth upscale, slightly desaturated
+    const scale = 0.28 - amt * 0.16;
+    const sw = Math.max(48, Math.round(w * scale)), sh = Math.max(48, Math.round(h * scale));
+    const t = document.createElement('canvas'); t.width = sw; t.height = sh;
+    t.getContext('2d').drawImage(img, 0, 0, sw, sh);
+    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'low';
+    g.drawImage(t, 0, 0, w, h);
+    const id = g.getImageData(0, 0, w, h), d = id.data, sat = 0.72, con = 1.06;
+    for (let i = 0; i < d.length; i += 4) {
+      const l = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+      for (let ch = 0; ch < 3; ch++) {
+        const v = (l + (d[i + ch] - l) * sat - 128) * con + 128;
+        d[i + ch] = Math.max(0, Math.min(255, v));
+      }
+    }
+    g.putImageData(id, 0, 0);
+    if (m.size > 6) m.delete(m.keys().next().value); m.set(key, c); return c;
+  }
   if (/^(glass|woodcut|blueprint|pencil|lino|stencil|linedraw|pixtone|xray)$/.test(fx)) {
     craftFx(c, g, img, iw, ih, amt, fx, o.fxDark, o.fxLight);
     if (m.size > 6) m.delete(m.keys().next().value); m.set(key, c); return c;
@@ -179,12 +197,16 @@ function fxImage(img, o) {
       else if (fx === 'sepia') { d[i] = Math.min(255, t * 255 * 1.07 + 20); d[i + 1] = t * 255 * 0.88 + 10; d[i + 2] = t * 255 * 0.66; }
       else if (fx === 'duotone') { d[i] = dr + (lr - dr) * t; d[i + 1] = dg + (lg - dg) * t; d[i + 2] = db + (lb - db) * t; }
       else if (fx === 'posterize') { d[i] = Math.round(r / step) * step; d[i + 1] = Math.round(gg / step) * step; d[i + 2] = Math.round(b / step) * step; }
-      else if (fx === 'copy') {
-        // high-contrast toner: a grainy threshold into dark ink on cream paper
+      else if (fx === 'copy' || fx === 'copyinv') {
+        // high-contrast toner: a grainy threshold into dark ink on cream paper (or inverted chalk on charcoal)
         const px = (i >> 2) % w, py = (i >> 2) / w | 0, hsh = Math.imul((px >> 1) * 374761393 + (py >> 1) * 668265263, 1274126177) >>> 0;
         let v = (t - 0.5) * (1.6 + amt * 3) + 0.5 + ((hsh & 1023) / 1023 - 0.5) * (0.75 - amt * 0.35);
         v = v < .42 ? 0 : v > .58 ? 1 : (v - .42) / .16;
-        d[i] = 27 + (241 - 27) * v; d[i + 1] = 29 + (236 - 29) * v; d[i + 2] = 38 + (222 - 38) * v;
+        if (fx === 'copyinv') {
+          d[i] = 21 + (236 - 21) * v; d[i + 1] = 21 + (234 - 21) * v; d[i + 2] = 23 + (228 - 23) * v;
+        } else {
+          d[i] = 27 + (241 - 27) * v; d[i + 1] = 29 + (236 - 29) * v; d[i + 2] = 38 + (222 - 38) * v;
+        }
       }
       else if (fx === 'grain') { const n = (Math.random() - 0.5) * noise; d[i] = r + n; d[i + 1] = gg + n; d[i + 2] = b + n; }
     }

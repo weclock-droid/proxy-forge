@@ -195,6 +195,65 @@ const PRESETS = {
     { src: 'pt', x: 560, y: 878, w: 150, size: 80, font: 'spectral', color: '#1b1d26', align: 'right', effect: 'none' },
     { src: 'credit', x: 46, y: 990, w: 660, size: 15, font: 'plex', color: '#1b1d26', effect: 'none' },
   ],
+  playtestnoir: () => [
+    { src: 'custom', text: '\u00a0', x: -40, y: -40, w: 830, h: 1130, bg: 'playtest-noir', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
+    { src: 'art', x: 46, y: 196, w: 658, h: 528, effect: 'none' },
+    { src: 'name', x: 44, y: 42, w: 496, size: 68, font: 'plex', color: '#eceae4', fit: true, lh: .95, effect: 'none' },
+    { src: 'cost', x: 544, y: 46, w: 162, size: 58, font: 'plex', color: '#eceae4', align: 'right', pip: 'letters', effect: 'none' },
+    { src: 'type', x: 46, y: 132, w: 658, size: 32, font: 'plex', color: '#d8d5ce', fit: true, effect: 'none' },
+    { src: 'rulesflavor', x: 46, y: 744, w: 530, h: 210, size: 30, font: 'plex', color: '#eceae4', lh: 1.15, pip: 'letters', effect: 'none' },
+    { src: 'pt', x: 580, y: 882, w: 126, size: 60, font: 'plex', color: '#eceae4', align: 'right', effect: 'none' },
+    { src: 'credit', x: 46, y: 988, w: 658, size: 15, font: 'plex', color: '#9e9b94', effect: 'none' },
+  ],
+  ransomzine: () => [
+    { src: 'name', x: 46, y: 46, w: 470, size: 48, font: 'anton', color: '#f4f0e4', fit: true, bg: 'ransom', effect: 'none' },
+    { src: 'cost', x: 522, y: 52, w: 182, size: 34, align: 'right', bg: 'strips', bgColor: '#161518', bgOp: 1, pad: 8, pip: 'classic', effect: 'none' },
+    { src: 'type', x: 48, y: 586, w: 460, size: 26, font: 'spectral', color: '#141315', fit: true, bg: 'strips', bgColor: '#f0eadc', bgOp: 1, pad: 10, effect: 'none' },
+    { src: 'rulesflavor', x: 48, y: 648, w: 654, h: 286, size: 28, font: 'crimson', color: '#141315', lh: 1.15, pad: 22, bg: 'torn-box', bgColor: '#ebe5d8', bgOp: 0.96, pip: 'glyph', pipColor: '#141315', effect: 'none' },
+    { src: 'pt', x: 584, y: 938, w: 120, size: 36, font: 'anton', color: '#141315', align: 'center', rot: -3, bg: 'strips', bgColor: '#f0eadc', bgOp: 1, pad: 8, effect: 'none' },
+    { src: 'credit', x: 48, y: 988, w: 510, size: 15, font: 'plex', color: '#f0eadc', effect: 'shadow', effColor: '#000000', effSize: 1.2 },
+  ],
+  punkzine: () => [
+    { src: 'custom', text: '\u00a0', x: -40, y: -40, w: 830, h: 1130, bg: 'punk-frame', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
+    { src: 'art', x: 64, y: 124, w: 622, h: 452, bg: 'box', bdW: 5, bdColor: '#0b0a0c', effect: 'none' },
+    { src: 'name', x: 46, y: 44, w: 468, size: 46, font: 'anton', color: '#f4f0e4', fit: true, bg: 'ransom', effect: 'none' },
+    { src: 'cost', x: 520, y: 50, w: 184, size: 34, align: 'right', pip: 'classic', effect: 'none' },
+    { src: 'type', x: 54, y: 588, w: 420, size: 25, font: 'spectral', color: '#f2ead8', fit: true, bg: 'box', bgColor: '#141316', bgOp: 1, pad: 10, rad: 0, bdW: 2, bdColor: '#d42024', effect: 'none' },
+    { src: 'rulesflavor', x: 54, y: 650, w: 642, h: 280, size: 28, font: 'crimson', color: '#16120e', lh: 1.15, pad: 22, bg: 'torn-box', bgColor: '#e7cf9e', bgOp: 1, pip: 'glyph', pipColor: '#16120e', effect: 'none' },
+    { src: 'pt', x: 584, y: 938, w: 118, size: 36, font: 'anton', color: '#f2ead8', align: 'center', bg: 'box', bgColor: '#141316', bgOp: 1, pad: 8, rad: 0, bdW: 2, bdColor: '#d42024', effect: 'none' },
+    { src: 'credit', x: 54, y: 988, w: 510, size: 15, font: 'plex', color: '#e7cf9e', effect: 'shadow', effColor: '#000000', effSize: 1.2 },
+  ],
+  mangapanel: () => [
+    { src: 'custom', text: '\u00a0', x: -40, y: -40, w: 830, h: 1130, bg: 'manga-page', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
+    { src: 'name', x: 46, y: 42, w: 582, size: 48, font: 'dela', color: '#111114', fit: true, effect: 'none' },
+    { src: 'type', x: 46, y: 102, w: 582, size: 24, font: 'plex', color: '#111114', fit: true, bg: 'box', bgColor: '#f5f6f8', bgOp: 1, pad: 8, rad: 0, bdW: 3.5, bdColor: '#111114', effect: 'none' },
+    { src: 'cost', x: 642, y: 46, w: 62, size: 38, vert: true, align: 'center', pip: 'classic', effect: 'none' },
+    { src: 'art', x: 46, y: 158, w: 582, h: 438, bg: 'box', bdW: 4.5, bdColor: '#111114', effect: 'none' },
+    { src: 'rulesflavor', x: 48, y: 624, w: 654, h: 286, size: 27, font: 'plex', color: '#111114', align: 'center', vmid: true, lh: 1.15, pad: 46, bg: 'manga-bubble', bgColor: '#f8f8fa', bgOp: 1, bdW: 4.5, bdColor: '#111114', pip: 'classic', effect: 'none' },
+    { src: 'pt', x: 576, y: 924, w: 126, size: 40, font: 'dela', color: '#111114', align: 'center', bg: 'box', bgColor: '#f8f8fa', bgOp: 1, pad: 8, rad: 0, bdW: 4.5, bdColor: '#111114', effect: 'none' },
+    { src: 'credit', x: 48, y: 980, w: 510, size: 15, font: 'plex', color: '#1c1c22', effect: 'none' },
+  ],
+  codex: () => [
+    { src: 'custom', text: '\u00a0', x: -40, y: -40, w: 830, h: 1130, bg: 'codex-border', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
+    { src: 'monogram', x: 84, y: 82, w: 86, h: 86, size: 68, font: 'fraktur', color: '#f3e5b8', align: 'center', lh: 1, bg: 'codex-dropcap', pad: 8, effect: 'none' },
+    { src: 'name', x: 182, y: 96, w: 340, size: 46, font: 'fraktur', color: '#18130c', fit: true, effect: 'none' },
+    { src: 'cost', x: 526, y: 98, w: 140, size: 34, align: 'right', pip: 'glyph', pipColor: '#18130c', effect: 'none' },
+    { src: 'art', x: 84, y: 182, w: 582, h: 414, bg: 'box', bdW: 2, bdColor: '#435e45', effect: 'none' },
+    { src: 'type', x: 84, y: 612, w: 582, size: 30, font: 'fraktur', color: '#18130c', fit: true, effect: 'none' },
+    { src: 'rulesflavor', x: 84, y: 656, w: 582, h: 240, size: 28, font: 'fraktur', color: '#18130c', lh: 1.18, pip: 'glyph', pipColor: '#18130c', effect: 'none' },
+    { src: 'pt', x: 552, y: 904, w: 114, size: 34, font: 'fell', color: '#18130c', align: 'center', bg: 'codex-pt', pad: 8, effect: 'none' },
+    { src: 'credit', x: 84, y: 922, w: 446, size: 14, font: 'plex', color: '#3b3022', noteBottom: 974, effect: 'none' },
+  ],
+  sighting: () => [
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 630, bg: 'sighting-overlay', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
+    { src: 'name', x: 56, y: 78, w: 638, size: 46, font: 'plex', color: '#111111', fit: true, effect: 'outline', effColor: '#e8eef5', effSize: 0.45 },
+    { src: 'custom', text: '\u00a0', x: 42, y: 634, w: 666, h: 332, bg: 'yt-comment', bgOp: 1, pad: 0, rad: 0, effect: 'none' },
+    { src: 'type', x: 170, y: 652, w: 356, size: 25, font: 'plex', color: '#167ac6', fit: true, effect: 'none' },
+    { src: 'cost', x: 530, y: 654, w: 162, size: 24, font: 'plex', color: '#767676', align: 'right', pip: 'letters', effect: 'none' },
+    { src: 'rulesflavor', x: 170, y: 690, w: 522, h: 214, size: 26, font: 'plex', color: '#222222', lh: 1.18, pip: 'letters', effect: 'none' },
+    { src: 'pt', x: 264, y: 916, w: 220, size: 24, font: 'plex', color: '#666666', align: 'left', bg: 'yt-likes', effect: 'none' },
+    { src: 'credit', x: 46, y: 978, w: 658, size: 15, font: 'plex', color: '#ffffff', effect: 'shadow', effColor: '#000000', effSize: 1.2 },
+  ],
   storybook: () => [
     { src: 'art', x: 70, y: 196, w: 610, h: 560, bdW: 8, bdColor: '#3b260c', effect: 'none' },
     { src: 'name', x: 70, y: 46, w: 470, size: 70, font: 'almendra', color: '#2a1a08', fit: true, lh: 1, rot: -3, bg: 'ribbon', tintBg: 'pale', bgColor: '#ecd9a0', bgOp: 1, pad: 14, bdW: 3, bdColor: '#3b260c', effect: 'none' },
@@ -3072,6 +3131,8 @@ function drawLayer(g, L, o, measure) { // measure: only report how much taller a
     const edge = L.effect === 'outline' ? { color: L.effColor, w: size * .07 * (+L.effSize || 1) } : null; // loyalty badges match the text's outline
     const vOff = L.vmid && fixedH ? Math.max(0, (fixedH - lay.h) / 2) : 0;
     paintAll = (bx, by) => {
+      if (L.bg === 'ransom') return drawRansomText(g, text, bx, by, bw, size, L.align);
+      if (L.bg === 'yt-likes') return drawYtLikes(g, o.pt || text, bx, by, bw, size, L.color);
       if (squeeze === 1) return drawRich(g, lay, size, bx + pad, by + pad + vOff, L.color, { align: L.align, w: avail, paint: fx(bx + pad + avail / 2, avail), edge });
       // Narrow the letters about the line's anchor (its left edge, centre or right edge), and lay the line
       // out in a box that, once narrowed, lands exactly on the layer's own box.
@@ -3475,6 +3536,17 @@ function drawLayer(g, L, o, measure) { // measure: only report how much taller a
   else if (L.bg === 'irezumi') drawIrezumi(g, L, bx, by, bw, bh, petalTint(o));
   else if (L.bg === 'sakura') drawSakuraRing(g, bx, by, bw, bh, petalTint(o));
   else if (L.bg === 'hanko') drawHanko(g, L, bx, by, bw, bh);
+  else if (L.bg === 'playtest-noir') drawPlaytestNoirBg(g, bx, by, bw, bh, seedOf(String(o.name || 'card')));
+  else if (L.bg === 'torn-box') drawTornBox(g, L, bx, by, bw, bh, Math.round(bx * 7 + by * 13 + bw));
+  else if (L.bg === 'punk-frame') drawPunkFrame(g, bx, by, bw, bh);
+  else if (L.bg === 'manga-page') drawMangaPageBg(g, bx, by, bw, bh);
+  else if (L.bg === 'manga-bubble') drawMangaBubble(g, L, bx, by, bw, bh);
+  else if (L.bg === 'codex-border') drawCodexBorder(g, o);
+  else if (L.bg === 'codex-dropcap') drawCodexDropCap(g, bx, by, bw, bh);
+  else if (L.bg === 'codex-pt') drawCodexPt(g, bx, by, bw, bh);
+  else if (L.bg === 'sighting-overlay') drawSightingOverlay(g, o);
+  else if (L.bg === 'yt-comment') drawYtCommentBox(g, bx, by, bw, bh, o);
+  else if (L.bg === 'ransom' || L.bg === 'yt-likes') { /* drawn directly in paintAll */ }
   else if (L.bg === 'menublue' || L.bg === 'menuslate' || L.bg === 'menuround') drawMenuWin(g, L, bx, by, bw, bh);
   else if (L.bg === 'plaque') { // a dark bar with pointed ends and a light double rim
     const k = Math.min(bh / 2, 26), path = (i) => {
@@ -4394,6 +4466,526 @@ function drawHanko(g, L, bx, by, bw, bh) {
   const t = Math.max(3, +L.bdW || 4), ins = Math.max(5, Math.min(bw, bh) * .08);
   g.strokeStyle = '#f3e7cf'; g.lineWidth = t; g.strokeRect(bx + ins, by + ins, bw - 2 * ins, bh - 2 * ins);
   g.fillStyle = 'rgba(243,231,207,.55)'; for (let k = 0; k < 40; k++) g.fillRect(bx + R() * bw, by + R() * bh, 1.5 + R() * 2, 1.5 + R() * 2);
+  g.restore();
+}
+// ---------- Uploaded reference styles ----------
+// 1. Playtest noir: matte charcoal cardstock with subtle chalk-dust grain (inverted Playtest Zeta / MSCHF).
+function drawPlaytestNoirBg(g, bx, by, bw, bh, seed) {
+  const x0 = Math.min(bx, -BLEED), y0 = Math.min(by, -BLEED);
+  const w0 = Math.max(bw, W + BLEED * 2), h0 = Math.max(bh, H + BLEED * 2);
+  g.save();
+  g.fillStyle = '#151517';
+  g.fillRect(x0, y0, w0, h0);
+  const R = rng((seed || 17) ^ 0x3a91);
+  for (let i = 0; i < 1400; i++) {
+    const x = x0 + R() * w0, y = y0 + R() * h0, s = 0.9 + R() * 1.6;
+    g.fillStyle = R() < 0.72 ? `rgba(240,238,230,${0.03 + R() * 0.06})` : `rgba(0,0,0,${0.18 + R() * 0.2})`;
+    g.fillRect(x, y, s, s);
+  }
+  for (let i = 0; i < 18; i++) {
+    const y = y0 + R() * h0;
+    g.fillStyle = `rgba(255,252,244,${0.015 + R() * 0.02})`;
+    g.fillRect(x0, y, w0, 1);
+  }
+  g.restore();
+}
+// 2. Ransom-note cutout title: per-character tilted paper tiles in mixed bold fonts, auto-fit to box width.
+function drawRansomText(g, text, bx, by, bw, baseSize, align) {
+  const s = String(text || '').trim();
+  if (!s) return;
+  const R = rng(seedOf(s) ^ 0x51a7);
+  const fams = [
+    '"Anton", Impact, sans-serif',
+    '"Spectral", Georgia, serif',
+    '"Oswald", "Arial Narrow", sans-serif',
+    '"Rubik", system-ui, sans-serif',
+    '"Bungee", Impact, sans-serif',
+  ];
+  const chars = [...s];
+  const makeItems = sz => chars.map((ch, i) => {
+    if (ch === ' ') return { ch, space: true, w: sz * 0.28, h: sz * 0.9, rot: 0, dy: 0, dark: false, fam: fams[0], fs: sz };
+    const r1 = R(), r2 = R(), r3 = R(), r4 = R();
+    const fam = fams[Math.floor(r1 * fams.length)];
+    const fs = sz * (0.86 + r2 * 0.22);
+    const glyph = r3 < 0.55 ? ch.toUpperCase() : ch.toLowerCase();
+    g.font = `700 ${fs}px ${fam}`;
+    const mw = Math.max(fs * 0.42, g.measureText(glyph).width);
+    const padX = fs * 0.14, padY = fs * 0.1;
+    const dark = (i % 2 === 0) ? r4 > 0.2 : r4 > 0.78;
+    const rot = (R() - 0.5) * 0.14; // ~ ±4°
+    const dy = (R() - 0.5) * sz * 0.12;
+    return { ch: glyph, space: false, w: mw + padX * 2, h: fs + padY * 2, rot, dy, dark, fam, fs };
+  });
+  let items = makeItems(baseSize);
+  const totalW = list => list.reduce((a, it) => a + it.w + (it.space ? 0 : 2), 0);
+  let tw = totalW(items);
+  if (tw > bw && tw > 0) {
+    const k = Math.max(0.45, bw / tw);
+    items = items.map(it => ({ ...it, w: it.w * k, h: it.h * k, fs: it.fs * k, dy: it.dy * k }));
+    tw = totalW(items);
+  }
+  let x = align === 'center' ? bx + (bw - tw) / 2 : align === 'right' ? bx + bw - tw : bx;
+  const cy = by + baseSize * 0.62;
+  g.save();
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  for (const it of items) {
+    if (it.space) { x += it.w; continue; }
+    const cx = x + it.w / 2, ty = cy + it.dy;
+    g.save();
+    g.translate(cx, ty); g.rotate(it.rot);
+    g.shadowColor = 'rgba(0,0,0,0.45)'; g.shadowBlur = 4; g.shadowOffsetX = 1; g.shadowOffsetY = 2;
+    g.fillStyle = it.dark ? '#141315' : '#f2ede0';
+    g.fillRect(-it.w / 2, -it.h / 2, it.w, it.h);
+    g.shadowColor = 'transparent';
+    g.strokeStyle = it.dark ? 'rgba(242,237,224,0.25)' : 'rgba(20,19,21,0.35)';
+    g.lineWidth = 1.2;
+    g.strokeRect(-it.w / 2, -it.h / 2, it.w, it.h);
+    g.font = `700 ${it.fs}px ${it.fam}`;
+    g.fillStyle = it.dark ? '#f4f0e4' : '#141315';
+    g.fillText(it.ch, 0, it.fs * 0.04);
+    g.restore();
+    x += it.w + 2;
+  }
+  g.restore();
+}
+// Ragged torn-paper rules box with pale paper-core rim, drop shadow and faint xerox creases.
+function drawTornBox(g, L, bx, by, bw, bh, seed) {
+  const rnd = rng(seed || 99), op = +L.bgOp || 0.96, amp = 7;
+  const trace = inset => {
+    const p = [], j = a => (rnd() - 0.5) * 2 * a;
+    for (let t = 0; t <= bw; t += 14 + rnd() * 14) p.push([bx + t, by + inset + Math.abs(j(amp))]);
+    for (let t = 0; t <= bh; t += 14 + rnd() * 14) p.push([bx + bw - inset - Math.abs(j(amp)), by + t]);
+    for (let t = bw; t >= 0; t -= 14 + rnd() * 14) p.push([bx + t, by + bh - inset - Math.abs(j(amp))]);
+    for (let t = bh; t >= 0; t -= 14 + rnd() * 14) p.push([bx + inset + Math.abs(j(amp)), by + t]);
+    g.beginPath(); p.forEach(([px, py], i) => i ? g.lineTo(px, py) : g.moveTo(px, py)); g.closePath();
+  };
+  g.save();
+  trace(0);
+  g.shadowColor = 'rgba(0,0,0,0.52)'; g.shadowBlur = 10; g.shadowOffsetY = 4;
+  g.fillStyle = hexA(mixHex(L.bgColor || '#ebe5d8', '#faf6ec', 0.65), Math.min(1, op + 0.04));
+  g.fill();
+  g.shadowColor = 'transparent';
+  trace(2.6);
+  g.fillStyle = hexA(L.bgColor || '#ebe5d8', op);
+  g.fill();
+  g.save(); g.clip();
+  for (let i = 0; i < 6; i++) {
+    const fy = by + bh * (0.12 + rnd() * 0.76);
+    g.strokeStyle = 'rgba(20,16,12,0.065)'; g.lineWidth = 1 + rnd() * 1.2;
+    g.beginPath(); g.moveTo(bx, fy); g.lineTo(bx + bw, fy + (rnd() - 0.5) * 14); g.stroke();
+  }
+  for (let i = 0; i < 320; i++) {
+    g.fillStyle = rnd() < 0.6 ? 'rgba(20,18,14,0.05)' : 'rgba(255,255,248,0.18)';
+    g.fillRect(bx + rnd() * bw, by + rnd() * bh, 1.5, 1.5);
+  }
+  g.restore();
+  g.restore();
+}
+// Distressed black/crimson constructivist punk-zine collage backdrop (full bleed).
+function drawPunkFrame(g, bx, by, bw, bh) {
+  const x0 = Math.min(bx, -BLEED), y0 = Math.min(by, -BLEED);
+  const w0 = Math.max(bw, W + BLEED * 2), h0 = Math.max(bh, H + BLEED * 2);
+  g.save();
+  g.fillStyle = '#0e0d0f';
+  g.fillRect(x0, y0, w0, h0);
+  // Jagged crimson constructivist blocks around the borders
+  const poly = pts => { g.beginPath(); pts.forEach(([px, py], i) => i ? g.lineTo(px, py) : g.moveTo(px, py)); g.closePath(); g.fill(); };
+  g.fillStyle = '#c81c20';
+  poly([[x0, y0], [280, y0], [210, 128], [x0, 165]]);
+  poly([[W - 140, y0], [x0 + w0, y0], [x0 + w0, 310], [W - 70, 240]]);
+  poly([[x0, 420], [82, 390], [64, 650], [x0, 620]]);
+  poly([[W - 68, 520], [x0 + w0, 470], [x0 + w0, 740], [W - 58, 680]]);
+  poly([[x0, 880], [240, 920], [180, y0 + h0], [x0, y0 + h0]]);
+  poly([[510, y0 + h0], [x0 + w0, 860], [x0 + w0, y0 + h0]]);
+  // Distressed xerox ink grit
+  const R = rng(1977);
+  for (let i = 0; i < 1600; i++) {
+    g.fillStyle = R() < 0.55 ? 'rgba(240,228,200,0.06)' : 'rgba(0,0,0,0.28)';
+    g.fillRect(x0 + R() * w0, y0 + R() * h0, 1.2 + R() * 2.4, 1.2 + R() * 1.8);
+  }
+  g.restore();
+}
+// 4. Horror manga page backdrop: off-white screentone paper, rounded manga outer frame, shuchu-sen speed lines.
+function drawMangaPageBg(g, bx, by, bw, bh) {
+  const x0 = Math.min(bx, -BLEED), y0 = Math.min(by, -BLEED);
+  const w0 = Math.max(bw, W + BLEED * 2), h0 = Math.max(bh, H + BLEED * 2);
+  g.save();
+  g.fillStyle = '#e6e7eb';
+  g.fillRect(x0, y0, w0, h0);
+  // Subtle halftone screentone dots, denser toward bottom and outer corners
+  for (let y = y0; y < y0 + h0; y += 9) {
+    const off = ((Math.round(y / 9)) % 2) * 4.5;
+    for (let x = x0 + off; x < x0 + w0; x += 9) {
+      const edge = Math.hypot((x - W / 2) / (W * 0.65), (y - H * 0.45) / (H * 0.72));
+      const r = Math.min(2.3, Math.max(0.6, 0.7 + edge * 1.15));
+      g.fillStyle = `rgba(18,20,26,${Math.min(0.14, 0.045 + edge * 0.065)})`;
+      g.fillRect(x - r / 2, y - r / 2, r, r);
+    }
+  }
+  // Radiating manga concentration/speed lines (shuchu-sen) behind the lower speech-bubble panel
+  g.save();
+  g.beginPath();
+  g.rect(24, 608, W - 48, H - 632);
+  g.clip();
+  const cx = W / 2, cy = 768;
+  const R = rng(2024);
+  for (let i = 0; i < 84; i++) {
+    const a = (i / 84) * Math.PI * 2 + (R() - 0.5) * 0.035;
+    const r0 = 205 + R() * 110, r1 = 560;
+    g.strokeStyle = `rgba(18,18,24,${0.08 + R() * 0.1})`;
+    g.lineWidth = 0.8 + R() * 2.2;
+    g.beginPath();
+    g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
+    g.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
+    g.stroke();
+  }
+  g.restore();
+  // Clean horizontal panel gutter bar below the art panel
+  g.fillStyle = '#141418';
+  g.fillRect(24, 606, W - 48, 5);
+  // Crisp corner bracket framing the top-right vertical mana stack (no harsh full-height wall)
+  g.strokeStyle = '#141418';
+  g.lineWidth = 3.5;
+  g.beginPath();
+  g.moveTo(635, 36); g.lineTo(635, 224); g.lineTo(718, 224);
+  g.stroke();
+  // Rounded dark-charcoal manga outer page border
+  g.strokeStyle = '#141418';
+  g.lineWidth = 5;
+  g.beginPath();
+  g.roundRect(24, 24, W - 48, H - 48, 18);
+  g.stroke();
+  g.restore();
+}
+// Authentic Japanese horror manga shout bubble (toge-fukidashi) with concave scalloped spikes & ink shadow.
+function drawMangaBubble(g, L, bx, by, bw, bh) {
+  const cx = bx + bw / 2, cy = by + bh / 2;
+  const rx = bw / 2 - 4, ry = bh / 2 - 4;
+  const n = 20;
+  const R = rng(Math.round(bx * 3 + by * 5 + bw));
+  const tips = [];
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2 - Math.PI / 2 + (R() - 0.5) * 0.08;
+    const sp = 0.99 + R() * 0.04;
+    // Keep strictly inside [bx, bx+bw] and [by, by+bh]
+    const px = Math.max(bx + 2, Math.min(bx + bw - 2, cx + Math.cos(a) * rx * sp));
+    const py = Math.max(by + 2, Math.min(by + bh - 2, cy + Math.sin(a) * ry * sp));
+    tips.push([px, py]);
+  }
+  const traceBubble = (ox, oy) => {
+    g.beginPath();
+    g.moveTo(tips[0][0] + ox, tips[0][1] + oy);
+    for (let i = 0; i < n; i++) {
+      const p0 = tips[i], p1 = tips[(i + 1) % n];
+      // Midpoint pulled inward toward bubble center for authentic concave scalloped manga curves
+      const mx = (p0[0] + p1[0]) / 2, my = (p0[1] + p1[1]) / 2;
+      const pull = 0.89 - R() * 0.04;
+      const qx = cx + (mx - cx) * pull + ox;
+      const qy = cy + (my - cy) * pull + oy;
+      g.quadraticCurveTo(qx, qy, p1[0] + ox, p1[1] + oy);
+    }
+    g.closePath();
+  };
+  g.save();
+  // Subtle offset ink shadow for depth
+  g.fillStyle = 'rgba(16,16,22,0.22)';
+  traceBubble(5, 6);
+  g.fill();
+  // Curved sharp speech tail pointing up into the art panel
+  g.lineJoin = 'miter';
+  g.lineWidth = +L.bdW || 4.5;
+  g.strokeStyle = L.bdColor || '#111114';
+  g.fillStyle = hexA(L.bgColor || '#f8f8fa', +L.bgOp || 1);
+  g.beginPath();
+  g.moveTo(cx - 58, by + 22);
+  g.quadraticCurveTo(cx - 86, by - 4, cx - 102, by - 36);
+  g.quadraticCurveTo(cx - 46, by - 8, cx - 18, by + 18);
+  g.closePath();
+  g.fill(); g.stroke();
+  // Bubble body with inward scallops
+  traceBubble(0, 0);
+  g.fill(); g.stroke();
+  // Clean interior seam over tail mouth
+  g.beginPath();
+  g.moveTo(cx - 54, by + 24);
+  g.quadraticCurveTo(cx - 80, by + 1, cx - 94, by - 26);
+  g.quadraticCurveTo(cx - 44, by - 2, cx - 22, by + 20);
+  g.closePath();
+  g.fill();
+  g.restore();
+}
+// 5. Illuminated codex border: rich vellum, dense botanical marginalia, hammered gold leaf & sage frame.
+function drawCodexBorder(g, o) {
+  g.save();
+  // Full-bleed aged vellum
+  g.fillStyle = '#ebe3cf';
+  g.fillRect(-BLEED, -BLEED, W + BLEED * 2, H + BLEED * 2);
+  const R = rng(seedOf(String(o && o.name || 'codex')) ^ 0x1342);
+  // Layered parchment mottling / foxing
+  for (let i = 0; i < 60; i++) {
+    const x = R() * W, y = R() * H, rad = 24 + R() * 90;
+    const gr = g.createRadialGradient(x, y, 0, x, y, rad);
+    gr.addColorStop(0, `rgba(138,108,58,${0.045 + R() * 0.065})`);
+    gr.addColorStop(1, 'rgba(138,108,58,0)');
+    g.fillStyle = gr; g.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+  }
+  // Helper: painted leaf + multi-petal medieval wildflower + gold berry
+  const drawLeaf = (x, y, ang, len, col) => {
+    g.save();
+    g.translate(x, y); g.rotate(ang);
+    g.fillStyle = col;
+    g.beginPath();
+    g.moveTo(0, 0);
+    g.quadraticCurveTo(len * 0.45, -len * 0.42, len, 0);
+    g.quadraticCurveTo(len * 0.45, len * 0.42, 0, 0);
+    g.fill();
+    g.strokeStyle = 'rgba(32,42,24,0.45)'; g.lineWidth = 0.8; g.stroke();
+    g.restore();
+  };
+  const drawFlower = (cx, cy, r, col) => {
+    g.save();
+    g.translate(cx, cy);
+    g.fillStyle = col;
+    for (let k = 0; k < 5; k++) {
+      const a = (k / 5) * Math.PI * 2 + R() * 0.3;
+      g.beginPath();
+      g.ellipse(Math.cos(a) * r * 0.65, Math.sin(a) * r * 0.65, r * 0.56, r * 0.38, a, 0, Math.PI * 2);
+      g.fill();
+    }
+    g.fillStyle = '#e6c35a';
+    g.beginPath(); g.arc(0, 0, r * 0.34, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#2d1f0e';
+    g.beginPath(); g.arc(0, 0, r * 0.14, 0, Math.PI * 2); g.fill();
+    g.restore();
+  };
+  const drawVineEdge = (x0, y0, x1, y1, nx, ny, steps) => {
+    const len = Math.hypot(x1 - x0, y1 - y0);
+    const ux = (x1 - x0) / len, uy = (y1 - y0) / len;
+    // Continuous sinusoidal main vine stem
+    g.strokeStyle = '#3a4d32'; g.lineWidth = 2;
+    g.beginPath();
+    for (let s = 0; s <= steps * 4; s++) {
+      const t = s / (steps * 4);
+      const wave = Math.sin(t * steps * Math.PI * 1.1) * 9;
+      const px = x0 + ux * t * len + nx * wave;
+      const py = y0 + uy * t * len + ny * wave;
+      if (s === 0) g.moveTo(px, py); else g.lineTo(px, py);
+    }
+    g.stroke();
+    // Secondary intertwining tendril
+    g.strokeStyle = 'rgba(85,110,67,0.75)'; g.lineWidth = 1.2;
+    g.beginPath();
+    for (let s = 0; s <= steps * 4; s++) {
+      const t = s / (steps * 4);
+      const wave = -Math.sin(t * steps * Math.PI * 1.1 + 0.6) * 11;
+      const px = x0 + ux * t * len + nx * wave;
+      const py = y0 + uy * t * len + ny * wave;
+      if (s === 0) g.moveTo(px, py); else g.lineTo(px, py);
+    }
+    g.stroke();
+    const leafCols = ['#3e5c38', '#5a7a47', '#789458'];
+    const flowerCols = ['#3b5d8c', '#ad4c62', '#6d4c7a', '#c99d34'];
+    const baseAng = Math.atan2(uy, ux);
+    for (let i = 0; i < steps; i++) {
+      const t = (i + 0.5) / steps;
+      const wave = Math.sin(t * steps * Math.PI * 1.1) * 9;
+      const cx = x0 + ux * t * len + nx * wave;
+      const cy = y0 + uy * t * len + ny * wave;
+      // Alternating leaves on both sides of the stem
+      const side = i % 2 === 0 ? 1 : -1;
+      drawLeaf(cx, cy, baseAng + side * (0.65 + R() * 0.45), 11 + R() * 6, leafCols[Math.floor(R() * leafCols.length)]);
+      drawLeaf(cx + nx * side * -4, cy + ny * side * -4, baseAng - side * (0.55 + R() * 0.5), 9 + R() * 5, leafCols[Math.floor(R() * leafCols.length)]);
+      // Tiny sepia penwork dot
+      g.fillStyle = 'rgba(58,43,20,0.45)';
+      g.beginPath(); g.arc(cx + nx * (R() - 0.5) * 24, cy + ny * (R() - 0.5) * 24, 1.1, 0, Math.PI * 2); g.fill();
+      // Multi-petal wildflowers + gold berries
+      if (i % 2 === 0) {
+        drawFlower(cx + nx * ((R() - 0.5) * 14), cy + ny * ((R() - 0.5) * 14), 5.5 + R() * 2.5, flowerCols[Math.floor(R() * flowerCols.length)]);
+      } else {
+        g.fillStyle = '#e4c055';
+        g.beginPath(); g.arc(cx + nx * ((R() - 0.5) * 16), cy + ny * ((R() - 0.5) * 16), 2.8 + R() * 1.2, 0, Math.PI * 2); g.fill();
+        g.strokeStyle = 'rgba(58,43,20,0.55)'; g.lineWidth = 0.7; g.stroke();
+      }
+    }
+  };
+  // Dense botanical marginalia on all 4 edges (centered inside outer vellum margin strip)
+  drawVineEdge(12, 18, W - 12, 18, 0, 1, 22);
+  drawVineEdge(12, H - 18, W - 12, H - 18, 0, -1, 22);
+  drawVineEdge(18, 36, 18, H - 36, 1, 0, 30);
+  drawVineEdge(W - 18, 36, W - 18, H - 36, -1, 0, 30);
+  // Hand-gilded gold-leaf band with subtle hammered flecks
+  const gg = g.createLinearGradient(0, 0, W, H);
+  gg.addColorStop(0, '#a87f1e'); gg.addColorStop(0.24, '#e6c866'); gg.addColorStop(0.5, '#f5e192');
+  gg.addColorStop(0.76, '#b08622'); gg.addColorStop(1, '#ecd070');
+  g.strokeStyle = gg; g.lineWidth = 14;
+  g.strokeRect(46, 46, W - 92, H - 92);
+  for (let i = 0; i < 160; i++) {
+    const edge = i % 4;
+    const fx = edge < 2 ? 46 + R() * (W - 92) : (edge === 2 ? 40 + R() * 12 : W - 52 + R() * 12);
+    const fy = edge >= 2 ? 46 + R() * (H - 92) : (edge === 0 ? 40 + R() * 12 : H - 52 + R() * 12);
+    g.fillStyle = R() < 0.5 ? 'rgba(255,248,200,0.45)' : 'rgba(92,64,14,0.32)';
+    g.fillRect(fx, fy, 2 + R() * 3, 1.5 + R() * 2);
+  }
+  // Dark umber ink rules framing gold band
+  g.strokeStyle = '#3a2b14'; g.lineWidth = 1.6;
+  g.strokeRect(39, 39, W - 78, H - 78);
+  g.strokeRect(53, 53, W - 106, H - 106);
+  // Inner warm cream vellum folio
+  g.fillStyle = '#f3ecda';
+  g.fillRect(66, 66, 618, 918);
+  for (let i = 0; i < 24; i++) {
+    const x = 66 + R() * 618, y = 66 + R() * 918, rad = 30 + R() * 75;
+    const gr = g.createRadialGradient(x, y, 0, x, y, rad);
+    gr.addColorStop(0, `rgba(145,118,68,${0.025 + R() * 0.035})`);
+    gr.addColorStop(1, 'rgba(145,118,68,0)');
+    g.fillStyle = gr; g.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+  }
+  // Rich sage-green border + delicate inner gold hairline
+  g.strokeStyle = '#435e45'; g.lineWidth = 8;
+  g.strokeRect(66, 66, 618, 918);
+  g.strokeStyle = '#b89238'; g.lineWidth = 1.5;
+  g.strokeRect(72, 72, 606, 906);
+  // Delicate medieval horizontal ink divider with central diamond flourish between art & text
+  g.strokeStyle = '#4e3e26'; g.lineWidth = 1.6;
+  g.beginPath(); g.moveTo(84, 604); g.lineTo(W / 2 - 12, 604); g.moveTo(W / 2 + 12, 604); g.lineTo(666, 604); g.stroke();
+  g.fillStyle = '#c9a032';
+  g.beginPath(); g.moveTo(W / 2, 597); g.lineTo(W / 2 + 7, 604); g.lineTo(W / 2, 611); g.lineTo(W / 2 - 7, 604); g.closePath(); g.fill();
+  g.strokeStyle = '#3a2b14'; g.lineWidth = 1.2; g.stroke();
+  g.restore();
+}
+// Historiated illuminated drop-cap miniature box with painted vines behind `src: 'monogram'`.
+function drawCodexDropCap(g, bx, by, bw, bh) {
+  g.save();
+  g.fillStyle = '#2c4237';
+  g.fillRect(bx, by, bw, bh);
+  // Miniature curling vines & tiny painted petals inside the drop-cap square
+  g.strokeStyle = 'rgba(130,164,112,0.5)'; g.lineWidth = 1.3;
+  g.beginPath();
+  g.moveTo(bx + 10, by + bh - 12); g.quadraticCurveTo(bx + 26, by + 18, bx + bw - 14, by + 16);
+  g.moveTo(bx + 14, by + 18); g.quadraticCurveTo(bx + bw / 2, by + bh / 2, bx + bw - 12, by + bh - 14);
+  g.stroke();
+  for (const [fx, fy, col] of [
+    [bx + 16, by + 16, '#d9b34a'], [bx + bw - 16, by + 16, '#b5566c'],
+    [bx + 16, by + bh - 16, '#5a82b8'], [bx + bw - 16, by + bh - 16, '#d9b34a'],
+  ]) {
+    g.fillStyle = col;
+    g.beginPath(); g.arc(fx, fy, 3.6, 0, Math.PI * 2); g.fill();
+  }
+  // Double gilded gold-leaf rim + crisp dark ink outline
+  g.strokeStyle = '#d9b34a'; g.lineWidth = 4;
+  g.strokeRect(bx + 2, by + 2, bw - 4, bh - 4);
+  g.strokeStyle = '#b08622'; g.lineWidth = 1;
+  g.strokeRect(bx + 7, by + 7, bw - 14, bh - 14);
+  g.strokeStyle = '#18130c'; g.lineWidth = 1.5;
+  g.strokeRect(bx, by, bw, bh);
+  g.restore();
+}
+// Hand-inked medieval parchment cartouche/pill for P/T with subtle inner sepia wash & double contour.
+function drawCodexPt(g, bx, by, bw, bh) {
+  const r = Math.min(18, bh / 2);
+  g.save();
+  g.beginPath();
+  g.roundRect(bx, by, bw, bh, r);
+  const gr = g.createLinearGradient(bx, by, bx, by + bh);
+  gr.addColorStop(0, '#f7f1e2'); gr.addColorStop(1, '#e6dac0');
+  g.fillStyle = gr; g.fill();
+  g.strokeStyle = '#1e170f'; g.lineWidth = 2.6; g.stroke();
+  g.beginPath();
+  g.roundRect(bx + 4, by + 4, bw - 8, bh - 8, Math.max(4, r - 4));
+  g.strokeStyle = 'rgba(72,56,34,0.45)'; g.lineWidth = 1; g.stroke();
+  g.restore();
+}
+// 6. Cryptid sighting: MS Paint red oval, pointer line and lowercase keyword callout label.
+const SIGHTING_KEYWORDS = [
+  'first strike', 'double strike', 'flying', 'haste', 'vigilance', 'trample',
+  'deathtouch', 'lifelink', 'flash', 'reach', 'menace', 'hexproof', 'ward',
+  'indestructible', 'defender', 'shroud', 'fear', 'intimidate', 'prowess', 'skulk',
+];
+function drawSightingOverlay(g, o) {
+  const rules = String(o && o.rules || '').toLowerCase();
+  const kw = SIGHTING_KEYWORDS.find(k => new RegExp('\\b' + k + '\\b').test(rules)) || 'sighting???';
+  const cx = 350, cy = 485, rx = 120, ry = 56;
+  g.save();
+  // Red MS Paint oval
+  g.strokeStyle = '#ff0000'; g.lineWidth = 7;
+  g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); g.stroke();
+  // Straight red pointer line up-right
+  g.beginPath(); g.moveTo(cx + rx * 0.45, cy - ry * 0.78); g.lineTo(470, 268); g.stroke();
+  // Lowercase keyword callout with subtle pale halo for readability on dark or light art
+  g.font = '600 38px "IBM Plex Sans", system-ui, sans-serif';
+  g.textAlign = 'center'; g.textBaseline = 'bottom';
+  g.lineJoin = 'round'; g.lineWidth = 5; g.strokeStyle = 'rgba(232,238,245,0.75)';
+  g.strokeText(kw, 480, 258);
+  g.fillStyle = '#111111';
+  g.fillText(kw, 480, 258);
+  g.restore();
+}
+// Classic 2013 YouTube comment container with default blue silhouette avatar and Reply row.
+function drawYtCommentBox(g, bx, by, bw, bh) {
+  g.save();
+  g.fillStyle = '#ffffff';
+  g.fillRect(bx, by, bw, bh);
+  g.strokeStyle = '#d9d9d9'; g.lineWidth = 2;
+  g.strokeRect(bx, by, bw, bh);
+  // Default 2013 blue silhouette avatar square
+  const ax = bx + 20, ay = by + 20, as = 92;
+  g.fillStyle = '#a8c7f7';
+  g.fillRect(ax, ay, as, as);
+  g.save(); g.beginPath(); g.rect(ax, ay, as, as); g.clip();
+  g.fillStyle = '#4d7ed6';
+  g.beginPath(); g.arc(ax + as / 2, ay + as * 0.38, as * 0.19, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.ellipse(ax + as / 2, ay + as * 0.94, as * 0.36, as * 0.33, 0, 0, Math.PI * 2); g.fill();
+  g.restore();
+  // Bottom "Reply  ·" action label
+  g.font = '500 22px "IBM Plex Sans", system-ui, sans-serif';
+  g.fillStyle = '#888888'; g.textAlign = 'left'; g.textBaseline = 'middle';
+  g.fillText('Reply  ·', bx + 128, by + bh - 34);
+  g.restore();
+}
+// Vector thumbs-up / thumbs-down P/T readout for the YouTube comment box.
+function drawYtLikes(g, ptText, bx, by, bw, size, color) {
+  const raw = String(ptText || '').trim();
+  if (!raw) return;
+  const parts = raw.split('/').map(s => s.trim());
+  const thumb = (tx, ty, s, flip) => {
+    g.save();
+    g.translate(tx + s / 2, ty + s / 2);
+    if (flip) g.scale(1, -1);
+    g.translate(-s / 2, -s / 2);
+    g.fillStyle = '#999999';
+    // Cuff
+    g.fillRect(0, s * 0.42, s * 0.22, s * 0.48);
+    // Palm + raised thumb
+    g.beginPath();
+    g.moveTo(s * 0.28, s * 0.42);
+    g.lineTo(s * 0.48, s * 0.1);
+    g.quadraticCurveTo(s * 0.62, s * 0.08, s * 0.58, s * 0.28);
+    g.lineTo(s * 0.54, s * 0.4);
+    g.lineTo(s * 0.88, s * 0.4);
+    g.quadraticCurveTo(s * 0.96, s * 0.4, s * 0.92, s * 0.56);
+    g.lineTo(s * 0.84, s * 0.82);
+    g.quadraticCurveTo(s * 0.8, s * 0.9, s * 0.68, s * 0.9);
+    g.lineTo(s * 0.28, s * 0.9);
+    g.closePath();
+    g.fill();
+    g.restore();
+  };
+  const s = Math.max(20, size * 0.92), cy = by + size * 0.62;
+  let x = bx;
+  g.save();
+  g.font = `500 ${size}px "IBM Plex Sans", system-ui, sans-serif`;
+  g.fillStyle = color || '#666666';
+  g.textAlign = 'left'; g.textBaseline = 'middle';
+  thumb(x, cy - s / 2 - 2, s, false);
+  x += s + 6;
+  const p = parts[0] || raw;
+  g.fillText(p, x, cy);
+  if (parts.length > 1) {
+    x += g.measureText(p).width + 20;
+    thumb(x, cy - s / 2 + 2, s, true);
+    x += s + 6;
+    g.fillText(parts[1], x, cy);
+  }
   g.restore();
 }
 // A menu cursor (placed across a window's left rim, pointing in at the name): a white glove pointing right. A

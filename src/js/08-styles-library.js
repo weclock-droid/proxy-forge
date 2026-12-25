@@ -66,6 +66,12 @@ const STYLES = [
   { id: 'storybook', name: 'Storybook gold', preset: 'storybook', f: { layout: 'custom', border: 'gilt', pipStyle: 'classic', pipColor: '#ffffff' } },
   { id: 'pack', name: 'Vintage pack', preset: 'pack', f: { layout: 'custom', border: 'none', pipStyle: 'outline', pipColor: '#1d1d1d' } },
   { id: 'playtest', name: 'Playtest', preset: 'playtest', f: { layout: 'custom', border: '#efeadc', pipStyle: 'glyph', pipColor: '#1b1d26', artFx: 'copy', fxAmt: '0.5', misprint: 'light' } },
+  { id: 'playtestnoir', name: 'Playtest noir', preset: 'playtestnoir', f: { layout: 'custom', border: '#151517', pipStyle: 'glyph', pipColor: '#eceae4', artFx: 'copyinv', fxAmt: '0.5' } },
+  { id: 'ransomzine', name: 'Ransom zine', preset: 'ransomzine', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
+  { id: 'punkzine', name: 'Punk zine', preset: 'punkzine', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
+  { id: 'mangapanel', name: 'Manga panel', preset: 'mangapanel', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff', artFx: 'bw', fxAmt: '0.7' } },
+  { id: 'codex', name: 'Illuminated codex', preset: 'codex', f: { layout: 'custom', border: 'none', pipStyle: 'glyph', pipColor: '#18130c' } },
+  { id: 'sighting', name: 'Cryptid sighting', preset: 'sighting', f: { layout: 'custom', border: 'none', pipStyle: 'letters', pipColor: '#767676', artFx: 'lowres', fxAmt: '0.6' } },
   { id: 'misprint', name: 'Playtest misprint', preset: 'playtest', f: { layout: 'custom', border: '#efeadc', pipStyle: 'glyph', pipColor: '#1b1d26', artFx: 'copy', fxAmt: '0.5', misprint: 'off' } },
   { id: 'wrist', name: 'Wrist computer', f: { layout: 'wrist', border: '#0b0b0c', pipStyle: 'classic', pipColor: '#ffffff' } },
   { id: 'console', name: 'Starship console', f: { layout: 'console', border: '#0b0b0c', pipStyle: 'flat', pipColor: '#ffffff' } },
@@ -90,11 +96,11 @@ const STYLES = [
 ];
 const STYLE_CAT = {
   classic: 'classic', retro: 'classic', gilded: 'classic', fullart: 'classic', borderless: 'classic', showcase: 'classic', noir: 'classic', oil: 'classic', minimal: 'classic',
-  kanji: 'fantasy', storybook: 'fantasy', scales: 'fantasy', fantasypb: 'fantasy', glass: 'fantasy', tarot: 'fantasy', manuscript: 'fantasy', edict: 'fantasy', atlas: 'fantasy', token: 'classic',
+  kanji: 'fantasy', storybook: 'fantasy', scales: 'fantasy', fantasypb: 'fantasy', glass: 'fantasy', tarot: 'fantasy', manuscript: 'fantasy', codex: 'fantasy', edict: 'fantasy', atlas: 'fantasy', token: 'classic',
   arena: 'games', retrogame: 'games', pixglow: 'games', collector: 'games', desktop: 'games', menublue: 'games', menuslate: 'games', menuround: 'games', menubluefull: 'games', menuslatefull: 'games', menuroundfull: 'games', rpgitem: 'games', boardgame: 'games', sports: 'games', monster: 'games', monsterbw: 'games', modern: 'games', vhs: 'games', pixel: 'games', pack: 'games', vicecity: 'games', 'vicecity-wide': 'games', 'vicecity-postcard': 'games', 'vicecity-fullart': 'games', 'sailormoon-ccg': 'games', 'sailormoon-prism': 'games',
-  pxconsole: 'scifi', risoposter: 'print', showdown: 'comics', popart: 'comics', bronze: 'comics', pulp: 'comics', comic: 'comics', poster: 'comics', strips: 'comics', manga: 'comics', zine: 'comics',
-  titlecard: 'comics', monitor: 'scifi', alert: 'scifi', console: 'scifi', wrist: 'scifi', neon: 'scifi', macro: 'memes', demotiv: 'memes', fried: 'memes', blueprint: 'scifi', synth: 'scifi',
-  riso: 'print', splatter: 'print', glowline: 'print', retroposter: 'print', xray: 'print', album: 'print', altered: 'print', linocut: 'print', handdrawn: 'print', paperback: 'print', playtest: 'print', misprint: 'print', irezumi: 'print', yakisugi: 'print', kintsugi: 'print', woodblock: 'print', vignette: 'print', sketch: 'print', polaroid: 'print',
+  pxconsole: 'scifi', risoposter: 'print', showdown: 'comics', popart: 'comics', bronze: 'comics', pulp: 'comics', comic: 'comics', poster: 'comics', strips: 'comics', manga: 'comics', mangapanel: 'comics', zine: 'comics',
+  titlecard: 'comics', monitor: 'scifi', alert: 'scifi', console: 'scifi', wrist: 'scifi', neon: 'scifi', macro: 'memes', demotiv: 'memes', fried: 'memes', sighting: 'memes', blueprint: 'scifi', synth: 'scifi',
+  riso: 'print', splatter: 'print', glowline: 'print', retroposter: 'print', xray: 'print', album: 'print', altered: 'print', linocut: 'print', handdrawn: 'print', paperback: 'print', playtest: 'print', playtestnoir: 'print', ransomzine: 'print', punkzine: 'print', misprint: 'print', irezumi: 'print', yakisugi: 'print', kintsugi: 'print', woodblock: 'print', vignette: 'print', sketch: 'print', polaroid: 'print',
 };
 const STYLE_TABS = [['all', 'All'], ['classic', 'Classic'], ['fantasy', 'Fantasy'], ['games', 'Retro & games'], ['comics', 'Comics & pulp'], ['scifi', 'Sci-fi'], ['print', 'Print & paper'], ['memes', 'Memes'], ['mine', 'My styles']];
 const styleLayers = sty => sty.preset ? PRESETS[sty.preset]().map((l, i) => ({ ...LDEF, ...l, id: 'p' + i }))
