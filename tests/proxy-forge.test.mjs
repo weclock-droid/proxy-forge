@@ -615,7 +615,7 @@ describe('playtest footer note', () => {
       }
       return { styleCount: __pf.styles().length, failures: empty };
     });
-    assert.equal(result.styleCount, 86);
+    assert.equal(result.styleCount, 96);
     assert.deepEqual(result.failures, []);
     await context.close();
   });
@@ -965,6 +965,41 @@ describe('art library and style coverage', () => {
     assert.equal(res.failures.length, 0, `style render failures: ${JSON.stringify(res.failures)}`);
     assert.equal(res.rendered, res.styleCount * picks.length);
     assert.equal(pageErrors.length, 0, `unexpected page errors: ${pageErrors.join('; ')}`);
+    await context.close();
+  });
+
+  test('3D Card Viewer opens, flips to standardized Proxy Forge default back, cycles foils and light modes', async () => {
+    const { page, context } = await newPage();
+    const backCheck = await page.evaluate(() => {
+      const c = __pf.proxyForgeBack(2);
+      const px = c.getContext('2d').getImageData(c.width >> 1, c.height >> 1, 1, 1).data;
+      return { width: c.width, height: c.height, alpha: px[3], hasOpt: !!document.querySelector('#cardBack option[value="pf"]') };
+    });
+    assert.equal(backCheck.width, 1650);
+    assert.equal(backCheck.height, 2250);
+    assert.equal(backCheck.alpha, 255);
+    assert.equal(backCheck.hasOpt, true);
+
+    await page.click('#openCardViewer');
+    await page.waitForSelector('#cardViewerModal:not([hidden])');
+
+    for (const foil of ['matte', 'traditional', 'etched', 'cosmos', 'prismatic', 'surge']) {
+      await page.click(`#cvFoilGroup [data-foil="${foil}"]`);
+      const actual = await page.getAttribute('#cvCard', 'data-foil');
+      assert.equal(actual, foil);
+    }
+    for (const light of ['follow', 'orbit', 'drag', 'off']) {
+      await page.click(`#cvLightGroup [data-light="${light}"]`);
+      const actual = await page.getAttribute('#cvCard', 'data-light');
+      assert.equal(actual, light);
+    }
+    await page.click('#cvFlipBtn');
+    const flipped = await page.evaluate(() => __pf.cardViewer.state().flip);
+    assert.equal(flipped, 180);
+
+    await page.keyboard.press('Escape');
+    const hidden = await page.evaluate(() => document.getElementById('cardViewerModal').hidden);
+    assert.equal(hidden, true);
     await context.close();
   });
 });
