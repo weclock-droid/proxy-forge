@@ -1058,6 +1058,141 @@ const PRESETS = {
     // 6. Credit line
     { src: 'credit', x: 52, y: 974, w: 490, size: 15, noteBottom: 1014, font: 'plex', color: '#fff8fb', effect: 'shadow', effColor: '#1a0624', effSize: 1 },
   ],
+  'tactical-fullart': () => [
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'tact-full-scrim', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'tact-full-chrome', effect: 'none' },
+    { src: 'name', x: 54, y: 42, w: 480, h: 42, pad: 0, size: 32, font: 'oswald', upper: true, color: '#f4f7fc', align: 'left', vmid: true, fit: true, ls: 0.8, effect: 'shadow', effColor: '#000000', effSize: 1.5 },
+    { src: 'realname', x: 56, y: 84, w: 380, h: 24, pad: 0, size: 16, font: 'plex', italic: true, color: '#d4af37', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1 },
+    { src: 'cost', x: 542, y: 50, w: 158, pad: 0, size: 32, align: 'right', pip: 'classic', effect: 'none' },
+    { src: 'type', x: 54, y: 544, w: 540, h: 48, pad: 0, keep: true, size: 24, font: 'oswald', upper: true, color: '#eef3fa', align: 'left', vmid: true, fit: true, ls: 1.2, effect: 'shadow', effColor: '#000000', effSize: 1 },
+    { src: 'rarity', x: 642, y: 554, w: 44, pad: 0, size: 28, align: 'right', effect: 'none' },
+    { src: 'rulesflavor', x: 60, y: 612, w: 630, h: 336, size: 23, font: 'plex', color: '#f4f7fc', lh: 1.16, bg: 'none', pad: 6, pip: 'classic', effect: 'shadow', effColor: '#000000', effSize: 0.9 },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'tact-pt', effect: 'none' },
+    { src: 'pt', x: 590, y: 924, w: 112, h: 52, pad: 0, size: 34, font: 'plex', color: '#ffffff', align: 'center', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.5 },
+    { src: 'credit', x: 52, y: 972, w: 480, size: 13, noteBottom: 1010, font: 'plex', color: '#b8c4d6', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
+  ],
+  'tactical-framed': () => [
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'tact-framed-bg', effect: 'none' },
+    { src: 'art', x: 42, y: 126, w: 666, h: 404, bg: 'box', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'tact-framed-chrome', effect: 'none' },
+    { src: 'name', x: 54, y: 42, w: 480, h: 42, pad: 0, size: 32, font: 'oswald', upper: true, color: '#f4f7fc', align: 'left', vmid: true, fit: true, ls: 0.8, effect: 'shadow', effColor: '#000000', effSize: 1.5 },
+    { src: 'realname', x: 56, y: 84, w: 380, h: 24, pad: 0, size: 16, font: 'plex', italic: true, color: '#d4af37', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1 },
+    { src: 'cost', x: 542, y: 50, w: 158, pad: 0, size: 32, align: 'right', pip: 'classic', effect: 'none' },
+    { src: 'type', x: 54, y: 544, w: 540, h: 48, pad: 0, keep: true, size: 24, font: 'oswald', upper: true, color: '#eef3fa', align: 'left', vmid: true, fit: true, ls: 1.2, effect: 'shadow', effColor: '#000000', effSize: 1 },
+    { src: 'rarity', x: 642, y: 554, w: 44, pad: 0, size: 28, align: 'right', effect: 'none' },
+    { src: 'rulesflavor', x: 60, y: 612, w: 630, h: 336, size: 23, font: 'plex', color: '#f4f7fc', lh: 1.16, bg: 'none', pad: 6, pip: 'classic', effect: 'shadow', effColor: '#000000', effSize: 0.9 },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'tact-pt', effect: 'none' },
+    { src: 'pt', x: 590, y: 924, w: 112, h: 52, pad: 0, size: 34, font: 'plex', color: '#ffffff', align: 'center', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.5 },
+    { src: 'credit', x: 52, y: 972, w: 480, size: 13, noteBottom: 1010, font: 'plex', color: '#b8c4d6', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
+  ],
+  'tactical-dossier': () => [
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'tact-dossier-bg', effect: 'none' },
+    { src: 'art', x: 42, y: 126, w: 666, h: 434, bg: 'box', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'tact-dossier-chrome', effect: 'none' },
+    { src: 'name', x: 54, y: 42, w: 480, h: 42, pad: 0, size: 32, font: 'oswald', upper: true, color: '#f4f7fc', align: 'left', vmid: true, fit: true, ls: 0.8, effect: 'shadow', effColor: '#000000', effSize: 1.5 },
+    { src: 'realname', x: 56, y: 84, w: 380, h: 24, pad: 0, size: 16, font: 'plex', italic: true, color: '#d4af37', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1 },
+    { src: 'cost', x: 542, y: 50, w: 158, pad: 0, size: 32, align: 'right', pip: 'classic', effect: 'none' },
+    { src: 'type', x: 54, y: 574, w: 540, h: 48, pad: 0, keep: true, size: 24, font: 'oswald', upper: true, color: '#eef3fa', align: 'left', vmid: true, fit: true, ls: 1.2, effect: 'shadow', effColor: '#000000', effSize: 1 },
+    { src: 'rarity', x: 642, y: 584, w: 44, pad: 0, size: 28, align: 'right', effect: 'none' },
+    { src: 'rulesflavor', x: 60, y: 642, w: 630, h: 306, size: 23, font: 'plex', color: '#f4f7fc', lh: 1.16, bg: 'none', pad: 6, pip: 'classic', effect: 'shadow', effColor: '#000000', effSize: 0.9 },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'tact-pt', effect: 'none' },
+    { src: 'pt', x: 590, y: 924, w: 112, h: 52, pad: 0, size: 34, font: 'plex', color: '#ffffff', align: 'center', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.5 },
+    { src: 'credit', x: 52, y: 972, w: 480, size: 13, noteBottom: 1010, font: 'plex', color: '#b8c4d6', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
+  ],
+  lcars: () => [
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'lcars-bg', effect: 'none' },
+    { src: 'art', x: 114, y: 114, w: 594, h: 410, rad: 14, bg: 'box', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'lcars-artframe', effect: 'none' },
+    { src: 'name', x: 122, y: 42, w: 430, h: 44, pad: 0, size: 32, font: 'oswald', upper: true, color: '#ffbe66', align: 'left', vmid: true, fit: true, ls: 0.8, effect: 'none' },
+    { src: 'realname', x: 122, y: 86, w: 360, h: 20, pad: 0, size: 15, font: 'plex', italic: true, color: '#9dc4eb', align: 'left', vmid: true, fit: true, effect: 'none' },
+    { src: 'cost', x: 560, y: 48, w: 140, pad: 0, size: 28, align: 'right', pip: 'classic', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'lcars-type', effect: 'none' },
+    { src: 'type', x: 130, y: 536, w: 514, h: 38, pad: 0, keep: true, size: 22, font: 'oswald', upper: true, color: '#070b14', align: 'left', vmid: true, fit: true, ls: 0.8, effect: 'none' },
+    { src: 'rarity', x: 660, y: 544, w: 34, pad: 0, size: 22, align: 'right', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'lcars-rules', effect: 'none' },
+    { src: 'rulesflavor', x: 134, y: 616, w: 554, h: 282, size: 25, font: 'plex', color: '#eef6ff', lh: 1.2, bg: 'none', pad: 4, pip: 'classic', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'lcars-pt', effect: 'none' },
+    { src: 'pt', x: 586, y: 922, w: 120, h: 42, pad: 0, size: 28, font: 'oswald', color: '#060912', align: 'center', vmid: true, fit: true, effect: 'none' },
+    { src: 'credit', x: 118, y: 974, w: 460, size: 14, noteBottom: 1010, font: 'plex', color: '#9dc4eb', effect: 'none' },
+  ],
+  'hyrule-fullart': () => [
+    // Mythic / Rare — full-bleed portrait art, mossy/gold filigree vignette, translucent emerald rules veil
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'hyrule-full-scrim', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'hyrule-full-chrome', effect: 'none' },
+    { src: 'name', x: 54, y: 40, w: 478, h: 44, pad: 0, size: 36, font: 'cinzel', color: '#fdf5dc', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.5 },
+    { src: 'realname', x: 56, y: 88, w: 430, h: 30, pad: 0, size: 24, font: 'crimson', italic: true, color: '#f5dc8e', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.3 },
+    { src: 'cost', x: 540, y: 50, w: 158, pad: 0, size: 32, align: 'right', pip: 'classic', effect: 'none' },
+    { src: 'type', x: 56, y: 566, w: 580, h: 44, pad: 0, keep: true, size: 25, font: 'cinzel', color: '#f9f1d6', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.1 },
+    { src: 'rulesflavor', x: 60, y: 626, w: 630, h: 318, size: 30, font: 'crimson', color: '#f7f3e8', lh: 1.18, bg: 'none', pad: 6, pip: 'classic', effect: 'shadow', effColor: '#000000', effSize: 0.9 },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'hyrule-pt-gold', effect: 'none' },
+    { src: 'pt', x: 586, y: 915, w: 114, h: 45, pad: 0, size: 38, font: 'cinzel', color: '#fdf5dc', align: 'center', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.4 },
+    { src: 'credit', x: 62, y: 982, w: 360, size: 14, font: 'plex', color: '#d8cfa8', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
+    { src: 'note', x: 428, y: 982, w: 256, size: 14, font: 'plex', color: '#d8cfa8', align: 'right', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
+  ],
+  'hyrule-uncommon': () => [
+    // Uncommon — ornate Hylian carved-stone & hammered-gold frame with warm parchment rules box
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'hyrule-uncommon-bg', effect: 'none' },
+    { src: 'art', x: 48, y: 134, w: 654, h: 402, bg: 'box', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'hyrule-uncommon-chrome', effect: 'none' },
+    { src: 'name', x: 56, y: 40, w: 476, h: 44, pad: 0, size: 36, font: 'cinzel', color: '#fdf4d6', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.3 },
+    { src: 'realname', x: 58, y: 88, w: 430, h: 30, pad: 0, size: 24, font: 'crimson', italic: true, color: '#f5dc8e', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.3 },
+    { src: 'cost', x: 540, y: 50, w: 156, pad: 0, size: 31, align: 'right', pip: 'classic', effect: 'none' },
+    { src: 'type', x: 58, y: 550, w: 578, h: 44, pad: 0, keep: true, size: 25, font: 'cinzel', color: '#fdf4d6', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.0 },
+    { src: 'rulesflavor', x: 62, y: 610, w: 626, h: 330, size: 30, font: 'crimson', color: '#1d160c', lh: 1.18, bg: 'none', pad: 6, pip: 'classic', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'hyrule-pt-gold', effect: 'none' },
+    { src: 'pt', x: 586, y: 915, w: 114, h: 45, pad: 0, size: 38, font: 'cinzel', color: '#fdf4d6', align: 'center', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.3 },
+    { src: 'credit', x: 62, y: 982, w: 360, size: 14, font: 'plex', color: '#d8cfa8', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
+    { src: 'note', x: 428, y: 982, w: 256, size: 14, font: 'plex', color: '#d8cfa8', align: 'right', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
+  ],
+  'hyrule-common': () => [
+    // Common — clean dungeon-slate & bronze frame with warm parchment rules box
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'hyrule-common-bg', effect: 'none' },
+    { src: 'art', x: 48, y: 134, w: 654, h: 402, bg: 'box', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'hyrule-common-chrome', effect: 'none' },
+    { src: 'name', x: 56, y: 40, w: 476, h: 44, pad: 0, size: 36, font: 'cinzel', color: '#fdf4d6', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.3 },
+    { src: 'realname', x: 58, y: 88, w: 430, h: 30, pad: 0, size: 24, font: 'crimson', italic: true, color: '#f5dc8e', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.3 },
+    { src: 'cost', x: 540, y: 50, w: 156, pad: 0, size: 31, align: 'right', pip: 'classic', effect: 'none' },
+    { src: 'type', x: 58, y: 550, w: 578, h: 44, pad: 0, keep: true, size: 25, font: 'cinzel', color: '#fdf4d6', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.0 },
+    { src: 'rulesflavor', x: 62, y: 610, w: 626, h: 330, size: 30, font: 'crimson', color: '#1a1610', lh: 1.18, bg: 'none', pad: 6, pip: 'classic', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'hyrule-pt-stone', effect: 'none' },
+    { src: 'pt', x: 586, y: 915, w: 114, h: 45, pad: 0, size: 38, font: 'cinzel', color: '#fdf4d6', align: 'center', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.3 },
+    { src: 'credit', x: 62, y: 982, w: 360, size: 14, font: 'plex', color: '#d8cfa8', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
+    { src: 'note', x: 428, y: 982, w: 256, size: 14, font: 'plex', color: '#d8cfa8', align: 'right', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
+  ],
+  'hyrule-land': () => [
+    // Land — Full-Art Scenic Hyrule Land: edge-to-edge vista + slim header + lowered translucent rules veil
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'hyrule-land-scrim', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'hyrule-land-chrome', effect: 'none' },
+    { src: 'name', x: 54, y: 40, w: 500, h: 44, pad: 0, size: 36, font: 'cinzel', color: '#fdf5dc', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.4 },
+    { src: 'realname', x: 56, y: 88, w: 460, h: 30, pad: 0, size: 24, font: 'crimson', italic: true, color: '#f5dc8e', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.3 },
+    { src: 'cost', x: 556, y: 50, w: 140, pad: 0, size: 30, align: 'right', pip: 'classic', effect: 'none' },
+    { src: 'type', x: 56, y: 660, w: 580, h: 44, pad: 0, keep: true, size: 25, font: 'cinzel', color: '#f9f1d6', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.1 },
+    { src: 'rulesflavor', x: 62, y: 718, w: 626, h: 224, size: 30, font: 'crimson', color: '#f7f3e8', lh: 1.2, bg: 'none', pad: 8, vmid: true, pip: 'classic', effect: 'shadow', effColor: '#000000', effSize: 0.9 },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'hyrule-pt-gold', effect: 'none' },
+    { src: 'pt', x: 586, y: 915, w: 114, h: 45, pad: 0, size: 38, font: 'cinzel', color: '#fdf4d6', align: 'center', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.3 },
+    { src: 'credit', x: 62, y: 982, w: 360, size: 14, font: 'plex', color: '#d8cfa8', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
+    { src: 'note', x: 428, y: 982, w: 256, size: 14, font: 'plex', color: '#d8cfa8', align: 'right', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
+  ],
+  'hyrule-basic': () => [
+    // Basic Land — nearly 100% full-bleed art, slim translucent header + Triforce icon + tiny footer
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'hyrule-basic-scrim', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'hyrule-basic-chrome', effect: 'none' },
+    { src: 'name', x: 56, y: 40, w: 580, h: 44, pad: 0, size: 38, font: 'cinzel', color: '#fdf5dc', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.5 },
+    { src: 'realname', x: 58, y: 88, w: 480, h: 30, pad: 0, size: 24, font: 'crimson', italic: true, color: '#f5dc8e', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.3 },
+    { src: 'credit', x: 62, y: 982, w: 360, size: 14, font: 'plex', color: '#e0d6b8', effect: 'shadow', effColor: '#000000', effSize: 1.0 },
+    { src: 'note', x: 428, y: 982, w: 256, size: 14, font: 'plex', color: '#e0d6b8', align: 'right', effect: 'shadow', effColor: '#000000', effSize: 1.0 },
+  ],
+  'hyrule-token': () => [
+    // Token — full-bleed creature art, slim title bar, compact bottom type bar + P/T box (no empty rules box)
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'hyrule-token-scrim', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'hyrule-token-chrome', effect: 'none' },
+    { src: 'name', x: 54, y: 42, w: 580, h: 46, pad: 0, size: 38, font: 'cinzel', color: '#fdf5dc', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.5 },
+    { src: 'type', x: 56, y: 912, w: 500, h: 46, pad: 0, keep: true, size: 24, font: 'cinzel', color: '#f9f1d6', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.1 },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'hyrule-pt-token', effect: 'none' },
+    { src: 'pt', x: 586, y: 915, w: 114, h: 45, pad: 0, size: 38, font: 'cinzel', color: '#fdf5dc', align: 'center', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.4 },
+    { src: 'credit', x: 62, y: 982, w: 360, size: 14, font: 'plex', color: '#d8cfa8', effect: 'shadow', effColor: '#000000', effSize: 0.9 },
+    { src: 'note', x: 428, y: 982, w: 256, size: 14, font: 'plex', color: '#d8cfa8', align: 'right', effect: 'shadow', effColor: '#000000', effSize: 0.9 },
+  ],
 };
 const newLid = () => 'l' + Math.random().toString(36).slice(2, 9);
 const hexA = (hex, a) => { const n = parseInt((hex || '#000000').slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; };
@@ -1796,6 +1931,596 @@ function drawViceWantedStars(g, o, cy) {
       g.stroke();
     }
   });
+}
+
+const LCARS_PAL = {
+  W: { elbow: '#f2c96b', seg1: '#7ec4ff', seg2: '#f0e6cc', seg3: '#eb9a6e', title: '#ffe399', sub: '#a6d4ff', border: '#f0e6cc', panel: '#b8a878', pt: '#f2c96b', pt2: '#fae39c', glow: 'rgba(240,230,204,0.16)', type: ['#f0e6cc', '#f2c96b', '#7ec4ff'] },
+  U: { elbow: '#f2a944', seg1: '#6ab8ff', seg2: '#b894e6', seg3: '#e88c66', title: '#ffbe66', sub: '#6ab8ff', border: '#6ab8ff', panel: '#3c78b8', pt: '#f2a944', pt2: '#f7cb6a', glow: 'rgba(28,62,108,0.28)', type: ['#b894e6', '#8b9cf0', '#6ab8ff'] },
+  B: { elbow: '#b88ce8', seg1: '#58c4c4', seg2: '#d99852', seg3: '#c97a98', title: '#d5b3ff', sub: '#75d6d6', border: '#b88ce8', panel: '#7a5ca8', pt: '#d99852', pt2: '#f0bb78', glow: 'rgba(110,68,160,0.24)', type: ['#c97a98', '#b88ce8', '#58c4c4'] },
+  R: { elbow: '#eb6352', seg1: '#f2a944', seg2: '#f08c68', seg3: '#f5c85b', title: '#ff967d', sub: '#f5c85b', border: '#eb6352', panel: '#b84c40', pt: '#f2a944', pt2: '#f7cb6a', glow: 'rgba(150,44,34,0.26)', type: ['#eb6352', '#f08c68', '#f5c85b'] },
+  G: { elbow: '#5ec98c', seg1: '#4dc2c2', seg2: '#f2a944', seg3: '#c4d966', title: '#8ee6b2', sub: '#66d6d6', border: '#5ec98c', panel: '#3b8f64', pt: '#f2a944', pt2: '#f7cb6a', glow: 'rgba(42,128,86,0.24)', type: ['#4dc2c2', '#5ec98c', '#c4d966'] },
+  M: { elbow: '#f2be4e', seg1: '#66ccff', seg2: '#c494f0', seg3: '#f08e66', title: '#ffd978', sub: '#7fd4ff', border: '#f2be4e', panel: '#a88a40', pt: '#f2be4e', pt2: '#ffe08a', glow: 'rgba(130,108,48,0.24)', type: ['#f2be4e', '#c494f0', '#66ccff'] },
+  A: { elbow: '#f2a944', seg1: '#9eb6cc', seg2: '#6ab8ff', seg3: '#e88c66', title: '#ffbe66', sub: '#9eb6cc', border: '#9eb6cc', panel: '#60788f', pt: '#f2a944', pt2: '#f7cb6a', glow: 'rgba(78,104,130,0.24)', type: ['#9eb6cc', '#b8cde0', '#6ab8ff'] },
+  L: { elbow: '#c9a978', seg1: '#6ab8ff', seg2: '#e8b684', seg3: '#8cb39e', title: '#f0d7a8', sub: '#9cc8e8', border: '#c9a978', panel: '#8c7654', pt: '#f2a944', pt2: '#f7cb6a', glow: 'rgba(110,92,60,0.24)', type: ['#c9a978', '#e8b684', '#6ab8ff'] },
+  C: { elbow: '#f2a944', seg1: '#9eb6cc', seg2: '#6ab8ff', seg3: '#e88c66', title: '#ffbe66', sub: '#9eb6cc', border: '#9eb6cc', panel: '#60788f', pt: '#f2a944', pt2: '#f7cb6a', glow: 'rgba(78,104,130,0.24)', type: ['#9eb6cc', '#b8cde0', '#6ab8ff'] },
+};
+
+function drawLcarsTemplate(g, kind, L, o) {
+  const col = cardColor(o);
+  const p = LCARS_PAL[col] || LCARS_PAL.U;
+  const hasPt = !!(o && String(o.pt || '').trim() && numberKind(o) === 'pt');
+  const hasCost = !!(o && String(o.cost || '').trim());
+  const hasRealName = !!(o && String(o.realName || '').trim());
+
+  g.save();
+  if (kind === 'bg') {
+    // Full-bleed obsidian LCARS backdrop covering 1/8" bleed on all 4 sides
+    g.fillStyle = '#04060c';
+    g.fillRect(-BLEED, -BLEED, W + BLEED * 2, H + BLEED * 2);
+    const rg = g.createRadialGradient(465, 360, 40, 465, 360, 620);
+    rg.addColorStop(0, p.glow);
+    rg.addColorStop(1, 'rgba(4, 6, 12, 0)');
+    g.fillStyle = rg;
+    g.fillRect(-BLEED, -BLEED, W + BLEED * 2, H + BLEED * 2);
+
+    // Top-left sweeping LCARS elbow (strictly inside SAFE = 37.5)
+    g.fillStyle = p.elbow;
+    g.beginPath();
+    g.moveTo(40, 96);
+    g.quadraticCurveTo(40, 40, 98, 40);
+    g.lineTo(116, 40);
+    g.lineTo(116, 84);
+    g.lineTo(104, 84);
+    g.quadraticCurveTo(94, 84, 94, 98);
+    g.lineTo(94, 148);
+    g.lineTo(40, 148);
+    g.closePath();
+    g.fill();
+
+    // Segmented left telemetry rail
+    const segs = [
+      [154, 114, p.seg1, 'SYS-' + (col || 'C')],
+      [274, 72, p.seg2, 'LCARS'],
+      [352, 134, p.seg3, '47-01'],
+      [492, 92, p.elbow, 'MK-IV'],
+      [590, 56, p.seg1, 'TRC'],
+      [652, 152, p.seg2, '47457'],
+      [810, 96, p.seg3, 'DATA'],
+    ];
+    for (const [sy, sh, fill, label] of segs) {
+      g.fillStyle = fill;
+      g.fillRect(40, sy, 54, sh);
+      g.fillStyle = '#06080f';
+      g.font = '700 11px "IBM Plex Sans", system-ui, sans-serif';
+      g.textAlign = 'right';
+      g.textBaseline = 'bottom';
+      g.fillText(label, 88, sy + sh - 5);
+    }
+
+    // Bottom-left sweeping LCARS elbow + bottom bars
+    g.fillStyle = p.elbow;
+    g.beginPath();
+    g.moveTo(40, 912);
+    g.lineTo(94, 912);
+    g.lineTo(94, 938);
+    g.quadraticCurveTo(94, 954, 108, 954);
+    g.lineTo(298, 954);
+    g.lineTo(298, 976);
+    g.lineTo(98, 976);
+    g.quadraticCurveTo(40, 976, 40, 924);
+    g.closePath();
+    g.fill();
+
+    if (hasPt) {
+      g.fillStyle = p.seg1;
+      g.fillRect(306, 954, 180, 22);
+      g.fillStyle = p.seg2;
+      g.fillRect(494, 954, 80, 22);
+    } else {
+      g.fillStyle = p.seg1;
+      g.fillRect(306, 954, 240, 22);
+      g.fillStyle = p.seg2;
+      g.beginPath();
+      g.roundRect(554, 954, 154, 22, 11);
+      g.fill();
+    }
+
+    // Subtle right-edge status ticks (inside SAFE)
+    g.fillStyle = p.seg3;
+    g.beginPath(); g.roundRect(704, 44, 7, 42, 3.5); g.fill();
+    g.fillStyle = p.seg1;
+    g.globalAlpha = 0.72;
+    g.beginPath(); g.roundRect(704, 120, 5, 58, 2.5); g.fill();
+    g.fillStyle = p.elbow;
+    g.beginPath(); g.roundRect(704, 186, 5, 28, 2.5); g.fill();
+    g.fillStyle = p.seg2;
+    g.beginPath(); g.roundRect(704, 594, 5, 86, 2.5); g.fill();
+    g.fillStyle = p.seg3;
+    g.beginPath(); g.roundRect(704, 688, 5, 42, 2.5); g.fill();
+    g.globalAlpha = 1;
+
+    // Top-right mana capsule when card has a mana cost
+    if (hasCost) {
+      g.fillStyle = '#10192b';
+      g.beginPath();
+      g.roundRect(554, 44, 144, 40, 20);
+      g.fill();
+      g.strokeStyle = p.border;
+      g.lineWidth = 2;
+      g.stroke();
+    }
+
+    // Sub-telemetry micro strip (hidden if realName is set so it never overlaps)
+    if (!hasRealName) {
+      g.fillStyle = p.sub;
+      g.font = '700 10.5px "IBM Plex Sans", system-ui, sans-serif';
+      g.textAlign = 'left';
+      g.textBaseline = 'middle';
+      g.fillText('STARFLEET DATABASE · ACCESS 47-ALPHA', 122, 97);
+    }
+
+  } else if (kind === 'artframe') {
+    g.shadowColor = p.glow;
+    g.shadowBlur = 12;
+    g.strokeStyle = p.border;
+    g.lineWidth = 3;
+    g.beginPath();
+    g.roundRect(114, 114, 594, 410, 14);
+    g.stroke();
+    g.shadowBlur = 0;
+
+    // Corner targeting brackets
+    const b = 18, r = 6;
+    g.strokeStyle = p.elbow;
+    g.lineWidth = 2.5;
+    g.globalAlpha = 0.85;
+    // TL
+    g.beginPath(); g.moveTo(123, 123 + b); g.lineTo(123, 123 + r); g.quadraticCurveTo(123, 123, 123 + r, 123); g.lineTo(123 + b, 123); g.stroke();
+    // TR
+    g.beginPath(); g.moveTo(699 - b, 123); g.lineTo(699 - r, 123); g.quadraticCurveTo(699, 123, 699, 123 + r); g.lineTo(699, 123 + b); g.stroke();
+    // BL
+    g.beginPath(); g.moveTo(123, 515 - b); g.lineTo(123, 515 - r); g.quadraticCurveTo(123, 515, 123 + r, 515); g.lineTo(123 + b, 515); g.stroke();
+    // BR
+    g.beginPath(); g.moveTo(699 - b, 515); g.lineTo(699 - r, 515); g.quadraticCurveTo(699, 515, 699, 515 - r); g.lineTo(699, 515 - b); g.stroke();
+    g.globalAlpha = 1;
+
+  } else if (kind === 'type') {
+    const gr = g.createLinearGradient(114, 536, 708, 536);
+    gr.addColorStop(0, p.type[0]);
+    gr.addColorStop(0.55, p.type[1]);
+    gr.addColorStop(1, p.type[2]);
+    g.fillStyle = gr;
+    g.beginPath();
+    g.roundRect(114, 536, 594, 38, 19);
+    g.fill();
+
+    // Right dark badge cap for the rarity/set icon
+    if (o && o.rarity) {
+      g.fillStyle = '#070b14';
+      g.beginPath();
+      g.roundRect(654, 540, 48, 30, 15);
+      g.fill();
+    }
+
+  } else if (kind === 'rules') {
+    const gr = g.createLinearGradient(114, 586, 114, 912);
+    gr.addColorStop(0, 'rgba(16, 28, 52, 0.94)');
+    gr.addColorStop(1, 'rgba(9, 16, 32, 0.96)');
+    g.fillStyle = gr;
+    g.beginPath();
+    g.roundRect(114, 586, 594, 326, 14);
+    g.fill();
+    g.strokeStyle = p.panel;
+    g.lineWidth = 2.5;
+    g.stroke();
+
+    g.fillStyle = p.elbow;
+    g.font = '700 10.5px "IBM Plex Sans", system-ui, sans-serif';
+    g.textAlign = 'left';
+    g.textBaseline = 'middle';
+    g.fillText('// SUBROUTINE · TACTICAL MATRIX', 136, 603);
+
+  } else if (kind === 'pt') {
+    if (!hasPt) { g.restore(); return; }
+    const gr = g.createLinearGradient(584, 922, 708, 922);
+    gr.addColorStop(0, p.pt);
+    gr.addColorStop(1, p.pt2);
+    g.fillStyle = gr;
+    g.beginPath();
+    g.roundRect(584, 922, 124, 42, 21);
+    g.fill();
+  }
+  g.restore();
+}
+
+function hyrulePalette(o) {
+  const c = (o && o.color) || 'M';
+  const map = {
+    W: { base: '#2b2418', dark: '#1a150e', mid: '#3a3020', trim: '#e0c46c' },
+    U: { base: '#0f2136', dark: '#091422', mid: '#17314e', trim: '#d4af37' },
+    B: { base: '#191326', dark: '#0f0b18', mid: '#261d3a', trim: '#c9a648' },
+    R: { base: '#2b1412', dark: '#1a0c0a', mid: '#3d1d19', trim: '#d4a34a' },
+    G: { base: '#102819', dark: '#0a1810', mid: '#183c26', trim: '#d4af37' },
+    M: { base: '#12271d', dark: '#0b1812', mid: '#1c3b2c', trim: '#e6c660' },
+    C: { base: '#1c2124', dark: '#121518', mid: '#293136', trim: '#c4ab64' },
+    A: { base: '#1c2124', dark: '#121518', mid: '#293136', trim: '#c4ab64' },
+    L: { base: '#1c2f22', dark: '#122016', mid: '#294432', trim: '#9e8244' },
+  };
+  return map[c] || map.M;
+}
+
+function drawTriforce(g, cx, cy, r, fill, stroke) {
+  const h = r * 1.732;
+  const tri = (tx, ty, s) => {
+    const sh = s * 1.732;
+    g.beginPath();
+    g.moveTo(tx, ty - sh * 0.5);
+    g.lineTo(tx - s, ty + sh * 0.5);
+    g.lineTo(tx + s, ty + sh * 0.5);
+    g.closePath();
+    if (fill) { g.fillStyle = fill; g.fill(); }
+    if (stroke) { g.strokeStyle = stroke; g.stroke(); }
+  };
+  const s = r * 0.5;
+  tri(cx, cy - h * 0.25, s);
+  tri(cx - s, cy + h * 0.25, s);
+  tri(cx + s, cy + h * 0.25, s);
+}
+
+function drawTriforceRarity(g, cx, cy, r, rarity) {
+  const code = String(rarity || 'C').toUpperCase();
+  const h = r * 1.732;
+  const gr = g.createLinearGradient(cx - r, cy - h * 0.5, cx + r, cy + h * 0.5);
+  let stroke = '#201808';
+  let lw = 1.6;
+  if (code === 'M') {
+    gr.addColorStop(0, '#ffcb6b');
+    gr.addColorStop(0.5, '#f07c20');
+    gr.addColorStop(1, '#c43e0c');
+    stroke = '#2b0900';
+  } else if (code === 'R') {
+    gr.addColorStop(0, '#fff2a8');
+    gr.addColorStop(0.5, '#e2b73e');
+    gr.addColorStop(1, '#a97a14');
+    stroke = '#2b1d04';
+  } else if (code === 'U') {
+    gr.addColorStop(0, '#f4f8fc');
+    gr.addColorStop(0.5, '#b6c4d2');
+    gr.addColorStop(1, '#6d7e90');
+    stroke = '#141c24';
+  } else {
+    gr.addColorStop(0, '#3d4348');
+    gr.addColorStop(1, '#1d2124');
+    stroke = '#e0d6bc';
+    lw = 1.8;
+  }
+  g.save();
+  g.lineWidth = lw;
+  g.lineJoin = 'round';
+  drawTriforce(g, cx, cy, r, gr, stroke);
+  g.restore();
+}
+
+function drawHyruleMoss(g, alpha = 0.72) {
+  g.save();
+  g.globalAlpha = alpha;
+  // Soft organic mossy clusters hugging the outer corners (clear of text & center art)
+  const clusters = [
+    [14, 18, 42, '#2d4f28'], [42, 4, 28, '#3f6b33'], [-8, 60, 34, '#243f21'],
+    [736, 18, 40, '#2d4f28'], [708, 4, 26, '#467237'], [758, 58, 34, '#243f21'],
+    [12, 1034, 46, '#284624'], [54, 1052, 30, '#3e6a32'], [-10, 990, 32, '#1f381c'],
+    [738, 1034, 44, '#284624'], [696, 1050, 28, '#416f35'], [756, 988, 34, '#1f381c'],
+  ];
+  for (const [cx, cy, r, col] of clusters) {
+    const gr = g.createRadialGradient(cx, cy, r * 0.1, cx, cy, r);
+    gr.addColorStop(0, col);
+    gr.addColorStop(1, 'rgba(20, 38, 18, 0)');
+    g.fillStyle = gr;
+    g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill();
+  }
+  // Tiny leaf flecks along outer top/bottom edges
+  const leaves = [
+    [28, 28, 0.5, 11], [62, 16, -0.3, 9], [16, 86, 1.1, 8],
+    [722, 26, -0.5, 11], [688, 14, 0.35, 9], [734, 84, -1.0, 8],
+    [30, 1022, -0.6, 11], [72, 1034, 0.2, 8], [720, 1020, 0.65, 11], [678, 1036, -0.25, 8],
+  ];
+  for (const [lx, ly, rot, s] of leaves) {
+    g.save();
+    g.translate(lx, ly);
+    g.rotate(rot);
+    g.fillStyle = '#5c8c42';
+    g.beginPath();
+    g.ellipse(0, 0, s, s * 0.45, 0, 0, Math.PI * 2);
+    g.fill();
+    g.restore();
+  }
+  g.restore();
+}
+
+function drawHyruleTemplate(g, kind, L, o) {
+  const poly = (pts) => { g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]); g.closePath(); };
+  const chamf = (x, y, w, h, c = 10) => [[x + c, y], [x + w - c, y], [x + w, y + c], [x + w, y + h - c], [x + w - c, y + h], [x + c, y + h], [x, y + h - c], [x, y + c]];
+  const pal = hyrulePalette(o);
+  const gold = '#d4af37';
+  const goldBright = '#f0d47a';
+  const bronze = '#9a8a68';
+
+  const cornerFlourish = (col) => {
+    g.save();
+    g.strokeStyle = col;
+    g.lineWidth = 2.6;
+    const cs = [
+      [[42, 76], [42, 42], [76, 42]],
+      [[674, 42], [708, 42], [708, 76]],
+      [[42, 974], [42, 1008], [76, 1008]],
+      [[674, 1008], [708, 1008], [708, 974]],
+    ];
+    for (const [p1, p2, p3] of cs) {
+      g.beginPath(); g.moveTo(p1[0], p1[1]); g.lineTo(p2[0], p2[1]); g.lineTo(p3[0], p3[1]); g.stroke();
+      g.fillStyle = col;
+      g.beginPath(); g.arc(p2[0] + (p2[0] < 375 ? 9 : -9), p2[1] + (p2[1] < 525 ? 9 : -9), 3, 0, Math.PI * 2); g.fill();
+    }
+    g.restore();
+  };
+
+  g.save();
+  if (kind === 'full-scrim') {
+    const top = g.createLinearGradient(0, -BLEED, 0, 170);
+    top.addColorStop(0, 'rgba(8, 18, 12, 0.90)');
+    top.addColorStop(0.6, 'rgba(8, 18, 12, 0.42)');
+    top.addColorStop(1, 'rgba(8, 18, 12, 0.0)');
+    g.fillStyle = top; g.fillRect(-BLEED, -BLEED, W + BLEED * 2, 170 + BLEED);
+
+    const bot = g.createLinearGradient(0, 500, 0, H + BLEED);
+    bot.addColorStop(0, 'rgba(8, 18, 12, 0.0)');
+    bot.addColorStop(0.24, 'rgba(10, 22, 15, 0.72)');
+    bot.addColorStop(1, 'rgba(7, 15, 10, 0.95)');
+    g.fillStyle = bot; g.fillRect(-BLEED, 500, W + BLEED * 2, H + BLEED - 500);
+  } else if (kind === 'full-chrome') {
+    // Subtle outer hairline gold filigree border inside safety
+    poly(chamf(38, 38, 674, 974, 14));
+    g.strokeStyle = 'rgba(230, 198, 96, 0.72)'; g.lineWidth = 2; g.stroke();
+    cornerFlourish(goldBright);
+    drawHyruleMoss(g, 0.72);
+
+    // Translucent dark-emerald title bar
+    poly(chamf(44, 36, 662, 88, 10));
+    g.fillStyle = 'rgba(10, 22, 15, 0.74)'; g.fill();
+    g.strokeStyle = gold; g.lineWidth = 1.8; g.stroke();
+
+    // Translucent dark-emerald type bar + Triforce rarity icon
+    poly(chamf(46, 566, 658, 44, 8));
+    g.fillStyle = 'rgba(12, 26, 18, 0.84)'; g.fill();
+    g.strokeStyle = goldBright; g.lineWidth = 2; g.stroke();
+    drawTriforceRarity(g, 672, 588, 15, o && o.rarity);
+
+    // Translucent emerald rules veil
+    poly(chamf(48, 618, 654, 336, 10));
+    g.fillStyle = 'rgba(8, 19, 13, 0.78)'; g.fill();
+    g.strokeStyle = 'rgba(212, 175, 55, 0.78)'; g.lineWidth = 1.8; g.stroke();
+
+    // Small Triforce divider emblem centered at top edge of rules veil
+    drawTriforce(g, W / 2, 618, 11, goldBright, '#182b1e');
+  } else if (kind === 'uncommon-bg' || kind === 'common-bg') {
+    const isUncommon = kind === 'uncommon-bg';
+    const bg = g.createLinearGradient(0, -BLEED, 0, H + BLEED);
+    bg.addColorStop(0, isUncommon ? pal.dark : '#121514');
+    bg.addColorStop(0.5, isUncommon ? pal.base : '#1e2421');
+    bg.addColorStop(1, isUncommon ? pal.dark : '#121514');
+    g.fillStyle = bg; g.fillRect(-BLEED, -BLEED, W + BLEED * 2, H + BLEED * 2);
+
+    // Subtle stone texture horizontal grain
+    g.fillStyle = 'rgba(255, 248, 220, 0.025)';
+    for (let y = -BLEED; y < H + BLEED; y += 8) g.fillRect(-BLEED, y, W + BLEED * 2, 2);
+  } else if (kind === 'uncommon-chrome' || kind === 'common-chrome') {
+    const isUncommon = kind === 'uncommon-chrome';
+    const trim = isUncommon ? gold : bronze;
+    const trimHi = isUncommon ? goldBright : '#b8a886';
+
+    // Outer frame border
+    poly(chamf(34, 34, 682, 982, 12));
+    g.strokeStyle = trim; g.lineWidth = isUncommon ? 3 : 2.2; g.stroke();
+    if (isUncommon) {
+      poly(chamf(40, 40, 670, 970, 10));
+      g.strokeStyle = 'rgba(240, 212, 122, 0.45)'; g.lineWidth = 1.2; g.stroke();
+      cornerFlourish(trimHi);
+    }
+
+    // Header plate
+    poly(chamf(46, 36, 658, 88, 8));
+    g.fillStyle = isUncommon ? pal.mid : '#242a27'; g.fill();
+    g.strokeStyle = trim; g.lineWidth = 2; g.stroke();
+
+    // Art window bezel
+    g.strokeStyle = trimHi; g.lineWidth = isUncommon ? 3 : 2.2;
+    g.strokeRect(48, 134, 654, 402);
+    if (isUncommon) {
+      g.strokeStyle = '#0e0c08'; g.lineWidth = 1.4;
+      g.strokeRect(45, 131, 660, 408);
+    }
+
+    // Type bar + Triforce rarity icon
+    poly(chamf(46, 548, 658, 48, 7));
+    g.fillStyle = isUncommon ? pal.mid : '#242a27'; g.fill();
+    g.strokeStyle = trim; g.lineWidth = 2; g.stroke();
+    drawTriforceRarity(g, 672, 572, 15, o && o.rarity);
+
+    // Aged parchment rules box
+    const rb = g.createLinearGradient(0, 606, 0, 952);
+    if (isUncommon) { rb.addColorStop(0, '#f7f1de'); rb.addColorStop(1, '#e8dcc0'); }
+    else { rb.addColorStop(0, '#efe8d5'); rb.addColorStop(1, '#dfd5bc'); }
+    poly(chamf(48, 606, 654, 344, 8));
+    g.fillStyle = rb; g.fill();
+    g.strokeStyle = trim; g.lineWidth = isUncommon ? 2.4 : 2; g.stroke();
+    if (isUncommon) {
+      drawTriforce(g, W / 2, 606, 9, trimHi, '#3a2c10');
+    }
+  } else if (kind === 'land-scrim') {
+    const top = g.createLinearGradient(0, -BLEED, 0, 155);
+    top.addColorStop(0, 'rgba(8, 18, 12, 0.88)');
+    top.addColorStop(0.65, 'rgba(8, 18, 12, 0.36)');
+    top.addColorStop(1, 'rgba(8, 18, 12, 0.0)');
+    g.fillStyle = top; g.fillRect(-BLEED, -BLEED, W + BLEED * 2, 155 + BLEED);
+
+    const bot = g.createLinearGradient(0, 590, 0, H + BLEED);
+    bot.addColorStop(0, 'rgba(8, 18, 12, 0.0)');
+    bot.addColorStop(0.26, 'rgba(10, 22, 15, 0.68)');
+    bot.addColorStop(1, 'rgba(7, 15, 10, 0.94)');
+    g.fillStyle = bot; g.fillRect(-BLEED, 590, W + BLEED * 2, H + BLEED - 590);
+  } else if (kind === 'land-chrome') {
+    // Full-art hairline gold-bronze border + compass corner flourishes
+    poly(chamf(38, 38, 674, 974, 14));
+    g.strokeStyle = 'rgba(220, 192, 110, 0.72)'; g.lineWidth = 2; g.stroke();
+    cornerFlourish('#e6c97a');
+
+    // Slim translucent top header plate
+    poly(chamf(44, 36, 662, 88, 10));
+    g.fillStyle = 'rgba(10, 24, 16, 0.72)'; g.fill();
+    g.strokeStyle = gold; g.lineWidth = 1.8; g.stroke();
+
+    // Lowered translucent type bar + Triforce rarity icon
+    poly(chamf(46, 660, 658, 44, 8));
+    g.fillStyle = 'rgba(12, 28, 19, 0.82)'; g.fill();
+    g.strokeStyle = goldBright; g.lineWidth = 2; g.stroke();
+    drawTriforceRarity(g, 672, 682, 15, o && o.rarity);
+
+    // Compact translucent emerald rules veil with faint Triforce compass watermark
+    poly(chamf(48, 712, 654, 236, 10));
+    g.fillStyle = 'rgba(8, 20, 14, 0.76)'; g.fill();
+    g.strokeStyle = 'rgba(212, 175, 55, 0.76)'; g.lineWidth = 1.8; g.stroke();
+
+    g.save();
+    g.strokeStyle = 'rgba(230, 198, 96, 0.14)'; g.lineWidth = 1.8;
+    g.beginPath(); g.arc(W / 2, 830, 70, 0, Math.PI * 2); g.stroke();
+    g.beginPath(); g.arc(W / 2, 830, 58, 0, Math.PI * 2); g.stroke();
+    drawTriforce(g, W / 2, 830, 34, 'rgba(230, 198, 96, 0.11)', 'rgba(230, 198, 96, 0.22)');
+    g.restore();
+  } else if (kind === 'basic-scrim') {
+    const top = g.createLinearGradient(0, -BLEED, 0, 145);
+    top.addColorStop(0, 'rgba(8, 18, 12, 0.84)');
+    top.addColorStop(0.6, 'rgba(8, 18, 12, 0.30)');
+    top.addColorStop(1, 'rgba(8, 18, 12, 0.0)');
+    g.fillStyle = top; g.fillRect(-BLEED, -BLEED, W + BLEED * 2, 145 + BLEED);
+
+    const bot = g.createLinearGradient(0, 935, 0, H + BLEED);
+    bot.addColorStop(0, 'rgba(8, 18, 12, 0.0)');
+    bot.addColorStop(1, 'rgba(7, 15, 10, 0.82)');
+    g.fillStyle = bot; g.fillRect(-BLEED, 935, W + BLEED * 2, H + BLEED - 935);
+  } else if (kind === 'basic-chrome') {
+    // Minimal hairline gold border + slim top title bar + Triforce rarity icon (no type bar or rules box)
+    poly(chamf(38, 38, 674, 974, 14));
+    g.strokeStyle = 'rgba(220, 192, 110, 0.68)'; g.lineWidth = 1.8; g.stroke();
+
+    poly(chamf(44, 36, 662, 88, 10));
+    g.fillStyle = 'rgba(10, 24, 16, 0.68)'; g.fill();
+    g.strokeStyle = gold; g.lineWidth = 1.8; g.stroke();
+
+    drawTriforceRarity(g, 672, 80, 16, o && o.rarity);
+  } else if (kind === 'token-scrim') {
+    const top = g.createLinearGradient(0, -BLEED, 0, 145);
+    top.addColorStop(0, 'rgba(8, 18, 12, 0.88)');
+    top.addColorStop(0.6, 'rgba(8, 18, 12, 0.34)');
+    top.addColorStop(1, 'rgba(8, 18, 12, 0.0)');
+    g.fillStyle = top; g.fillRect(-BLEED, -BLEED, W + BLEED * 2, 145 + BLEED);
+
+    const bot = g.createLinearGradient(0, 860, 0, H + BLEED);
+    bot.addColorStop(0, 'rgba(8, 18, 12, 0.0)');
+    bot.addColorStop(0.35, 'rgba(10, 22, 15, 0.62)');
+    bot.addColorStop(1, 'rgba(7, 15, 10, 0.92)');
+    g.fillStyle = bot; g.fillRect(-BLEED, 860, W + BLEED * 2, H + BLEED - 860);
+  } else if (kind === 'token-chrome') {
+    // Hairline gold border + mossy corners + slim top title bar + compact bottom type bar (zero empty rules box)
+    poly(chamf(38, 38, 674, 974, 14));
+    g.strokeStyle = 'rgba(230, 198, 96, 0.72)'; g.lineWidth = 2; g.stroke();
+    cornerFlourish(goldBright);
+    drawHyruleMoss(g, 0.65);
+
+    poly(chamf(44, 38, 662, 62, 10));
+    g.fillStyle = 'rgba(10, 22, 15, 0.74)'; g.fill();
+    g.strokeStyle = gold; g.lineWidth = 1.8; g.stroke();
+    drawTriforceRarity(g, 672, 69, 15, o && o.rarity);
+
+    poly(chamf(46, 912, 526, 46, 8));
+    g.fillStyle = 'rgba(12, 26, 18, 0.84)'; g.fill();
+    g.strokeStyle = goldBright; g.lineWidth = 2; g.stroke();
+  } else if (kind === 'pt-gold' || kind === 'pt-stone' || kind === 'pt-token') {
+    if (!o || !String(o.pt || '').trim() || numberKind(o) !== 'pt') { g.restore(); return; }
+    const isGold = kind !== 'pt-stone';
+    const ptY = 906;
+    poly(chamf(582, ptY, 122, 56, 10));
+    g.fillStyle = isGold ? '#132419' : '#202624'; g.fill();
+    g.strokeStyle = isGold ? goldBright : bronze; g.lineWidth = 2.6; g.stroke();
+    poly(chamf(586, ptY + 4, 114, 48, 8));
+    g.strokeStyle = isGold ? 'rgba(212, 175, 55, 0.45)' : 'rgba(154, 138, 104, 0.4)'; g.lineWidth = 1.2; g.stroke();
+  }
+  g.restore();
+}
+
+function drawTacticalTemplate(g, kind, L, o) {
+  const poly = (pts) => { g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]); g.closePath(); };
+  const chamf = (x, y, w, h, c = 8) => [[x + c, y], [x + w - c, y], [x + w, y + c], [x + w, y + h - c], [x + w - c, y + h], [x + c, y + h], [x, y + h - c], [x, y + c]];
+  const accent = (o && o.rarity === 'M') ? '#e86a2c' : (o && o.rarity === 'R') ? '#d4af37' : '#4a8fe7';
+  const gold = '#c8a24d';
+
+  g.save();
+  if (kind === 'full-scrim') {
+    const top = g.createLinearGradient(0, -BLEED, 0, 160);
+    top.addColorStop(0, 'rgba(7, 9, 14, 0.92)');
+    top.addColorStop(1, 'rgba(7, 9, 14, 0.0)');
+    g.fillStyle = top; g.fillRect(-BLEED, -BLEED, W + BLEED * 2, 160 + BLEED);
+    const bot = g.createLinearGradient(0, 480, 0, H + BLEED);
+    bot.addColorStop(0, 'rgba(7, 9, 14, 0.0)');
+    bot.addColorStop(0.28, 'rgba(7, 9, 14, 0.72)');
+    bot.addColorStop(1, 'rgba(7, 9, 14, 0.96)');
+    g.fillStyle = bot; g.fillRect(-BLEED, 480, W + BLEED * 2, H + BLEED - 480);
+  } else if (kind === 'framed-bg' || kind === 'dossier-bg') {
+    const bg = g.createLinearGradient(0, -BLEED, 0, H + BLEED);
+    bg.addColorStop(0, '#090c12'); bg.addColorStop(1, '#141a24');
+    g.fillStyle = bg; g.fillRect(-BLEED, -BLEED, W + BLEED * 2, H + BLEED * 2);
+  }
+
+  if (kind === 'full-chrome' || kind === 'framed-chrome' || kind === 'dossier-chrome') {
+    const isDossier = kind === 'dossier-chrome';
+    const isFull = kind === 'full-chrome';
+    const panelFill = isFull ? 'rgba(10, 14, 22, 0.84)' : 'rgba(16, 21, 31, 0.94)';
+    const strokeCol = isDossier ? gold : accent;
+
+    // Corner safety brackets
+    g.strokeStyle = gold; g.lineWidth = 3.2;
+    [[34, 68, 34, 34, 68, 34], [682, 34, 716, 34, 716, 68], [34, 982, 34, 1016, 68, 1016], [682, 1016, 716, 1016, 716, 982]].forEach(([x1, y1, x2, y2, x3, y3]) => {
+      g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.lineTo(x3, y3); g.stroke();
+    });
+
+    // Header plate
+    poly(chamf(42, 36, 666, 80, 8));
+    g.fillStyle = panelFill; g.fill();
+    g.strokeStyle = strokeCol; g.lineWidth = 2; g.stroke();
+
+    // Art window border (framed & dossier)
+    if (!isFull) {
+      const ah = isDossier ? 434 : 404;
+      poly(chamf(42, 126, 666, ah, 8));
+      g.strokeStyle = strokeCol; g.lineWidth = 2.2; g.stroke();
+    }
+
+    // Type line bar & Rules box
+    const ty = isDossier ? 574 : 544;
+    const ry = isDossier ? 634 : 604;
+    const rh = isDossier ? 326 : 356;
+    poly(chamf(42, ty, 666, 48, 7));
+    g.fillStyle = panelFill; g.fill();
+    g.strokeStyle = strokeCol; g.lineWidth = 2; g.stroke();
+
+    poly(chamf(42, ry, 666, rh, 8));
+    g.fillStyle = panelFill; g.fill();
+    g.strokeStyle = strokeCol; g.lineWidth = 2; g.stroke();
+  } else if (kind === 'pt') {
+    if (!o || !String(o.pt || '').trim() || numberKind(o) !== 'pt') { g.restore(); return; }
+    poly(chamf(584, 922, 124, 56, 8));
+    g.fillStyle = '#0c1018'; g.fill();
+    g.strokeStyle = accent; g.lineWidth = 2.4; g.stroke();
+  }
+  g.restore();
 }
 
 function drawViceCityTemplate(g, kind, L, o) {
@@ -3229,6 +3954,9 @@ function drawLayer(g, L, o, measure) { // measure: only report how much taller a
     g.restore();
   }
   else if (L.bg && L.bg.startsWith('vice-')) drawViceCityTemplate(g, L.bg.slice(5), L, o);
+  else if (L.bg && L.bg.startsWith('tact-')) drawTacticalTemplate(g, L.bg.slice(5), L, o);
+  else if (L.bg && L.bg.startsWith('hyrule-')) drawHyruleTemplate(g, L.bg.slice(7), L, o);
+  else if (L.bg && L.bg.startsWith('lcars-')) drawLcarsTemplate(g, L.bg.slice(6), L, o, bx, by, bw, bh);
   else if (L.bg && L.bg.startsWith('sailor-')) drawSailorMoonTemplate(g, L.bg.slice(7), L, o, bx, by, bw, bh);
   else if (L.bg && L.bg.startsWith('classic-')) drawClassicTemplate(g, L.bg.slice(8), L, o, bx, by, bw, bh);
   else if (L.bg && L.bg.startsWith('gilded-')) drawGildedTemplate(g, L.bg.slice(7), L, o, bx, by, bw, bh);

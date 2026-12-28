@@ -18,6 +18,7 @@
   <header>
     <h1>Proxy Forge</h1>
     <p>Make your own <i>Magic: The Gathering</i> stand-in cards with any art you like, then print them at home. <a href="#help">New here? How it works ↓</a></p>
+    <button type="button" id="openCardViewer" class="cv-launch-btn" title="Open the interactive 3D Card Viewer with gyro tilt, foil finishes and dynamic lighting">✦ 3D Card Viewer</button>
   </header>
 
   <div class="grid">
@@ -323,6 +324,7 @@
               <option value="poster">Bold poster</option>
               <option value="vertical">Vertical title</option>
               <option value="scrawl">Handwritten</option>
+              <option value="lcars">Star Trek LCARS</option>
             </select>
           </label>
           <div class="actions" style="align-self:end"><button type="button" id="applyPreset">Use this design</button></div>
@@ -465,6 +467,7 @@
         <button type="button" class="primary" id="addSheet">Add to print sheet</button>
         <button type="button" id="addNew" hidden>Add as a new card</button>
         <button type="button" id="save" title="Saves the card as it looks, cut to size, at the size you pick">Save PNG</button>
+        <button type="button" id="inspectCard3d" title="Inspect this card in 3D with tilt, foil and light effects">3D View</button>
         <button type="button" id="saveBleed" title="800 dpi with ⅛″ of extra art around every edge and square corners: what online print shops ask for">Print-shop PNG (800 dpi + bleed)</button>
         <button type="button" id="pickBleed2" title="Pick a card PNG you already saved and get the same image back with a ⅛″ bleed edge added">Add bleed to a saved PNG…</button>
         <label class="inline" for="exportDpi">Size
@@ -519,7 +522,7 @@
         </select>
       </label>
       <label for="cardBack">Card back (print-shop zip)
-        <select id="cardBack"><option value="none">None</option><option value="plain">Plain playtest back</option><option value="mine">My own image…</option></select>
+        <select id="cardBack"><option value="none">None</option><option value="pf">Proxy Forge default back</option><option value="plain">Plain playtest back</option><option value="mine">My own image…</option></select>
       </label>
       <input type="file" id="cardBackFile" accept="image/*" hidden>
       <label for="zipDpi">Print-shop files (zip)
@@ -635,6 +638,109 @@
       <details><summary>Can I save a look I made?</summary><p>Yes. Under the styles, type a name and press <b>Save style</b>. It shows up under <b>My styles</b>, and you can export your styles to a file to share them.</p></details>
     </div>
   </section>
+</div>
+
+<div class="cv-modal" id="cardViewerModal" role="dialog" aria-modal="true" aria-label="3D Card Viewer" hidden>
+  <div class="cv-topbar">
+    <div class="cv-source-group" role="group" aria-label="Card source">
+      <button type="button" class="cv-pill" data-cv-src="current" aria-pressed="true">Current Card</button>
+      <button type="button" class="cv-pill" data-cv-src="sheet" aria-pressed="false">Print Sheet</button>
+      <button type="button" class="cv-pill" id="cvOpenFolder">Open Folder…</button>
+      <button type="button" class="cv-pill" id="cvAddFiles">Add Files…</button>
+      <input type="file" id="cvFolderInput" webkitdirectory multiple hidden>
+      <input type="file" id="cvFilesInput" accept="image/*" multiple hidden>
+    </div>
+    <div class="cv-meta">
+      <span class="cv-deck-title" id="cvDeckTitle">Current Card</span>
+      <span class="cv-counter" id="cvCounter">1 / 1</span>
+    </div>
+    <div class="cv-top-actions">
+      <input type="search" class="cv-search" id="cvSearch" placeholder="Filter cards…" autocomplete="off" spellcheck="false" hidden>
+      <button type="button" class="cv-pill" id="cvGridBtn" aria-pressed="false" title="Toggle binder grid (G)">Grid</button>
+      <button type="button" class="cv-pill cv-close-btn" id="cvClose" aria-label="Close 3D Card Viewer">✕ Close</button>
+    </div>
+  </div>
+
+  <div class="cv-stage" id="cvStage">
+    <div class="cv-drop-hint" id="cvDropHint" hidden>Drop proxy images or a deck folder here</div>
+    <div class="cv-light-orb" id="cvLightOrb" title="Drag to move the light source" hidden></div>
+
+    <button type="button" class="cv-nav cv-prev" id="cvPrev" aria-label="Previous card" hidden>‹</button>
+    <button type="button" class="cv-nav cv-next" id="cvNext" aria-label="Next card" hidden>›</button>
+
+    <div class="cv-scene" id="cvScene">
+      <div class="cv-card" id="cvCard" data-foil="prismatic" data-light="follow">
+        <div class="cv-face cv-front" id="cvFrontFace">
+          <div class="cv-art-wrap" id="cvFrontWrap">
+            <img id="cvFrontImg" alt="Card front preview" draggable="false">
+          </div>
+          <div class="cv-foil-layer" aria-hidden="true"></div>
+          <div class="cv-foil-sparkle" aria-hidden="true"></div>
+          <div class="cv-glare" aria-hidden="true"></div>
+          <div class="cv-rim-light" aria-hidden="true"></div>
+        </div>
+        <div class="cv-face cv-back" id="cvBackFace">
+          <div class="cv-art-wrap" id="cvBackWrap">
+            <img id="cvBackImg" alt="Card back preview" draggable="false">
+          </div>
+          <div class="cv-foil-layer cv-back-foil" aria-hidden="true"></div>
+          <div class="cv-glare" aria-hidden="true"></div>
+          <div class="cv-rim-light" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cv-caption">
+      <span class="cv-card-name" id="cvCardName">Preview</span>
+      <span class="cv-gesture-hint" id="cvGestureHint">Drag to tilt · Flick or double-tap to flip · Scroll/pinch to zoom · Arrow keys to browse</span>
+    </div>
+
+    <div class="cv-grid-overlay" id="cvGridOverlay" hidden>
+      <div class="cv-binder-grid" id="cvBinderGrid" role="list" aria-label="Loaded proxy cards"></div>
+    </div>
+  </div>
+
+  <div class="cv-dock">
+    <div class="cv-dock-row">
+      <span class="cv-dock-label">Foil</span>
+      <div class="cv-seg" id="cvFoilGroup" role="group" aria-label="Foil finish">
+        <button type="button" class="cv-seg-btn" data-foil="matte" aria-pressed="false">Matte</button>
+        <button type="button" class="cv-seg-btn" data-foil="traditional" aria-pressed="false">Traditional</button>
+        <button type="button" class="cv-seg-btn" data-foil="etched" aria-pressed="false">Etched</button>
+        <button type="button" class="cv-seg-btn" data-foil="cosmos" aria-pressed="false">Cosmos</button>
+        <button type="button" class="cv-seg-btn" data-foil="prismatic" aria-pressed="true">Prismatic</button>
+        <button type="button" class="cv-seg-btn" data-foil="surge" aria-pressed="false">Surge Gold</button>
+      </div>
+    </div>
+    <div class="cv-dock-row cv-dock-secondary">
+      <div class="cv-inline-group">
+        <span class="cv-dock-label">Light</span>
+        <div class="cv-seg" id="cvLightGroup" role="group" aria-label="Light source mode">
+          <button type="button" class="cv-seg-btn" data-light="follow" aria-pressed="true">Follow Tilt</button>
+          <button type="button" class="cv-seg-btn" data-light="orbit" aria-pressed="false">Orbit</button>
+          <button type="button" class="cv-seg-btn" data-light="drag" aria-pressed="false">Drag</button>
+          <button type="button" class="cv-seg-btn" data-light="off" aria-pressed="false">Off</button>
+        </div>
+        <label class="cv-slider-wrap" title="Light and foil intensity">
+          <span class="sr-only">Light intensity</span>
+          <input type="range" id="cvLightInt" min="0" max="150" step="5" value="100">
+        </label>
+      </div>
+      <div class="cv-inline-group cv-actions-row">
+        <button type="button" class="cv-pill" id="cvFlipBtn" title="Flip card (Space)">Flip</button>
+        <button type="button" class="cv-pill" id="cvGyroBtn" aria-pressed="false" title="Tilt your phone to tilt the card and shift light">Gyro Tilt</button>
+        <button type="button" class="cv-pill" id="cvCropBleedBtn" aria-pressed="false" title="Trim ⅛″ print-shop bleed edge in preview">Crop Bleed</button>
+        <select id="cvBackSelect" class="cv-select" aria-label="Card back">
+          <option value="auto">Back: Auto</option>
+          <option value="pf">Back: Proxy Forge Default</option>
+          <option value="custom">Back: Custom…</option>
+        </select>
+        <input type="file" id="cvBackInput" accept="image/*" hidden>
+        <button type="button" class="cv-pill" id="cvSaveBackBtn" title="Download the standardized Proxy Forge card back (600 dpi + bleed)">Save Back</button>
+        <button type="button" class="cv-pill" id="cvResetBtn" title="Reset angle and zoom">Reset</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- refs:start — built from the project's markdown by tools/build.mjs; edit the markdown, not this block -->

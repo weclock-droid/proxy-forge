@@ -724,7 +724,7 @@ async function saveZip() {
     const mixed = new Set(sheet.map(backKey)).size > 1, backs = new Map();
     const backFor = async e => {
       const key = backKey(e); if (backs.has(key)) return backs.get(key);
-      const c = key === 'sheet' ? backPng(dpi / 300) : key === 'none' ? null : key === 'plain' ? plainBack(dpi / 300)
+      const c = key === 'sheet' ? backPng(dpi / 300) : key === 'none' ? null : key === 'plain' ? plainBack(dpi / 300) : key === 'pf' ? proxyForgeBack(dpi / 300)
         : cardPng({}, { img: e.backImg, finished: true, hasBleed: Math.abs(e.backImg.naturalWidth / e.backImg.naturalHeight - 2.75 / 3.75) < .006 }, dpi, true);
       const blob = c ? await new Promise(r => c.toBlob(r, 'image/png')) : null; backs.set(key, blob); return blob;
     };
@@ -910,7 +910,172 @@ function plainBack(k) {
   g.font = `700 34px ${FONTS.cinzel.f}`; g.fillText('NOT FOR SALE', W / 2, H / 2 + 50);
   return c;
 }
+function proxyForgeBack(k) {
+  const m = BLEED, c = document.createElement('canvas');
+  c.width = Math.round((W + m * 2) * k); c.height = Math.round((H + m * 2) * k);
+  const g = c.getContext('2d');
+  g.setTransform(k, 0, 0, k, m * k, m * k);
+
+  // Obsidian-slate radial background extending through the full bleed area
+  const bg = g.createRadialGradient(W / 2, H / 2, 40, W / 2, H / 2, H * 0.72);
+  bg.addColorStop(0, '#1e273c');
+  bg.addColorStop(0.55, '#0e131f');
+  bg.addColorStop(1, '#06080c');
+  g.fillStyle = bg;
+  g.fillRect(-m, -m, W + m * 2, H + m * 2);
+
+  // Subtle fine diagonal weave texture
+  g.save();
+  g.strokeStyle = 'rgba(255, 255, 255, 0.025)';
+  g.lineWidth = 1.5;
+  for (let i = -H; i < W + H; i += 22) {
+    g.beginPath(); g.moveTo(i, -m); g.lineTo(i - H * 0.6, H + m); g.stroke();
+    g.beginPath(); g.moveTo(i, -m); g.lineTo(i + H * 0.6, H + m); g.stroke();
+  }
+  g.restore();
+
+  // Concentric compass / guilloche background rings
+  const cx = W / 2, cy = H / 2;
+  g.save();
+  for (const [r, alpha, lw, dash] of [
+    [325, 0.08, 1.5, []], [295, 0.14, 1.2, [6, 8]], [265, 0.11, 1.2, []],
+    [225, 0.16, 2, []], [185, 0.12, 1.2, [3, 6]],
+  ]) {
+    g.beginPath(); g.setLineDash(dash); g.strokeStyle = `rgba(212, 175, 92, ${alpha})`; g.lineWidth = lw;
+    g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke();
+  }
+  g.setLineDash([]);
+  g.restore();
+
+  // Outer brushed-gold and inner hairline steel frames
+  const goldGrad = g.createLinearGradient(0, 0, W, H);
+  goldGrad.addColorStop(0, '#f0d38c');
+  goldGrad.addColorStop(0.32, '#a77e32');
+  goldGrad.addColorStop(0.55, '#e8c673');
+  goldGrad.addColorStop(0.82, '#8b6625');
+  goldGrad.addColorStop(1, '#d8b464');
+  g.strokeStyle = goldGrad;
+  g.lineWidth = 8;
+  g.beginPath(); g.roundRect(42, 42, W - 84, H - 84, 30); g.stroke();
+
+  g.strokeStyle = 'rgba(155, 178, 214, 0.42)';
+  g.lineWidth = 2;
+  g.beginPath(); g.roundRect(58, 58, W - 116, H - 116, 20); g.stroke();
+
+  // Tactical corner L-brackets
+  g.strokeStyle = goldGrad;
+  g.lineWidth = 5;
+  const bl = 54, bp = 76;
+  const corners = [
+    [bp, bp + bl, bp, bp, bp + bl, bp],
+    [W - bp - bl, bp, W - bp, bp, W - bp, bp + bl],
+    [bp, H - bp - bl, bp, H - bp, bp + bl, H - bp],
+    [W - bp - bl, H - bp, W - bp, H - bp, W - bp, H - bp - bl],
+  ];
+  for (const [x1, y1, x2, y2, x3, y3] of corners) {
+    g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.lineTo(x3, y3); g.stroke();
+  }
+
+  // Central Forge Crest — outer metallic ring & 8-pointed compass star
+  g.save();
+  g.fillStyle = 'rgba(10, 14, 22, 0.85)';
+  g.beginPath(); g.arc(cx, cy, 178, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = goldGrad; g.lineWidth = 6;
+  g.beginPath(); g.arc(cx, cy, 178, 0, Math.PI * 2); g.stroke();
+  g.strokeStyle = 'rgba(155, 178, 214, 0.35)'; g.lineWidth = 2;
+  g.beginPath(); g.arc(cx, cy, 162, 0, Math.PI * 2); g.stroke();
+
+  // 8-point compass star behind anvil
+  g.save();
+  g.translate(cx, cy);
+  g.fillStyle = 'rgba(212, 175, 92, 0.18)';
+  g.strokeStyle = 'rgba(232, 198, 115, 0.55)';
+  g.lineWidth = 1.6;
+  for (let i = 0; i < 8; i++) {
+    const a = (i * Math.PI) / 4;
+    const outer = i % 2 === 0 ? 150 : 108;
+    const inner = 28;
+    g.beginPath();
+    g.moveTo(Math.cos(a) * outer, Math.sin(a) * outer);
+    g.lineTo(Math.cos(a + Math.PI / 8) * inner, Math.sin(a + Math.PI / 8) * inner);
+    g.lineTo(Math.cos(a - Math.PI / 8) * inner, Math.sin(a - Math.PI / 8) * inner);
+    g.closePath();
+    g.fill(); g.stroke();
+  }
+
+  // Stylized geometric forge anvil & glowing diamond spark
+  g.fillStyle = goldGrad;
+  g.beginPath();
+  g.moveTo(-78, -6);
+  g.lineTo(76, -6);
+  g.quadraticCurveTo(96, -2, 108, 14);
+  g.lineTo(54, 24);
+  g.quadraticCurveTo(38, 30, 38, 50);
+  g.lineTo(66, 70);
+  g.lineTo(66, 82);
+  g.lineTo(-62, 82);
+  g.lineTo(-62, 70);
+  g.lineTo(-34, 50);
+  g.quadraticCurveTo(-34, 30, -48, 22);
+  g.lineTo(-104, 8);
+  g.quadraticCurveTo(-92, -6, -78, -6);
+  g.closePath();
+  g.fill();
+
+  // Crisp diamond spark floating above anvil
+  const spark = g.createLinearGradient(0, -102, 0, -24);
+  spark.addColorStop(0, '#fff2c2');
+  spark.addColorStop(0.5, '#f0c45d');
+  spark.addColorStop(1, '#9ac7ff');
+  g.fillStyle = spark;
+  g.beginPath();
+  g.moveTo(0, -100);
+  g.lineTo(28, -58);
+  g.lineTo(0, -18);
+  g.lineTo(-28, -58);
+  g.closePath();
+  g.fill();
+  g.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+  g.lineWidth = 1.6;
+  g.stroke();
+  g.restore();
+
+  // Five symmetrical neutral metallic dots around outer crest ring
+  for (let i = 0; i < 5; i++) {
+    const a = -Math.PI / 2 + (i * Math.PI * 2) / 5;
+    const dx = cx + Math.cos(a) * 206;
+    const dy = cy + Math.sin(a) * 206;
+    g.fillStyle = '#0e131f';
+    g.beginPath(); g.arc(dx, dy, 13, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = goldGrad; g.lineWidth = 2.5; g.stroke();
+    g.fillStyle = '#e8c673';
+    g.beginPath(); g.arc(dx, dy, 5, 0, Math.PI * 2); g.fill();
+  }
+  g.restore();
+
+  // Clean engraved title & footer text
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.fillStyle = goldGrad;
+  g.font = `700 62px ${FONTS.cinzel.f}`;
+  g.fillText('PROXY FORGE', cx, 182);
+
+  g.strokeStyle = 'rgba(212, 175, 92, 0.45)';
+  g.lineWidth = 1.5;
+  g.beginPath(); g.moveTo(cx - 180, 224); g.lineTo(cx + 180, 224); g.stroke();
+
+  g.fillStyle = 'rgba(180, 194, 218, 0.72)';
+  g.font = '600 22px "IBM Plex Sans", system-ui, sans-serif';
+  g.fillText('STANDARDIZED EDITION', cx, H - 222);
+
+  g.fillStyle = goldGrad;
+  g.font = `700 26px ${FONTS.cinzel.f}`;
+  g.fillText('PLAYTEST • NOT FOR SALE', cx, H - 178);
+
+  return c;
+}
 function backPng(k) {
+  if ($('cardBack').value === 'pf') return proxyForgeBack(k);
   if ($('cardBack').value === 'plain') return plainBack(k);
   if ($('cardBack').value === 'mine' && backImg) return cardPng({}, { img: backImg, finished: true, hasBleed: Math.abs(backImg.naturalWidth / backImg.naturalHeight - 2.75 / 3.75) < .006 }, k * 300, true);
   return null;

@@ -268,6 +268,540 @@ h3.sub { margin: 4px 0 0; font-family: var(--f-display); font-size: 14px; font-w
   .sheet-opts > label { min-width: 0; flex: 1 1 140px; }
   .thumbs { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 14px 10px; }
 }
+
+/* ---------- 3D Interactive Card Viewer ---------- */
+.cv-launch-btn {
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #1b2438 0%, #2d3b5c 100%);
+  color: #f3d792;
+  border: 1px solid rgba(212, 175, 92, 0.55);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+  transition: transform 140ms ease, filter 140ms ease;
+}
+.cv-launch-btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+.cv-launch-btn:active { transform: scale(0.97); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.cv-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at var(--bgx, 50%) var(--bgy, 42%), rgba(96, 130, 198, 0.22) 0%, rgba(11, 14, 22, 0) 54%),
+    linear-gradient(180deg, #111624 0%, #07090e 100%);
+  color: #f2f4f8;
+  font-family: var(--f-ui);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  overscroll-behavior: none;
+}
+
+.cv-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: max(10px, env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) 10px max(14px, env(safe-area-inset-left, 0px));
+  background: rgba(9, 12, 19, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  flex-shrink: 0;
+  z-index: 15;
+}
+.cv-source-group, .cv-top-actions, .cv-meta, .cv-inline-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.cv-deck-title { font-weight: 700; font-size: 0.875rem; color: #f3d792; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cv-counter { font-family: var(--f-mono); font-size: 0.75rem; color: #9ea8bd; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.10); border-radius: 999px; padding: 3px 9px; }
+
+.cv-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #d7dde8;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 120ms ease;
+}
+.cv-pill:hover { background: rgba(255, 255, 255, 0.13); color: #fff; }
+.cv-pill:active { transform: scale(0.96); }
+.cv-pill[aria-pressed="true"] {
+  background: rgba(212, 175, 92, 0.22);
+  border-color: rgba(212, 175, 92, 0.72);
+  color: #fae1a2;
+}
+.cv-close-btn { border-color: rgba(255, 110, 110, 0.35); color: #ffd4d4; }
+.cv-close-btn:hover { background: rgba(255, 90, 90, 0.22); }
+
+.cv-search {
+  width: 150px !important;
+  min-height: 32px;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: #fff !important;
+  font-size: 0.78rem !important;
+}
+.cv-select {
+  width: auto !important;
+  min-height: 32px;
+  padding: 4px 8px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: #eef2f9 !important;
+  font-size: 0.78rem !important;
+  font-weight: 600;
+}
+.cv-select option { background: #141926; color: #f2f4f8; }
+
+.cv-stage {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  overflow: hidden;
+  padding: 18px 16px 52px;
+  touch-action: none;
+  cursor: grab;
+}
+.cv-stage.cv-grabbing { cursor: grabbing; }
+.cv-stage.cv-dragover::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 2px dashed rgba(212, 175, 92, 0.85);
+  border-radius: 18px;
+  background: rgba(212, 175, 92, 0.08);
+  pointer-events: none;
+  z-index: 30;
+}
+.cv-drop-hint {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 14px 22px;
+  border-radius: 12px;
+  background: rgba(12, 16, 26, 0.92);
+  border: 1px solid rgba(212, 175, 92, 0.7);
+  color: #fae1a2;
+  font-weight: 700;
+  z-index: 31;
+  pointer-events: none;
+}
+
+.cv-light-orb {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, #fffdf0 0%, #ffd97d 38%, rgba(255, 217, 125, 0) 72%);
+  box-shadow: 0 0 28px 8px rgba(255, 224, 140, 0.55);
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  z-index: 12;
+  cursor: grab;
+  touch-action: none;
+}
+.cv-light-orb:active { cursor: grabbing; }
+
+.cv-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 68px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(12, 16, 26, 0.55);
+  color: #f3f5fa;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 11;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+  transition: background-color 140ms ease, transform 120ms ease;
+}
+.cv-nav:hover { background: rgba(255, 255, 255, 0.16); }
+.cv-prev { left: max(12px, env(safe-area-inset-left, 0px)); }
+.cv-next { right: max(12px, env(safe-area-inset-right, 0px)); }
+
+.cv-scene {
+  --card-max-h: min(58dvh, 620px);
+  --card-max-w: min(82vw, 440px);
+  --card-w: min(var(--card-max-w), calc(var(--card-max-h) * 63 / 88));
+  width: var(--card-w);
+  aspect-ratio: 63 / 88;
+  perspective: 1400px;
+  position: relative;
+  z-index: 5;
+}
+
+.cv-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  --flip: 0deg;
+  --zoom: 1;
+  --press-z: 0px;
+  --lx: 50%;
+  --ly: 38%;
+  --mx: 0.5;
+  --my: 0.5;
+  --bgx: 50%;
+  --bgy: 50%;
+  --angle: 118deg;
+  --tilt-mag: 0;
+  --light-int: 1;
+
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: translateZ(var(--press-z)) scale(var(--zoom)) rotateX(var(--rx)) rotateY(calc(var(--ry) + var(--flip)));
+  will-change: transform;
+}
+
+.cv-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 4.75% / 3.4%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: #0d1018;
+  box-shadow:
+    0 24px 55px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 0 42px rgba(96, 130, 198, calc(0.14 + var(--tilt-mag) * 0.24 * var(--light-int)));
+}
+.cv-back { transform: rotateY(180deg); }
+
+.cv-art-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+.cv-art-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+.cv-art-wrap.cv-crop-bleed img {
+  width: 110%;
+  height: 107.14%;
+  max-width: none;
+}
+
+/* Dynamic foil, sparkle, glare & rim-light overlays */
+.cv-foil-layer, .cv-foil-sparkle, .cv-glare, .cv-rim-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.cv-glare {
+  background: radial-gradient(
+    farthest-corner circle at var(--lx) var(--ly),
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(255, 255, 255, 0.16) 24%,
+    rgba(0, 0, 0, 0.18) 78%
+  );
+  mix-blend-mode: overlay;
+  opacity: calc(0.75 * var(--light-int));
+}
+
+.cv-rim-light {
+  box-shadow:
+    inset calc((var(--mx) - 0.5) * -14px) calc((var(--my) - 0.5) * -14px) 22px rgba(255, 236, 185, calc(0.18 + var(--tilt-mag) * 0.30)),
+    inset 0 0 0 1.5px rgba(255, 255, 255, calc(0.08 + var(--tilt-mag) * 0.24));
+  opacity: var(--light-int);
+}
+
+/* Foil Finishes */
+.cv-card[data-foil="matte"] .cv-foil-layer,
+.cv-card[data-foil="matte"] .cv-foil-sparkle { opacity: 0; }
+.cv-card[data-foil="matte"] .cv-glare { opacity: calc(0.32 * var(--light-int)); }
+
+.cv-card[data-foil="traditional"] .cv-foil-layer {
+  background-image:
+    repeating-linear-gradient(
+      var(--angle),
+      rgba(255, 92, 92, 0.42) 0%,
+      rgba(255, 214, 70, 0.42) 14%,
+      rgba(82, 230, 148, 0.42) 28%,
+      rgba(74, 198, 255, 0.46) 42%,
+      rgba(176, 108, 255, 0.46) 56%,
+      rgba(255, 92, 168, 0.42) 70%,
+      rgba(255, 92, 92, 0.42) 84%
+    );
+  background-size: 260% 260%;
+  background-position: var(--bgx) var(--bgy);
+  mix-blend-mode: color-dodge;
+  filter: brightness(0.95) contrast(1.25) saturate(1.25);
+  opacity: calc((0.28 + var(--tilt-mag) * 0.42) * var(--light-int));
+}
+.cv-card[data-foil="traditional"] .cv-foil-sparkle { opacity: 0; }
+
+.cv-card[data-foil="etched"] .cv-foil-layer {
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255, 232, 175, 0.20) 0px, rgba(255, 232, 175, 0.20) 1px, transparent 1px, transparent 3px),
+    repeating-linear-gradient(-45deg, rgba(160, 185, 225, 0.16) 0px, rgba(160, 185, 225, 0.16) 1px, transparent 1px, transparent 3px),
+    linear-gradient(var(--angle), transparent 15%, rgba(255, 216, 128, 0.55) 48%, rgba(255, 248, 220, 0.65) 52%, transparent 85%);
+  background-size: 100% 100%, 100% 100%, 240% 240%;
+  background-position: 0 0, 0 0, var(--bgx) var(--bgy);
+  mix-blend-mode: color-dodge;
+  opacity: calc((0.24 + var(--tilt-mag) * 0.48) * var(--light-int));
+}
+.cv-card[data-foil="etched"] .cv-foil-sparkle {
+  background-image: radial-gradient(circle at var(--lx) var(--ly), rgba(255, 224, 145, 0.32) 0%, transparent 55%);
+  mix-blend-mode: overlay;
+  opacity: calc(0.72 * var(--light-int));
+}
+
+.cv-card[data-foil="cosmos"] .cv-foil-layer {
+  background-image:
+    radial-gradient(ellipse at var(--lx) var(--ly), rgba(110, 228, 255, 0.48) 0%, rgba(168, 92, 255, 0.36) 35%, rgba(255, 210, 96, 0.24) 65%, transparent 85%),
+    repeating-linear-gradient(var(--angle), rgba(90, 200, 255, 0.28) 0%, rgba(185, 95, 255, 0.32) 20%, rgba(255, 195, 95, 0.24) 40%, rgba(90, 200, 255, 0.28) 60%);
+  background-size: 150% 150%, 260% 260%;
+  background-position: var(--bgx) var(--bgy), var(--bgy) var(--bgx);
+  mix-blend-mode: color-dodge;
+  opacity: calc((0.30 + var(--tilt-mag) * 0.48) * var(--light-int));
+}
+.cv-card[data-foil="cosmos"] .cv-foil-sparkle {
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(255,255,255,0.95) 0 1.4px, transparent 2.8px),
+    radial-gradient(circle at 72% 16%, rgba(180,235,255,0.95) 0 1.8px, transparent 3.4px),
+    radial-gradient(circle at 42% 38%, rgba(255,228,150,0.95) 0 1.6px, transparent 3.2px),
+    radial-gradient(circle at 84% 48%, rgba(255,175,255,0.9) 0 1.4px, transparent 3px),
+    radial-gradient(circle at 26% 68%, rgba(155,245,255,0.95) 0 1.7px, transparent 3.3px),
+    radial-gradient(circle at 62% 76%, rgba(255,255,255,0.9) 0 1.5px, transparent 3px),
+    radial-gradient(circle at 14% 84%, rgba(255,215,130,0.85) 0 1.4px, transparent 2.8px),
+    radial-gradient(circle at 88% 82%, rgba(190,225,255,0.9) 0 1.6px, transparent 3px);
+  background-size: 96px 128px;
+  background-position: calc(var(--mx) * 26px) calc(var(--my) * 26px);
+  mix-blend-mode: color-dodge;
+  opacity: calc((0.26 + var(--tilt-mag) * 0.70) * var(--light-int));
+}
+
+.cv-card[data-foil="prismatic"] .cv-foil-layer {
+  background-image:
+    repeating-linear-gradient(
+      calc(var(--angle) + 8deg),
+      rgba(255, 72, 132, 0.55) 0%,
+      rgba(255, 224, 66, 0.52) 10%,
+      rgba(72, 255, 178, 0.52) 20%,
+      rgba(66, 198, 255, 0.58) 30%,
+      rgba(168, 96, 255, 0.58) 40%,
+      rgba(255, 72, 132, 0.55) 50%
+    ),
+    repeating-linear-gradient(
+      calc(var(--angle) - 52deg),
+      rgba(255, 255, 255, 0.22) 0%,
+      transparent 4%,
+      rgba(255, 255, 255, 0.14) 8%,
+      transparent 14%
+    );
+  background-size: 320% 320%, 200% 200%;
+  background-position: var(--bgx) var(--bgy), var(--bgy) var(--bgx);
+  mix-blend-mode: color-dodge;
+  filter: contrast(1.35) saturate(1.35);
+  opacity: calc((0.30 + var(--tilt-mag) * 0.52) * var(--light-int));
+}
+.cv-card[data-foil="prismatic"] .cv-foil-sparkle {
+  background-image:
+    radial-gradient(circle at 22% 28%, rgba(255,255,255,0.95) 0 1px, transparent 2.8px),
+    radial-gradient(circle at 68% 34%, rgba(160,245,255,0.9) 0 1.2px, transparent 3px),
+    radial-gradient(circle at 38% 72%, rgba(255,220,135,0.9) 0 1.1px, transparent 2.8px),
+    radial-gradient(circle at 79% 66%, rgba(235,165,255,0.9) 0 1.2px, transparent 3px);
+  background-size: 78px 104px;
+  background-position: calc(var(--mx) * -22px) calc(var(--my) * 22px);
+  mix-blend-mode: color-dodge;
+  opacity: calc((0.20 + var(--tilt-mag) * 0.65) * var(--light-int));
+}
+
+.cv-card[data-foil="surge"] .cv-foil-layer {
+  background-image:
+    repeating-radial-gradient(
+      circle at var(--lx) var(--ly),
+      rgba(255, 212, 92, 0.52) 0px,
+      rgba(90, 216, 255, 0.34) 14px,
+      rgba(255, 240, 175, 0.12) 28px,
+      rgba(255, 212, 92, 0.52) 42px
+    ),
+    linear-gradient(var(--angle), rgba(255, 198, 70, 0.32), rgba(75, 210, 255, 0.28), rgba(255, 198, 70, 0.32));
+  background-size: 100% 100%, 240% 240%;
+  background-position: 0 0, var(--bgx) var(--bgy);
+  mix-blend-mode: color-dodge;
+  opacity: calc((0.30 + var(--tilt-mag) * 0.48) * var(--light-int));
+}
+.cv-card[data-foil="surge"] .cv-foil-sparkle { opacity: 0; }
+
+/* Keep back face sheen subtle & classy */
+.cv-back-foil { opacity: calc((0.12 + var(--tilt-mag) * 0.20) * var(--light-int)) !important; }
+
+.cv-caption {
+  position: absolute;
+  bottom: 10px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  pointer-events: none;
+  text-align: center;
+  z-index: 8;
+}
+.cv-card-name { font-weight: 700; font-size: 0.9rem; color: #f5f7fb; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85); }
+.cv-gesture-hint { font-size: 0.72rem; color: #8f9bb3; }
+
+.cv-grid-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 10, 16, 0.96);
+  backdrop-filter: blur(12px);
+  z-index: 25;
+  overflow-y: auto;
+  padding: 18px;
+  touch-action: pan-y;
+}
+.cv-binder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 14px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.cv-grid-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 10px;
+  padding: 6px;
+  color: #dce2ee;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 120ms ease, border-color 120ms ease;
+}
+.cv-grid-item:hover { transform: translateY(-2px); border-color: rgba(212, 175, 92, 0.7); }
+.cv-grid-item.active { border-color: #f0c969; box-shadow: 0 0 0 1px rgba(240, 201, 105, 0.5); }
+.cv-grid-thumb {
+  width: 100%;
+  aspect-ratio: 63 / 88;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #0d1018;
+}
+.cv-grid-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cv-grid-thumb.cv-crop-bleed img { width: 110%; height: 107.14%; margin: -3.57% 0 0 -5%; max-width: none; }
+.cv-grid-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.cv-dock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px max(14px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
+  background: rgba(9, 12, 19, 0.90);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+  flex-shrink: 0;
+  z-index: 15;
+}
+.cv-dock-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+}
+.cv-dock-label { font-size: 0.70rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #8c98b0; }
+.cv-seg {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.cv-seg-btn {
+  border: 0;
+  background: transparent;
+  color: #b7c1d4;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.cv-seg-btn:hover { color: #fff; }
+.cv-seg-btn[aria-pressed="true"] {
+  background: rgba(212, 175, 92, 0.28);
+  color: #ffe6a8;
+  box-shadow: 0 0 0 1px rgba(212, 175, 92, 0.6);
+}
+.cv-slider-wrap { display: inline-flex; align-items: center; width: 88px; }
+.cv-slider-wrap input[type=range] { accent-color: #d4af37; cursor: pointer; }
+
+@media (max-width: 640px) {
+  .cv-launch-btn { margin-inline-start: 0; }
+  .cv-gesture-hint { display: none; }
+  .cv-nav { width: 36px; height: 54px; font-size: 1.6rem; }
+  .cv-scene { --card-max-h: min(52dvh, 520px); --card-max-w: min(86vw, 380px); }
+  .cv-deck-title { max-width: 140px; }
+  .cv-search { width: 118px !important; }
+}
 </style>
 </head>
 <body>
@@ -276,6 +810,7 @@ h3.sub { margin: 4px 0 0; font-family: var(--f-display); font-size: 14px; font-w
   <header>
     <h1>Proxy Forge</h1>
     <p>Make your own <i>Magic: The Gathering</i> stand-in cards with any art you like, then print them at home. <a href="#help">New here? How it works ↓</a></p>
+    <button type="button" id="openCardViewer" class="cv-launch-btn" title="Open the interactive 3D Card Viewer with gyro tilt, foil finishes and dynamic lighting">✦ 3D Card Viewer</button>
   </header>
 
   <div class="grid">
@@ -581,6 +1116,7 @@ h3.sub { margin: 4px 0 0; font-family: var(--f-display); font-size: 14px; font-w
               <option value="poster">Bold poster</option>
               <option value="vertical">Vertical title</option>
               <option value="scrawl">Handwritten</option>
+              <option value="lcars">Star Trek LCARS</option>
             </select>
           </label>
           <div class="actions" style="align-self:end"><button type="button" id="applyPreset">Use this design</button></div>
@@ -723,6 +1259,7 @@ h3.sub { margin: 4px 0 0; font-family: var(--f-display); font-size: 14px; font-w
         <button type="button" class="primary" id="addSheet">Add to print sheet</button>
         <button type="button" id="addNew" hidden>Add as a new card</button>
         <button type="button" id="save" title="Saves the card as it looks, cut to size, at the size you pick">Save PNG</button>
+        <button type="button" id="inspectCard3d" title="Inspect this card in 3D with tilt, foil and light effects">3D View</button>
         <button type="button" id="saveBleed" title="800 dpi with ⅛″ of extra art around every edge and square corners: what online print shops ask for">Print-shop PNG (800 dpi + bleed)</button>
         <button type="button" id="pickBleed2" title="Pick a card PNG you already saved and get the same image back with a ⅛″ bleed edge added">Add bleed to a saved PNG…</button>
         <label class="inline" for="exportDpi">Size
@@ -777,7 +1314,7 @@ h3.sub { margin: 4px 0 0; font-family: var(--f-display); font-size: 14px; font-w
         </select>
       </label>
       <label for="cardBack">Card back (print-shop zip)
-        <select id="cardBack"><option value="none">None</option><option value="plain">Plain playtest back</option><option value="mine">My own image…</option></select>
+        <select id="cardBack"><option value="none">None</option><option value="pf">Proxy Forge default back</option><option value="plain">Plain playtest back</option><option value="mine">My own image…</option></select>
       </label>
       <input type="file" id="cardBackFile" accept="image/*" hidden>
       <label for="zipDpi">Print-shop files (zip)
@@ -893,6 +1430,109 @@ h3.sub { margin: 4px 0 0; font-family: var(--f-display); font-size: 14px; font-w
       <details><summary>Can I save a look I made?</summary><p>Yes. Under the styles, type a name and press <b>Save style</b>. It shows up under <b>My styles</b>, and you can export your styles to a file to share them.</p></details>
     </div>
   </section>
+</div>
+
+<div class="cv-modal" id="cardViewerModal" role="dialog" aria-modal="true" aria-label="3D Card Viewer" hidden>
+  <div class="cv-topbar">
+    <div class="cv-source-group" role="group" aria-label="Card source">
+      <button type="button" class="cv-pill" data-cv-src="current" aria-pressed="true">Current Card</button>
+      <button type="button" class="cv-pill" data-cv-src="sheet" aria-pressed="false">Print Sheet</button>
+      <button type="button" class="cv-pill" id="cvOpenFolder">Open Folder…</button>
+      <button type="button" class="cv-pill" id="cvAddFiles">Add Files…</button>
+      <input type="file" id="cvFolderInput" webkitdirectory multiple hidden>
+      <input type="file" id="cvFilesInput" accept="image/*" multiple hidden>
+    </div>
+    <div class="cv-meta">
+      <span class="cv-deck-title" id="cvDeckTitle">Current Card</span>
+      <span class="cv-counter" id="cvCounter">1 / 1</span>
+    </div>
+    <div class="cv-top-actions">
+      <input type="search" class="cv-search" id="cvSearch" placeholder="Filter cards…" autocomplete="off" spellcheck="false" hidden>
+      <button type="button" class="cv-pill" id="cvGridBtn" aria-pressed="false" title="Toggle binder grid (G)">Grid</button>
+      <button type="button" class="cv-pill cv-close-btn" id="cvClose" aria-label="Close 3D Card Viewer">✕ Close</button>
+    </div>
+  </div>
+
+  <div class="cv-stage" id="cvStage">
+    <div class="cv-drop-hint" id="cvDropHint" hidden>Drop proxy images or a deck folder here</div>
+    <div class="cv-light-orb" id="cvLightOrb" title="Drag to move the light source" hidden></div>
+
+    <button type="button" class="cv-nav cv-prev" id="cvPrev" aria-label="Previous card" hidden>‹</button>
+    <button type="button" class="cv-nav cv-next" id="cvNext" aria-label="Next card" hidden>›</button>
+
+    <div class="cv-scene" id="cvScene">
+      <div class="cv-card" id="cvCard" data-foil="prismatic" data-light="follow">
+        <div class="cv-face cv-front" id="cvFrontFace">
+          <div class="cv-art-wrap" id="cvFrontWrap">
+            <img id="cvFrontImg" alt="Card front preview" draggable="false">
+          </div>
+          <div class="cv-foil-layer" aria-hidden="true"></div>
+          <div class="cv-foil-sparkle" aria-hidden="true"></div>
+          <div class="cv-glare" aria-hidden="true"></div>
+          <div class="cv-rim-light" aria-hidden="true"></div>
+        </div>
+        <div class="cv-face cv-back" id="cvBackFace">
+          <div class="cv-art-wrap" id="cvBackWrap">
+            <img id="cvBackImg" alt="Card back preview" draggable="false">
+          </div>
+          <div class="cv-foil-layer cv-back-foil" aria-hidden="true"></div>
+          <div class="cv-glare" aria-hidden="true"></div>
+          <div class="cv-rim-light" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cv-caption">
+      <span class="cv-card-name" id="cvCardName">Preview</span>
+      <span class="cv-gesture-hint" id="cvGestureHint">Drag to tilt · Flick or double-tap to flip · Scroll/pinch to zoom · Arrow keys to browse</span>
+    </div>
+
+    <div class="cv-grid-overlay" id="cvGridOverlay" hidden>
+      <div class="cv-binder-grid" id="cvBinderGrid" role="list" aria-label="Loaded proxy cards"></div>
+    </div>
+  </div>
+
+  <div class="cv-dock">
+    <div class="cv-dock-row">
+      <span class="cv-dock-label">Foil</span>
+      <div class="cv-seg" id="cvFoilGroup" role="group" aria-label="Foil finish">
+        <button type="button" class="cv-seg-btn" data-foil="matte" aria-pressed="false">Matte</button>
+        <button type="button" class="cv-seg-btn" data-foil="traditional" aria-pressed="false">Traditional</button>
+        <button type="button" class="cv-seg-btn" data-foil="etched" aria-pressed="false">Etched</button>
+        <button type="button" class="cv-seg-btn" data-foil="cosmos" aria-pressed="false">Cosmos</button>
+        <button type="button" class="cv-seg-btn" data-foil="prismatic" aria-pressed="true">Prismatic</button>
+        <button type="button" class="cv-seg-btn" data-foil="surge" aria-pressed="false">Surge Gold</button>
+      </div>
+    </div>
+    <div class="cv-dock-row cv-dock-secondary">
+      <div class="cv-inline-group">
+        <span class="cv-dock-label">Light</span>
+        <div class="cv-seg" id="cvLightGroup" role="group" aria-label="Light source mode">
+          <button type="button" class="cv-seg-btn" data-light="follow" aria-pressed="true">Follow Tilt</button>
+          <button type="button" class="cv-seg-btn" data-light="orbit" aria-pressed="false">Orbit</button>
+          <button type="button" class="cv-seg-btn" data-light="drag" aria-pressed="false">Drag</button>
+          <button type="button" class="cv-seg-btn" data-light="off" aria-pressed="false">Off</button>
+        </div>
+        <label class="cv-slider-wrap" title="Light and foil intensity">
+          <span class="sr-only">Light intensity</span>
+          <input type="range" id="cvLightInt" min="0" max="150" step="5" value="100">
+        </label>
+      </div>
+      <div class="cv-inline-group cv-actions-row">
+        <button type="button" class="cv-pill" id="cvFlipBtn" title="Flip card (Space)">Flip</button>
+        <button type="button" class="cv-pill" id="cvGyroBtn" aria-pressed="false" title="Tilt your phone to tilt the card and shift light">Gyro Tilt</button>
+        <button type="button" class="cv-pill" id="cvCropBleedBtn" aria-pressed="false" title="Trim ⅛″ print-shop bleed edge in preview">Crop Bleed</button>
+        <select id="cvBackSelect" class="cv-select" aria-label="Card back">
+          <option value="auto">Back: Auto</option>
+          <option value="pf">Back: Proxy Forge Default</option>
+          <option value="custom">Back: Custom…</option>
+        </select>
+        <input type="file" id="cvBackInput" accept="image/*" hidden>
+        <button type="button" class="cv-pill" id="cvSaveBackBtn" title="Download the standardized Proxy Forge card back (600 dpi + bleed)">Save Back</button>
+        <button type="button" class="cv-pill" id="cvResetBtn" title="Reset angle and zoom">Reset</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- refs:start — built from the project's markdown by tools/build.mjs; edit the markdown, not this block -->
@@ -4229,6 +4869,141 @@ const PRESETS = {
     // 6. Credit line
     { src: 'credit', x: 52, y: 974, w: 490, size: 15, noteBottom: 1014, font: 'plex', color: '#fff8fb', effect: 'shadow', effColor: '#1a0624', effSize: 1 },
   ],
+  'tactical-fullart': () => [
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'tact-full-scrim', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'tact-full-chrome', effect: 'none' },
+    { src: 'name', x: 54, y: 42, w: 480, h: 42, pad: 0, size: 32, font: 'oswald', upper: true, color: '#f4f7fc', align: 'left', vmid: true, fit: true, ls: 0.8, effect: 'shadow', effColor: '#000000', effSize: 1.5 },
+    { src: 'realname', x: 56, y: 84, w: 380, h: 24, pad: 0, size: 16, font: 'plex', italic: true, color: '#d4af37', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1 },
+    { src: 'cost', x: 542, y: 50, w: 158, pad: 0, size: 32, align: 'right', pip: 'classic', effect: 'none' },
+    { src: 'type', x: 54, y: 544, w: 540, h: 48, pad: 0, keep: true, size: 24, font: 'oswald', upper: true, color: '#eef3fa', align: 'left', vmid: true, fit: true, ls: 1.2, effect: 'shadow', effColor: '#000000', effSize: 1 },
+    { src: 'rarity', x: 642, y: 554, w: 44, pad: 0, size: 28, align: 'right', effect: 'none' },
+    { src: 'rulesflavor', x: 60, y: 612, w: 630, h: 336, size: 23, font: 'plex', color: '#f4f7fc', lh: 1.16, bg: 'none', pad: 6, pip: 'classic', effect: 'shadow', effColor: '#000000', effSize: 0.9 },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'tact-pt', effect: 'none' },
+    { src: 'pt', x: 590, y: 924, w: 112, h: 52, pad: 0, size: 34, font: 'plex', color: '#ffffff', align: 'center', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.5 },
+    { src: 'credit', x: 52, y: 972, w: 480, size: 13, noteBottom: 1010, font: 'plex', color: '#b8c4d6', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
+  ],
+  'tactical-framed': () => [
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'tact-framed-bg', effect: 'none' },
+    { src: 'art', x: 42, y: 126, w: 666, h: 404, bg: 'box', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'tact-framed-chrome', effect: 'none' },
+    { src: 'name', x: 54, y: 42, w: 480, h: 42, pad: 0, size: 32, font: 'oswald', upper: true, color: '#f4f7fc', align: 'left', vmid: true, fit: true, ls: 0.8, effect: 'shadow', effColor: '#000000', effSize: 1.5 },
+    { src: 'realname', x: 56, y: 84, w: 380, h: 24, pad: 0, size: 16, font: 'plex', italic: true, color: '#d4af37', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1 },
+    { src: 'cost', x: 542, y: 50, w: 158, pad: 0, size: 32, align: 'right', pip: 'classic', effect: 'none' },
+    { src: 'type', x: 54, y: 544, w: 540, h: 48, pad: 0, keep: true, size: 24, font: 'oswald', upper: true, color: '#eef3fa', align: 'left', vmid: true, fit: true, ls: 1.2, effect: 'shadow', effColor: '#000000', effSize: 1 },
+    { src: 'rarity', x: 642, y: 554, w: 44, pad: 0, size: 28, align: 'right', effect: 'none' },
+    { src: 'rulesflavor', x: 60, y: 612, w: 630, h: 336, size: 23, font: 'plex', color: '#f4f7fc', lh: 1.16, bg: 'none', pad: 6, pip: 'classic', effect: 'shadow', effColor: '#000000', effSize: 0.9 },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'tact-pt', effect: 'none' },
+    { src: 'pt', x: 590, y: 924, w: 112, h: 52, pad: 0, size: 34, font: 'plex', color: '#ffffff', align: 'center', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.5 },
+    { src: 'credit', x: 52, y: 972, w: 480, size: 13, noteBottom: 1010, font: 'plex', color: '#b8c4d6', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
+  ],
+  'tactical-dossier': () => [
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'tact-dossier-bg', effect: 'none' },
+    { src: 'art', x: 42, y: 126, w: 666, h: 434, bg: 'box', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'tact-dossier-chrome', effect: 'none' },
+    { src: 'name', x: 54, y: 42, w: 480, h: 42, pad: 0, size: 32, font: 'oswald', upper: true, color: '#f4f7fc', align: 'left', vmid: true, fit: true, ls: 0.8, effect: 'shadow', effColor: '#000000', effSize: 1.5 },
+    { src: 'realname', x: 56, y: 84, w: 380, h: 24, pad: 0, size: 16, font: 'plex', italic: true, color: '#d4af37', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1 },
+    { src: 'cost', x: 542, y: 50, w: 158, pad: 0, size: 32, align: 'right', pip: 'classic', effect: 'none' },
+    { src: 'type', x: 54, y: 574, w: 540, h: 48, pad: 0, keep: true, size: 24, font: 'oswald', upper: true, color: '#eef3fa', align: 'left', vmid: true, fit: true, ls: 1.2, effect: 'shadow', effColor: '#000000', effSize: 1 },
+    { src: 'rarity', x: 642, y: 584, w: 44, pad: 0, size: 28, align: 'right', effect: 'none' },
+    { src: 'rulesflavor', x: 60, y: 642, w: 630, h: 306, size: 23, font: 'plex', color: '#f4f7fc', lh: 1.16, bg: 'none', pad: 6, pip: 'classic', effect: 'shadow', effColor: '#000000', effSize: 0.9 },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'tact-pt', effect: 'none' },
+    { src: 'pt', x: 590, y: 924, w: 112, h: 52, pad: 0, size: 34, font: 'plex', color: '#ffffff', align: 'center', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.5 },
+    { src: 'credit', x: 52, y: 972, w: 480, size: 13, noteBottom: 1010, font: 'plex', color: '#b8c4d6', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
+  ],
+  lcars: () => [
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'lcars-bg', effect: 'none' },
+    { src: 'art', x: 114, y: 114, w: 594, h: 410, rad: 14, bg: 'box', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'lcars-artframe', effect: 'none' },
+    { src: 'name', x: 122, y: 42, w: 430, h: 44, pad: 0, size: 32, font: 'oswald', upper: true, color: '#ffbe66', align: 'left', vmid: true, fit: true, ls: 0.8, effect: 'none' },
+    { src: 'realname', x: 122, y: 86, w: 360, h: 20, pad: 0, size: 15, font: 'plex', italic: true, color: '#9dc4eb', align: 'left', vmid: true, fit: true, effect: 'none' },
+    { src: 'cost', x: 560, y: 48, w: 140, pad: 0, size: 28, align: 'right', pip: 'classic', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'lcars-type', effect: 'none' },
+    { src: 'type', x: 130, y: 536, w: 514, h: 38, pad: 0, keep: true, size: 22, font: 'oswald', upper: true, color: '#070b14', align: 'left', vmid: true, fit: true, ls: 0.8, effect: 'none' },
+    { src: 'rarity', x: 660, y: 544, w: 34, pad: 0, size: 22, align: 'right', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'lcars-rules', effect: 'none' },
+    { src: 'rulesflavor', x: 134, y: 616, w: 554, h: 282, size: 25, font: 'plex', color: '#eef6ff', lh: 1.2, bg: 'none', pad: 4, pip: 'classic', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'lcars-pt', effect: 'none' },
+    { src: 'pt', x: 586, y: 922, w: 120, h: 42, pad: 0, size: 28, font: 'oswald', color: '#060912', align: 'center', vmid: true, fit: true, effect: 'none' },
+    { src: 'credit', x: 118, y: 974, w: 460, size: 14, noteBottom: 1010, font: 'plex', color: '#9dc4eb', effect: 'none' },
+  ],
+  'hyrule-fullart': () => [
+    // Mythic / Rare — full-bleed portrait art, mossy/gold filigree vignette, translucent emerald rules veil
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'hyrule-full-scrim', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'hyrule-full-chrome', effect: 'none' },
+    { src: 'name', x: 54, y: 40, w: 478, h: 44, pad: 0, size: 36, font: 'cinzel', color: '#fdf5dc', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.5 },
+    { src: 'realname', x: 56, y: 88, w: 430, h: 30, pad: 0, size: 24, font: 'crimson', italic: true, color: '#f5dc8e', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.3 },
+    { src: 'cost', x: 540, y: 50, w: 158, pad: 0, size: 32, align: 'right', pip: 'classic', effect: 'none' },
+    { src: 'type', x: 56, y: 566, w: 580, h: 44, pad: 0, keep: true, size: 25, font: 'cinzel', color: '#f9f1d6', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.1 },
+    { src: 'rulesflavor', x: 60, y: 626, w: 630, h: 318, size: 30, font: 'crimson', color: '#f7f3e8', lh: 1.18, bg: 'none', pad: 6, pip: 'classic', effect: 'shadow', effColor: '#000000', effSize: 0.9 },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'hyrule-pt-gold', effect: 'none' },
+    { src: 'pt', x: 586, y: 915, w: 114, h: 45, pad: 0, size: 38, font: 'cinzel', color: '#fdf5dc', align: 'center', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.4 },
+    { src: 'credit', x: 62, y: 982, w: 360, size: 14, font: 'plex', color: '#d8cfa8', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
+    { src: 'note', x: 428, y: 982, w: 256, size: 14, font: 'plex', color: '#d8cfa8', align: 'right', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
+  ],
+  'hyrule-uncommon': () => [
+    // Uncommon — ornate Hylian carved-stone & hammered-gold frame with warm parchment rules box
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'hyrule-uncommon-bg', effect: 'none' },
+    { src: 'art', x: 48, y: 134, w: 654, h: 402, bg: 'box', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'hyrule-uncommon-chrome', effect: 'none' },
+    { src: 'name', x: 56, y: 40, w: 476, h: 44, pad: 0, size: 36, font: 'cinzel', color: '#fdf4d6', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.3 },
+    { src: 'realname', x: 58, y: 88, w: 430, h: 30, pad: 0, size: 24, font: 'crimson', italic: true, color: '#f5dc8e', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.3 },
+    { src: 'cost', x: 540, y: 50, w: 156, pad: 0, size: 31, align: 'right', pip: 'classic', effect: 'none' },
+    { src: 'type', x: 58, y: 550, w: 578, h: 44, pad: 0, keep: true, size: 25, font: 'cinzel', color: '#fdf4d6', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.0 },
+    { src: 'rulesflavor', x: 62, y: 610, w: 626, h: 330, size: 30, font: 'crimson', color: '#1d160c', lh: 1.18, bg: 'none', pad: 6, pip: 'classic', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'hyrule-pt-gold', effect: 'none' },
+    { src: 'pt', x: 586, y: 915, w: 114, h: 45, pad: 0, size: 38, font: 'cinzel', color: '#fdf4d6', align: 'center', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.3 },
+    { src: 'credit', x: 62, y: 982, w: 360, size: 14, font: 'plex', color: '#d8cfa8', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
+    { src: 'note', x: 428, y: 982, w: 256, size: 14, font: 'plex', color: '#d8cfa8', align: 'right', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
+  ],
+  'hyrule-common': () => [
+    // Common — clean dungeon-slate & bronze frame with warm parchment rules box
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'hyrule-common-bg', effect: 'none' },
+    { src: 'art', x: 48, y: 134, w: 654, h: 402, bg: 'box', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'hyrule-common-chrome', effect: 'none' },
+    { src: 'name', x: 56, y: 40, w: 476, h: 44, pad: 0, size: 36, font: 'cinzel', color: '#fdf4d6', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.3 },
+    { src: 'realname', x: 58, y: 88, w: 430, h: 30, pad: 0, size: 24, font: 'crimson', italic: true, color: '#f5dc8e', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.3 },
+    { src: 'cost', x: 540, y: 50, w: 156, pad: 0, size: 31, align: 'right', pip: 'classic', effect: 'none' },
+    { src: 'type', x: 58, y: 550, w: 578, h: 44, pad: 0, keep: true, size: 25, font: 'cinzel', color: '#fdf4d6', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.0 },
+    { src: 'rulesflavor', x: 62, y: 610, w: 626, h: 330, size: 30, font: 'crimson', color: '#1a1610', lh: 1.18, bg: 'none', pad: 6, pip: 'classic', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'hyrule-pt-stone', effect: 'none' },
+    { src: 'pt', x: 586, y: 915, w: 114, h: 45, pad: 0, size: 38, font: 'cinzel', color: '#fdf4d6', align: 'center', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.3 },
+    { src: 'credit', x: 62, y: 982, w: 360, size: 14, font: 'plex', color: '#d8cfa8', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
+    { src: 'note', x: 428, y: 982, w: 256, size: 14, font: 'plex', color: '#d8cfa8', align: 'right', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
+  ],
+  'hyrule-land': () => [
+    // Land — Full-Art Scenic Hyrule Land: edge-to-edge vista + slim header + lowered translucent rules veil
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'hyrule-land-scrim', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'hyrule-land-chrome', effect: 'none' },
+    { src: 'name', x: 54, y: 40, w: 500, h: 44, pad: 0, size: 36, font: 'cinzel', color: '#fdf5dc', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.4 },
+    { src: 'realname', x: 56, y: 88, w: 460, h: 30, pad: 0, size: 24, font: 'crimson', italic: true, color: '#f5dc8e', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.3 },
+    { src: 'cost', x: 556, y: 50, w: 140, pad: 0, size: 30, align: 'right', pip: 'classic', effect: 'none' },
+    { src: 'type', x: 56, y: 660, w: 580, h: 44, pad: 0, keep: true, size: 25, font: 'cinzel', color: '#f9f1d6', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.1 },
+    { src: 'rulesflavor', x: 62, y: 718, w: 626, h: 224, size: 30, font: 'crimson', color: '#f7f3e8', lh: 1.2, bg: 'none', pad: 8, vmid: true, pip: 'classic', effect: 'shadow', effColor: '#000000', effSize: 0.9 },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'hyrule-pt-gold', effect: 'none' },
+    { src: 'pt', x: 586, y: 915, w: 114, h: 45, pad: 0, size: 38, font: 'cinzel', color: '#fdf4d6', align: 'center', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.3 },
+    { src: 'credit', x: 62, y: 982, w: 360, size: 14, font: 'plex', color: '#d8cfa8', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
+    { src: 'note', x: 428, y: 982, w: 256, size: 14, font: 'plex', color: '#d8cfa8', align: 'right', effect: 'shadow', effColor: '#000000', effSize: 0.8 },
+  ],
+  'hyrule-basic': () => [
+    // Basic Land — nearly 100% full-bleed art, slim translucent header + Triforce icon + tiny footer
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'hyrule-basic-scrim', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'hyrule-basic-chrome', effect: 'none' },
+    { src: 'name', x: 56, y: 40, w: 580, h: 44, pad: 0, size: 38, font: 'cinzel', color: '#fdf5dc', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.5 },
+    { src: 'realname', x: 58, y: 88, w: 480, h: 30, pad: 0, size: 24, font: 'crimson', italic: true, color: '#f5dc8e', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.3 },
+    { src: 'credit', x: 62, y: 982, w: 360, size: 14, font: 'plex', color: '#e0d6b8', effect: 'shadow', effColor: '#000000', effSize: 1.0 },
+    { src: 'note', x: 428, y: 982, w: 256, size: 14, font: 'plex', color: '#e0d6b8', align: 'right', effect: 'shadow', effColor: '#000000', effSize: 1.0 },
+  ],
+  'hyrule-token': () => [
+    // Token — full-bleed creature art, slim title bar, compact bottom type bar + P/T box (no empty rules box)
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'hyrule-token-scrim', effect: 'none' },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'hyrule-token-chrome', effect: 'none' },
+    { src: 'name', x: 54, y: 42, w: 580, h: 46, pad: 0, size: 38, font: 'cinzel', color: '#fdf5dc', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.5 },
+    { src: 'type', x: 56, y: 912, w: 500, h: 46, pad: 0, keep: true, size: 24, font: 'cinzel', color: '#f9f1d6', align: 'left', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.1 },
+    { src: 'custom', text: '\u00a0', x: 0, y: 0, w: 750, h: 1050, size: 20, bg: 'hyrule-pt-token', effect: 'none' },
+    { src: 'pt', x: 586, y: 915, w: 114, h: 45, pad: 0, size: 38, font: 'cinzel', color: '#fdf5dc', align: 'center', vmid: true, fit: true, effect: 'shadow', effColor: '#000000', effSize: 1.4 },
+    { src: 'credit', x: 62, y: 982, w: 360, size: 14, font: 'plex', color: '#d8cfa8', effect: 'shadow', effColor: '#000000', effSize: 0.9 },
+    { src: 'note', x: 428, y: 982, w: 256, size: 14, font: 'plex', color: '#d8cfa8', align: 'right', effect: 'shadow', effColor: '#000000', effSize: 0.9 },
+  ],
 };
 const newLid = () => 'l' + Math.random().toString(36).slice(2, 9);
 const hexA = (hex, a) => { const n = parseInt((hex || '#000000').slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; };
@@ -4967,6 +5742,596 @@ function drawViceWantedStars(g, o, cy) {
       g.stroke();
     }
   });
+}
+
+const LCARS_PAL = {
+  W: { elbow: '#f2c96b', seg1: '#7ec4ff', seg2: '#f0e6cc', seg3: '#eb9a6e', title: '#ffe399', sub: '#a6d4ff', border: '#f0e6cc', panel: '#b8a878', pt: '#f2c96b', pt2: '#fae39c', glow: 'rgba(240,230,204,0.16)', type: ['#f0e6cc', '#f2c96b', '#7ec4ff'] },
+  U: { elbow: '#f2a944', seg1: '#6ab8ff', seg2: '#b894e6', seg3: '#e88c66', title: '#ffbe66', sub: '#6ab8ff', border: '#6ab8ff', panel: '#3c78b8', pt: '#f2a944', pt2: '#f7cb6a', glow: 'rgba(28,62,108,0.28)', type: ['#b894e6', '#8b9cf0', '#6ab8ff'] },
+  B: { elbow: '#b88ce8', seg1: '#58c4c4', seg2: '#d99852', seg3: '#c97a98', title: '#d5b3ff', sub: '#75d6d6', border: '#b88ce8', panel: '#7a5ca8', pt: '#d99852', pt2: '#f0bb78', glow: 'rgba(110,68,160,0.24)', type: ['#c97a98', '#b88ce8', '#58c4c4'] },
+  R: { elbow: '#eb6352', seg1: '#f2a944', seg2: '#f08c68', seg3: '#f5c85b', title: '#ff967d', sub: '#f5c85b', border: '#eb6352', panel: '#b84c40', pt: '#f2a944', pt2: '#f7cb6a', glow: 'rgba(150,44,34,0.26)', type: ['#eb6352', '#f08c68', '#f5c85b'] },
+  G: { elbow: '#5ec98c', seg1: '#4dc2c2', seg2: '#f2a944', seg3: '#c4d966', title: '#8ee6b2', sub: '#66d6d6', border: '#5ec98c', panel: '#3b8f64', pt: '#f2a944', pt2: '#f7cb6a', glow: 'rgba(42,128,86,0.24)', type: ['#4dc2c2', '#5ec98c', '#c4d966'] },
+  M: { elbow: '#f2be4e', seg1: '#66ccff', seg2: '#c494f0', seg3: '#f08e66', title: '#ffd978', sub: '#7fd4ff', border: '#f2be4e', panel: '#a88a40', pt: '#f2be4e', pt2: '#ffe08a', glow: 'rgba(130,108,48,0.24)', type: ['#f2be4e', '#c494f0', '#66ccff'] },
+  A: { elbow: '#f2a944', seg1: '#9eb6cc', seg2: '#6ab8ff', seg3: '#e88c66', title: '#ffbe66', sub: '#9eb6cc', border: '#9eb6cc', panel: '#60788f', pt: '#f2a944', pt2: '#f7cb6a', glow: 'rgba(78,104,130,0.24)', type: ['#9eb6cc', '#b8cde0', '#6ab8ff'] },
+  L: { elbow: '#c9a978', seg1: '#6ab8ff', seg2: '#e8b684', seg3: '#8cb39e', title: '#f0d7a8', sub: '#9cc8e8', border: '#c9a978', panel: '#8c7654', pt: '#f2a944', pt2: '#f7cb6a', glow: 'rgba(110,92,60,0.24)', type: ['#c9a978', '#e8b684', '#6ab8ff'] },
+  C: { elbow: '#f2a944', seg1: '#9eb6cc', seg2: '#6ab8ff', seg3: '#e88c66', title: '#ffbe66', sub: '#9eb6cc', border: '#9eb6cc', panel: '#60788f', pt: '#f2a944', pt2: '#f7cb6a', glow: 'rgba(78,104,130,0.24)', type: ['#9eb6cc', '#b8cde0', '#6ab8ff'] },
+};
+
+function drawLcarsTemplate(g, kind, L, o) {
+  const col = cardColor(o);
+  const p = LCARS_PAL[col] || LCARS_PAL.U;
+  const hasPt = !!(o && String(o.pt || '').trim() && numberKind(o) === 'pt');
+  const hasCost = !!(o && String(o.cost || '').trim());
+  const hasRealName = !!(o && String(o.realName || '').trim());
+
+  g.save();
+  if (kind === 'bg') {
+    // Full-bleed obsidian LCARS backdrop covering 1/8" bleed on all 4 sides
+    g.fillStyle = '#04060c';
+    g.fillRect(-BLEED, -BLEED, W + BLEED * 2, H + BLEED * 2);
+    const rg = g.createRadialGradient(465, 360, 40, 465, 360, 620);
+    rg.addColorStop(0, p.glow);
+    rg.addColorStop(1, 'rgba(4, 6, 12, 0)');
+    g.fillStyle = rg;
+    g.fillRect(-BLEED, -BLEED, W + BLEED * 2, H + BLEED * 2);
+
+    // Top-left sweeping LCARS elbow (strictly inside SAFE = 37.5)
+    g.fillStyle = p.elbow;
+    g.beginPath();
+    g.moveTo(40, 96);
+    g.quadraticCurveTo(40, 40, 98, 40);
+    g.lineTo(116, 40);
+    g.lineTo(116, 84);
+    g.lineTo(104, 84);
+    g.quadraticCurveTo(94, 84, 94, 98);
+    g.lineTo(94, 148);
+    g.lineTo(40, 148);
+    g.closePath();
+    g.fill();
+
+    // Segmented left telemetry rail
+    const segs = [
+      [154, 114, p.seg1, 'SYS-' + (col || 'C')],
+      [274, 72, p.seg2, 'LCARS'],
+      [352, 134, p.seg3, '47-01'],
+      [492, 92, p.elbow, 'MK-IV'],
+      [590, 56, p.seg1, 'TRC'],
+      [652, 152, p.seg2, '47457'],
+      [810, 96, p.seg3, 'DATA'],
+    ];
+    for (const [sy, sh, fill, label] of segs) {
+      g.fillStyle = fill;
+      g.fillRect(40, sy, 54, sh);
+      g.fillStyle = '#06080f';
+      g.font = '700 11px "IBM Plex Sans", system-ui, sans-serif';
+      g.textAlign = 'right';
+      g.textBaseline = 'bottom';
+      g.fillText(label, 88, sy + sh - 5);
+    }
+
+    // Bottom-left sweeping LCARS elbow + bottom bars
+    g.fillStyle = p.elbow;
+    g.beginPath();
+    g.moveTo(40, 912);
+    g.lineTo(94, 912);
+    g.lineTo(94, 938);
+    g.quadraticCurveTo(94, 954, 108, 954);
+    g.lineTo(298, 954);
+    g.lineTo(298, 976);
+    g.lineTo(98, 976);
+    g.quadraticCurveTo(40, 976, 40, 924);
+    g.closePath();
+    g.fill();
+
+    if (hasPt) {
+      g.fillStyle = p.seg1;
+      g.fillRect(306, 954, 180, 22);
+      g.fillStyle = p.seg2;
+      g.fillRect(494, 954, 80, 22);
+    } else {
+      g.fillStyle = p.seg1;
+      g.fillRect(306, 954, 240, 22);
+      g.fillStyle = p.seg2;
+      g.beginPath();
+      g.roundRect(554, 954, 154, 22, 11);
+      g.fill();
+    }
+
+    // Subtle right-edge status ticks (inside SAFE)
+    g.fillStyle = p.seg3;
+    g.beginPath(); g.roundRect(704, 44, 7, 42, 3.5); g.fill();
+    g.fillStyle = p.seg1;
+    g.globalAlpha = 0.72;
+    g.beginPath(); g.roundRect(704, 120, 5, 58, 2.5); g.fill();
+    g.fillStyle = p.elbow;
+    g.beginPath(); g.roundRect(704, 186, 5, 28, 2.5); g.fill();
+    g.fillStyle = p.seg2;
+    g.beginPath(); g.roundRect(704, 594, 5, 86, 2.5); g.fill();
+    g.fillStyle = p.seg3;
+    g.beginPath(); g.roundRect(704, 688, 5, 42, 2.5); g.fill();
+    g.globalAlpha = 1;
+
+    // Top-right mana capsule when card has a mana cost
+    if (hasCost) {
+      g.fillStyle = '#10192b';
+      g.beginPath();
+      g.roundRect(554, 44, 144, 40, 20);
+      g.fill();
+      g.strokeStyle = p.border;
+      g.lineWidth = 2;
+      g.stroke();
+    }
+
+    // Sub-telemetry micro strip (hidden if realName is set so it never overlaps)
+    if (!hasRealName) {
+      g.fillStyle = p.sub;
+      g.font = '700 10.5px "IBM Plex Sans", system-ui, sans-serif';
+      g.textAlign = 'left';
+      g.textBaseline = 'middle';
+      g.fillText('STARFLEET DATABASE · ACCESS 47-ALPHA', 122, 97);
+    }
+
+  } else if (kind === 'artframe') {
+    g.shadowColor = p.glow;
+    g.shadowBlur = 12;
+    g.strokeStyle = p.border;
+    g.lineWidth = 3;
+    g.beginPath();
+    g.roundRect(114, 114, 594, 410, 14);
+    g.stroke();
+    g.shadowBlur = 0;
+
+    // Corner targeting brackets
+    const b = 18, r = 6;
+    g.strokeStyle = p.elbow;
+    g.lineWidth = 2.5;
+    g.globalAlpha = 0.85;
+    // TL
+    g.beginPath(); g.moveTo(123, 123 + b); g.lineTo(123, 123 + r); g.quadraticCurveTo(123, 123, 123 + r, 123); g.lineTo(123 + b, 123); g.stroke();
+    // TR
+    g.beginPath(); g.moveTo(699 - b, 123); g.lineTo(699 - r, 123); g.quadraticCurveTo(699, 123, 699, 123 + r); g.lineTo(699, 123 + b); g.stroke();
+    // BL
+    g.beginPath(); g.moveTo(123, 515 - b); g.lineTo(123, 515 - r); g.quadraticCurveTo(123, 515, 123 + r, 515); g.lineTo(123 + b, 515); g.stroke();
+    // BR
+    g.beginPath(); g.moveTo(699 - b, 515); g.lineTo(699 - r, 515); g.quadraticCurveTo(699, 515, 699, 515 - r); g.lineTo(699, 515 - b); g.stroke();
+    g.globalAlpha = 1;
+
+  } else if (kind === 'type') {
+    const gr = g.createLinearGradient(114, 536, 708, 536);
+    gr.addColorStop(0, p.type[0]);
+    gr.addColorStop(0.55, p.type[1]);
+    gr.addColorStop(1, p.type[2]);
+    g.fillStyle = gr;
+    g.beginPath();
+    g.roundRect(114, 536, 594, 38, 19);
+    g.fill();
+
+    // Right dark badge cap for the rarity/set icon
+    if (o && o.rarity) {
+      g.fillStyle = '#070b14';
+      g.beginPath();
+      g.roundRect(654, 540, 48, 30, 15);
+      g.fill();
+    }
+
+  } else if (kind === 'rules') {
+    const gr = g.createLinearGradient(114, 586, 114, 912);
+    gr.addColorStop(0, 'rgba(16, 28, 52, 0.94)');
+    gr.addColorStop(1, 'rgba(9, 16, 32, 0.96)');
+    g.fillStyle = gr;
+    g.beginPath();
+    g.roundRect(114, 586, 594, 326, 14);
+    g.fill();
+    g.strokeStyle = p.panel;
+    g.lineWidth = 2.5;
+    g.stroke();
+
+    g.fillStyle = p.elbow;
+    g.font = '700 10.5px "IBM Plex Sans", system-ui, sans-serif';
+    g.textAlign = 'left';
+    g.textBaseline = 'middle';
+    g.fillText('// SUBROUTINE · TACTICAL MATRIX', 136, 603);
+
+  } else if (kind === 'pt') {
+    if (!hasPt) { g.restore(); return; }
+    const gr = g.createLinearGradient(584, 922, 708, 922);
+    gr.addColorStop(0, p.pt);
+    gr.addColorStop(1, p.pt2);
+    g.fillStyle = gr;
+    g.beginPath();
+    g.roundRect(584, 922, 124, 42, 21);
+    g.fill();
+  }
+  g.restore();
+}
+
+function hyrulePalette(o) {
+  const c = (o && o.color) || 'M';
+  const map = {
+    W: { base: '#2b2418', dark: '#1a150e', mid: '#3a3020', trim: '#e0c46c' },
+    U: { base: '#0f2136', dark: '#091422', mid: '#17314e', trim: '#d4af37' },
+    B: { base: '#191326', dark: '#0f0b18', mid: '#261d3a', trim: '#c9a648' },
+    R: { base: '#2b1412', dark: '#1a0c0a', mid: '#3d1d19', trim: '#d4a34a' },
+    G: { base: '#102819', dark: '#0a1810', mid: '#183c26', trim: '#d4af37' },
+    M: { base: '#12271d', dark: '#0b1812', mid: '#1c3b2c', trim: '#e6c660' },
+    C: { base: '#1c2124', dark: '#121518', mid: '#293136', trim: '#c4ab64' },
+    A: { base: '#1c2124', dark: '#121518', mid: '#293136', trim: '#c4ab64' },
+    L: { base: '#1c2f22', dark: '#122016', mid: '#294432', trim: '#9e8244' },
+  };
+  return map[c] || map.M;
+}
+
+function drawTriforce(g, cx, cy, r, fill, stroke) {
+  const h = r * 1.732;
+  const tri = (tx, ty, s) => {
+    const sh = s * 1.732;
+    g.beginPath();
+    g.moveTo(tx, ty - sh * 0.5);
+    g.lineTo(tx - s, ty + sh * 0.5);
+    g.lineTo(tx + s, ty + sh * 0.5);
+    g.closePath();
+    if (fill) { g.fillStyle = fill; g.fill(); }
+    if (stroke) { g.strokeStyle = stroke; g.stroke(); }
+  };
+  const s = r * 0.5;
+  tri(cx, cy - h * 0.25, s);
+  tri(cx - s, cy + h * 0.25, s);
+  tri(cx + s, cy + h * 0.25, s);
+}
+
+function drawTriforceRarity(g, cx, cy, r, rarity) {
+  const code = String(rarity || 'C').toUpperCase();
+  const h = r * 1.732;
+  const gr = g.createLinearGradient(cx - r, cy - h * 0.5, cx + r, cy + h * 0.5);
+  let stroke = '#201808';
+  let lw = 1.6;
+  if (code === 'M') {
+    gr.addColorStop(0, '#ffcb6b');
+    gr.addColorStop(0.5, '#f07c20');
+    gr.addColorStop(1, '#c43e0c');
+    stroke = '#2b0900';
+  } else if (code === 'R') {
+    gr.addColorStop(0, '#fff2a8');
+    gr.addColorStop(0.5, '#e2b73e');
+    gr.addColorStop(1, '#a97a14');
+    stroke = '#2b1d04';
+  } else if (code === 'U') {
+    gr.addColorStop(0, '#f4f8fc');
+    gr.addColorStop(0.5, '#b6c4d2');
+    gr.addColorStop(1, '#6d7e90');
+    stroke = '#141c24';
+  } else {
+    gr.addColorStop(0, '#3d4348');
+    gr.addColorStop(1, '#1d2124');
+    stroke = '#e0d6bc';
+    lw = 1.8;
+  }
+  g.save();
+  g.lineWidth = lw;
+  g.lineJoin = 'round';
+  drawTriforce(g, cx, cy, r, gr, stroke);
+  g.restore();
+}
+
+function drawHyruleMoss(g, alpha = 0.72) {
+  g.save();
+  g.globalAlpha = alpha;
+  // Soft organic mossy clusters hugging the outer corners (clear of text & center art)
+  const clusters = [
+    [14, 18, 42, '#2d4f28'], [42, 4, 28, '#3f6b33'], [-8, 60, 34, '#243f21'],
+    [736, 18, 40, '#2d4f28'], [708, 4, 26, '#467237'], [758, 58, 34, '#243f21'],
+    [12, 1034, 46, '#284624'], [54, 1052, 30, '#3e6a32'], [-10, 990, 32, '#1f381c'],
+    [738, 1034, 44, '#284624'], [696, 1050, 28, '#416f35'], [756, 988, 34, '#1f381c'],
+  ];
+  for (const [cx, cy, r, col] of clusters) {
+    const gr = g.createRadialGradient(cx, cy, r * 0.1, cx, cy, r);
+    gr.addColorStop(0, col);
+    gr.addColorStop(1, 'rgba(20, 38, 18, 0)');
+    g.fillStyle = gr;
+    g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill();
+  }
+  // Tiny leaf flecks along outer top/bottom edges
+  const leaves = [
+    [28, 28, 0.5, 11], [62, 16, -0.3, 9], [16, 86, 1.1, 8],
+    [722, 26, -0.5, 11], [688, 14, 0.35, 9], [734, 84, -1.0, 8],
+    [30, 1022, -0.6, 11], [72, 1034, 0.2, 8], [720, 1020, 0.65, 11], [678, 1036, -0.25, 8],
+  ];
+  for (const [lx, ly, rot, s] of leaves) {
+    g.save();
+    g.translate(lx, ly);
+    g.rotate(rot);
+    g.fillStyle = '#5c8c42';
+    g.beginPath();
+    g.ellipse(0, 0, s, s * 0.45, 0, 0, Math.PI * 2);
+    g.fill();
+    g.restore();
+  }
+  g.restore();
+}
+
+function drawHyruleTemplate(g, kind, L, o) {
+  const poly = (pts) => { g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]); g.closePath(); };
+  const chamf = (x, y, w, h, c = 10) => [[x + c, y], [x + w - c, y], [x + w, y + c], [x + w, y + h - c], [x + w - c, y + h], [x + c, y + h], [x, y + h - c], [x, y + c]];
+  const pal = hyrulePalette(o);
+  const gold = '#d4af37';
+  const goldBright = '#f0d47a';
+  const bronze = '#9a8a68';
+
+  const cornerFlourish = (col) => {
+    g.save();
+    g.strokeStyle = col;
+    g.lineWidth = 2.6;
+    const cs = [
+      [[42, 76], [42, 42], [76, 42]],
+      [[674, 42], [708, 42], [708, 76]],
+      [[42, 974], [42, 1008], [76, 1008]],
+      [[674, 1008], [708, 1008], [708, 974]],
+    ];
+    for (const [p1, p2, p3] of cs) {
+      g.beginPath(); g.moveTo(p1[0], p1[1]); g.lineTo(p2[0], p2[1]); g.lineTo(p3[0], p3[1]); g.stroke();
+      g.fillStyle = col;
+      g.beginPath(); g.arc(p2[0] + (p2[0] < 375 ? 9 : -9), p2[1] + (p2[1] < 525 ? 9 : -9), 3, 0, Math.PI * 2); g.fill();
+    }
+    g.restore();
+  };
+
+  g.save();
+  if (kind === 'full-scrim') {
+    const top = g.createLinearGradient(0, -BLEED, 0, 170);
+    top.addColorStop(0, 'rgba(8, 18, 12, 0.90)');
+    top.addColorStop(0.6, 'rgba(8, 18, 12, 0.42)');
+    top.addColorStop(1, 'rgba(8, 18, 12, 0.0)');
+    g.fillStyle = top; g.fillRect(-BLEED, -BLEED, W + BLEED * 2, 170 + BLEED);
+
+    const bot = g.createLinearGradient(0, 500, 0, H + BLEED);
+    bot.addColorStop(0, 'rgba(8, 18, 12, 0.0)');
+    bot.addColorStop(0.24, 'rgba(10, 22, 15, 0.72)');
+    bot.addColorStop(1, 'rgba(7, 15, 10, 0.95)');
+    g.fillStyle = bot; g.fillRect(-BLEED, 500, W + BLEED * 2, H + BLEED - 500);
+  } else if (kind === 'full-chrome') {
+    // Subtle outer hairline gold filigree border inside safety
+    poly(chamf(38, 38, 674, 974, 14));
+    g.strokeStyle = 'rgba(230, 198, 96, 0.72)'; g.lineWidth = 2; g.stroke();
+    cornerFlourish(goldBright);
+    drawHyruleMoss(g, 0.72);
+
+    // Translucent dark-emerald title bar
+    poly(chamf(44, 36, 662, 88, 10));
+    g.fillStyle = 'rgba(10, 22, 15, 0.74)'; g.fill();
+    g.strokeStyle = gold; g.lineWidth = 1.8; g.stroke();
+
+    // Translucent dark-emerald type bar + Triforce rarity icon
+    poly(chamf(46, 566, 658, 44, 8));
+    g.fillStyle = 'rgba(12, 26, 18, 0.84)'; g.fill();
+    g.strokeStyle = goldBright; g.lineWidth = 2; g.stroke();
+    drawTriforceRarity(g, 672, 588, 15, o && o.rarity);
+
+    // Translucent emerald rules veil
+    poly(chamf(48, 618, 654, 336, 10));
+    g.fillStyle = 'rgba(8, 19, 13, 0.78)'; g.fill();
+    g.strokeStyle = 'rgba(212, 175, 55, 0.78)'; g.lineWidth = 1.8; g.stroke();
+
+    // Small Triforce divider emblem centered at top edge of rules veil
+    drawTriforce(g, W / 2, 618, 11, goldBright, '#182b1e');
+  } else if (kind === 'uncommon-bg' || kind === 'common-bg') {
+    const isUncommon = kind === 'uncommon-bg';
+    const bg = g.createLinearGradient(0, -BLEED, 0, H + BLEED);
+    bg.addColorStop(0, isUncommon ? pal.dark : '#121514');
+    bg.addColorStop(0.5, isUncommon ? pal.base : '#1e2421');
+    bg.addColorStop(1, isUncommon ? pal.dark : '#121514');
+    g.fillStyle = bg; g.fillRect(-BLEED, -BLEED, W + BLEED * 2, H + BLEED * 2);
+
+    // Subtle stone texture horizontal grain
+    g.fillStyle = 'rgba(255, 248, 220, 0.025)';
+    for (let y = -BLEED; y < H + BLEED; y += 8) g.fillRect(-BLEED, y, W + BLEED * 2, 2);
+  } else if (kind === 'uncommon-chrome' || kind === 'common-chrome') {
+    const isUncommon = kind === 'uncommon-chrome';
+    const trim = isUncommon ? gold : bronze;
+    const trimHi = isUncommon ? goldBright : '#b8a886';
+
+    // Outer frame border
+    poly(chamf(34, 34, 682, 982, 12));
+    g.strokeStyle = trim; g.lineWidth = isUncommon ? 3 : 2.2; g.stroke();
+    if (isUncommon) {
+      poly(chamf(40, 40, 670, 970, 10));
+      g.strokeStyle = 'rgba(240, 212, 122, 0.45)'; g.lineWidth = 1.2; g.stroke();
+      cornerFlourish(trimHi);
+    }
+
+    // Header plate
+    poly(chamf(46, 36, 658, 88, 8));
+    g.fillStyle = isUncommon ? pal.mid : '#242a27'; g.fill();
+    g.strokeStyle = trim; g.lineWidth = 2; g.stroke();
+
+    // Art window bezel
+    g.strokeStyle = trimHi; g.lineWidth = isUncommon ? 3 : 2.2;
+    g.strokeRect(48, 134, 654, 402);
+    if (isUncommon) {
+      g.strokeStyle = '#0e0c08'; g.lineWidth = 1.4;
+      g.strokeRect(45, 131, 660, 408);
+    }
+
+    // Type bar + Triforce rarity icon
+    poly(chamf(46, 548, 658, 48, 7));
+    g.fillStyle = isUncommon ? pal.mid : '#242a27'; g.fill();
+    g.strokeStyle = trim; g.lineWidth = 2; g.stroke();
+    drawTriforceRarity(g, 672, 572, 15, o && o.rarity);
+
+    // Aged parchment rules box
+    const rb = g.createLinearGradient(0, 606, 0, 952);
+    if (isUncommon) { rb.addColorStop(0, '#f7f1de'); rb.addColorStop(1, '#e8dcc0'); }
+    else { rb.addColorStop(0, '#efe8d5'); rb.addColorStop(1, '#dfd5bc'); }
+    poly(chamf(48, 606, 654, 344, 8));
+    g.fillStyle = rb; g.fill();
+    g.strokeStyle = trim; g.lineWidth = isUncommon ? 2.4 : 2; g.stroke();
+    if (isUncommon) {
+      drawTriforce(g, W / 2, 606, 9, trimHi, '#3a2c10');
+    }
+  } else if (kind === 'land-scrim') {
+    const top = g.createLinearGradient(0, -BLEED, 0, 155);
+    top.addColorStop(0, 'rgba(8, 18, 12, 0.88)');
+    top.addColorStop(0.65, 'rgba(8, 18, 12, 0.36)');
+    top.addColorStop(1, 'rgba(8, 18, 12, 0.0)');
+    g.fillStyle = top; g.fillRect(-BLEED, -BLEED, W + BLEED * 2, 155 + BLEED);
+
+    const bot = g.createLinearGradient(0, 590, 0, H + BLEED);
+    bot.addColorStop(0, 'rgba(8, 18, 12, 0.0)');
+    bot.addColorStop(0.26, 'rgba(10, 22, 15, 0.68)');
+    bot.addColorStop(1, 'rgba(7, 15, 10, 0.94)');
+    g.fillStyle = bot; g.fillRect(-BLEED, 590, W + BLEED * 2, H + BLEED - 590);
+  } else if (kind === 'land-chrome') {
+    // Full-art hairline gold-bronze border + compass corner flourishes
+    poly(chamf(38, 38, 674, 974, 14));
+    g.strokeStyle = 'rgba(220, 192, 110, 0.72)'; g.lineWidth = 2; g.stroke();
+    cornerFlourish('#e6c97a');
+
+    // Slim translucent top header plate
+    poly(chamf(44, 36, 662, 88, 10));
+    g.fillStyle = 'rgba(10, 24, 16, 0.72)'; g.fill();
+    g.strokeStyle = gold; g.lineWidth = 1.8; g.stroke();
+
+    // Lowered translucent type bar + Triforce rarity icon
+    poly(chamf(46, 660, 658, 44, 8));
+    g.fillStyle = 'rgba(12, 28, 19, 0.82)'; g.fill();
+    g.strokeStyle = goldBright; g.lineWidth = 2; g.stroke();
+    drawTriforceRarity(g, 672, 682, 15, o && o.rarity);
+
+    // Compact translucent emerald rules veil with faint Triforce compass watermark
+    poly(chamf(48, 712, 654, 236, 10));
+    g.fillStyle = 'rgba(8, 20, 14, 0.76)'; g.fill();
+    g.strokeStyle = 'rgba(212, 175, 55, 0.76)'; g.lineWidth = 1.8; g.stroke();
+
+    g.save();
+    g.strokeStyle = 'rgba(230, 198, 96, 0.14)'; g.lineWidth = 1.8;
+    g.beginPath(); g.arc(W / 2, 830, 70, 0, Math.PI * 2); g.stroke();
+    g.beginPath(); g.arc(W / 2, 830, 58, 0, Math.PI * 2); g.stroke();
+    drawTriforce(g, W / 2, 830, 34, 'rgba(230, 198, 96, 0.11)', 'rgba(230, 198, 96, 0.22)');
+    g.restore();
+  } else if (kind === 'basic-scrim') {
+    const top = g.createLinearGradient(0, -BLEED, 0, 145);
+    top.addColorStop(0, 'rgba(8, 18, 12, 0.84)');
+    top.addColorStop(0.6, 'rgba(8, 18, 12, 0.30)');
+    top.addColorStop(1, 'rgba(8, 18, 12, 0.0)');
+    g.fillStyle = top; g.fillRect(-BLEED, -BLEED, W + BLEED * 2, 145 + BLEED);
+
+    const bot = g.createLinearGradient(0, 935, 0, H + BLEED);
+    bot.addColorStop(0, 'rgba(8, 18, 12, 0.0)');
+    bot.addColorStop(1, 'rgba(7, 15, 10, 0.82)');
+    g.fillStyle = bot; g.fillRect(-BLEED, 935, W + BLEED * 2, H + BLEED - 935);
+  } else if (kind === 'basic-chrome') {
+    // Minimal hairline gold border + slim top title bar + Triforce rarity icon (no type bar or rules box)
+    poly(chamf(38, 38, 674, 974, 14));
+    g.strokeStyle = 'rgba(220, 192, 110, 0.68)'; g.lineWidth = 1.8; g.stroke();
+
+    poly(chamf(44, 36, 662, 88, 10));
+    g.fillStyle = 'rgba(10, 24, 16, 0.68)'; g.fill();
+    g.strokeStyle = gold; g.lineWidth = 1.8; g.stroke();
+
+    drawTriforceRarity(g, 672, 80, 16, o && o.rarity);
+  } else if (kind === 'token-scrim') {
+    const top = g.createLinearGradient(0, -BLEED, 0, 145);
+    top.addColorStop(0, 'rgba(8, 18, 12, 0.88)');
+    top.addColorStop(0.6, 'rgba(8, 18, 12, 0.34)');
+    top.addColorStop(1, 'rgba(8, 18, 12, 0.0)');
+    g.fillStyle = top; g.fillRect(-BLEED, -BLEED, W + BLEED * 2, 145 + BLEED);
+
+    const bot = g.createLinearGradient(0, 860, 0, H + BLEED);
+    bot.addColorStop(0, 'rgba(8, 18, 12, 0.0)');
+    bot.addColorStop(0.35, 'rgba(10, 22, 15, 0.62)');
+    bot.addColorStop(1, 'rgba(7, 15, 10, 0.92)');
+    g.fillStyle = bot; g.fillRect(-BLEED, 860, W + BLEED * 2, H + BLEED - 860);
+  } else if (kind === 'token-chrome') {
+    // Hairline gold border + mossy corners + slim top title bar + compact bottom type bar (zero empty rules box)
+    poly(chamf(38, 38, 674, 974, 14));
+    g.strokeStyle = 'rgba(230, 198, 96, 0.72)'; g.lineWidth = 2; g.stroke();
+    cornerFlourish(goldBright);
+    drawHyruleMoss(g, 0.65);
+
+    poly(chamf(44, 38, 662, 62, 10));
+    g.fillStyle = 'rgba(10, 22, 15, 0.74)'; g.fill();
+    g.strokeStyle = gold; g.lineWidth = 1.8; g.stroke();
+    drawTriforceRarity(g, 672, 69, 15, o && o.rarity);
+
+    poly(chamf(46, 912, 526, 46, 8));
+    g.fillStyle = 'rgba(12, 26, 18, 0.84)'; g.fill();
+    g.strokeStyle = goldBright; g.lineWidth = 2; g.stroke();
+  } else if (kind === 'pt-gold' || kind === 'pt-stone' || kind === 'pt-token') {
+    if (!o || !String(o.pt || '').trim() || numberKind(o) !== 'pt') { g.restore(); return; }
+    const isGold = kind !== 'pt-stone';
+    const ptY = 906;
+    poly(chamf(582, ptY, 122, 56, 10));
+    g.fillStyle = isGold ? '#132419' : '#202624'; g.fill();
+    g.strokeStyle = isGold ? goldBright : bronze; g.lineWidth = 2.6; g.stroke();
+    poly(chamf(586, ptY + 4, 114, 48, 8));
+    g.strokeStyle = isGold ? 'rgba(212, 175, 55, 0.45)' : 'rgba(154, 138, 104, 0.4)'; g.lineWidth = 1.2; g.stroke();
+  }
+  g.restore();
+}
+
+function drawTacticalTemplate(g, kind, L, o) {
+  const poly = (pts) => { g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]); g.closePath(); };
+  const chamf = (x, y, w, h, c = 8) => [[x + c, y], [x + w - c, y], [x + w, y + c], [x + w, y + h - c], [x + w - c, y + h], [x + c, y + h], [x, y + h - c], [x, y + c]];
+  const accent = (o && o.rarity === 'M') ? '#e86a2c' : (o && o.rarity === 'R') ? '#d4af37' : '#4a8fe7';
+  const gold = '#c8a24d';
+
+  g.save();
+  if (kind === 'full-scrim') {
+    const top = g.createLinearGradient(0, -BLEED, 0, 160);
+    top.addColorStop(0, 'rgba(7, 9, 14, 0.92)');
+    top.addColorStop(1, 'rgba(7, 9, 14, 0.0)');
+    g.fillStyle = top; g.fillRect(-BLEED, -BLEED, W + BLEED * 2, 160 + BLEED);
+    const bot = g.createLinearGradient(0, 480, 0, H + BLEED);
+    bot.addColorStop(0, 'rgba(7, 9, 14, 0.0)');
+    bot.addColorStop(0.28, 'rgba(7, 9, 14, 0.72)');
+    bot.addColorStop(1, 'rgba(7, 9, 14, 0.96)');
+    g.fillStyle = bot; g.fillRect(-BLEED, 480, W + BLEED * 2, H + BLEED - 480);
+  } else if (kind === 'framed-bg' || kind === 'dossier-bg') {
+    const bg = g.createLinearGradient(0, -BLEED, 0, H + BLEED);
+    bg.addColorStop(0, '#090c12'); bg.addColorStop(1, '#141a24');
+    g.fillStyle = bg; g.fillRect(-BLEED, -BLEED, W + BLEED * 2, H + BLEED * 2);
+  }
+
+  if (kind === 'full-chrome' || kind === 'framed-chrome' || kind === 'dossier-chrome') {
+    const isDossier = kind === 'dossier-chrome';
+    const isFull = kind === 'full-chrome';
+    const panelFill = isFull ? 'rgba(10, 14, 22, 0.84)' : 'rgba(16, 21, 31, 0.94)';
+    const strokeCol = isDossier ? gold : accent;
+
+    // Corner safety brackets
+    g.strokeStyle = gold; g.lineWidth = 3.2;
+    [[34, 68, 34, 34, 68, 34], [682, 34, 716, 34, 716, 68], [34, 982, 34, 1016, 68, 1016], [682, 1016, 716, 1016, 716, 982]].forEach(([x1, y1, x2, y2, x3, y3]) => {
+      g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.lineTo(x3, y3); g.stroke();
+    });
+
+    // Header plate
+    poly(chamf(42, 36, 666, 80, 8));
+    g.fillStyle = panelFill; g.fill();
+    g.strokeStyle = strokeCol; g.lineWidth = 2; g.stroke();
+
+    // Art window border (framed & dossier)
+    if (!isFull) {
+      const ah = isDossier ? 434 : 404;
+      poly(chamf(42, 126, 666, ah, 8));
+      g.strokeStyle = strokeCol; g.lineWidth = 2.2; g.stroke();
+    }
+
+    // Type line bar & Rules box
+    const ty = isDossier ? 574 : 544;
+    const ry = isDossier ? 634 : 604;
+    const rh = isDossier ? 326 : 356;
+    poly(chamf(42, ty, 666, 48, 7));
+    g.fillStyle = panelFill; g.fill();
+    g.strokeStyle = strokeCol; g.lineWidth = 2; g.stroke();
+
+    poly(chamf(42, ry, 666, rh, 8));
+    g.fillStyle = panelFill; g.fill();
+    g.strokeStyle = strokeCol; g.lineWidth = 2; g.stroke();
+  } else if (kind === 'pt') {
+    if (!o || !String(o.pt || '').trim() || numberKind(o) !== 'pt') { g.restore(); return; }
+    poly(chamf(584, 922, 124, 56, 8));
+    g.fillStyle = '#0c1018'; g.fill();
+    g.strokeStyle = accent; g.lineWidth = 2.4; g.stroke();
+  }
+  g.restore();
 }
 
 function drawViceCityTemplate(g, kind, L, o) {
@@ -6400,6 +7765,9 @@ function drawLayer(g, L, o, measure) { // measure: only report how much taller a
     g.restore();
   }
   else if (L.bg && L.bg.startsWith('vice-')) drawViceCityTemplate(g, L.bg.slice(5), L, o);
+  else if (L.bg && L.bg.startsWith('tact-')) drawTacticalTemplate(g, L.bg.slice(5), L, o);
+  else if (L.bg && L.bg.startsWith('hyrule-')) drawHyruleTemplate(g, L.bg.slice(7), L, o);
+  else if (L.bg && L.bg.startsWith('lcars-')) drawLcarsTemplate(g, L.bg.slice(6), L, o, bx, by, bw, bh);
   else if (L.bg && L.bg.startsWith('sailor-')) drawSailorMoonTemplate(g, L.bg.slice(7), L, o, bx, by, bw, bh);
   else if (L.bg && L.bg.startsWith('classic-')) drawClassicTemplate(g, L.bg.slice(8), L, o, bx, by, bw, bh);
   else if (L.bg && L.bg.startsWith('gilded-')) drawGildedTemplate(g, L.bg.slice(7), L, o, bx, by, bw, bh);
@@ -8629,7 +9997,7 @@ async function saveZip() {
     const mixed = new Set(sheet.map(backKey)).size > 1, backs = new Map();
     const backFor = async e => {
       const key = backKey(e); if (backs.has(key)) return backs.get(key);
-      const c = key === 'sheet' ? backPng(dpi / 300) : key === 'none' ? null : key === 'plain' ? plainBack(dpi / 300)
+      const c = key === 'sheet' ? backPng(dpi / 300) : key === 'none' ? null : key === 'plain' ? plainBack(dpi / 300) : key === 'pf' ? proxyForgeBack(dpi / 300)
         : cardPng({}, { img: e.backImg, finished: true, hasBleed: Math.abs(e.backImg.naturalWidth / e.backImg.naturalHeight - 2.75 / 3.75) < .006 }, dpi, true);
       const blob = c ? await new Promise(r => c.toBlob(r, 'image/png')) : null; backs.set(key, blob); return blob;
     };
@@ -8815,7 +10183,172 @@ function plainBack(k) {
   g.font = `700 34px ${FONTS.cinzel.f}`; g.fillText('NOT FOR SALE', W / 2, H / 2 + 50);
   return c;
 }
+function proxyForgeBack(k) {
+  const m = BLEED, c = document.createElement('canvas');
+  c.width = Math.round((W + m * 2) * k); c.height = Math.round((H + m * 2) * k);
+  const g = c.getContext('2d');
+  g.setTransform(k, 0, 0, k, m * k, m * k);
+
+  // Obsidian-slate radial background extending through the full bleed area
+  const bg = g.createRadialGradient(W / 2, H / 2, 40, W / 2, H / 2, H * 0.72);
+  bg.addColorStop(0, '#1e273c');
+  bg.addColorStop(0.55, '#0e131f');
+  bg.addColorStop(1, '#06080c');
+  g.fillStyle = bg;
+  g.fillRect(-m, -m, W + m * 2, H + m * 2);
+
+  // Subtle fine diagonal weave texture
+  g.save();
+  g.strokeStyle = 'rgba(255, 255, 255, 0.025)';
+  g.lineWidth = 1.5;
+  for (let i = -H; i < W + H; i += 22) {
+    g.beginPath(); g.moveTo(i, -m); g.lineTo(i - H * 0.6, H + m); g.stroke();
+    g.beginPath(); g.moveTo(i, -m); g.lineTo(i + H * 0.6, H + m); g.stroke();
+  }
+  g.restore();
+
+  // Concentric compass / guilloche background rings
+  const cx = W / 2, cy = H / 2;
+  g.save();
+  for (const [r, alpha, lw, dash] of [
+    [325, 0.08, 1.5, []], [295, 0.14, 1.2, [6, 8]], [265, 0.11, 1.2, []],
+    [225, 0.16, 2, []], [185, 0.12, 1.2, [3, 6]],
+  ]) {
+    g.beginPath(); g.setLineDash(dash); g.strokeStyle = `rgba(212, 175, 92, ${alpha})`; g.lineWidth = lw;
+    g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke();
+  }
+  g.setLineDash([]);
+  g.restore();
+
+  // Outer brushed-gold and inner hairline steel frames
+  const goldGrad = g.createLinearGradient(0, 0, W, H);
+  goldGrad.addColorStop(0, '#f0d38c');
+  goldGrad.addColorStop(0.32, '#a77e32');
+  goldGrad.addColorStop(0.55, '#e8c673');
+  goldGrad.addColorStop(0.82, '#8b6625');
+  goldGrad.addColorStop(1, '#d8b464');
+  g.strokeStyle = goldGrad;
+  g.lineWidth = 8;
+  g.beginPath(); g.roundRect(42, 42, W - 84, H - 84, 30); g.stroke();
+
+  g.strokeStyle = 'rgba(155, 178, 214, 0.42)';
+  g.lineWidth = 2;
+  g.beginPath(); g.roundRect(58, 58, W - 116, H - 116, 20); g.stroke();
+
+  // Tactical corner L-brackets
+  g.strokeStyle = goldGrad;
+  g.lineWidth = 5;
+  const bl = 54, bp = 76;
+  const corners = [
+    [bp, bp + bl, bp, bp, bp + bl, bp],
+    [W - bp - bl, bp, W - bp, bp, W - bp, bp + bl],
+    [bp, H - bp - bl, bp, H - bp, bp + bl, H - bp],
+    [W - bp - bl, H - bp, W - bp, H - bp, W - bp, H - bp - bl],
+  ];
+  for (const [x1, y1, x2, y2, x3, y3] of corners) {
+    g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.lineTo(x3, y3); g.stroke();
+  }
+
+  // Central Forge Crest — outer metallic ring & 8-pointed compass star
+  g.save();
+  g.fillStyle = 'rgba(10, 14, 22, 0.85)';
+  g.beginPath(); g.arc(cx, cy, 178, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = goldGrad; g.lineWidth = 6;
+  g.beginPath(); g.arc(cx, cy, 178, 0, Math.PI * 2); g.stroke();
+  g.strokeStyle = 'rgba(155, 178, 214, 0.35)'; g.lineWidth = 2;
+  g.beginPath(); g.arc(cx, cy, 162, 0, Math.PI * 2); g.stroke();
+
+  // 8-point compass star behind anvil
+  g.save();
+  g.translate(cx, cy);
+  g.fillStyle = 'rgba(212, 175, 92, 0.18)';
+  g.strokeStyle = 'rgba(232, 198, 115, 0.55)';
+  g.lineWidth = 1.6;
+  for (let i = 0; i < 8; i++) {
+    const a = (i * Math.PI) / 4;
+    const outer = i % 2 === 0 ? 150 : 108;
+    const inner = 28;
+    g.beginPath();
+    g.moveTo(Math.cos(a) * outer, Math.sin(a) * outer);
+    g.lineTo(Math.cos(a + Math.PI / 8) * inner, Math.sin(a + Math.PI / 8) * inner);
+    g.lineTo(Math.cos(a - Math.PI / 8) * inner, Math.sin(a - Math.PI / 8) * inner);
+    g.closePath();
+    g.fill(); g.stroke();
+  }
+
+  // Stylized geometric forge anvil & glowing diamond spark
+  g.fillStyle = goldGrad;
+  g.beginPath();
+  g.moveTo(-78, -6);
+  g.lineTo(76, -6);
+  g.quadraticCurveTo(96, -2, 108, 14);
+  g.lineTo(54, 24);
+  g.quadraticCurveTo(38, 30, 38, 50);
+  g.lineTo(66, 70);
+  g.lineTo(66, 82);
+  g.lineTo(-62, 82);
+  g.lineTo(-62, 70);
+  g.lineTo(-34, 50);
+  g.quadraticCurveTo(-34, 30, -48, 22);
+  g.lineTo(-104, 8);
+  g.quadraticCurveTo(-92, -6, -78, -6);
+  g.closePath();
+  g.fill();
+
+  // Crisp diamond spark floating above anvil
+  const spark = g.createLinearGradient(0, -102, 0, -24);
+  spark.addColorStop(0, '#fff2c2');
+  spark.addColorStop(0.5, '#f0c45d');
+  spark.addColorStop(1, '#9ac7ff');
+  g.fillStyle = spark;
+  g.beginPath();
+  g.moveTo(0, -100);
+  g.lineTo(28, -58);
+  g.lineTo(0, -18);
+  g.lineTo(-28, -58);
+  g.closePath();
+  g.fill();
+  g.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+  g.lineWidth = 1.6;
+  g.stroke();
+  g.restore();
+
+  // Five symmetrical neutral metallic dots around outer crest ring
+  for (let i = 0; i < 5; i++) {
+    const a = -Math.PI / 2 + (i * Math.PI * 2) / 5;
+    const dx = cx + Math.cos(a) * 206;
+    const dy = cy + Math.sin(a) * 206;
+    g.fillStyle = '#0e131f';
+    g.beginPath(); g.arc(dx, dy, 13, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = goldGrad; g.lineWidth = 2.5; g.stroke();
+    g.fillStyle = '#e8c673';
+    g.beginPath(); g.arc(dx, dy, 5, 0, Math.PI * 2); g.fill();
+  }
+  g.restore();
+
+  // Clean engraved title & footer text
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.fillStyle = goldGrad;
+  g.font = `700 62px ${FONTS.cinzel.f}`;
+  g.fillText('PROXY FORGE', cx, 182);
+
+  g.strokeStyle = 'rgba(212, 175, 92, 0.45)';
+  g.lineWidth = 1.5;
+  g.beginPath(); g.moveTo(cx - 180, 224); g.lineTo(cx + 180, 224); g.stroke();
+
+  g.fillStyle = 'rgba(180, 194, 218, 0.72)';
+  g.font = '600 22px "IBM Plex Sans", system-ui, sans-serif';
+  g.fillText('STANDARDIZED EDITION', cx, H - 222);
+
+  g.fillStyle = goldGrad;
+  g.font = `700 26px ${FONTS.cinzel.f}`;
+  g.fillText('PLAYTEST • NOT FOR SALE', cx, H - 178);
+
+  return c;
+}
 function backPng(k) {
+  if ($('cardBack').value === 'pf') return proxyForgeBack(k);
   if ($('cardBack').value === 'plain') return plainBack(k);
   if ($('cardBack').value === 'mine' && backImg) return cardPng({}, { img: backImg, finished: true, hasBleed: Math.abs(backImg.naturalWidth / backImg.naturalHeight - 2.75 / 3.75) < .006 }, k * 300, true);
   return null;
@@ -9611,13 +11144,23 @@ const STYLES = [
   { id: 'vicecity-fullart', name: 'Vice City Full Art', preset: 'vicecity-fullart', f: { layout: 'custom', border: 'none', pipStyle: 'outline', pipColor: '#ff2a85' } },
   { id: 'sailormoon-ccg', name: 'Sailor Moon CCG', preset: 'sailormoon-ccg', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
   { id: 'sailormoon-prism', name: 'Sailor Moon Prism', preset: 'sailormoon-prism', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
+  { id: 'tactical-fullart', name: 'Tactical Noir Full Art', preset: 'tactical-fullart', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
+  { id: 'tactical-framed', name: 'Tactical Noir Framed', preset: 'tactical-framed', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
+  { id: 'tactical-dossier', name: 'Tactical Noir Dossier', preset: 'tactical-dossier', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
+  { id: 'lcars', name: 'Star Trek LCARS', preset: 'lcars', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
+  { id: 'hyrule-fullart', name: 'Hyrule Full Art', preset: 'hyrule-fullart', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
+  { id: 'hyrule-uncommon', name: 'Hyrule Ornate', preset: 'hyrule-uncommon', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
+  { id: 'hyrule-common', name: 'Hyrule Dungeon', preset: 'hyrule-common', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
+  { id: 'hyrule-land', name: 'Hyrule Atlas Land', preset: 'hyrule-land', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
+  { id: 'hyrule-basic', name: 'Hyrule Basic Land', preset: 'hyrule-basic', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
+  { id: 'hyrule-token', name: 'Hyrule Token', preset: 'hyrule-token', f: { layout: 'custom', border: 'none', pipStyle: 'classic', pipColor: '#ffffff' } },
 ];
 const STYLE_CAT = {
   classic: 'classic', retro: 'classic', gilded: 'classic', fullart: 'classic', borderless: 'classic', showcase: 'classic', noir: 'classic', oil: 'classic', minimal: 'classic',
-  kanji: 'fantasy', storybook: 'fantasy', scales: 'fantasy', fantasypb: 'fantasy', glass: 'fantasy', tarot: 'fantasy', manuscript: 'fantasy', edict: 'fantasy', atlas: 'fantasy', token: 'classic',
+  kanji: 'fantasy', storybook: 'fantasy', scales: 'fantasy', fantasypb: 'fantasy', glass: 'fantasy', tarot: 'fantasy', manuscript: 'fantasy', edict: 'fantasy', atlas: 'fantasy', 'hyrule-fullart': 'fantasy', 'hyrule-uncommon': 'fantasy', 'hyrule-common': 'fantasy', 'hyrule-land': 'fantasy', 'hyrule-basic': 'fantasy', 'hyrule-token': 'fantasy', token: 'classic',
   arena: 'games', retrogame: 'games', pixglow: 'games', collector: 'games', desktop: 'games', menublue: 'games', menuslate: 'games', menuround: 'games', menubluefull: 'games', menuslatefull: 'games', menuroundfull: 'games', rpgitem: 'games', boardgame: 'games', sports: 'games', monster: 'games', monsterbw: 'games', modern: 'games', vhs: 'games', pixel: 'games', pack: 'games', vicecity: 'games', 'vicecity-wide': 'games', 'vicecity-postcard': 'games', 'vicecity-fullart': 'games', 'sailormoon-ccg': 'games', 'sailormoon-prism': 'games',
   pxconsole: 'scifi', risoposter: 'print', showdown: 'comics', popart: 'comics', bronze: 'comics', pulp: 'comics', comic: 'comics', poster: 'comics', strips: 'comics', manga: 'comics', zine: 'comics',
-  titlecard: 'comics', monitor: 'scifi', alert: 'scifi', console: 'scifi', wrist: 'scifi', neon: 'scifi', macro: 'memes', demotiv: 'memes', fried: 'memes', blueprint: 'scifi', synth: 'scifi',
+  titlecard: 'comics', monitor: 'scifi', alert: 'scifi', console: 'scifi', wrist: 'scifi', neon: 'scifi', 'tactical-fullart': 'comics', 'tactical-framed': 'comics', 'tactical-dossier': 'comics', lcars: 'scifi', macro: 'memes', demotiv: 'memes', fried: 'memes', blueprint: 'scifi', synth: 'scifi',
   riso: 'print', splatter: 'print', glowline: 'print', retroposter: 'print', xray: 'print', album: 'print', altered: 'print', linocut: 'print', handdrawn: 'print', paperback: 'print', playtest: 'print', misprint: 'print', irezumi: 'print', yakisugi: 'print', kintsugi: 'print', woodblock: 'print', vignette: 'print', sketch: 'print', polaroid: 'print',
 };
 const STYLE_TABS = [['all', 'All'], ['classic', 'Classic'], ['fantasy', 'Fantasy'], ['games', 'Retro & games'], ['comics', 'Comics & pulp'], ['scifi', 'Sci-fi'], ['print', 'Print & paper'], ['memes', 'Memes'], ['mine', 'My styles']];
@@ -10316,7 +11859,7 @@ if (refDocs.length) { $('ref').hidden = false; refRender(); } else $('refCount')
 // it sits here, after every helper it names, so nothing is touched before it's initialised.
 window.__pf = {
   W, H, BLEED, SAFE,
-  fileBase, sfCacheable, refRanges, idb, cardCanvas, bleedSeam,
+  fileBase, sfCacheable, refRanges, idb, cardCanvas, bleedSeam, proxyForgeBack,
   styles: () => STYLES.map(sty => ({ id: sty.id, preset: sty.preset || null, f: sty.f || {}, layers: styleLayers(sty) })),
   refDocs: () => refDocs,
   parseDeck: (...a) => parseDeck(...a),
@@ -10343,6 +11886,769 @@ if (document.fonts) {
   document.fonts.ready.then(() => { glyphCache.clear(); draw(); });
   document.fonts.addEventListener?.('loadingdone', () => { glyphCache.clear(); draw(); });
 } else restoreSheet();
+
+// ---------- 3D Interactive Card Viewer (Pokémon-TCG-style tilt, gyro, foil & dynamic light) ----------
+(() => {
+  const modal = $('cardViewerModal');
+  if (!modal) return;
+
+  const FOILS = ['matte', 'traditional', 'etched', 'cosmos', 'prismatic', 'surge'];
+  const LIGHTS = ['follow', 'orbit', 'drag', 'off'];
+  const IMG_EXT = /\.(png|jpe?g|webp|avif)$/i;
+  const BACK_NAME = /^(card[-_ ]?)?back\b/i;
+
+  const stage = $('cvStage');
+  const cardEl = $('cvCard');
+  const frontWrap = $('cvFrontWrap');
+  const backWrap = $('cvBackWrap');
+  const frontImg = $('cvFrontImg');
+  const backImg = $('cvBackImg');
+  const lightOrb = $('cvLightOrb');
+  const deckTitleEl = $('cvDeckTitle');
+  const counterEl = $('cvCounter');
+  const nameEl = $('cvCardName');
+  const prevBtn = $('cvPrev');
+  const nextBtn = $('cvNext');
+  const searchEl = $('cvSearch');
+  const gridOverlay = $('cvGridOverlay');
+  const binderGrid = $('cvBinderGrid');
+  const gridBtn = $('cvGridBtn');
+  const dropHint = $('cvDropHint');
+  const cropBtn = $('cvCropBleedBtn');
+  const gyroBtn = $('cvGyroBtn');
+  const backSel = $('cvBackSelect');
+  const lightIntEl = $('cvLightInt');
+
+  const cv = {
+    open: false,
+    source: 'current', // 'current' | 'sheet' | 'folder'
+    cards: [],         // [{ name, url, isObjectUrl, hasBleed }]
+    filtered: [],
+    index: 0,
+    folderName: 'My Proxies',
+    folderBackUrl: null,
+    folderBackIsObj: false,
+    customBackUrl: null,
+    defaultBackUrl: null,
+    foil: 'prismatic',
+    lightMode: 'follow',
+    lightInt: 1,
+    cropBleed: false,
+    gridOpen: false,
+    // 3D spring state
+    rx: 0, ry: 0, trx: 0, try_: 0,
+    flip: 0, tflip: 0,
+    zoom: 1, tzoom: 1,
+    pressZ: 0, tpressZ: 0,
+    lx: 0.5, ly: 0.38, tlx: 0.5, tly: 0.38,
+    dragLx: 0.5, dragLy: 0.32,
+    orbitPhase: 0,
+    // Gyro
+    gyroOn: false,
+    gyroBaseBeta: null,
+    gyroBaseGamma: null,
+    // RAF
+    raf: 0,
+    lastTs: 0,
+    // Object URL tracking
+    objUrls: new Set(),
+    prevFocus: null,
+  };
+
+  try {
+    const savedFoil = localStorage.getItem('pf.cv.foil');
+    if (savedFoil && FOILS.includes(savedFoil)) cv.foil = savedFoil;
+    const savedLight = localStorage.getItem('pf.cv.light');
+    if (savedLight && LIGHTS.includes(savedLight)) cv.lightMode = savedLight;
+    const savedInt = localStorage.getItem('pf.cv.lightInt');
+    if (savedInt != null && !Number.isNaN(Number(savedInt))) cv.lightInt = Math.max(0, Math.min(1.5, Number(savedInt) / 100));
+  } catch (e) {}
+
+  function makeObjUrl(blob) {
+    const u = URL.createObjectURL(blob);
+    cv.objUrls.add(u);
+    return u;
+  }
+  function revokeCardUrls() {
+    for (const c of cv.cards) {
+      if (c.isObjectUrl && cv.objUrls.has(c.url)) {
+        URL.revokeObjectURL(c.url);
+        cv.objUrls.delete(c.url);
+      }
+    }
+    if (cv.folderBackIsObj && cv.folderBackUrl && cv.objUrls.has(cv.folderBackUrl)) {
+      URL.revokeObjectURL(cv.folderBackUrl);
+      cv.objUrls.delete(cv.folderBackUrl);
+    }
+    cv.folderBackUrl = null;
+    cv.folderBackIsObj = false;
+  }
+
+  function ensureDefaultBack() {
+    if (!cv.defaultBackUrl) {
+      try {
+        cv.defaultBackUrl = proxyForgeBack(2).toDataURL('image/png');
+      } catch (e) {
+        cv.defaultBackUrl = '';
+      }
+    }
+    return cv.defaultBackUrl;
+  }
+
+  function resolveBackUrl() {
+    const mode = backSel.value;
+    if (mode === 'custom' && cv.customBackUrl) return { url: cv.customBackUrl, cropBleed: cv.cropBleed };
+    if (mode === 'pf') return { url: ensureDefaultBack(), cropBleed: true };
+    // Auto: folder back -> sheet cardBack -> standardized Proxy Forge default back
+    if (cv.source === 'folder' && cv.folderBackUrl) return { url: cv.folderBackUrl, cropBleed: cv.cropBleed };
+    if ($('cardBack').value === 'mine' && typeof backImg !== 'undefined' && backImg) {
+      try {
+        return { url: backPng(2).toDataURL('image/png'), cropBleed: true };
+      } catch (e) {}
+    }
+    if ($('cardBack').value === 'plain') {
+      try {
+        return { url: plainBack(2).toDataURL('image/png'), cropBleed: true };
+      } catch (e) {}
+    }
+    return { url: ensureDefaultBack(), cropBleed: true };
+  }
+
+  function applyBack() {
+    const b = resolveBackUrl();
+    if (backImg.getAttribute('src') !== b.url) backImg.src = b.url;
+    backWrap.classList.toggle('cv-crop-bleed', !!b.cropBleed);
+  }
+
+  function naturalSortKey(name) {
+    const base = String(name || '').replace(/\.[^.]+$/, '');
+    const m = base.match(/^(T?)(\d+)/i);
+    if (m) return [m[1] ? 1 : 0, Number(m[2]), base.toLowerCase()];
+    return [2, Number.MAX_SAFE_INTEGER, base.toLowerCase()];
+  }
+  function compareCardFiles(a, b) {
+    const ka = naturalSortKey(a.name), kb = naturalSortKey(b.name);
+    if (ka[0] !== kb[0]) return ka[0] - kb[0];
+    if (ka[1] !== kb[1]) return ka[1] - kb[1];
+    return ka[2].localeCompare(kb[2]);
+  }
+  function cleanCardLabel(filename) {
+    return String(filename || '')
+      .replace(/\.[^.]+$/, '')
+      .replace(/^T?\d+[ab]?[\s_-]+/i, '')
+      .replace(/_/g, ' ')
+      .replace(/\s{2,}/g, ' ')
+      .trim() || filename;
+  }
+
+  function applyFilter() {
+    const q = (searchEl.value || '').trim().toLowerCase();
+    cv.filtered = q ? cv.cards.filter(c => c.name.toLowerCase().includes(q)) : cv.cards.slice();
+    if (!cv.filtered.length) {
+      cv.index = 0;
+    } else if (cv.index >= cv.filtered.length) {
+      cv.index = cv.filtered.length - 1;
+    }
+    renderActiveCard();
+    if (cv.gridOpen) renderGrid();
+  }
+
+  function renderActiveCard() {
+    const list = cv.filtered;
+    const total = list.length;
+    const cur = list[cv.index];
+    counterEl.textContent = total ? `${cv.index + 1} / ${total}` : '0 / 0';
+    prevBtn.hidden = total <= 1;
+    nextBtn.hidden = total <= 1;
+    searchEl.hidden = cv.cards.length <= 1;
+    deckTitleEl.textContent = cv.source === 'folder' ? cv.folderName : (cv.source === 'sheet' ? 'Print Sheet' : 'Current Card');
+    if (cur) {
+      if (frontImg.getAttribute('src') !== cur.url) frontImg.src = cur.url;
+      nameEl.textContent = cur.name;
+      // Auto-detect bleed when image loads if user hasn't forced it
+      frontWrap.classList.toggle('cv-crop-bleed', cv.cropBleed);
+    } else {
+      frontImg.removeAttribute('src');
+      nameEl.textContent = 'No matching cards';
+    }
+    applyBack();
+    for (const b of modal.querySelectorAll('[data-cv-src]')) {
+      b.setAttribute('aria-pressed', String(b.dataset.cvSrc === cv.source));
+    }
+  }
+
+  function renderGrid() {
+    binderGrid.innerHTML = '';
+    const frag = document.createDocumentFragment();
+    cv.filtered.forEach((c, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cv-grid-item' + (idx === cv.index ? ' active' : '');
+      btn.innerHTML = `<div class="cv-grid-thumb${cv.cropBleed ? ' cv-crop-bleed' : ''}"><img loading="lazy" alt=""></div><span class="cv-grid-label"></span>`;
+      btn.querySelector('img').src = c.url;
+      btn.querySelector('.cv-grid-label').textContent = c.name;
+      btn.onclick = () => {
+        cv.index = idx;
+        setGridOpen(false);
+        renderActiveCard();
+      };
+      frag.appendChild(btn);
+    });
+    binderGrid.appendChild(frag);
+  }
+
+  function setGridOpen(open) {
+    cv.gridOpen = !!open;
+    gridOverlay.hidden = !cv.gridOpen;
+    gridBtn.setAttribute('aria-pressed', String(cv.gridOpen));
+    if (cv.gridOpen) renderGrid();
+  }
+
+  function loadCurrentCard() {
+    revokeCardUrls();
+    cv.source = 'current';
+    const live = $('card');
+    let url = '';
+    let hasBleed = false;
+    try {
+      const form = readForm();
+      hasBleed = !!form.bleed;
+      url = cardCanvas({ kind: 'made', form, img: st.img, zoom: st.zoom, ox: st.ox, oy: st.oy }, 1.5).toDataURL('image/png');
+    } catch (e) {
+      try { url = $('card') ? $('card').toDataURL('image/png') : ''; } catch (e2) {}
+    }
+    const cardName = (readForm().name || 'Current Card').trim();
+    cv.cards = url ? [{ name: cardName, url, isObjectUrl: false, hasBleed }] : [];
+    cv.filtered = cv.cards.slice();
+    cv.index = 0;
+    cv.cropBleed = hasBleed;
+    cropBtn.setAttribute('aria-pressed', String(cv.cropBleed));
+    searchEl.value = '';
+    renderActiveCard();
+  }
+
+  function loadSheetCards() {
+    revokeCardUrls();
+    cv.source = 'sheet';
+    const items = [];
+    for (const e of (typeof sheet !== 'undefined' ? sheet : [])) {
+      try {
+        const c = e.kind === 'finished'
+          ? cardPng({}, e, 300, false)
+          : cardCanvas(e, 1);
+        const url = c.toDataURL('image/png');
+        items.push({ name: e.form?.name || e.name || 'Card', url, isObjectUrl: false, hasBleed: false });
+      } catch (err) {}
+    }
+    if (!items.length) {
+      loadCurrentCard();
+      nameEl.textContent = (nameEl.textContent || 'Current Card') + ' (print sheet is empty)';
+      return;
+    }
+    cv.cards = items;
+    cv.filtered = items.slice();
+    cv.index = 0;
+    cv.cropBleed = false;
+    cropBtn.setAttribute('aria-pressed', 'false');
+    searchEl.value = '';
+    renderActiveCard();
+  }
+
+  async function loadFilesList(files, folderLabel) {
+    const imgs = Array.from(files || []).filter(f => f && IMG_EXT.test(f.name) && !/^preview/i.test(f.name));
+    if (!imgs.length) return;
+    revokeCardUrls();
+    cv.source = 'folder';
+
+    let detectedFolder = folderLabel || '';
+    if (!detectedFolder && imgs[0].webkitRelativePath) {
+      detectedFolder = imgs[0].webkitRelativePath.split('/')[0] || '';
+    }
+    cv.folderName = detectedFolder || `${imgs.length} Proxy Cards`;
+
+    const fronts = [];
+    let backFile = null;
+    for (const f of imgs) {
+      const base = f.name.replace(/\.[^.]+$/, '');
+      if (BACK_NAME.test(base) && !backFile) backFile = f;
+      else fronts.push(f);
+    }
+    fronts.sort(compareCardFiles);
+
+    if (backFile) {
+      cv.folderBackUrl = makeObjUrl(backFile);
+      cv.folderBackIsObj = true;
+    }
+
+    const loaded = fronts.map(f => ({
+      name: cleanCardLabel(f.name),
+      url: makeObjUrl(f),
+      isObjectUrl: true,
+      hasBleed: false,
+    }));
+    cv.cards = loaded;
+    cv.filtered = loaded.slice();
+    cv.index = 0;
+    searchEl.value = '';
+
+    // Auto-detect MPC bleed aspect ratio (2.75 / 3.75 ≈ 0.733 vs 2.5 / 3.5 ≈ 0.714)
+    if (loaded[0]) {
+      const probe = new Image();
+      probe.onload = () => {
+        const ratio = probe.naturalWidth / probe.naturalHeight;
+        const looksBleed = Math.abs(ratio - (2.75 / 3.75)) < 0.012;
+        cv.cropBleed = looksBleed;
+        cropBtn.setAttribute('aria-pressed', String(looksBleed));
+        frontWrap.classList.toggle('cv-crop-bleed', looksBleed);
+        applyBack();
+      };
+      probe.src = loaded[0].url;
+    }
+
+    setGridOpen(false);
+    renderActiveCard();
+  }
+
+  function setFoil(f) {
+    if (!FOILS.includes(f)) return;
+    cv.foil = f;
+    cardEl.dataset.foil = f;
+    for (const b of $('cvFoilGroup').querySelectorAll('[data-foil]')) {
+      b.setAttribute('aria-pressed', String(b.dataset.foil === f));
+    }
+    try { localStorage.setItem('pf.cv.foil', f); } catch (e) {}
+  }
+
+  function setLightMode(m) {
+    if (!LIGHTS.includes(m)) return;
+    cv.lightMode = m;
+    cardEl.dataset.light = m;
+    lightOrb.hidden = m !== 'drag';
+    for (const b of $('cvLightGroup').querySelectorAll('[data-light]')) {
+      b.setAttribute('aria-pressed', String(b.dataset.light === m));
+    }
+    if (m === 'drag') {
+      cv.tlx = cv.dragLx;
+      cv.tly = cv.dragLy;
+      positionOrb();
+    }
+    try { localStorage.setItem('pf.cv.light', m); } catch (e) {}
+  }
+
+  function positionOrb() {
+    if (lightOrb.hidden) return;
+    const rect = stage.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    lightOrb.style.left = `${(cv.lx * 100).toFixed(2)}%`;
+    lightOrb.style.top = `${(cv.ly * 100).toFixed(2)}%`;
+  }
+
+  function stepCard(delta) {
+    const n = cv.filtered.length;
+    if (n <= 1) return;
+    cv.index = (cv.index + delta + n) % n;
+    renderActiveCard();
+    // Subtle spring nudge in browse direction
+    cv.try_ = Math.max(-24, Math.min(24, delta * 14));
+  }
+
+  function flipCard(dir = 1) {
+    cv.tflip = Math.round(cv.tflip / 180) * 180 + 180 * (dir >= 0 ? 1 : -1);
+  }
+
+  function resetView() {
+    cv.trx = 0; cv.try_ = 0; cv.tflip = 0; cv.tzoom = 1; cv.tpressZ = 0;
+    cv.tlx = 0.5; cv.tly = 0.38; cv.dragLx = 0.5; cv.dragLy = 0.32;
+    cv.gyroBaseBeta = null; cv.gyroBaseGamma = null;
+  }
+
+  function tick(ts) {
+    if (!cv.open) { cv.raf = 0; return; }
+    const dt = cv.lastTs ? Math.min(0.05, (ts - cv.lastTs) / 1000) : 0.016;
+    cv.lastTs = ts;
+    const k = 1 - Math.exp(-12 * dt);
+    const kf = 1 - Math.exp(-9 * dt);
+
+    if (cv.lightMode === 'orbit') {
+      cv.orbitPhase += dt * 1.15;
+      cv.tlx = 0.5 + Math.cos(cv.orbitPhase) * 0.42;
+      cv.tly = 0.44 + Math.sin(cv.orbitPhase * 1.3) * 0.36;
+    } else if (cv.lightMode === 'follow') {
+      cv.tlx = 0.5 + (cv.try_ / 32) * 0.42;
+      cv.tly = 0.44 - (cv.trx / 32) * 0.38;
+    } else if (cv.lightMode === 'drag') {
+      cv.tlx = cv.dragLx;
+      cv.tly = cv.dragLy;
+    }
+
+    cv.rx += (cv.trx - cv.rx) * k;
+    cv.ry += (cv.try_ - cv.ry) * k;
+    cv.flip += (cv.tflip - cv.flip) * kf;
+    cv.zoom += (cv.tzoom - cv.zoom) * k;
+    cv.pressZ += (cv.tpressZ - cv.pressZ) * k;
+    cv.lx += (cv.tlx - cv.lx) * k;
+    cv.ly += (cv.tly - cv.ly) * k;
+
+    const tiltMag = Math.min(1, Math.hypot(cv.rx, cv.ry) / 26);
+    const angle = 118 + cv.ry * 1.8 - cv.rx * 1.2;
+    const intVal = cv.lightMode === 'off' ? 0 : cv.lightInt;
+
+    cardEl.style.setProperty('--rx', `${cv.rx.toFixed(2)}deg`);
+    cardEl.style.setProperty('--ry', `${cv.ry.toFixed(2)}deg`);
+    cardEl.style.setProperty('--flip', `${cv.flip.toFixed(2)}deg`);
+    cardEl.style.setProperty('--zoom', cv.zoom.toFixed(3));
+    cardEl.style.setProperty('--press-z', `${cv.pressZ.toFixed(1)}px`);
+    cardEl.style.setProperty('--lx', `${(cv.lx * 100).toFixed(2)}%`);
+    cardEl.style.setProperty('--ly', `${(cv.ly * 100).toFixed(2)}%`);
+    cardEl.style.setProperty('--mx', cv.lx.toFixed(3));
+    cardEl.style.setProperty('--my', cv.ly.toFixed(3));
+    cardEl.style.setProperty('--bgx', `${(100 - cv.lx * 100).toFixed(2)}%`);
+    cardEl.style.setProperty('--bgy', `${(100 - cv.ly * 100).toFixed(2)}%`);
+    cardEl.style.setProperty('--angle', `${angle.toFixed(1)}deg`);
+    cardEl.style.setProperty('--tilt-mag', tiltMag.toFixed(3));
+    cardEl.style.setProperty('--light-int', intVal.toFixed(2));
+    modal.style.setProperty('--bgx', `${(cv.lx * 100).toFixed(1)}%`);
+    modal.style.setProperty('--bgy', `${(cv.ly * 100).toFixed(1)}%`);
+
+    positionOrb();
+    cv.raf = requestAnimationFrame(tick);
+  }
+
+  function openViewer(src = 'current') {
+    cv.prevFocus = document.activeElement;
+    cv.open = true;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    setFoil(cv.foil);
+    setLightMode(cv.lightMode);
+    lightIntEl.value = String(Math.round(cv.lightInt * 100));
+    resetView();
+    if (src === 'sheet') loadSheetCards();
+    else if (src === 'folder' && cv.source === 'folder' && cv.cards.length) renderActiveCard();
+    else loadCurrentCard();
+    cv.lastTs = 0;
+    if (!cv.raf) cv.raf = requestAnimationFrame(tick);
+    $('cvClose').focus();
+  }
+
+  function closeViewer() {
+    cv.open = false;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (cv.raf) { cancelAnimationFrame(cv.raf); cv.raf = 0; }
+    stopGyro();
+    if (cv.prevFocus && typeof cv.prevFocus.focus === 'function') {
+      try { cv.prevFocus.focus(); } catch (e) {}
+    }
+  }
+
+  // ---------- Gyroscope Tilt (Android & iOS) ----------
+  function onDeviceOrientation(ev) {
+    if (!cv.gyroOn || ev.beta == null || ev.gamma == null) return;
+    if (cv.gyroBaseBeta == null) { cv.gyroBaseBeta = ev.beta; cv.gyroBaseGamma = ev.gamma; }
+    const db = ev.beta - cv.gyroBaseBeta;
+    const dg = ev.gamma - cv.gyroBaseGamma;
+    cv.trx = Math.max(-28, Math.min(28, -db * 0.85));
+    cv.try_ = Math.max(-28, Math.min(28, dg * 0.95));
+  }
+  async function toggleGyro() {
+    if (cv.gyroOn) { stopGyro(); return; }
+    if (typeof DeviceOrientationEvent === 'undefined') {
+      gyroBtn.textContent = 'No Gyro';
+      setTimeout(() => { gyroBtn.textContent = 'Gyro Tilt'; }, 1800);
+      return;
+    }
+    try {
+      if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+        const res = await DeviceOrientationEvent.requestPermission();
+        if (res !== 'granted') return;
+      }
+      cv.gyroOn = true;
+      cv.gyroBaseBeta = null;
+      cv.gyroBaseGamma = null;
+      window.addEventListener('deviceorientation', onDeviceOrientation, true);
+      gyroBtn.setAttribute('aria-pressed', 'true');
+    } catch (e) {}
+  }
+  function stopGyro() {
+    if (!cv.gyroOn) return;
+    cv.gyroOn = false;
+    window.removeEventListener('deviceorientation', onDeviceOrientation, true);
+    gyroBtn.setAttribute('aria-pressed', 'false');
+  }
+
+  // ---------- Pointer, Touch, Flick & Pinch Gestures ----------
+  const activePointers = new Map();
+  let dragStart = null;
+  let lastTapTime = 0;
+  let pinchStartDist = 0;
+  let pinchStartZoom = 1;
+  let draggingOrb = false;
+
+  lightOrb.addEventListener('pointerdown', e => {
+    e.stopPropagation();
+    draggingOrb = true;
+    try { lightOrb.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  lightOrb.addEventListener('pointermove', e => {
+    if (!draggingOrb) return;
+    const r = stage.getBoundingClientRect();
+    cv.dragLx = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    cv.dragLy = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+  });
+  const endOrb = () => { draggingOrb = false; };
+  lightOrb.addEventListener('pointerup', endOrb);
+  lightOrb.addEventListener('pointercancel', endOrb);
+
+  stage.addEventListener('pointerdown', e => {
+    if (e.target.closest('button, input, select, .cv-grid-overlay, .cv-light-orb')) return;
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY, t: performance.now() });
+    try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+
+    if (activePointers.size === 2) {
+      const [p1, p2] = [...activePointers.values()];
+      pinchStartDist = Math.hypot(p2.x - p1.x, p2.y - p1.y) || 1;
+      pinchStartZoom = cv.tzoom;
+      dragStart = null;
+      return;
+    }
+
+    stage.classList.add('cv-grabbing');
+    cv.tpressZ = -18;
+    dragStart = { x: e.clientX, y: e.clientY, t: performance.now(), lastX: e.clientX, lastT: performance.now(), vx: 0, moved: 0 };
+  });
+
+  stage.addEventListener('pointermove', e => {
+    if (!activePointers.has(e.pointerId)) {
+      // Gentle hover tilt on desktop mice when not dragging
+      if (e.pointerType === 'mouse' && !cv.gyroOn && !cv.gridOpen && cv.open) {
+        const r = stage.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        cv.try_ = Math.max(-22, Math.min(22, nx * 36));
+        cv.trx = Math.max(-22, Math.min(22, -ny * 36));
+      }
+      return;
+    }
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY, t: performance.now() });
+
+    if (activePointers.size === 2) {
+      const [p1, p2] = [...activePointers.values()];
+      const d = Math.hypot(p2.x - p1.x, p2.y - p1.y) || 1;
+      cv.tzoom = Math.max(0.75, Math.min(2.2, pinchStartZoom * (d / pinchStartDist)));
+      return;
+    }
+    if (!dragStart) return;
+    const now = performance.now();
+    const dx = e.clientX - dragStart.x;
+    const dy = e.clientY - dragStart.y;
+    const ddt = Math.max(1, now - dragStart.lastT);
+    dragStart.vx = (e.clientX - dragStart.lastX) / ddt; // px/ms
+    dragStart.lastX = e.clientX;
+    dragStart.lastT = now;
+    dragStart.moved = Math.max(dragStart.moved, Math.hypot(dx, dy));
+
+    if (cv.lightMode === 'drag') {
+      const r = stage.getBoundingClientRect();
+      cv.dragLx = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+      cv.dragLy = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+      return;
+    }
+
+    const r = stage.getBoundingClientRect();
+    const sens = Math.max(180, Math.min(r.width, r.height) * 0.55);
+    cv.try_ = Math.max(-34, Math.min(34, (dx / sens) * 34));
+    cv.trx = Math.max(-34, Math.min(34, (-dy / sens) * 34));
+  });
+
+  function onPointerEnd(e) {
+    activePointers.delete(e.pointerId);
+    if (activePointers.size === 0) {
+      stage.classList.remove('cv-grabbing');
+      cv.tpressZ = 0;
+      if (dragStart) {
+        const now = performance.now();
+        // Fast horizontal flick spins / flips the card
+        if (cv.lightMode !== 'drag' && Math.abs(dragStart.vx) > 1.15 && dragStart.moved > 55) {
+          flipCard(dragStart.vx > 0 ? 1 : -1);
+        } else if (dragStart.moved < 10) {
+          if (now - lastTapTime < 310) {
+            flipCard(1);
+            lastTapTime = 0;
+          } else {
+            lastTapTime = now;
+          }
+        }
+        if (!cv.gyroOn) { cv.trx = 0; cv.try_ = 0; }
+        dragStart = null;
+      }
+    }
+  }
+  stage.addEventListener('pointerup', onPointerEnd);
+  stage.addEventListener('pointercancel', onPointerEnd);
+  stage.addEventListener('pointerleave', () => {
+    if (!activePointers.size && !cv.gyroOn) { cv.trx = 0; cv.try_ = 0; }
+  });
+  stage.addEventListener('wheel', e => {
+    if (!cv.open || cv.gridOpen) return;
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.09 : 0.92;
+    cv.tzoom = Math.max(0.75, Math.min(2.2, cv.tzoom * factor));
+  }, { passive: false });
+
+  // ---------- Drag & Drop Folder / Images onto Stage ----------
+  async function readEntryFiles(entry, out) {
+    if (!entry) return;
+    if (entry.isFile) {
+      await new Promise(res => entry.file(f => { out.push(f); res(); }, () => res()));
+    } else if (entry.isDirectory) {
+      const reader = entry.createReader();
+      let batch;
+      do {
+        batch = await new Promise(res => reader.readEntries(res, () => res([])));
+        for (const child of batch) await readEntryFiles(child, out);
+      } while (batch.length);
+    }
+  }
+  stage.addEventListener('dragover', e => {
+    e.preventDefault();
+    stage.classList.add('cv-dragover');
+    dropHint.hidden = false;
+  });
+  stage.addEventListener('dragleave', e => {
+    if (e.target === stage) {
+      stage.classList.remove('cv-dragover');
+      dropHint.hidden = true;
+    }
+  });
+  stage.addEventListener('drop', async e => {
+    e.preventDefault();
+    stage.classList.remove('cv-dragover');
+    dropHint.hidden = true;
+    const items = e.dataTransfer?.items;
+    if (items && items.length && typeof items[0].webkitGetAsEntry === 'function') {
+      const gathered = [];
+      let label = '';
+      for (const it of items) {
+        const ent = it.webkitGetAsEntry();
+        if (ent?.isDirectory && !label) label = ent.name;
+        await readEntryFiles(ent, gathered);
+      }
+      if (gathered.length) { await loadFilesList(gathered, label); return; }
+    }
+    if (e.dataTransfer?.files?.length) await loadFilesList(e.dataTransfer.files);
+  });
+
+  // ---------- UI Wire-Up ----------
+  $('openCardViewer').onclick = () => openViewer('current');
+  $('inspectCard3d').onclick = () => openViewer('current');
+  $('cvClose').onclick = closeViewer;
+  prevBtn.onclick = () => stepCard(-1);
+  nextBtn.onclick = () => stepCard(1);
+  gridBtn.onclick = () => setGridOpen(!cv.gridOpen);
+  searchEl.oninput = applyFilter;
+  $('cvFlipBtn').onclick = () => flipCard(1);
+  $('cvResetBtn').onclick = resetView;
+  gyroBtn.onclick = toggleGyro;
+  cropBtn.onclick = () => {
+    cv.cropBleed = !cv.cropBleed;
+    cropBtn.setAttribute('aria-pressed', String(cv.cropBleed));
+    frontWrap.classList.toggle('cv-crop-bleed', cv.cropBleed);
+    applyBack();
+    if (cv.gridOpen) renderGrid();
+  };
+  lightIntEl.oninput = () => {
+    cv.lightInt = Math.max(0, Math.min(1.5, Number(lightIntEl.value) / 100));
+    try { localStorage.setItem('pf.cv.lightInt', lightIntEl.value); } catch (e) {}
+  };
+
+  for (const b of modal.querySelectorAll('[data-cv-src]')) {
+    b.onclick = () => {
+      if (b.dataset.cvSrc === 'current') loadCurrentCard();
+      else if (b.dataset.cvSrc === 'sheet') loadSheetCards();
+    };
+  }
+  $('cvOpenFolder').onclick = () => $('cvFolderInput').click();
+  $('cvFolderInput').onchange = e => {
+    if (e.target.files?.length) loadFilesList(e.target.files);
+    e.target.value = '';
+  };
+  $('cvAddFiles').onclick = () => $('cvFilesInput').click();
+  $('cvFilesInput').onchange = e => {
+    if (e.target.files?.length) loadFilesList(e.target.files);
+    e.target.value = '';
+  };
+
+  for (const b of $('cvFoilGroup').querySelectorAll('[data-foil]')) {
+    b.onclick = () => setFoil(b.dataset.foil);
+  }
+  for (const b of $('cvLightGroup').querySelectorAll('[data-light]')) {
+    b.onclick = () => setLightMode(b.dataset.light);
+  }
+
+  backSel.onchange = () => {
+    if (backSel.value === 'custom' && !cv.customBackUrl) {
+      $('cvBackInput').click();
+      return;
+    }
+    applyBack();
+  };
+  $('cvBackInput').onchange = e => {
+    const f = e.target.files?.[0];
+    e.target.value = '';
+    if (!f) { if (!cv.customBackUrl) backSel.value = 'auto'; return; }
+    if (cv.customBackUrl && cv.objUrls.has(cv.customBackUrl)) {
+      URL.revokeObjectURL(cv.customBackUrl);
+      cv.objUrls.delete(cv.customBackUrl);
+    }
+    cv.customBackUrl = makeObjUrl(f);
+    backSel.value = 'custom';
+    applyBack();
+  };
+  $('cvSaveBackBtn').onclick = () => {
+    try {
+      const c = proxyForgeBack(2); // 600 DPI (1650 x 2250) with 1/8" bleed
+      c.toBlob(blob => {
+        if (!blob) return;
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'proxy-forge-default-back-600dpi.png';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      }, 'image/png');
+    } catch (err) {}
+  };
+
+  window.addEventListener('keydown', e => {
+    if (!cv.open) return;
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') {
+      if (e.key === 'Escape') e.target.blur();
+      return;
+    }
+    if (e.key === 'Escape') {
+      if (cv.gridOpen) setGridOpen(false);
+      else closeViewer();
+    } else if (e.key === 'ArrowLeft') { e.preventDefault(); stepCard(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); stepCard(1); }
+    else if (e.key === ' ') { e.preventDefault(); flipCard(1); }
+    else if (e.key === 'f' || e.key === 'F') {
+      setFoil(FOILS[(FOILS.indexOf(cv.foil) + 1) % FOILS.length]);
+    } else if (e.key === 'g' || e.key === 'G') {
+      setGridOpen(!cv.gridOpen);
+    }
+  });
+
+  if (window.__pf) {
+    window.__pf.cardViewer = {
+      open: openViewer,
+      close: closeViewer,
+      setFoil,
+      setLightMode,
+      flip: flipCard,
+      state: () => ({ open: cv.open, foil: cv.foil, lightMode: cv.lightMode, flip: cv.tflip, cards: cv.cards.length, index: cv.index }),
+    };
+  }
+})();
 })();
 </script>
 </body>
